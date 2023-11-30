@@ -1,10 +1,10 @@
 @extends('admin.layouts.master')
 
 @section('title')
-    Update Products
+    Add Combo Products
 @endsection
 @push('styles')
-    {{-- <link href="image.css" rel="stylesheet" type="text/css" /> --}}
+    <link href="image.css" rel="stylesheet" type="text/css" />
     <!-- CSS -->
     <link href="{{ asset('admin') }}/smart_wizard/smart_wizard_all.min.css" rel="stylesheet" type="text/css" />
     <style>
@@ -50,7 +50,7 @@
 @endpush
 @section('content')
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Update Group Product</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Combo Product</h2>
         <div class="box-icon">
         </div>
 
@@ -65,12 +65,12 @@
 
             <li>
                 <a class="nav-link" href="#step-2">
-                    Group Products Information
+                    Combo Products Information
                 </a>
             </li>
             <li>
                 <a class="nav-link" href="#step-3">
-                    Group products Price & Quantity
+                    Combo products Price & Quantity
                 </a>
             </li>
             <li>
@@ -81,6 +81,8 @@
         </ul>
 
         <div class="tab-content" style="height: 690px">
+
+
             <div id="step-1" class="tab-pane" role="tabpanel">
                 <form action="">
                     {{-- @csrf --}}
@@ -89,7 +91,7 @@
                         <div class="col-md-6">
                             <label for="product_type">Product Type</label>
                             <select class="form-control" name="product_type" id="product_type" required>
-                                <option value="2">Group</option>
+                                <option value="3" selected>Combo</option>
                             </select>
                             <label for="name">Product Name </label>
                             <input class="form-control" type="text" name="name" id="name"
@@ -108,23 +110,19 @@
 
                             {{-- <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size">
-                                <option value="" disabled> -----Select One----- </option>
+                                <option value=""> -----Select One----- </option>
                                 @forelse ($sizes as $size)
-                                    <option value="{{ $size->id }}"
-                                        {{ $product->product_size_id == $size->id ? 'selected' : '' }}>{{ $size->name }}
-                                    </option>
+                                    <option value="{{ $size->id }}">{{ $size->name }}</option>
                                 @empty
                                 @endforelse
+
                             </select> --}}
 
                             {{-- <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color">
-                                <option value="" disabled> -----Select One----- </option>
+                                <option value=""> -----Select One----- </option>
                                 @forelse ($colors as $color)
-                                    <option value="{{ $color->id }}"
-                                        {{ $product->product_color_id == $color->id ? 'selected' : '' }}>
-                                        {{ $color->name }}
-                                    </option>
+                                    <option value="{{ $color->id }}">{{ $color->name }}</option>
 
                                 @empty
                                 @endforelse
@@ -141,8 +139,35 @@
                         </div>
 
                         <div class="col-md-6">
-
                             <label for="category_id">Category</label>
+                            {{-- <select class="form-control" name="category_id[]" multiple="" id="category_id">
+
+                                <option value="" disabled> -----Select Category----- </option>
+
+                                @forelse($catgories as $category)
+                                    <option value="{{ $category->id }}"> <strong>
+                                            {{ Str::upper($category->name) }}</strong></option>
+
+                                
+
+                                    @forelse($category->subcategories as $subcategory)
+                                        <option value="{{ $subcategory->id }}">&#10145; {{ $subcategory->name }}
+                                        </option>
+                                        @forelse($subcategory->subcategories as $subsubcategory)
+                                            <option value="{{ $subsubcategory->id }}">&#10145; &#10145;
+                                                {{ $subsubcategory->name }}
+                                            </option>
+                                        @empty
+                                        @endforelse
+                                    @empty
+                                    @endforelse
+                                    
+
+                                @empty
+                                @endforelse
+                            </select> --}}
+
+
                             <select class="form-control" name="category_id[]" multiple="" id="category_id" required>
                                 @if (!empty($product->categories))
                                     @forelse ($product->categories as $item)
@@ -174,14 +199,6 @@
                                 @endforelse
                             </select>
                             <span id="category_id_error"></span>
-
-                            <div class="text-right">
-                                {{-- @forelse ($product->categories as $item)
-                                    <span class="row_status label label-info">{{ $item->name }}</span>
-                                @empty
-                                    <span class="row_status label label-danger">Category Not Found!</span>
-                                @endforelse --}}
-                            </div>
 
 
                             <label for="brand">Brand</label>
@@ -246,6 +263,7 @@
                                 @empty
                                 @endforelse
                             </select>
+
                         </div>
                     </div>
                 </form>
@@ -255,62 +273,86 @@
                 <form action="">
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
-                    <div class="row">
-                        <div class="col-md-12" >
-                            <table id="example" class="table table-bordered table-hover table-striped reports-table">
-                                <thead>
-                                    <tr>
-                                        <th>Sl</th>
-                                        <th>SKU</th>
-                                        <th>
-                                            Name
-                                            {{-- <input type="text" name="product_id" id="keyword"
-                                                onKeyup="getProductList()" class="form-control"
-                                                placeholder="Search products by SKU or Name"> --}}
-                                        </th>
-                                        <th>Color</th>
-                                        <th>Size</th>
-                                        <th>Brand</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="single_products">
-                                    @forelse ($singleProducts as $item)
-                                        <tr>
-                                            <td>
 
-                                                @php $ii = 0; @endphp
+                    <div class="row mb-3">
+                        <div class="col-md-12 mb-3">
 
-                                                @forelse ($product->groupProducts as $groupItem)
-                                                    @if ($groupItem->product_id == $item->id)
-                                                        @php $ii = 1; @endphp
-                                                    @endif
-                                                @empty
-                                                @endforelse
+                            <div class="input-group wide-tip">
+                                <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
+                                    <i class="fa fa-barcode addIcon fa-2x"></i>
+                                </div>
+                                <input type="text" name="add_item" value="" onclick="set_null();"
+                                    id="add_item" class="form-control ui-autocomplete-input input-lg"
+                                    placeholder="Please add products to Combo list" autocomplete="on">
+                                <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
+                                    <a href="#" id="addManually" class="tip" title=""
+                                        data-original-title="Add Product Manually" tabindex="-1"> <i
+                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
+                                    </a>
+                                </div>
+                                <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
+                                    <a href="#" id="sellGiftCard" class="tip" title=""
+                                        data-original-title="Sell Gift Card" tabindex="-1"> <i
+                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                                                @if ($ii == 1)
-                                                    <input type="checkbox" name="product_id[]" id="product"
-                                                        value="{{ $item->id }}" checked>
-                                                @else
-                                                    <input type="checkbox" name="product_id[]" id="product"
-                                                        value="{{ $item->id }}">
-                                                @endif
+                    <div class="row mt-5">
+                        <div class="col-md-12">
+                            <div class="control-group table-group">
+                                <label class="table-label">Combo Items </label>
+                                <div class="controls table-controls">
+                                    <table id="slTable"
+                                        class="table items table-striped table-bordered table-condensed table-hover">
+                                        <thead>
+                                            {{-- <tr>
+                                                <th style="width: 50%">Product (Code - Name)</th>
+                                                <th style="width: 100px">Unit&nbsp;Price</th>
+                                                <th>Sale Price</th>
+                                                <th>Quantity</th>
+                                                <th>Subtotal (<span class="currency">BDT</span>) </th>
+                                                <th>Action</th>
+                                            </tr> --}}
+                                            <tr>
+                                                {{-- <th style="width: 50%">Product (Code - Name)</th> --}}
+                                                {{-- <th style="width: 100px">Unit&nbsp;Price</th> --}}
+                                                <th>sku</th>
+                                                <th>Product</th>
+                                                {{-- <th>Subtotal (<span class="currency">BDT</span>) </th> --}}
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="ui-sortable">
+                                            @forelse ($oldProduct as $item)
+                                                <tr id="rowId_{{ $item->id }}">
+                                                    <td>
+                                                        {{ $item->sku }}
+                                                        <input hidden type="text" name="product_id[]" id="product"
+                                                            value="{{ $item->id }}">
 
+                                                    </td>
 
-                                            </td>
+                                                    <td>{{ $item->name }}</td>
+                                                    <td
+                                                        style="width: 30px !important; text-align: center; color: red; cursor: pointer">
+                                                        <i class="fa fa-trash-o"
+                                                            style="opacity:0.5; filter:alpha(opacity=50);"
+                                                            onClick="removeRow({{ $item->id }})"><i>
+                                                    </td>
+                                                </tr>
 
-                                            <td>{{ $item->sku }}</td>
-                                            <td>{{ $item->name }}</td>
-                                            <td>{{ ucfirst($item->productColor ? $item->productColor->name : '') }}</td>
-                                            <td>{{ ucfirst($item->productSize ? $item->productSize->name : '') }}</td>
-                                            <td>{{ $item->brand ? $item->brand->brand_name : '' }}</td>
-                                        </tr>
+                                            @empty
+                                                <span>Data not Fund!</span>
+                                            @endforelse
 
-                                    @empty
-                                        <span>Data not Fund!</span>
-                                    @endforelse
+                                        </tbody>
 
-                                </tbody>
-                            </table>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </form>
@@ -326,69 +368,98 @@
                             @else
                                 <div class="row" style="display: none">
                         @endif
-                        <div class="col-md-6">
-
+                        <div class="col-md-12">
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="warehouse_{{ $item->id }}">Warehouse</label>
                                     <select class="form-control" name="warehouse_id[]"
                                         id="warehouse_{{ $item->id }}" required>
-                                        {{-- @forelse ($warehouses as $item) --}}
-                                        <option value="{{ $item->id }}">{{ $item->name }}
-                                            ({{ $item->type }})
+                                        <option value="{{ $item->id }}"
+                                            {{ $product->warehouse_id == $item->id ? 'selected' : '' }}>
+                                            {{ $item->name }} ({{ $item->type }})
                                         </option>
-
-                                        {{-- @empty
-
-                                            @endforelse --}}
                                     </select>
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_quantity_one[]" id="tier_quantity_one_{{ $item->id }}"
-                                        value="{{ @$product->productPrices[$loop->index]['tier_quantity_one'] ?? 0 }}">
-
-                                    <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_price_one[]" id="tier_price_one_{{ $item->id }}"
-                                        value="{{ @$product->productPrices[$loop->index]['tier_price_one'] ?? 0 }}">
+                                    <label for="quantity_{{ $item->id }}">Quantity</label>
+                                    <input class="form-control" type="number" min="1" name="quantity[]"
+                                        id="quantity_{{ $item->id }}"
+                                        value="{{ @$product->productPrices[$loop->index]['quantity'] ?? 0 }}" readonly>
+                                    <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
                                 </div>
-
                             </div>
-
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="price_{{ $item->id }}">SH Price</label>
+                                    <input class="form-control set_null" type="number" min="1"
+                                        value="{{ @$product->productPrices[$loop->index]['price'] ?? 0 }}" name="price[]"
+                                        id="price_{{ $item->id }}" required>
+                                    <div class="error-msg" id="price_{{ $item->id }}_error"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="price_2_{{ $item->id }}">EU Price</label>
+                                    <input class="form-control set_null" type="number" min="1"
+                                        value="{{ @$product->productPrices[$loop->index]['price_2'] ?? 0 }}"
+                                        name="price_2[]" id="price_2_{{ $item->id }}" required>
+                                    <div class="error-msg" id="price_2_{{ $item->id }}_error"></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="offer_price_{{ $item->id }}">SH Offer Price</label>
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="offer_price[]"
+                                        value="{{ @$product->productPrices[$loop->index]['offer_price'] ?? 0 }}"
+                                        id="offer_price_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="offer_price_2_{{ $item->id }}">EU Offer Price</label>
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="offer_price_2[]"
+                                        value="{{ @$product->productPrices[$loop->index]['offer_price_2'] ?? 0 }}"
+                                        id="offer_price_2_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="offer_start_date_{{ $item->id }}">Offer Start Date SH</label>
+                                    <input class="form-control" type="date" name="offer_start_date[]"
+                                        value="{{ @$product->productPrices[$loop->index]['offer_start_date'] }}"
+                                        id="offer_start_date_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="offer_start_date_2_{{ $item->id }}">Offer Start Date EU</label>
+                                    <input class="form-control" type="date" name="offer_start_date_2[]"
+                                        value="{{ @$product->productPrices[$loop->index]['offer_start_date_2'] }}"
+                                        id="offer_start_date_2_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                            </div>
 
                             <div class="row">
                                 <div class="col-md-6">
-                                    <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_quantity_two[]" id="tier_quantity_two_{{ $item->id }}"
-                                        value="{{ @$product->productPrices[$loop->index]['tier_quantity_two'] ?? 0 }}">
-
-                                    <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_price_two[]" id="tier_price_two_{{ $item->id }}"
-                                        value="{{ @$product->productPrices[$loop->index]['tier_price_two'] ?? 0 }}">
+                                    <label for="offer_end_date_{{ $item->id }}">Offer End Date SH</label>
+                                    <input class="form-control" type="date" name="offer_end_date[]"
+                                        value="{{ @$product->productPrices[$loop->index]['offer_end_date'] }}"
+                                        id="offer_end_date_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_quantity_three[]" id="tier_quantity_three_{{ $item->id }}"
-                                        value="{{ @$product->productPrices[$loop->index]['tier_quantity_three'] ?? 0 }}">
-
-                                    <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_price_three[]" id="tier_price_three_{{ $item->id }}"
-                                        value="{{ @$product->productPrices[$loop->index]['tier_price_three'] ?? 0 }}">
+                                    <label for="offer_end_date_2_{{ $item->id }}">Offer End Date EU</label>
+                                    <input class="form-control" type="date" name="offer_end_date_2[]"
+                                        value="{{ @$product->productPrices[$loop->index]['offer_end_date_2'] }}"
+                                        id="offer_end_date_2_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
                                 </div>
                             </div>
-
                         </div>
             </div>
 
-            {{-- <hr style="border: solid 1px black;"> --}}
         @empty
             @endforelse
             </form>
@@ -396,7 +467,7 @@
 
 
         <div id="step-4" class="tab-pane" role="tabpanel">
-            <form action="{{ route('admin.group-products.update', $product->id) }}" method="POST"
+            <form action="{{ route('admin.combo-products.update', $product->id) }}" method="POST"
                 enctype="multipart/form-data">
                 @method('PATCH')
                 @csrf
@@ -426,7 +497,7 @@
                                     value="{{ $product->product_exp_date }}">
                                 <span id="product_exp_date_error"></span>
 
-                                <label for="group_display_type">Group Display Type</label>
+                                <label for="group_display_type">Combo Display Type</label>
                                 <select class="form-control" name="group_display_type" id="group_display_type">
                                     <option value="0" {{ $product->group_display_type == '0' ? 'selected' : '' }}>
                                         Single</option>
@@ -477,7 +548,7 @@
                             </label> --}}
                             <label for="image">Images</label>
                             <input type="file" style="margin-top: 2px" class="form-control" name="image[]"
-                                accept=".jpg, .jpeg, .png, .jfif, .gif" id="image" multiple required />
+                                accept=".jpg, .jpeg, .png, .jfif, .gif" id="image" multiple  />
                             <span id="image_error"></span>
                         </div>
                         <div id="files-area">
@@ -542,6 +613,14 @@
                     //alert('Finish Clicked');
                     // var result = $('#step-4 form').serialize();
 
+                    // if ($('#image').val() == "") {
+                    //     $("#image_error").html(
+                    //         '<b style="color:red;">Image is required</b><br/>');
+                    //     return false;
+
+                    // } else {
+                    //     $('#step-4 form').submit();
+                    // }
                     $('#step-4 form').submit();
 
                 });
@@ -601,10 +680,6 @@
                         } else if ($('#slug').val() == "") {
                             $("#slug_error").html('<b style="color:red;">Slug field is required</b><br/>');
                             return false;
-                        } else if ($('#brand').val() == "") {
-                            $("#brand_error").html(
-                                '<b style="color:red;">Brand field is required</b><br/>');
-                            return false;
                         } else if ($('#product_availability').val() == "") {
                             $("#product_availability_error").html(
                                 '<b style="color:red;">Product Availability field is required</b><br/>');
@@ -615,8 +690,8 @@
                         break;
 
                     case (1):
-                        if ($('#product:checked').length == 0) {
-                            alert("Product checked is required");
+                        if ($('input[name^="product_id\\[\\]"]').length == 0) {
+                            alert("Product Select is required");
                             return false;
                         } else {
                             return true;
@@ -706,14 +781,14 @@
                 // Ajax call to fetch your content
                 $.ajax({
                     type: "POST",
-                    url: "{{ route('admin.group-product.receive') }}",
+                    url: "{{ route('admin.combo-product.receive') }}",
                     data: result,
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
                     },
                     success: function(res) {
                         // alert("successful post");
-                        JSON.stringify(console.log(res));
+                        // JSON.stringify(console.log(res));
                         /*$("#editPage").jqmHide();*/
                     }
                 });
@@ -724,40 +799,8 @@
 
         });
     </script>
-    <script>
-        function getProductList() {
-            var keyword = $('#keyword').val();
-            // console.log(product_id);
-            $.ajax({
-                    url: '{{ URL::route('admin.single.products') }}',
-                    type: 'GET',
-                    data: {
-                        keyword: keyword
-                    },
 
-                })
-
-                .done(function(data) {
-
-                    $("#single_products").html(data.html);
-                    // console.log(data);
-
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true,
-				paging: false,
-                "bPaginate": false,
-                order: [[2, 'desc']],
-            });
-
-
-        });
-    </script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
     <script>
         $("#category_id").select2();
 
@@ -789,98 +832,140 @@
 
     <script>
         $("#name").keyup(function() {
-            var name = $(this).val();
-            Text = name.toLowerCase();
-            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+            setTimeout(() => {
+                var name = $(this).val();
+                Text = name.toLowerCase();
+                Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
 
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.data') }}",
-                data: {
-                    table_name: 'products',
-                    colum_name: 'name',
-                    colum_value: name
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    console.log(res);
-                    if (res == 0) {
-                        $("#slug").val(Text);
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.check.data') }}",
+                    data: {
+                        table_name: 'products',
+                        colum_name: 'name',
+                        colum_value: name
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(res) {
+                        // console.log(res);
+                        if (res == 0) {
+                            $("#slug").val(Text);
 
-                    } else {
-                        $("#slug").val(Text);
-                        $("#name_error").html('<b style="color:red;">' + 'It has already been used!' +
-                            '</b><br/>');
-                        $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+                        } else {
+                            $("#slug").val(Text);
+                            $("#name_error").html('<b style="color:red;">' +
+                                'It has already been used!' +
+                                '</b><br/>');
+                            $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+                        }
+
                     }
-
-                }
-            });
-
+                });
+            }, 2000);
         });
 
         $("#slug").keyup(function() {
-            var name = $(this).val();
-            Text = name.toLowerCase();
-            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+            setTimeout(() => {
+                var name = $(this).val();
+                Text = name.toLowerCase();
+                Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
 
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.data') }}",
-                data: {
-                    table_name: 'products',
-                    colum_name: 'slug',
-                    colum_value: Text
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    console.log(res);
-                    if (res == 0) {
-                        $("#slug").val(Text);
-                        $("#slug_error").html(' ');
-                    } else {
-                        $("#slug").val(Text);
-                        $("#slug_error").html('<b style="color:red;">' + 'It has already been used!' +
-                            '</b><br/>');
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.check.data') }}",
+                    data: {
+                        table_name: 'products',
+                        colum_name: 'slug',
+                        colum_value: Text
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(res) {
+                        console.log(res);
+                        if (res == 0) {
+                            $("#slug").val(Text);
+                            $("#slug_error").html(' ');
+                        } else {
+                            $("#slug").val(Text);
+                            $("#slug_error").html('<b style="color:red;">' +
+                                'It has already been used!' +
+                                '</b><br/>');
+                        }
+
                     }
-
-                }
-            });
-
+                });
+            }, 2000);
         });
 
         $("#sku").keyup(function() {
-            var sku = $(this).val();
-            sku = sku.replace(/[^a-zA-Z0-9]+/g, '');
+            setTimeout(() => {
+                var sku = $(this).val();
+                sku = sku.replace(/[^a-zA-Z0-9]+/g, '');
 
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.data') }}",
-                data: {
-                    table_name: 'products',
-                    colum_name: 'sku',
-                    colum_value: sku
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    // console.log(res);
-                    if (res == 0) {
-                        $("#sku").val(sku);
-                        $("#sku_error").html(' ');
-                    } else {
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.check.data') }}",
+                    data: {
+                        table_name: 'products',
+                        colum_name: 'sku',
+                        colum_value: sku
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(res) {
+                        // console.log(res);
+                        if (res == 0) {
+                            $("#sku").val(sku);
+                            $("#sku_error").html(' ');
+                        } else {
 
-                        $("#sku_error").html('<b style="color:red;">' + sku +
-                            '</b> has already been used<br/>');
+                            $("#sku_error").html('<b style="color:red;">' + sku +
+                                '</b> has already been used<br/>');
+                        }
+
                     }
+                });
+            }, 2000);
+        });
+    </script>
 
-                }
+    <script>
+        function getProductList() {
+            var keyword = $('#keyword').val();
+            // console.log(product_id);
+            $.ajax({
+                    url: '{{ URL::route('admin.single.products') }}',
+                    type: 'GET',
+                    data: {
+                        keyword: keyword
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#single_products").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true,
+                paging: false,
+                "bPaginate": false,
+                order: [
+                    [2, 'desc']
+                ],
             });
+
 
         });
     </script>
@@ -894,7 +979,6 @@
                         filesLength = files.length,
                         image_url = e.target.result;
                     for (var i = 0; i < this.files.length; i++) {
-						var totalImage = $("#total_image").val();
                         var f = files[i]
                         let fileBloc = $('<span/>', {
                                 class: 'file-block'
@@ -906,16 +990,16 @@
                         fileReader.onload = (function(e) {
                             fileBloc.append(
                                     `<span class="pip">
-                                    <img class="imageThumb" src="${e.target.result}" title="${e.target.name}"/><br/>
-                                    <span class="remove file-delete">Remove</span>
-                                </span>`
+                                        <img class="imageThumb" src="${e.target.result}" title="${e.target.name}"/><br/>
+                                        <span class="remove file-delete">Remove</span>
+                                    </span>`
                                 )
                                 .append(fileName);
                             $("#filesList > #files-names").append(fileBloc);
                         });
                         fileReader.readAsDataURL(f);
 
-						$("#total_image").val(parseInt(totalImage) + 1);
+
                     };
                     // Ajout des fichiers dans l'objet DataTransfer
                     for (let file of this.files) {
@@ -946,30 +1030,175 @@
             }
         });
     </script>
+
+
+
+
+
+
+
+
+
+    {{-- add new --}}
+
     <script>
-        // Delete old Image from database
-        function deleteOldImage(Id) {
-            var totalImage = $("#total_image").val();
-            //alert(totalImage);
-            if(totalImage > 1) {
-				alert('here');
-                // $.ajax({
-                    // type: "POST",
-                    // url: "{{ route('admin.remove.product.image') }}",
-                    // data: {
-                        // id: Id,
-                    // },
-                    // headers: {
-                        // 'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                    // },
-                    // success: function(response) {
-                        // alert("Image delete successfull");
-                        ////console.log(response);
-                        // $("#total_image").val(totalImage - 1);
-                    // }
-                // });
-                //$("#oldImage_" + Id).remove();
+        $("#add_item").autocomplete({
+
+            minLength: 4,
+            source: function(request, response) {
+                var warehouse_id = $('#warehouse_id').val();
+                var customer_id = $('#customer_id').val();
+                if (warehouse_id == '') {
+
+                    alert('Please Select Warehouse');
+
+                } else if (customer_id == '') {
+
+                    alert('Please Select Customer');
+                } else {
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.product.search_product') }}',
+                        data: {
+                            term: request.term
+                        },
+                        success: response,
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+                if (ui.item.total_item == 1) {
+                    var product_id = ui.item.data;
+                    var warehouse_id = $('#warehouse_id').val();
+                    var customer_id = $('#customer_id').val();
+                    var titems = parseInt($('#titem').val());
+                    // console.log(titems);
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.product.search_combo_product_details') }}',
+                        data: {
+                            id: product_id,
+                            warehouse_id: warehouse_id,
+                            sale_quantity: 1,
+                            customer_id: customer_id,
+                            type: 1
+                        },
+                        success: function(response) {
+                            // console.log(response);
+                            $("#add_item").val('');
+                            if (response.data == 0) {
+                                alert(response.msg);
+                            } else {
+
+                                var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                                if (ckdup) {
+                                    alert('Alrady add this item');
+                                } else {
+                                    $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                    ${response.sku} 
+                                    <input type="hidden" name="product_id[]" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                </td>
+                                <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                     ${response.name}
+                                </td>
+                                <td style="width: 30px !important; text-align: center; color: red; cursor: pointer">
+                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                </td>
+                            </tr>`);
+                                    var ntitems = titems + 1;
+                                    $('#titems').html(ntitems);
+                                    $('#titem').val(ntitems);
+                                }
+                            }
+
+                            $(event.target).autocomplete("close");
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
+            },
+            open: function() {
+                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+            },
+            select: function(event, ui) {
+                var product_id = ui.item.data;
+                var warehouse_id = $('#warehouse_id').val();
+                var customer_id = $('#customer_id').val();
+                var titems = parseInt($('#titem').val());
+                // console.log(titems);
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_combo_product_details') }}',
+                    data: {
+                        id: product_id,
+                        warehouse_id: warehouse_id,
+                        sale_quantity: 1,
+                        customer_id: customer_id,
+                        type: 1
+                    },
+                    success: function(response) {
+                        // console.log(response);
+                        $("#add_item").val('');
+                        if (response.data == 0) {
+                            alert(response.msg);
+                        } else {
+
+                            var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                            if (ckdup) {
+                                alert('Alrady add this item');
+                            } else {
+
+                                $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                    ${response.sku} 
+                                    <input type="hidden" name="product_id[]" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                </td>
+                                <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                     ${response.name}
+                                </td>
+                                <td style="width: 30px !important; text-align: center; color: red; cursor: pointer">
+                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                </td>
+                            </tr>`);
+                                var ntitems = titems + 1;
+                                $('#titems').html(ntitems);
+                                $('#titem').val(ntitems);
+
+
+
+                            }
+                        }
+
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
             }
+        });
+
+        function removeRow(id) {
+            // console.log(id);
+            // var titems = parseInt(0);
+            var row = $(`#rowId_${id}`);
+            row.remove();
+
+
         }
     </script>
 @endpush

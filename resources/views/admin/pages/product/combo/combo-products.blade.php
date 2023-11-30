@@ -158,7 +158,7 @@
 											<span class="label label-warning">Unpublish</span>
 										@endif
 									</td>
-									<tdclass="text-center">
+									<td class="text-center">
 										@if ($product->status_2 == 1)
 											<span class="label label-info">Published</span>
 										@else
@@ -186,15 +186,10 @@
                                                     </li>
 													<li>
 															@if ($product->status == 0)
-																@if ($product->cost_price == 0)
-																	<a onclick="aleartCostPrice()">
-																		<i class="fa fa-toggle-off"></i> Publish
-																	</a>
-																@else
-																	<a href="{{ route('admin.product.publishcombo', $product->id) }}">
-																		<i class="fa fa-toggle-off"></i> Publish
-																	</a>
-																@endif
+																
+																<a href="{{ route('admin.product.publishcombo', $product->id) }}">
+																	<i class="fa fa-toggle-off"></i> Publish
+																</a>
 															@else
 																<a  href="{{ route('admin.product.unpublishcombo', $product->id) }}">
 																	<i class="fa fa-toggle-on"></i> UnPublish
@@ -203,15 +198,10 @@
 														</li>
 														<li>
 															@if ($product->status_2 == 0)
-																@if ($product->cost_price == 0)
-																	<a onclick="aleartCostPrice()">
-																		<i class="fa fa-toggle-off"></i> Publish<small>(Eurasia)</small>
-																	</a>
-																@else
-																	<a href="{{ route('admin.product.publishcombo.eurasia', $product->id) }}">
-																		<i class="fa fa-toggle-off"></i> Publish<small>(Eurasia)</small>
-																	</a>
-																@endif
+																
+																<a href="{{ route('admin.product.publishcombo.eurasia', $product->id) }}">
+																	<i class="fa fa-toggle-off"></i> Publish<small>(Eurasia)</small>
+																</a>
 															@else
 																<a  href="{{ route('admin.product.unpublishcombo.eurasia', $product->id) }}">
 																	<i class="fa fa-toggle-on"></i> UnPublish<small>(Eurasia)</small>
