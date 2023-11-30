@@ -275,7 +275,7 @@
 								@endphp
 								@foreach ($report_data->order_items as $report_sales_item)
 									@php
-									if($item->total_qty==0){
+									if($report_data->total_qty==0){
 										$report_total_cost = 0;
 									}else{
 										$report_total_cost = $report_total_cost+($report_sales_item['sale_quantity'] * $report_sales_item->product->cost_price);
