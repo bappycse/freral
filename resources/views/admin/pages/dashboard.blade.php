@@ -17,29 +17,31 @@
         <div class="col-lg-12">
             @include('admin.alert_message')
 
-            <div class="alerts-con"></div>
-            <div class="box" style="margin-bottom: 15px;">
-                <div class="box-header">
-                    <h2 class="blue"><i class="fa-fw fa fa-bar-chart-o"></i>Overview Chart
-                    </h2>
-                </div>
-                <div class="box-content">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <p class="introtext">Stock Overview Chart including monthly
-                                sales with product tax and order tax (columns), purchases
-                                (line) and current stock value by cost and price (pie). You
-                                can save the graph as jpg, png and pdf.</p>
+           
+            @if (Auth::user()->hasRole('SuperAdmin'))
+                <div class="alerts-con"></div>
+                <div class="box" style="margin-bottom: 15px;">
+                    <div class="box-header">
+                        <h2 class="blue"><i class="fa-fw fa fa-bar-chart-o"></i>Overview Chart
+                        </h2>
+                    </div>
+                    <div class="box-content">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p class="introtext">Stock Overview Chart including monthly
+                                    sales with product tax and order tax (columns), purchases
+                                    (line) and current stock value by cost and price (pie). You
+                                    can save the graph as jpg, png and pdf.</p>
 
-                            <div id="ov-chart" style="width:100%; height:450px;"></div>
-                            <p class="text-center">You can change chart by clicking the
-                                chart legend. Click any legend above to show/hide it in
-                                chart.</p>
+                                <div id="ov-chart" style="width:100%; height:450px;"></div>
+                                <p class="text-center">You can change chart by clicking the
+                                    chart legend. Click any legend above to show/hide it in
+                                    chart.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-
+            @endif
             <div class="row" style="margin-bottom: 15px;">
                 <div class="col-lg-12">
                     <div class="box">
@@ -563,7 +565,8 @@
                 <div class="col-sm-6">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-line-chart"></i>Best Selling products ({{ now()->format('M-Y') }}) </h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-line-chart"></i>Best Selling products
+                                ({{ now()->format('M-Y') }}) </h2>
                         </div>
                         <div class="box-content">
                             <div class="row">
@@ -605,10 +608,8 @@
     </style>
     <script src="{{ asset('admin') }}/js/hc/highcharts.js"></script>
 
-    
+
     <script type="text/javascript">
-
-
         var previousMonths = @json($previousMonths);
         var monthlySaleSum = @json($monthlySaleSum);
         const totalSale = monthlySaleSum.reduce((acc, value) => acc + value, 0);
@@ -722,7 +723,7 @@
                                 .colors[3],
                             fillColor: 'white'
                         }
-                    }, 
+                    },
                     // {
                     //     type: 'spline',
                     //     name: 'Purchased Product Tax',
@@ -749,13 +750,13 @@
                             ['', 0],
                             ['', 0],
                             ['Total sale',
-                            totalSale
+                                totalSale
                             ],
                             ['Total Purchase',
-                            totalPurchase
+                                totalPurchase
                             ],
                             ['Total Stock',
-                            totalPurchase - totalSale
+                                totalPurchase - totalSale
                             ],
                         ],
                         center: [80, 42],
@@ -765,7 +766,7 @@
                             enabled: false
                         }
                     },
-                  
+
                 ]
             });
         });
