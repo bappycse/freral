@@ -39,6 +39,7 @@
                     </div>
                 </div>
             </div>
+
             <div class="row" style="margin-bottom: 15px;">
                 <div class="col-lg-12">
                     <div class="box">
@@ -547,7 +548,7 @@
                     <div class="box">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-line-chart"></i>Best
-                                Sellers (Oct-2021) </h2>
+                                Selling products ({{ now()->subMonths(1)->format('M-Y') }}) </h2>
                         </div>
                         <div class="box-content">
                             <div class="row">
@@ -562,8 +563,7 @@
                 <div class="col-sm-6">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-line-chart"></i>Best
-                                Sellers (Sep-2021) </h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-line-chart"></i>Best Selling products ({{ now()->format('M-Y') }}) </h2>
                         </div>
                         <div class="box-content">
                             <div class="row">
@@ -604,7 +604,18 @@
         }
     </style>
     <script src="{{ asset('admin') }}/js/hc/highcharts.js"></script>
+
+    
     <script type="text/javascript">
+
+
+        var previousMonths = @json($previousMonths);
+        var monthlySaleSum = @json($monthlySaleSum);
+        const totalSale = monthlySaleSum.reduce((acc, value) => acc + value, 0);
+        var monthlyPurchaseSum = @json($monthlyPurchaseSum);
+        const totalPurchase = monthlyPurchaseSum.reduce((acc, value) => acc + value, 0);
+
+
         $(function() {
             Highcharts.getOptions().colors = Highcharts.map(Highcharts
                 .getOptions().colors,
@@ -622,6 +633,7 @@
                         ]
                     };
                 });
+
             $('#ov-chart').highcharts({
                 chart: {},
                 credits: {
@@ -631,11 +643,7 @@
                     text: ''
                 },
                 xAxis: {
-                    categories: ["Dec-2020", "Jan-2021", "Feb-2021",
-                        "Mar-2021", "Apr-2021", "May-2021",
-                        "Jun-2021", "Jul-2021", "Aug-2021",
-                        "Sep-2021"
-                    ]
+                    categories: previousMonths
                 },
                 yAxis: {
                     min: 0,
@@ -678,40 +686,31 @@
                         color: '#000000'
                     }
                 },
-                series: [{
-                        type: 'column',
-                        name: 'Sold Product Tax',
-                        data: [0.0000, 0.0000, 0.0000, 0.0000,
-                            0.0000, 0.0000, 0.0000, 0.0000,
-                            0.0000, 0.0000
-                        ]
-                    },
-                    {
-                        type: 'column',
-                        name: 'Order Tax',
-                        data: [0.0000, 0.0000, 0.0000, 0.0000,
-                            0.0000, 0.0000, 0.0000, 0.0000,
-                            0.0000, 0.0000
-                        ]
-                    },
+                series: [
+                    // {
+                    //     type: 'column',
+                    //     name: 'Sold Product Tax',
+                    //     data: [0.0000, 0.0000, 0.0000, 0.0000,
+                    //         0.0000, 0.0000, 0.0000, 0.0000,
+                    //         0.0000, 0.0000
+                    //     ]
+                    // },
+                    // {
+                    //     type: 'column',
+                    //     name: 'Order Tax',
+                    //     data: [0.0000, 0.0000, 0.0000, 0.0000,
+                    //         0.0000, 0.0000, 0.0000, 0.0000,
+                    //         0.0000, 0.0000
+                    //     ]
+                    // },
                     {
                         type: 'column',
                         name: 'Sales',
-                        data: [49985.0000, 4353350.0000,
-                            10506901.0000, 12496475.0000,
-                            10486091.0000, 6758717.0000,
-                            12110552.0000, 10238845.0000,
-                            13883329.0000, 20915888.0000
-                        ]
+                        data: monthlySaleSum
                     }, {
                         type: 'spline',
                         name: 'Purchases',
-                        data: [3716484.0000, 53281936.0000,
-                            33478450.0000, 17329905.0000,
-                            22857807.6000, 18041743.0000,
-                            33487072.0000, 14003601.0000,
-                            21375450.0000, 30931766.2500
-                        ],
+                        data: monthlyPurchaseSum,
                         marker: {
                             lineWidth: 2,
                             states: {
@@ -723,35 +722,40 @@
                                 .colors[3],
                             fillColor: 'white'
                         }
-                    }, {
-                        type: 'spline',
-                        name: 'Purchased Product Tax',
-                        data: [0.0000, 0.0000, 0.0000, 0.0000,
-                            0.0000, 0.0000, 0.0000, 0.0000,
-                            0.0000, 0.0000
-                        ],
-                        marker: {
-                            lineWidth: 2,
-                            states: {
-                                hover: {
-                                    lineWidth: 4
-                                }
-                            },
-                            lineColor: Highcharts.getOptions()
-                                .colors[3],
-                            fillColor: 'white'
-                        }
-                    }, {
+                    }, 
+                    // {
+                    //     type: 'spline',
+                    //     name: 'Purchased Product Tax',
+                    //     data: [0.0000, 0.0000, 0.0000, 0.0000,
+                    //         0.0000, 0.0000, 0.0000, 0.0000,
+                    //         0.0000, 0.0000
+                    //     ],
+                    //     marker: {
+                    //         lineWidth: 2,
+                    //         states: {
+                    //             hover: {
+                    //                 lineWidth: 4
+                    //             }
+                    //         },
+                    //         lineColor: Highcharts.getOptions()
+                    //             .colors[3],
+                    //         fillColor: 'white'
+                    //     }
+                    // }, 
+                    {
                         type: 'pie',
-                        name: 'Stock Value',
+                        name: 'Total Value',
                         data: [
                             ['', 0],
                             ['', 0],
-                            ['Stock Value by Price',
-                                1168126923.00000000
+                            ['Total sale',
+                            totalSale
                             ],
-                            ['Stock Value by Cost',
-                                90305162.50000000
+                            ['Total Purchase',
+                            totalPurchase
+                            ],
+                            ['Total Stock',
+                            totalPurchase - totalSale
                             ],
                         ],
                         center: [80, 42],
@@ -760,13 +764,18 @@
                         dataLabels: {
                             enabled: false
                         }
-                    }
+                    },
+                  
                 ]
             });
         });
     </script>
 
     <script type="text/javascript">
+        var previousMonthSale = @json($lastMonthTopSellingProducts);
+        var thisMonthSale = @json($thisMonthTopSellingProducts);
+
+
         $(function() {
             $('#lmbschart').highcharts({
                 chart: {
@@ -798,38 +807,7 @@
                 },
                 series: [{
                     name: 'Sold',
-                    data: [
-                        ['Nior No Transfer Matte Lipstick 18<br>(8985442145)',
-                            774.0000
-                        ],
-                        ['Nior No Transfer Matte Lipstick 02<br>(8715654284)',
-                            725.0000
-                        ],
-                        ['The Body Shop Vitamin C Glow Boosting Moisturising Cream 50ml<br>(5028197880477)',
-                            628.0000
-                        ],
-                        ['The Body Shop Strawberry Lip Balm 10ml<br>(5028197551827)',
-                            542.0000
-                        ],
-                        ['Nior No Transfer Matte Lipstick 10<br>(6584825145)',
-                            461.0000
-                        ],
-                        ['Nior No Transfer Matte Lipstick 19<br>(1245854158)',
-                            458.0000
-                        ],
-                        ['The Body Shop Raspberry Lip Balm 10ml<br>(5028197558338)',
-                            418.0000
-                        ],
-                        ['Nior No Transfer Matte Lipstick 40<br>(1500122207)',
-                            414.0000
-                        ],
-                        ['Nior No Transfer Matte Lipstick 25<br>(1248145300)',
-                            409.0000
-                        ],
-                        ['Nature Republic Soothing & Moisture Aloe Vera 92% Soothing Gel 300ml<br>(8806173420377)',
-                            409.0000
-                        ],
-                    ],
+                    data: previousMonthSale,
                     dataLabels: {
                         enabled: true,
                         rotation: -90,
@@ -873,38 +851,7 @@
                 },
                 series: [{
                     name: 'Sold',
-                    data: [
-                        ['Nior No Transfer Matte Lipstick 18<br>(8985442145)',
-                            774.0000
-                        ],
-                        ['Nior No Transfer Matte Lipstick 02<br>(8715654284)',
-                            725.0000
-                        ],
-                        ['The Body Shop Vitamin C Glow Boosting Moisturising Cream 50ml<br>(5028197880477)',
-                            628.0000
-                        ],
-                        ['The Body Shop Strawberry Lip Balm 10ml<br>(5028197551827)',
-                            542.0000
-                        ],
-                        ['Nior No Transfer Matte Lipstick 10<br>(6584825145)',
-                            461.0000
-                        ],
-                        ['Nior No Transfer Matte Lipstick 19<br>(1245854158)',
-                            458.0000
-                        ],
-                        ['The Body Shop Raspberry Lip Balm 10ml<br>(5028197558338)',
-                            418.0000
-                        ],
-                        ['Nior No Transfer Matte Lipstick 40<br>(1500122207)',
-                            414.0000
-                        ],
-                        ['Nior No Transfer Matte Lipstick 25<br>(1248145300)',
-                            409.0000
-                        ],
-                        ['Nature Republic Soothing & Moisture Aloe Vera 92% Soothing Gel 300ml<br>(8806173420377)',
-                            409.0000
-                        ],
-                    ],
+                    data: thisMonthSale,
                     dataLabels: {
                         enabled: true,
                         rotation: -90,
