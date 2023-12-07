@@ -1,47 +1,8 @@
-{{-- <table>
+<link href="{{ public_path('admin/styles/pdf/table.css') }}" rel="stylesheet">
 
-    <thead>
-        <tr>
-            <th>Sl</th>
-            <th>Date</th>
-            <th>Category</th>
-            <th>Party Name</th>
-            <th>Account Head</th>
-            <th>Transaction Type</th>
-            <th>Description</th>
-            <th>Amount (BDT)</th>
-        </tr>
-    </thead>
-    <tbody>
-        @forelse ($data as $item)
-            <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $item->expense_date }}</td>
-                <td>{{ $item->expense_source }}</td>
-                <td>{{ $item->expense_source_name }}</td>
-                <td>{{ $item->sourceName ? $item->sourceName->item_name : '' }}</td>
-                <td>{{ $item->transection_type }}</td>
-                <td>{{ $item->expense_des }}</td>
-                <td>{{ $item->expense_amount }}</td>
-            </tr>
-        @empty
-            <tr>
-                <th colspan="8">
-                    <span><strong>Data Not Match!</strong></span>
-                </th>
-
-            </tr>
-        @endforelse
-
-    </tbody>
-    <tfoot>
-
-    </tfoot>
-</table> --}}
-
-<div class="col-md-12" id="report_table">
-    <table class="table table-bordered table-hover table-striped reports-table">
-
+<div class="mr">
+    <h2 class="text-center">Balance Report</h2><br>
+    <table>
         <thead>
             <tr>
                 <th>Sl</th>
@@ -53,7 +14,7 @@
 
             </tr>
         </thead>
-        <tbody id="report_list">
+        <tbody>
             @php
                 $total_expense = 0;
                 $totalIncome = 0;
@@ -75,26 +36,24 @@
                     $totalProfit = $totalProfit + ($item['profit'] ?? 0);
                 @endphp
             @empty
-                {{-- <tr>
+                <tr>
                     <th colspan="8" class="text-center">
                         <span class="text-danger"><strong>Data Not Match!</strong></span>
                     </th>
 
-                </tr> --}}
+                </tr>
             @endforelse
             <tr>
-                <td class="text-right"><b>Total :</b></td>
-                <td class="text-right">&nbsp;</td>
-                <td class="text-right">&nbsp;</td>
-                <td class="text-left">
+                <th colspan="3" class="text-right">Total :</td>
+                <th class="text-left">
                     <span class="text-danger"><strong><b>{{ $totalIncome }}</b></strong></span>
-                </td>
-                <td class="text-left">
+                </th>
+                <th class="text-left">
                     <span class="text-danger"><strong><b>{{ $total_expense }}</b></strong></span>
-                </td>
-                <td class="text-left">
+                </th>
+                <th class="text-left">
                     <span class="text-danger"><strong><b>{{ $totalProfit }}</b></strong></span>
-                </td>
+                </th>
 
             </tr>
         </tbody>
@@ -120,4 +79,6 @@
             </tr>
         </tbody>
     </table>
+
+
 </div>

@@ -305,7 +305,7 @@
                                 <div class="col-md-6">
                                     <label for="quantity_{{ $item->id }}">Quantity</label>
                                     <input class="form-control" type="number" min="1" name="quantity[]"
-                                        id="quantity_{{ $item->id }}" value="0" readonly>
+                                        id="quantity_{{ $item->id }}" value="0">
                                     <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
                                 </div>
                             </div>

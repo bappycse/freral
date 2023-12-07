@@ -269,7 +269,7 @@
                 </form>
             </div>
 
-            <div id="step-2" class="tab-pane" role="tabpanel" style="height: 867px;overflow:auto;">
+            <div id="step-2" class="tab-pane" role="tabpanel" style="overflow:auto;">
                 <form action="">
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
@@ -384,7 +384,7 @@
                                     <label for="quantity_{{ $item->id }}">Quantity</label>
                                     <input class="form-control" type="number" min="1" name="quantity[]"
                                         id="quantity_{{ $item->id }}"
-                                        value="{{ @$product->productPrices[$loop->index]['quantity'] ?? 0 }}" readonly>
+                                        value="{{ @$product->productPrices[$loop->index]['quantity'] ?? 0 }}">
                                     <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
                                 </div>
                             </div>

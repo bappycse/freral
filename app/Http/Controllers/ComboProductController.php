@@ -156,6 +156,11 @@ class ComboProductController extends Controller
 
                 $warehouses = Warehouse::where('status', 1)->get();
                 foreach ($warehouses as $key => $value) {
+					if($value->id==1){
+						$quantity=$request->quantity[$key];
+					}else{
+						$quantity=0;
+					}
 
                     $price = [
                         'warehouse_id' => $value->id,
@@ -163,7 +168,7 @@ class ComboProductController extends Controller
                         'price_2' => $request->price_2[$key],
                         'offer_price' => $request->offer_price[$key],
                         'offer_price_2' => $request->offer_price_2[$key],
-                        'quantity' => $request->quantity[$key],
+                        'quantity' => $quantity,
                         'offer_start_date' => $request->offer_start_date[$key],
                         'offer_start_date_2' => $request->offer_start_date_2[$key],
                         'offer_end_date' => $request->offer_end_date[$key],
