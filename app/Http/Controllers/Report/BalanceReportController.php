@@ -205,12 +205,24 @@ class BalanceReportController extends Controller
             }
         }
 
-        // return collect($profitData)->groupBy('sale_date')->toArray();
+        // return $profitData;
+
+        $groupedProfitData = collect($profitData)->groupBy('sale_date')->map(function ($group) {
+            return [
+                'sale_date' => $group[0]['sale_date'],
+                'head' => 'sale',
+                'grand_total' => $group->sum('grand_total'),
+                'total_cost' => $group->sum('total_cost'),
+                'profit' => $group->sum('profit'),
+            ];
+        })->values()->toArray();
+
+        // return $groupedProfitData;
 
         // Merge all data sets
         $mergedData = collect($expenseData)
             ->merge($incomeData)
-            ->merge($profitData);
+            ->merge($groupedProfitData);
 
         // Sort the merged data by date field
         $sortedData = $mergedData->sortBy(function ($item) {
