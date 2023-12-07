@@ -2,15 +2,18 @@
 
 namespace App\Http\Controllers\Report;
 
+use App\Exports\BalanceReportExport;
 use App\Exports\ExpenseExport;
 use App\Exports\IncomeExport;
 use App\Http\Controllers\Controller;
 use App\Models\ChartItem;
 use App\Models\Expense;
 use App\Models\Income;
+use App\Models\ProductOrder;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
+use PDF;
 
 class BalanceReportController extends Controller
 {
@@ -69,6 +72,7 @@ class BalanceReportController extends Controller
 
     public function excel_income(Request $request)
     {
+
         $data = $request->session()->get('income_data');
 
         return Excel::download(new IncomeExport($data), 'income-report.xlsx');
@@ -91,5 +95,137 @@ class BalanceReportController extends Controller
     {
         $data = $request->session()->get('expense_data');
         return Excel::download(new ExpenseExport($data), 'expense-report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+    }
+
+
+    public function balanceReport(Request $request)
+    {
+        $expenseItems = ChartItem::where('item_for', 'Expense')->get();
+        $warehouses = Warehouse::all();
+        $data = [];
+
+        if ($request->search) {
+            $data =  $this->getBalanceReport($request);
+        }
+        // return $data;
+
+        $request->session()->put('balance_report_data',  $data);
+        return view('admin.pages.reports.balance-report', compact('expenseItems', 'warehouses', 'data'));
+    }
+
+    public function balanceExcel(Request $request)
+    {
+
+
+        $data = $request->session()->get('balance_report_data');
+        $exl = Excel::download(new BalanceReportExport($data), 'balance_report.xlsx');
+        ob_end_clean();
+        return $exl;
+
+        // return view('admin.pages.reports.balance_report.balance-excel', compact('data'));
+        //return Excel::download(new BalanceReportExport($data), 'balance_report.xlsx');
+    }
+
+    public function balancePdf(Request $request)
+    {
+        $data = $request->session()->get('balance_report_data');
+        // return view('admin.pages.reports.balance_report.balance-pdf', compact('data'));
+        view()->share('data', $data);
+        //$data = $data->toArray();
+        $pdf = PDF::loadView('admin.pages.reports.balance_report.balance-pdf', $data);
+        return $pdf->download('Balance Report.pdf');
+
+        //return Excel::download(new BalanceReportExport($data), 'balance_report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+    }
+
+    public function getBalanceReport($request)
+    {
+
+        //expense Data
+        $expenseData = Expense::with(['sourceName:id,item_name'])
+            ->withFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id,
+                $request->expense_source,
+                $request->expense_source_id,
+                $request->expense_name_id,
+                $request->transection_type
+            )
+            ->select('id', 'expense_date', 'expense_amount', 'expense_name_id')
+            ->get();
+
+        //income Data
+        $incomeData = Income::with(['sourceName:id,item_name'])
+            ->withFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id,
+                $request->income_source,
+                $request->income_source_id,
+                $request->income_name_id,
+                $request->transection_type
+            )
+            ->select('id', 'income_date', 'income_amount', 'income_name_id')
+            ->get();
+
+        //profit Data
+        $profitData = [];
+        $saleData = ProductOrder::with(['order_items' => function ($query) {
+            $query->with(['product:id,cost_price']);
+        },])
+            ->withFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id,
+                $request->order_status
+            )
+            ->orderBy('id', 'DESC')
+
+            ->get();
+
+        foreach ($saleData as  $value) {
+            $object = [];
+            $total_cost = 0;
+
+            foreach ($value->order_items as $item) {
+                $cost_price = $item->quantity * ($item->product->cost_price ?? 0);
+                $total_cost = $total_cost + $cost_price;
+            }
+
+            $object['sale_date'] = $value->order_date;
+            $object['head'] = 'sale';
+            $object['grand_total'] = $value->grand_total;
+            $object['grand_total'] = $value->grand_total;
+            $object['total_cost'] = $total_cost;
+            $object['profit'] = $value->grand_total - $total_cost;
+
+            if ($object['total_cost'] > 0) {
+                array_push($profitData,  $object);
+            }
+        }
+
+        // return collect($profitData)->groupBy('sale_date')->toArray();
+
+        // Merge all data sets
+        $mergedData = collect($expenseData)
+            ->merge($incomeData)
+            ->merge($profitData);
+
+        // Sort the merged data by date field
+        $sortedData = $mergedData->sortBy(function ($item) {
+            // Adjust the date field based on the structure of each dataset
+            if (isset($item->expense_date)) {
+                return $item->expense_date;
+            } elseif (isset($item->income_date)) {
+                return $item->income_date;
+            } elseif (isset($item['sale_date'])) {
+                return $item['sale_date'];
+            }
+        });
+
+        // return view('admin.pages.reports.balance-report', compact('expenseItems', 'warehouses'));
+
+        return  $sortedData->values()->all();
     }
 }

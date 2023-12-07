@@ -25,6 +25,11 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/get_expense', [BalanceReportController::class, 'getExpenseReport'])->name('report.get_expense');
     Route::get('/expense_excel', [BalanceReportController::class, 'excel_expense'])->name('report.expense.excel');
     Route::get('/expense_pdf', [BalanceReportController::class, 'pdf_expense'])->name('report.expense.pdf');
+	//balance Report
+	Route::get('/balance', [BalanceReportController::class, 'balanceReport'])->name('report.balance');
+    Route::get('/get_balance', [BalanceReportController::class, 'getBalanceReport'])->name('report.get_balance');
+    Route::get('/balance/excel', [BalanceReportController::class, 'balanceExcel'])->name('report.balanceExcel');
+    Route::get('/balance/pdf', [BalanceReportController::class, 'balancePdf'])->name('report.balancePdf');
 
     // Inventory Report
     Route::resource('inventory', InventoryController::class);

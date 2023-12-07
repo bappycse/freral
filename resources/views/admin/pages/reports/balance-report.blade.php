@@ -1,0 +1,263 @@
+@extends('admin.layouts.master')
+@section('title')
+    Balance Report
+@endsection
+@section('content')
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Balance Report</a></li>
+                <li class="active">Balance Report </li>
+                <li class="right_log hidden-xs">
+                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
+            </ul>
+        </div>
+    </div>
+    <div class="box">
+        <div class="box-header">
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Balance Report
+            </h2>
+            <div class="box-icon">
+                <ul class="btn-tasks">
+                    <li class="dropdown">
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                            <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
+                        </a>
+                        <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+
+                            <li>
+                                <a href="#" data-toggle="modal" data-target="#">
+                                    <i class="fa fa-plus"></i> Add/Update Expense Report by CSV </a>
+                            </li>
+                            <li>
+                               
+                                    <a href="{{ route('admin.report.balanceExcel') }}"><i class="fa fa-file-excel-o"></i>Export to
+                                        Excel file</a>
+                            </li>
+                            <li>
+                                
+
+                                    <a href="{{ route('admin.report.balancePdf') }}"><i class="fa fa-file-pdf-o"></i> Export to
+                                        PDF file </a>
+                            </li>
+                            <li class="divider"></li>
+                            <li>
+                                <a href="#" id="delete" data-action="delete">
+                                    <i class="fa fa-trash-o"></i> Delete
+                                    Expense Report </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="box-content">
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <p class="introtext">Please use the input fields for query your report as you want </p>
+                    @include('admin.alert_message')
+
+                    <div class="row">
+                        <form action="{{ route('admin.report.balance') }}">
+                            <input type="hidden" name="search" value="1">
+                            <div class="col-md-3">
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="start_date">Form </label>
+                                    <input type="date" name="start_date" id="start_date" class="form-control validate"
+                                        value="{{ request()->start_date ? request()->start_date :date('Y-m-d') }}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="end_date">To </label>
+                                    <input type="date" name="end_date"  value="{{ request()->end_date ? request()->end_date : date('Y-m-d') }}" id="end_date" class="form-control validate"
+                                        value="">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
+                                    <select name="warehouse_id" id="warehouse_id" class="form-control">
+                                        <option value="">Select One</option>
+                                        @forelse ($warehouses as $item)
+                                            <option value="{{ $item->id }}" {{ request()->warehouse_id == $item->id ? 'selected' : '' }} >{{ $item->name }}
+                                            </option>
+                                        @empty
+                                            Data Not Found!
+                                        @endforelse
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="">&nbsp;&nbsp;&nbsp;
+                                    </label>
+                                    <button onClick="getReport1()" type="submit" class="btn btn-info btn-block">Search
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <br>
+                    <div class="row">
+
+                        <div class="col-md-12" id="report_table" style="display: {{ $data ? 'block' : 'none' }}">
+                            <table class="table table-bordered table-hover table-striped reports-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Sl</th>
+                                        <th>Date</th>
+                                        <th>Head</th>
+                                        <th>Income</th>
+                                        <th>Expense</th>
+                                        <th>Sale Profit</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody id="report_list">
+                                    @php
+                                        $total_expense = 0;
+                                        $totalIncome = 0;
+                                        $totalProfit = 0;
+                                    @endphp
+                                    @forelse ($data as $item)
+                                        <tr>
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td>{{ $item['head'] == 'sale' ? $item['sale_date'] : $item->expense_date ?? $item->income_date }}
+                                            </td>
+                                            <td>{{ $item['head'] ? $item['head'] : $item->sourceName->item_name }}</td>
+                                            <td>{{ $item->income_amount ?? '' }}</td>
+                                            <td>{{ $item->expense_amount ?? '' }}</td>
+                                            <td>{{ $item['profit'] ?? '' }}</td>
+                                        </tr>
+                                        @php
+                                            $total_expense = $total_expense + ($item->expense_amount ?? 0);
+                                            $totalIncome = $totalIncome + ($item->income_amount ?? 0);
+                                            $totalProfit = $totalProfit + ($item['profit'] ?? 0);
+                                        @endphp
+                                    @empty
+                                        <tr>
+                                            <th colspan="8" class="text-center">
+                                                <span class="text-danger"><strong>Data Not Match!</strong></span>
+                                            </th>
+
+                                        </tr>
+                                    @endforelse
+                                    <tr>
+                                        <th colspan="3" class="text-right">Total :</td>
+                                        <th class="text-left">
+                                            <span class="text-danger"><strong><b>{{ $totalIncome }}</b></strong></span>
+                                        </th>
+                                        <th class="text-left">
+                                            <span class="text-danger"><strong><b>{{ $total_expense }}</b></strong></span>
+                                        </th>
+                                        <th class="text-left">
+                                            <span class="text-danger"><strong><b>{{ $totalProfit }}</b></strong></span>
+                                        </th>
+
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+
+                                </tfoot>
+                            </table>
+
+
+                            <table class="table table-bordered table-hover table-striped reports-table">
+                                <thead>
+                                    <tr>
+                                        <th>Total Income</th>
+                                        <th>Total Expense</th>
+                                        <th>Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="text-center">
+                                        <td>{{ $totalIncome + $totalProfit }}</td>
+                                        <td>{{ $total_expense }}</td>
+                                        <td>{{ $totalIncome + $totalProfit - $total_expense }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="text-center" style="display: {{ $data ?  'none' : 'block' }}">
+
+
+                            <span class="text-danger" style="display: {{ request()->search ?  'block' : 'none' }}"><strong>Data Not Match!</strong></span>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+@push('scripts')
+    <script>
+        function getCategoryList(categoryId, listId) {
+            var expense_source = $('#' + categoryId + '').val();
+            // alert(expense_source);
+            // console.log(expense_source);
+
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.expense.getData') }}",
+                data: {
+                    expense_source
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response);
+                    var ht = `<option value="">Selecet One</option>`;
+                    $.each(response.result, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        // console.log(value);
+                    });
+
+                    $('#' + listId + '').html(ht);
+
+                }
+            });
+
+        }
+
+        function getReport() {
+            var start_date = $('#start_date').val();
+            var end_date = $('#end_date').val();
+            var warehouse_id = $('#warehouse_id').val();
+            var expense_source = $('#expense_source').val();
+            var expense_source_id = $('#expense_source_id').val();
+            var expense_name_id = $('#expense_name_id').val();
+            var transection_type = $('#transection_type').val();
+
+            // console.log(start_date);
+
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.report.get_balance') }}",
+                data: {
+                    start_date,
+                    end_date,
+                    warehouse_id,
+                    expense_source,
+                    expense_source_id,
+                    expense_name_id,
+                    transection_type
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response);
+                    $('#report_table').show();
+                    $('#report_list').html(response.html);
+
+                }
+            });
+
+        }
+    </script>
+@endpush
