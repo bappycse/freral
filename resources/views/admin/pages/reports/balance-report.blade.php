@@ -128,29 +128,37 @@
                                         $totalIncome = 0;
                                         $totalProfit = 0;
                                     @endphp
-                                    @forelse ($data['report_data'] as $item)
-                                        <tr>
-                                            <td>{{ $loop->iteration }}</td>
-                                            <td>{{ $item['head'] == 'sale' ? $item['sale_date'] : $item->expense_date ?? $item->income_date }}
-                                            </td>
-                                            <td>{{ $item['head'] ? $item['head'] : $item->sourceName->item_name }}</td>
-                                            <td>{{ $item->income_amount ?? '' }}</td>
-                                            <td>{{ $item->expense_amount ?? '' }}</td>
-                                            <td>{{ $item['profit'] ?? '' }}</td>
-                                        </tr>
-                                        @php
-                                            $total_expense = $total_expense + ($item->expense_amount ?? 0);
-                                            $totalIncome = $totalIncome + ($item->income_amount ?? 0);
-                                            $totalProfit = $totalProfit + ($item['profit'] ?? 0);
-                                        @endphp
-                                    @empty
-                                        <tr>
-                                            <th colspan="8" class="text-center">
-                                                <span class="text-danger"><strong>Data Not Match!</strong></span>
-                                            </th>
+									@if(count($data['report_data'])>0)
+										@forelse ($data['report_data'] as $item)
+											<tr>
+												<td>{{ $loop->iteration }}</td>
+												<td>{{ $item['head'] == 'sale' ? $item['sale_date'] : $item->expense_date ?? $item->income_date }}
+												</td>
+												<td>{{ $item['head'] ? $item['head'] : $item->sourceName->item_name }}</td>
+												<td>{{ $item->income_amount ?? '' }}</td>
+												<td>{{ $item->expense_amount ?? '' }}</td>
+												<td>{{ $item['profit'] ?? '' }}</td>
+											</tr>
+											@php
+												$total_expense = $total_expense + ($item->expense_amount ?? 0);
+												$totalIncome = $totalIncome + ($item->income_amount ?? 0);
+												$totalProfit = $totalProfit + ($item['profit'] ?? 0);
+											@endphp
+										@empty
+											<tr>
+												<th colspan="8" class="text-center">
+													<span class="text-danger"><strong>Data Not Match!</strong></span>
+												</th>
 
-                                        </tr>
-                                    @endforelse
+											</tr>
+										@endforelse
+									@else
+										<tr>
+											<th colspan="8" class="text-center">
+												<span class="text-danger"><strong>Data Not Match!</strong></span>
+											</th>
+										</tr>
+									@endif
                                     <tr>
                                         <th colspan="3" class="text-right">Total :</td>
                                         <th class="text-left">

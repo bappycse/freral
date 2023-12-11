@@ -116,7 +116,17 @@ class BalanceReportController extends Controller
                 'end_date' => $request->end_date,
                 'warehouse' => (Warehouse::find($request->warehouse_id)->name ?? '')
             ];
-        }
+        }else{
+			$date = date('Y-m-d');
+			$start_date = date('Y-m-d', strtotime($date .' -1 day'));
+			$end_date = date('Y-m-d', strtotime($date .' +1 day'));
+			$data['report_data'] =  $this->getLatestBalanceReport($start_date,$end_date,$request);
+            $data['search_data'] = [
+                'start_date' => $start_date,
+                'end_date' => $end_date,
+                'warehouse' => (Warehouse::find($request->warehouse_id)->name ?? '')
+            ];
+		}
 
         // return $data['search_data'];
 
@@ -190,6 +200,109 @@ class BalanceReportController extends Controller
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
+                $request->warehouse_id,
+                $request->order_status
+            )
+            ->orderBy('id', 'DESC')
+
+            ->get();
+
+        foreach ($saleData as  $value) {
+            $object = [];
+            $total_cost = 0;
+
+            foreach ($value->order_items as $item) {
+                $cost_price = $item->quantity * ($item->product->cost_price ?? 0);
+                $total_cost = $total_cost + $cost_price;
+            }
+
+            $object['sale_date'] = $value->order_date;
+            $object['head'] = 'sale';
+            $object['grand_total'] = $value->grand_total;
+            $object['grand_total'] = $value->grand_total;
+            $object['total_cost'] = $total_cost;
+            $object['profit'] = $value->grand_total - $total_cost;
+
+            if ($object['total_cost'] > 0) {
+                array_push($profitData,  $object);
+            }
+        }
+
+        // return $profitData;
+
+        $groupedProfitData = collect($profitData)->groupBy('sale_date')->map(function ($group) {
+            return [
+                'sale_date' => $group[0]['sale_date'],
+                'head' => 'sale',
+                'grand_total' => $group->sum('grand_total'),
+                'total_cost' => $group->sum('total_cost'),
+                'profit' => $group->sum('profit'),
+            ];
+        })->values()->toArray();
+
+        // return $groupedProfitData;
+
+        // Merge all data sets
+        $mergedData = collect($expenseData)
+            ->merge($incomeData)
+            ->merge($groupedProfitData);
+
+        // Sort the merged data by date field
+        $sortedData = $mergedData->sortBy(function ($item) {
+            // Adjust the date field based on the structure of each dataset
+            if (isset($item->expense_date)) {
+                return $item->expense_date;
+            } elseif (isset($item->income_date)) {
+                return $item->income_date;
+            } elseif (isset($item['sale_date'])) {
+                return $item['sale_date'];
+            }
+        });
+
+        // return view('admin.pages.reports.balance-report', compact('expenseItems', 'warehouses'));
+
+        return  $sortedData->values()->all();
+    }
+	public function getLatestBalanceReport($start_date,$end_date,$request)
+    {
+
+        //expense Data
+		
+        $expenseData = Expense::with(['sourceName:id,item_name'])
+            ->withFilters(
+                $start_date,
+                $end_date,
+                $request->warehouse_id,
+                $request->expense_source,
+                $request->expense_source_id,
+                $request->expense_name_id,
+                $request->transection_type
+            )
+            ->select('id', 'expense_date', 'expense_amount', 'expense_name_id')
+            ->get();
+
+        //income Data
+        $incomeData = Income::with(['sourceName:id,item_name'])
+            ->withFilters(
+                $start_date,
+                $end_date,
+                $request->warehouse_id,
+                $request->income_source,
+                $request->income_source_id,
+                $request->income_name_id,
+                $request->transection_type
+            )
+            ->select('id', 'income_date', 'income_amount', 'income_name_id')
+            ->get();
+
+        //profit Data
+        $profitData = [];
+        $saleData = ProductOrder::with(['order_items' => function ($query) {
+            $query->with(['product:id,cost_price']);
+        },])
+            ->withFilters(
+                $start_date,
+                $end_date,
                 $request->warehouse_id,
                 $request->order_status
             )
