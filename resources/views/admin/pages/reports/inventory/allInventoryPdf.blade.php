@@ -1,25 +1,20 @@
 <link href="{{ public_path('admin/styles/pdf/table.css') }}" rel="stylesheet">
 
 <div class="mr">
-    <table class="table">
+    <table id="example" class="table table-striped table-bordered table-condensed table-hover reports-table">
         <thead>
             <tr>
-                <th colspan="4">
-                    Inventory
-                </th>
-                <th colspan="3">
-                    Date: {{ date('Y-m-d H:m A') }}
-                </th>
-            </tr>
-
-            <tr>
                 <th>SL</th>
-                <th>Name & SKU</th>
+                <th>Product SKU</th>
+                <th>Product Name</th>
                 <th>Brand</th>
+                <th>Color</th>
+                <th>Size</th>
+                <th>Warehouse</th>
                 <th>Sale Price</th>
                 <th>Cost Price</th>
                 <th>Quantity</th>
-                <th>Total Cost</th>
+                <th>Total</th>
             </tr>
         </thead>
         @php
@@ -29,30 +24,37 @@
         <tbody>
             @foreach ($data as $item)
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td>
-                        {{ $item->product->sku }}-- {{ $item->product->name }} <br>
-                        {{ $item->product->productColor ? $item->product->productColor->name : '' }} <br>
-                        {{ $item->product->productSize ? $item->product->productSize->name : '' }}
+                    <td class="text-center">{{ $loop->iteration }}</td>
+                    <td>{{ $item->sku }}</td>
+                    <td>{{ $item->name }}</td>
+                    <td>{{ $item->brand_name }}</td>
+                    <td class="text-center">
+                        {{ ucfirst($item->color_name) }}
                     </td>
-                    <td> {{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
-                    <td>{{ $item->price }}</td>
-                    <td>{{ $item->product->cost_price }}</td>
-                    <td>{{ $item->quantity }}</td>
-                    <td>{{ $item->product->cost_price * $item->quantity }}</td>
+                    <td class="text-center">
+                        {{ ucfirst($item->size_name) }}</td>
+                    <td>{{ ucfirst($item->warehouse_name) }}</td>
+                    <td class="text-right">{{ $item->price }}</td>
+                    <td class="text-right">{{ $item->cost_price }}</td>
+                    <td class="text-right">{{ $item->quantity }}</td>
+                    <td class="text-right">
+                        {{ number_format($item->cost_price * $item->quantity, 2) }}</td>
                 </tr>
 
                 @php
                     $total_quantity += $item->quantity;
-                    $total_price += $item->quantity * $item->product->cost_price;
+                    $total_price += $item->quantity * $item->cost_price;
                 @endphp
             @endforeach
         </tbody>
         <tfoot>
+
             <tr>
-                <th colspan="5"><strong>Total: </strong></th>
-                <th><strong>{{ $total_quantity }}</strong></th>
-                <th><strong>{{ $total_price }}</strong></th>
+                <th colspan="4" class="text-right">Total:</th>
+                <th></th>
+                <th></th>
+                <th class="text-right">{{ $total_quantity }}</th>
+                <th class="text-right">{{ number_format($total_price, 2) }}</th>
             </tr>
         </tfoot>
     </table>

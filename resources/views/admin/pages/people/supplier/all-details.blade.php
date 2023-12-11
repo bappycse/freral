@@ -225,6 +225,7 @@
                                                         $total_purchase_amount = 0;
                                                         $total_purchase_paid = 0;
                                                         $total_purchase_due = 0;
+                                                       
                                                     @endphp
                                                     @forelse ($data['purchase'] as $item)
                                                         <tr>
@@ -313,8 +314,12 @@
                                                         </th>
                                                         <th class="text-right">
                                                             {{ number_format($total_purchase_amount, 2) }}</th>
-                                                        <th class="text-right"></th>
-                                                        <th class="text-right"></th>
+                                                        <th class="text-right">
+                                                            {{ number_format($total_purchase_paid, 2) }}
+                                                        </th>
+                                                        <th class="text-right">
+                                                            {{ number_format($total_purchase_due, 2) }}
+                                                        </th>
                                                         <th class="text-right"></th>
                                                     </tr>
                                                 </tfoot>

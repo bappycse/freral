@@ -25,75 +25,79 @@ class SalesReportController extends Controller
     {
         //
     }
+
     public function saleProfit(Request $request)
     {
-		if($request->start_date==''){
-			$start_date=date('Y-m-d');
-			$end_date=date('Y-m-d');
-		}else{
-			$start_date=$request->start_date;
-			$end_date=$request->end_date;
-		}
-		$per_page = \Request::get('per_page') ?: 100;
-		$warehouse = Warehouse::orderBy('name', 'ASC')->get();
-        if($request->order_status==''){
-			
-			$data = ProductOrder::with(['order_items' => function($query) {
+        if ($request->start_date == '') {
+            $start_date = date('Y-m-d');
+            $end_date = date('Y-m-d');
+        } else {
+            $start_date = $request->start_date;
+            $end_date = $request->end_date;
+        }
+        $per_page = \Request::get('per_page') ?: 100;
+        $warehouse = Warehouse::orderBy('name', 'ASC')->get();
+        if ($request->order_status == '') {
+
+            $data = ProductOrder::with(['order_items' => function ($query) {
                 $query->with('product');
             }, 'warehouse', 'customer', 'user'])
-				->withFilters(
-					$start_date,
-					$end_date,
-					$request->warehouse_id,
-					$request->order_status
-				)->whereNotIn('order_status',[0,1,3])
-				->orderBy('id','DESC')
-				->paginate($per_page)
-				->withQueryString();
-				
-			$total_data = ProductOrder::with(['order_items' => function($query) {
-					$query->with('product');
-				},'warehouse'])->withFilters(
-					$start_date,
-					$end_date,
-					$request->warehouse_id,
-					$request->order_status
-				)->whereNotIn('order_status',[0,1,3])
-				->get();
-		}else{
-			$data = ProductOrder::with(['order_items' => function($query) {
+                ->withFilters(
+                    $start_date,
+                    $end_date,
+                    $request->warehouse_id,
+                    $request->order_status
+                )->whereNotIn('order_status', [0, 1, 3])
+                ->orderBy('id', 'DESC')
+                ->paginate($per_page)
+                ->withQueryString();
+
+            $total_data = ProductOrder::with(['order_items' => function ($query) {
+                $query->with('product');
+            }, 'warehouse'])->withFilters(
+                $start_date,
+                $end_date,
+                $request->warehouse_id,
+                $request->order_status
+            )->whereNotIn('order_status', [0, 1, 3])
+                ->get();
+        } else {
+            $data = ProductOrder::with(['order_items' => function ($query) {
                 $query->with('product');
             }, 'warehouse', 'customer', 'user'])
-				->withFilters(
-					$start_date,
-					$end_date,
-					$request->warehouse_id,
-					$request->order_status
-				)->where('order_status',$request->order_status)
-				->orderBy('id','DESC')
-				->paginate($per_page)
-				->withQueryString();
-				
-			$total_data = ProductOrder::with(['order_items' => function($query) {
-					$query->with('product');
-				},'warehouse'])->withFilters(
-					$start_date,
-					$end_date,
-					$request->warehouse_id,
-					$request->order_status
-				)->where('order_status',$request->order_status)
-				->get();
-		}
-		//return $data;
+                ->withFilters(
+                    $start_date,
+                    $end_date,
+                    $request->warehouse_id,
+                    $request->order_status
+                )->where('order_status', $request->order_status)
+                ->orderBy('id', 'DESC')
+                ->paginate($per_page)
+                ->withQueryString();
+
+            $total_data = ProductOrder::with(['order_items' => function ($query) {
+                $query->with('product');
+            }, 'warehouse'])->withFilters(
+                $start_date,
+                $end_date,
+                $request->warehouse_id,
+                $request->order_status
+            )->where('order_status', $request->order_status)
+                ->get();
+        }
+
+        //return $data;
         //$request->session()->put('sale_data',  $data);
-        return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data','total_data'));
+        return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data', 'total_data'));
     }
-	public function saleReport(Request $request)
+
+
+    public function saleReport(Request $request)
     {
 
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
-		$per_page = \Request::get('per_page') ?: 100;
-		$keyword = $request->keyword;
+        $per_page = \Request::get('per_page') ?: 100;
+        $keyword = $request->keyword;
         $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
             ->withFilters(
                 $request->start_date,
@@ -102,14 +106,33 @@ class SalesReportController extends Controller
                 $request->order_status
             )->paginate($per_page)
             ->withQueryString();
-        $request->session()->put('sale_data',  $data);
+            // $request->session()->flush();
+        // return $data;
+        // $request->session()->put('sale_data',  $data);
+        $search_data = [
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date,
+            'warehouse_id' => $request->warehouse_id,
+            'order_status' => $request->order_status,
+        ];
+        $request->session()->put('sale_search_data',  $search_data);
         return view('admin.pages.reports.sales.sales-report', compact('warehouse', 'data'));
     }
     public function salesPdf(Request $request)
     {
-        return $data = $request->session()->get('sale_data');
+        $search_data = $request->session()->get('sale_search_data');
+
+        $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
+            ->withFilters(
+                $search_data['start_date'],
+                $search_data['end_date'],
+                $search_data['warehouse_id'],
+                $search_data['order_status']
+            )->get();
+
         view()->share('data', $data);
-		$data = $data->toArray();
+        $data = $data->toArray();
+    //   return  mb_strlen(json_encode($data), '8bit') / 1024 / 1024;
         $pdf = PDF::loadView('admin.pages.reports.sales.sales-pdf', $data);
         return $pdf->download('All Sale Report.pdf');
         // return Excel::download(new SalesExport($data), 'Sale Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
@@ -124,9 +147,9 @@ class SalesReportController extends Controller
 
     public function getProductReport(Request $request)
     {
-		$per_page = \Request::get('per_page') ?: 100;
-		$keyword = $request->keyword;
-        $data = ProductOrderItem::with(['order','warehouse', 'product' => function ($q) {
+        $per_page = \Request::get('per_page') ?: 100;
+        $keyword = $request->keyword;
+        $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
             $q->with('productPrices');
         }])->paginate($per_page)
             ->withQueryString();
@@ -136,7 +159,10 @@ class SalesReportController extends Controller
     public function getReportAllProductPdf(Request $request)
     {
         $data = $request->session()->get('get_sale_by_product');
+        $data = $data->toArray();
         view()->share('data', $data);
+        // return $data;
+        
         $pdf = PDF::loadView('admin.pages.reports.sales.getReportAllProductPdf', $data);
         return $pdf->download('Sales Report All Product.pdf');
     }
@@ -152,7 +178,7 @@ class SalesReportController extends Controller
     {
         if ($request->ajax()) {
             $product_id = $request->product_id;
-            $data = ProductOrderItem::with(['order','warehouse', 'product' => function ($q) {
+            $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
                 $q->with('productPrices');
             }])->where('product_id', $request->product_id)->get();
             $request->session()->put('get_sale_by_single_product',  $data);
@@ -180,24 +206,41 @@ class SalesReportController extends Controller
     {
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
-		$per_page = \Request::get('per_page') ?: 100000;
-		$keyword = $request->keyword;
+        $per_page = \Request::get('per_page') ?: 100;
+        $keyword = $request->keyword;
         $data = ProductOrderItem::with(['order', 'warehouse', 'product'])->orderBy('id', 'DESC')
-			->withFilters(
-            $request->start_date,
-            $request->end_date,
-            $request->warehouse_id,
-            $request->brand_id,
-            $request->status,
-        )->paginate($per_page)
+            ->withFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id,
+                $request->brand_id,
+                $request->status,
+            )->paginate($per_page)
             ->withQueryString();
-        $request->session()->put('sales_item_data', $data);
-        return view('admin.pages.reports.sales.item-create', compact('warehouses', 'data','brands'));
+
+            $search_data = [
+                'start_date' => $request->start_date,
+                'end_date' => $request->end_date,
+                'warehouse_id' => $request->warehouse_id,
+                'brand_id' => $request->brand_id,
+                'status' => $request->status,
+            ];
+        $request->session()->put('sales_item_search_data', $search_data);
+        return view('admin.pages.reports.sales.item-create', compact('warehouses', 'data', 'brands'));
     }
 
     public function itemExcel(Request $request)
     {
-        $data = $request->session()->get('sales_item_data');
+        $search_data = $request->session()->get('sales_item_search_data');
+
+        $data = ProductOrderItem::with(['order', 'warehouse', 'product'])->orderBy('id', 'DESC')
+        ->withFilters(
+            $search_data['start_date'],
+            $search_data['end_date'],
+            $search_data['warehouse_id'],
+            $search_data['brand_id'],
+            $search_data['status'],
+        )->get();
 
         $exl = Excel::download(new SalesItemExport($data), 'Sales-Item Report.xlsx');
         ob_end_clean();
@@ -206,7 +249,19 @@ class SalesReportController extends Controller
 
     public function itemPdf(Request $request)
     {
-        $data = $request->session()->get('sales_item_data');
+        $search_data = $request->session()->get('sales_item_search_data');
+
+        $data = ProductOrderItem::with(['order', 'warehouse', 'product'])->orderBy('id', 'DESC')
+        ->withFilters(
+            $search_data['start_date'],
+            $search_data['end_date'],
+            $search_data['warehouse_id'],
+            $search_data['brand_id'],
+            $search_data['status'],
+        )->get();
+        
+        $data = $data->toArray();
+        
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.sales.item-pdf', $data);
         return $pdf->download('Sales Item Report.pdf');

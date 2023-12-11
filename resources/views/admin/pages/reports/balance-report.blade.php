@@ -31,15 +31,16 @@
                                     <i class="fa fa-plus"></i> Add/Update Expense Report by CSV </a>
                             </li>
                             <li>
-                               
-                                    <a href="{{ route('admin.report.balanceExcel') }}"><i class="fa fa-file-excel-o"></i>Export to
-                                        Excel file</a>
+
+                                <a href="{{ route('admin.report.balanceExcel') }}"><i class="fa fa-file-excel-o"></i>Export
+                                    to
+                                    Excel file</a>
                             </li>
                             <li>
-                                
 
-                                    <a href="{{ route('admin.report.balancePdf') }}"><i class="fa fa-file-pdf-o"></i> Export to
-                                        PDF file </a>
+
+                                <a href="{{ route('admin.report.balancePdf') }}"><i class="fa fa-file-pdf-o"></i> Export to
+                                    PDF file </a>
                             </li>
                             <li class="divider"></li>
                             <li>
@@ -66,14 +67,15 @@
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="start_date">Form </label>
                                     <input type="date" name="start_date" id="start_date" class="form-control validate"
-                                        value="{{ request()->start_date ? request()->start_date :date('Y-m-d') }}" required>
+                                        value="{{ request()->start_date ? request()->start_date : date('Y-m-d') }}" required>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="end_date">To </label>
-                                    <input type="date" name="end_date"  value="{{ request()->end_date ? request()->end_date : date('Y-m-d') }}" id="end_date" class="form-control validate"
-                                        value="">
+                                    <input type="date" name="end_date"
+                                        value="{{ request()->end_date ? request()->end_date : date('Y-m-d') }}"
+                                        id="end_date" class="form-control validate" value="">
                                 </div>
                             </div>
                             <div class="col-md-3">
@@ -82,7 +84,9 @@
                                     <select name="warehouse_id" id="warehouse_id" class="form-control">
                                         <option value="">Select One</option>
                                         @forelse ($warehouses as $item)
-                                            <option value="{{ $item->id }}" {{ request()->warehouse_id == $item->id ? 'selected' : '' }} >{{ $item->name }}
+                                            <option value="{{ $item->id }}"
+                                                {{ request()->warehouse_id == $item->id ? 'selected' : '' }}>
+                                                {{ $item->name }}
                                             </option>
                                         @empty
                                             Data Not Found!
@@ -104,6 +108,7 @@
                     <div class="row">
 
                         <div class="col-md-12" id="report_table" style="display: {{ $data ? 'block' : 'none' }}">
+                           
                             <table class="table table-bordered table-hover table-striped reports-table">
 
                                 <thead>
@@ -123,7 +128,7 @@
                                         $totalIncome = 0;
                                         $totalProfit = 0;
                                     @endphp
-                                    @forelse ($data as $item)
+                                    @forelse ($data['report_data'] as $item)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ $item['head'] == 'sale' ? $item['sale_date'] : $item->expense_date ?? $item->income_date }}
@@ -183,10 +188,12 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div class="text-center" style="display: {{ $data ?  'none' : 'block' }}">
+                        <div class="text-center" style="display: {{ $data ? 'none' : 'block' }}">
 
 
-                            <span class="text-danger" style="display: {{ request()->search ?  'block' : 'none' }}"><strong>Data Not Match!</strong></span>
+                            <span class="text-danger"
+                                style="display: {{ request()->search ? 'block' : 'none' }}"><strong>Data Not
+                                    Match!</strong></span>
 
 
 

@@ -75,7 +75,9 @@ class BalanceReportController extends Controller
 
         $data = $request->session()->get('income_data');
 
-        return Excel::download(new IncomeExport($data), 'income-report.xlsx');
+        $exl = Excel::download(new IncomeExport($data), 'income-report.xlsx');
+        ob_end_clean();
+        return $exl;
     }
 
     public function pdf_income(Request $request)
@@ -88,7 +90,10 @@ class BalanceReportController extends Controller
     {
         $data = $request->session()->get('expense_data');
 
-        return Excel::download(new ExpenseExport($data), 'expense-report.xlsx');
+        $exl = Excel::download(new ExpenseExport($data), 'expense-report.xlsx');
+
+        ob_end_clean();
+        return $exl;
     }
 
     public function pdf_expense(Request $request)
@@ -105,11 +110,19 @@ class BalanceReportController extends Controller
         $data = [];
 
         if ($request->search) {
-            $data =  $this->getBalanceReport($request);
+            $data['report_data'] =  $this->getBalanceReport($request);
+            $data['search_data'] = [
+                'start_date' => $request->start_date,
+                'end_date' => $request->end_date,
+                'warehouse' => (Warehouse::find($request->warehouse_id)->name ?? '')
+            ];
         }
-        // return $data;
+
+        // return $data['search_data'];
 
         $request->session()->put('balance_report_data',  $data);
+
+       
         return view('admin.pages.reports.balance-report', compact('expenseItems', 'warehouses', 'data'));
     }
 

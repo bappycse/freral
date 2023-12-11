@@ -34,68 +34,69 @@
                 <tr>
                     <td class="text-center">{{ $loop->iteration }}</td>
                     <td class="text-center">
-                        @if ($item->purchase_date)
+                        @if ($item['purchase_date'])
                             @php
-                                $extrastr = $item->id;
-                                if (strlen($item->id) < 6) {
-                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-                            } @endphp
-                            PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
+                                $extrastr = $item['id'];
+                                if (strlen($item['id']) < 6) {
+                                    $extrastr = substr('000000', 0, floor(6 - strlen($item['id'])));
+                                }
+                            @endphp
+                            PRS-{{ date('Ymd', strtotime($item['purchase_date'])) . '-' . $extrastr . $item['id'] }}
                         @endif
                     </td>
-                    <td>{!! $item->product ? '<strong>' . $item->product->sku . '</strong>' . '--' . ucfirst($item->product->name) : '' !!}</td>
-                    <td>{{ $item->purchase_date ? $item->purchase_date : '' }}</td>
-                    <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                    <td>{!! $item['product'] ? '<strong>' . $item['product']['sku'] . '</strong>' . '--' . ucfirst($item['product']['name']) : '' !!}</td>
+                    <td>{{ $item['purchase_date'] ? $item['purchase_date'] : '' }}</td>
+                    <td>{{ $item['warehouse'] ? ucfirst($item['warehouse']['name']) : '' }}</td>
                     <td>
-                        {{ $item->user ? ucfirst($item->user->name) : '' }}
+                        {{ $item['user'] ? ucfirst($item['user']['name']) : '' }}
                     </td>
                     <td>
-                        {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
+                        {{ $item['supplier'] ? ucfirst($item['supplier']['name']) : '' }}
                     </td>
                     <td class="text-center">
-                        @if ($item->payment_status == 2)
+                        @if ($item['purchase']['payment_status'] == 2)
                             <span class="">{{ 'Partial' }}</span>
-                        @elseif($item->payment_status == 0)
+                        @elseif($item['purchase']['payment_status'] == 0)
                             <span class="">{{ 'Due' }}</span>
-                        @elseif($item->payment_status == 1)
+                        @elseif($item['purchase']['payment_status'] == 1)
                             <span class="">{{ 'Paid' }}</span>
                         @endif
                     </td>
                     <td class="text-right">
-                        {{ $item->product ? $item->product->cost_price : 0 }}
+                        {{ $item['product'] ? $item['product']['cost_price'] : 0 }}
                         @php
-                            $cost_price += $item->product ? $item->product->cost_price : 0;
+                            $cost_price += $item['product'] ? $item['product']['cost_price'] : 0;
                         @endphp
                     </td>
                     <td class="text-right">
-                        {{ $item->purchase_cost }}
+                        {{ $item['purchase_cost'] }}
                         @php
-                            $purchase_cost += $item->purchase_cost;
+                            $purchase_cost += $item['purchase_cost'];
                         @endphp
                     </td>
                     <td class="text-right">
-                        {{ $item->quantity_received }}
+                        {{ $item['quantity_received'] }}
                         @php
-                            $quantity_received += $item->quantity_received;
+                            $quantity_received += $item['quantity_received'];
                         @endphp
                     </td>
                     <td class="text-right">
-                        {{ $item->return_quantity }}
+                        {{ $item['return_quantity'] }}
                         @php
-                            $return_quantity += $item->return_quantity;
+                            $return_quantity += $item['return_quantity'];
                         @endphp
                     </td>
                     <td class="text-right">
-                        {{ $item->quantity }}
+                        {{ $item['quantity'] }}
                         @php
-                            $quantity += $item->quantity;
+                            $quantity += $item['quantity'];
                         @endphp
                     </td>
 
                     <td class="text-right">
-                        {{ number_format($item->total_cost, 2) }}
+                        {{ number_format($item['total_cost'], 2) }}
                         @php
-                            $total_cost += $item->total_cost;
+                            $total_cost += $item['total_cost'];
                         @endphp
                     </td>
                 </tr>

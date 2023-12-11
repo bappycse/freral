@@ -32,7 +32,7 @@ class InventoryController extends Controller
 		->where('product_prices.quantity','>','0')
 		->get();
 		$request->session()->put('products',  $products);
-		//return $products;
+		// return $products;
         return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
     }
 
@@ -47,9 +47,12 @@ class InventoryController extends Controller
     {
         $data = $request->session()->get('products');
         view()->share('data', $data);
+         $data = $data->toArray();
         $pdf = PDF::loadView('admin.pages.reports.inventory.allInventoryPdf', $data);
 
         return $pdf->download('All Inventory Report.pdf');
+      
+ 
     }
     public function inventory_details(Request $request)
     {
@@ -160,7 +163,7 @@ class InventoryController extends Controller
     }
     public function lowInventoryPdf(Request $request)
     {
-         $data['products'] =DB::table('products')
+         $data =DB::table('products')
 		->select('products.name','products.sku','products.cost_price','product_prices.price','product_prices.price_2','product_prices.quantity','warehouses.name as warehouse_name','brands.brand_name','product_colors.name as color_name','product_sizes.name as size_name')
 		->join('product_prices','product_prices.product_id','=','products.id')
 		->join('warehouses','warehouses.id','=','product_prices.warehouse_id')
@@ -171,6 +174,8 @@ class InventoryController extends Controller
 		->where('product_prices.quantity','<','5')
 		->get();
         view()->share('data', $data);
+        $data = $data->toArray();
+
         $pdf = PDF::loadView('admin.pages.reports.inventory.lowInventoryPdf', $data);
 
         return $pdf->download('Low Inventory Report.pdf');

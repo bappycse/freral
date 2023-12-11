@@ -1,7 +1,14 @@
 <link href="{{ public_path('admin/styles/pdf/table.css') }}" rel="stylesheet">
 
 <div class="mr">
-    <h2 class="text-center">Balance Report</h2><br>
+    <h2 class="text-center">Balance Report</h2>
+    <div class="text-center">
+        <strong>Date from : </strong> {{ $data['search_data']['start_date']}} ||
+        <strong>Date To : </strong> {{ $data['search_data']['end_date']}}
+        @if ( $data['search_data']['warehouse'] != null )
+            || <strong> Wrehouse : </strong> {{ $data['search_data']['warehouse']}}
+        @endif
+    </div><br>
     <table>
         <thead>
             <tr>
@@ -20,7 +27,7 @@
                 $totalIncome = 0;
                 $totalProfit = 0;
             @endphp
-            @forelse ($data as $item)
+            @forelse ($data['report_data'] as $item)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $item['head'] == 'sale' ? $item['sale_date'] : $item->expense_date ?? $item->income_date }}

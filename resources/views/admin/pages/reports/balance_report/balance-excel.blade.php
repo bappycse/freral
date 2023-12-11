@@ -40,6 +40,14 @@
 </table> --}}
 
 <div class="col-md-12" id="report_table">
+    <h2 class="text-center">Balance Report</h2>
+    <div class="text-center">
+        <strong>Date from : </strong> {{ $data['search_data']['start_date']}} ||
+        <strong>Date To : </strong> {{ $data['search_data']['end_date']}}
+        @if ( $data['search_data']['warehouse'] != null )
+            || <strong> Wrehouse : </strong> {{ $data['search_data']['warehouse']}}
+        @endif
+    </div><br>
     <table class="table table-bordered table-hover table-striped reports-table">
 
         <thead>
@@ -59,7 +67,7 @@
                 $totalIncome = 0;
                 $totalProfit = 0;
             @endphp
-            @forelse ($data as $item)
+            @forelse ($data['report_data'] as $item)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $item['head'] == 'sale' ? $item['sale_date'] : $item->expense_date ?? $item->income_date }}

@@ -472,6 +472,7 @@
                                                     <option value="Bkash">Bkash</option>
                                                     <option value="Nagad">Nagad</option>
                                                     <option value="Rocket">Rocket</option>
+                                                    <option value="Bank Transfer">Bank Transfer</option>
                                                     <option value="gift_card">Gift Card</option>
                                                     <option value="CC">Credit Card</option>
                                                     <option value="Cheque">Cheque</option>

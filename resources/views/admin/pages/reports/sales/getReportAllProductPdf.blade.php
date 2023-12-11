@@ -25,22 +25,22 @@
                     <td>{{ $loop->iteration }}</td>
                     <td>
                         @php
-                            $extrastr = $item->id;
-                            if (strlen($item->id) < 6) {
-                                $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                            $extrastr = $item['id'];
+                            if (strlen($item['id']) < 6) {
+                                $extrastr = substr('000000', 0, floor(6 - strlen($item['id'])));
                         } @endphp
-                        ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                        ORD-{{ date('Ymd', strtotime($item['order']['order_date'])) . '-' . $extrastr . $item['id'] }}
                     </td>
-                    <td>{{ $item->product_sku }}--{{ $item->product_name }}</td>
-                    <td>{{ $item->order->name }}</td>
-                    <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                    <td class="text-right">{{ $item->quantity }}</td>
-                    <td class="text-right">{{ $item->product ? $item->product->cost_price : 0 }}</td>
+                    <td>{{ $item['product_sku'] }}--{{ $item['product_name'] }}</td>
+                    <td>{{ $item['order']['name'] }}</td>
+                    <td>{{ $item['warehouse'] ? ucfirst($item['warehouse']['name']) : '' }}</td>
+                    <td class="text-right">{{ $item['quantity'] }}</td>
+                    <td class="text-right">{{ $item['product'] ? $item['product']['cost_price'] : 0 }}</td>
                     <td class="text-right">
-                        {{ number_format($item->total_amount, 2) }}
+                        {{ number_format($item['total_amount'], 2) }}
                         @php
-                            $total_amount += $item->total_amount;
-                            $total_quantity += $item->quantity;
+                            $total_amount += $item['total_amount'];
+                            $total_quantity += $item['quantity'];
                         @endphp
                     </td>
                 </tr>

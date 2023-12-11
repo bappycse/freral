@@ -98,6 +98,8 @@ class ProductReportController extends Controller
     {
         $data = $request->session()->get('product_report');
         // return view('admin.pages.reports.product.productReportPdf', compact('data'));
+
+        $data = $data->toArray();
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.product.productReportPdf', $data);
         return $pdf->download('Product-Report.pdf');
@@ -106,6 +108,8 @@ class ProductReportController extends Controller
     public function getProductQuantityAlerts(Request $request)
     {
         $warehouse = Warehouse::all();
+		$per_page = $request->per_page  ??  100;
+
         $result = ProductPrice::where('quantity', '<', 5)
             ->pluck('product_id')->toArray();
 
@@ -115,8 +119,10 @@ class ProductReportController extends Controller
             ->where('status', 1)
             ->whereIn('id', $result)
             ->orderBy('id', 'DESC')
-            ->get();
+            ->paginate($per_page)
+            ->withQueryString();
 
+            // return   $data;
         $request->session()->put('product_quantity_alert', $data);
 
         return view('admin.pages.reports.product.quantity-alerts', compact('data', 'warehouse'));
@@ -154,6 +160,8 @@ class ProductReportController extends Controller
     public function getProductQuantityAlertsPdf(Request $request)
     {
         $data = $request->session()->get('product_quantity_alert');
+        $data = $data->toArray();
+// return $data;
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.product.quantity-alert-Pdf', $data);
         return $pdf->download('Product-Report.pdf');

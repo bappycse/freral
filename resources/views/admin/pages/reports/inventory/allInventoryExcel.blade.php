@@ -22,31 +22,32 @@
         @foreach ($data as $item)
             <tr>
                 <td class="text-center">{{ $loop->iteration }}</td>
-                <td>{{ $item->product->sku }}</td>
-                <td>{{ $item->product->name }}</td>
-                <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
+                <td>{{ $item->sku }}</td>
+                <td>{{ $item->name }}</td>
+                <td>{{ $item->brand_name }}</td>
                 <td class="text-center">
-                    {{ $item->product->productColor ? $item->product->productColor->name : '' }}
+                    {{ ucfirst($item->color_name) }}
                 </td>
                 <td class="text-center">
-                    {{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
-                <td>{{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}</td>
+                    {{ ucfirst($item->size_name) }}</td>
+                <td>{{ ucfirst($item->warehouse_name) }}</td>
                 <td class="text-right">{{ $item->price }}</td>
-                <td class="text-right">{{ $item->product->cost_price }}</td>
+                <td class="text-right">{{ $item->cost_price }}</td>
                 <td class="text-right">{{ $item->quantity }}</td>
                 <td class="text-right">
-                    {{ number_format($item->product->cost_price * $item->quantity, 2) }}</td>
+                    {{ number_format($item->cost_price * $item->quantity, 2) }}</td>
             </tr>
 
             @php
                 $total_quantity += $item->quantity;
-                $total_price += $item->quantity * $item->product->cost_price;
+                $total_price += $item->quantity * $item->cost_price;
             @endphp
         @endforeach
     </tbody>
     <tfoot>
+
         <tr>
-            <th colspan="7" class="text-right">Total:</th>
+            <th colspan="4" class="text-right">Total:</th>
             <th></th>
             <th></th>
             <th class="text-right">{{ $total_quantity }}</th>
