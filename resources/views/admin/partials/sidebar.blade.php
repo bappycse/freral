@@ -1012,16 +1012,16 @@
                                     class="fa fa-folder-open"></i><span class="text">Expense Categories</span>
                             </a>
                         </li> --}}
-                        @can('system_settings')
+                        
                             <li id="" class="{{ request()->is('admin/settings/productcolor') ? 'active' : '' }}">
                                 <a href="{{ route('admin.productcolor.index') }}"> <i class="fa fa-paint-brush"></i><span
                                         class="text">Colors</span> </a>
                             </li>
+						
                             <li id="" class="{{ request()->is('admin/settings/productsize') ? 'active' : '' }}">
                                 <a href="{{ route('admin.productsize.index') }}"> <i class="fa fa-expand"></i><span
                                         class="text">Size</span> </a>
                             </li>
-                        @endcan
 
 
                         @can('units-list')
