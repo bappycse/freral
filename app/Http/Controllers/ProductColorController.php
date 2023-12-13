@@ -10,6 +10,13 @@ use Illuminate\Support\Facades\Storage;
 class ProductColorController extends Controller
 {
     use File;
+	function __construct()
+    {
+        $this->middleware('permission:productcolor-list|productcolor-create|productcolor-edit|productcolor-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:productcolor-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:productcolor-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:productcolor-delete', ['only' => ['destroy']]);
+    }
    
     public function index(Request $request)
     {
