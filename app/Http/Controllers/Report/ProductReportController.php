@@ -22,9 +22,20 @@ class ProductReportController extends Controller
         $warehouse = Warehouse::orderby('name', 'ASC')->get();
         $brand = Brand::orderby('brand_name', 'ASC')->get();
         // return $request->all();
+        $per_page = \Request::get('per_page') ?: 100;
+        $keyword = $request->keyword;
+
+
+        //   return  $data = Product::with('prs_item', 'ord_item', 'productPrice' )
+        //     ->withProductFilters(
+        //         $request->product_id,
+        //         $request->brand_id
+        //     )->paginate($per_page)
+        //     ->withQueryString();
+
+
         if ($request->category_id) {
-			$per_page = \Request::get('per_page') ?: 100;
-			$keyword = $request->keyword;
+            $keyword = $request->keyword;
             $data = Product::with(['categories' => function ($query) use ($request) {
                 $query->where('category_id', $request->category_id);
             }, 'prs_item' => function ($query) use ($request) {
@@ -37,7 +48,7 @@ class ProductReportController extends Controller
                     );
             }, 'ord_item' => function ($query) use ($request) {
                 $query->groupBy('product_id')
-                    ->selectRaw('total_amount,product_id,quantity, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold')
+                    ->selectRaw('total_amount,product_id,quantity,cost_price, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold, sum(cost_price) as total_cost_price')
                     ->withReportFilters(
                         $request->start_date,
                         $request->end_date,
@@ -51,10 +62,9 @@ class ProductReportController extends Controller
                     $request->product_id,
                     $request->brand_id
                 )->paginate($per_page)
-				->withQueryString();
+                ->withQueryString();
         } else {
-			$per_page = \Request::get('per_page') ?: 100;
-			$keyword = $request->keyword;
+
             $data = Product::with(['prs_item' => function ($query) use ($request) {
                 $query->groupBy('product_id')
                     ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase')
@@ -65,7 +75,7 @@ class ProductReportController extends Controller
                     );
             }, 'ord_item' => function ($query) use ($request) {
                 $query->groupBy('product_id')
-                    ->selectRaw('total_amount,product_id,quantity, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold')
+                    ->selectRaw('total_amount,product_id,quantity,cost_price, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold, sum(cost_price) as total_cost_price')
                     ->withReportFilters(
                         $request->start_date,
                         $request->end_date,
@@ -79,13 +89,16 @@ class ProductReportController extends Controller
                     $request->product_id,
                     $request->brand_id
                 )->paginate($per_page)
-				->withQueryString();
+                ->withQueryString();
         }
 
+        // return $data;
 
         $request->session()->put('product_report',  $data);
         return view('admin.pages.reports.product.product-report', compact('data', 'categories', 'warehouse', 'brand'));
     }
+
+
 
     public function getProductReportExcel(Request $request)
     {
@@ -108,7 +121,7 @@ class ProductReportController extends Controller
     public function getProductQuantityAlerts(Request $request)
     {
         $warehouse = Warehouse::all();
-		$per_page = $request->per_page  ??  100;
+        $per_page = $request->per_page  ??  100;
 
         $result = ProductPrice::where('quantity', '<', 5)
             ->pluck('product_id')->toArray();
@@ -122,19 +135,21 @@ class ProductReportController extends Controller
             ->paginate($per_page)
             ->withQueryString();
 
-            // return   $data;
+        // return   $data;
         $request->session()->put('product_quantity_alert', $data);
 
         return view('admin.pages.reports.product.quantity-alerts', compact('data', 'warehouse'));
     }
+
+
     public function getProductQuantityAlertsByWarehouse(Request $request, $warehouse_id)
     {
         $warehouse = Warehouse::all();
         $result = ProductPrice::where('warehouse_id', $warehouse_id)
             ->where('quantity', '<', 5)
             ->pluck('product_id')->toArray();
-		$per_page = \Request::get('per_page') ?: 30;
-		$keyword = $request->keyword;
+        $per_page = \Request::get('per_page') ?: 30;
+        $keyword = $request->keyword;
         $data = Product::with(['productImages', 'productPrices' => function ($query) {
             $query->with('warehouse');
         }])
@@ -161,7 +176,7 @@ class ProductReportController extends Controller
     {
         $data = $request->session()->get('product_quantity_alert');
         $data = $data->toArray();
-// return $data;
+        // return $data;
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.product.quantity-alert-Pdf', $data);
         return $pdf->download('Product-Report.pdf');

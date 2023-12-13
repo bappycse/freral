@@ -165,61 +165,83 @@
                             @endphp
                             <tbody>
                                 @foreach ($data as $item)
-                                    <tr>
-                                        <td>{{ $loop->iteration }}</td>
-                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails" class="tip" data-original-title="">
-                                            {{ $item->sku }}--{{ $item->name }}</td>
-                                        <td class="text-right">
-                                            @php
-                                                $total_purchases += $item->prs_item ? $item->prs_item->total_purchase : 0;
-                                            @endphp
-                                            ({{ $item->prs_item ? $item->prs_item->total_purchase : 0 }})
-                                            <strong>
-                                                @php
-                                                    $total_purchase = $item->prs_item ? $item->prs_item->total_purchase_amount : 0;
-                                                    $total_purchase_amount += $total_purchase;
-                                                @endphp
-                                                {{ $total_purchase }}
-                                            </strong>
-                                        </td>
-                                        <td class="text-right">
-                                            @php
-                                                $total_sales += $item->ord_item ? $item->ord_item->total_sold : 0;
-                                            @endphp
-                                            ({{ $item->ord_item ? $item->ord_item->total_sold : 0 }})
-                                            <strong>
-                                                @php
-                                                    $total_sold = $item->ord_item ? $item->ord_item->total_sold_amount : 0;
-                                                    $total_sold_amount += $total_sold;
-                                                @endphp
-                                                {{ $total_sold }}
-                                            </strong>
-                                        </td>
-                                        <td class="text-right">
-                                            <strong>
-                                                @php
-                                                    $profit_or_loss = $total_purchase - $total_sold;
-                                                    $p_or_l += $total_purchase - $total_sold;
-                                                @endphp
-                                                {{ $profit_or_loss }}
-                                            </strong>
-                                        </td>
-                                        <td class="text-right">
-                                            @php
-                                                $stk_quantity = $item->productPrice ? $item->productPrice->total_product_quantity : 0;
-                                                $total_stk_quantity += $stk_quantity;
-                                            @endphp
-                                            <strong>
-                                                @php
-                                                    $stk_amount = $item->productPrice ? $item->productPrice->total_prooduct_price : 0;
-                                                    $totoal_stk_amount += $stk_amount;
-                                                @endphp
-                                                ({{ $stk_quantity }}) {{ $stk_amount }}
-                                            </strong>
+									@if(isset($item->prs_item->total_purchase))
+										<tr>
+											<td>{{ $loop->iteration }}</td>
+											<td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+												data-target="#modalDetails" class="tip" data-original-title="">
+												{{ $item->sku }}--{{ $item->name }}</td>
+											<td class="text-right">
+												@php
+													$total_purchases += $item->prs_item ? $item->prs_item->total_purchase : 0;
+												@endphp
+												({{ $item->prs_item ? $item->prs_item->total_purchase : 0 }})
+												<strong>
+													@php
+														$total_purchase = $item->prs_item ? $item->prs_item->total_purchase_amount : 0;
+														$total_purchase_amount += $total_purchase;
+													@endphp
+													{{ $total_purchase }}
+												</strong>
+											</td>
 
-                                        </td>
-                                    </tr>
+											<td class="text-right">
+												@php
+													$total_sales += $item->ord_item ? $item->ord_item->total_sold : 0;
+												@endphp
+												({{ $item->ord_item ? $item->ord_item->total_sold : 0 }})
+
+												<strong>
+													@php
+														// $total_sold = $item->ord_item ? $item->ord_item->total_sold_amount : 0;
+														$total_sold = $item->ord_item ? $item->ord_item->total_sold_amount : 0;
+
+														$total_sold_amount += $total_sold;
+													@endphp
+													{{ $total_sold }}
+												</strong>
+
+											</td>
+
+											<td class="text-right">
+												<strong>
+													@php
+														// $profit_or_loss = $total_purchase - $total_sold;
+														// $p_or_l += $total_purchase - $total_sold;
+
+														$total_cost_price = ($item->ord_item ? $item->ord_item->cost_price : 0) * ($item->ord_item ? $item->ord_item->total_sold : 0);
+
+														if ($total_sold > 0) {
+															$profit_or_loss = $total_sold -  $total_cost_price;                         
+														}else{
+															$profit_or_loss =0;
+														}
+														$p_or_l += $profit_or_loss;
+													@endphp
+													{{ $profit_or_loss }}
+												</strong>
+											</td>
+											<td class="text-right">
+												@php
+													// $stk_quantity = $item->productPrice ? $item->productPrice->total_product_quantity : 0;
+													$prs_quantity = $item->prs_item ? $item->prs_item->total_purchase : 0;
+													$sale_quantity = $item->ord_item ? $item->ord_item->total_sold : 0;
+													$stk_quantity = $prs_quantity - $sale_quantity;
+													$total_stk_quantity += $stk_quantity;
+												@endphp
+												<strong>
+													@php
+														// $stk_amount = $item->productPrice ? $item->productPrice->total_prooduct_price : 0;
+														// $stk_amount = $total_purchase - $total_cost_price;
+														$stk_amount = $stk_quantity *  ($item->cost_price ?? 0);
+														$totoal_stk_amount += $stk_amount;
+													@endphp
+													({{ $stk_quantity }}) {{ $stk_amount }}
+												</strong>
+
+											</td>
+										</tr>
+									@endif
                                 @endforeach
                             </tbody>
                             <tfoot>
@@ -237,10 +259,10 @@
                                 </tr>
                             </tfoot>
                         </table>
-						<div class="row">
-							<div class="col-sm-6 col-md-6"></div>
-							<div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
-						</div>
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6"></div>
+                            <div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -367,9 +389,9 @@
             });
         });
         // $(document).ready(function() {
-            // var table = $('#example').DataTable({
-                // responsive: true
-            // });
+        // var table = $('#example').DataTable({
+        // responsive: true
+        // });
 
 
         // });
