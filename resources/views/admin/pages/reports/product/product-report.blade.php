@@ -208,7 +208,7 @@
 													@php
 														// $profit_or_loss = $total_purchase - $total_sold;
 														// $p_or_l += $total_purchase - $total_sold;
-
+														$cost_price=($item->ord_item ? $item->ord_item->cost_price : 0);
 														$total_cost_price = ($item->ord_item ? $item->ord_item->cost_price : 0) * ($item->ord_item ? $item->ord_item->total_sold : 0);
 
 														if ($total_sold > 0) {
@@ -219,6 +219,8 @@
 														$p_or_l += $profit_or_loss;
 													@endphp
 													{{ $profit_or_loss }}
+													
+													({{$cost_price}})
 												</strong>
 											</td>
 											<td class="text-right">
