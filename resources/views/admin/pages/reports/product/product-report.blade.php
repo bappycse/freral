@@ -209,7 +209,7 @@
 														// $profit_or_loss = $total_purchase - $total_sold;
 														// $p_or_l += $total_purchase - $total_sold;
 														$cost_price=($item->ord_item ? $item->ord_item->cost_price : 0);
-														$total_cost_price = ($item->ord_item ? $item->ord_item->cost_price : 0) * ($item->ord_item ? $item->ord_item->total_sold : 0);
+														$total_cost_price = ($item->cost_price : 0) * ($item->ord_item ? $item->ord_item->total_sold : 0);
 
 														if ($total_sold > 0) {
 															$profit_or_loss = $total_sold -  $total_cost_price;                         
