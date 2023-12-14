@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use PDF;
 
-class ProductReportController extends Controller
+class PurchaseReportController extends Controller
 {
     public function getProductReport(Request $request)
     {
