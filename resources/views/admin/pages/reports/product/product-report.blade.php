@@ -148,6 +148,7 @@
                                 <tr>
                                     <th>SL</th>
                                     <th>Product Name</th>
+                                    <th>Avg.Cost</th>
                                     <th>Purchased</th>
                                     <th>Sold</th>
                                     <th>Profit and/or loss</th>
@@ -171,6 +172,10 @@
 											<td onClick="productDetails({{ $item->id }})" data-toggle="modal"
 												data-target="#modalDetails" class="tip" data-original-title="">
 												{{ $item->sku }}--{{ $item->name }}</td>
+											<td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+												data-target="#modalDetails" class="tip" data-original-title="">
+												{{$cost_price}}
+											</td>
 											<td class="text-right">
 												@php
 													$total_purchases += $item->prs_item ? $item->prs_item->total_purchase : 0;
@@ -220,7 +225,7 @@
 													@endphp
 													{{ $profit_or_loss }}
 													
-													({{$cost_price}})
+													
 												</strong>
 											</td>
 											<td class="text-right">
