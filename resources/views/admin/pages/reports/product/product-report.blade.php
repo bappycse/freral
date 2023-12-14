@@ -174,7 +174,7 @@
 												{{ $item->sku }}--{{ $item->name }}</td>
 											<td onClick="productDetails({{ $item->id }})" data-toggle="modal"
 												data-target="#modalDetails" class="tip" data-original-title="">
-												{{$cost_price}}
+												{{$item->cost_price}}
 											</td>
 											<td class="text-right">
 												@php
@@ -213,7 +213,7 @@
 													@php
 														// $profit_or_loss = $total_purchase - $total_sold;
 														// $p_or_l += $total_purchase - $total_sold;
-														$cost_price=$item->cost_price;
+														
 														$total_cost_price = ($item->cost_price) * ($item->ord_item ? $item->ord_item->total_sold : 0);
 
 														if ($total_sold > 0) {
