@@ -41,32 +41,32 @@ class SaleController extends Controller
     {
 
         $warehouses = Warehouse::all();
-		$per_page = \Request::get('per_page') ?: 20;
-		$keyword = $request->keyword;
+        $per_page = \Request::get('per_page') ?: 20;
+        $keyword = $request->keyword;
         $orders = ProductOrder::orderBy('id', 'DESC')
-            ->with(['order_items', 'user', 'customer' => function ($query) {
+            ->with(['order_items', 'user','billing_area',  'customer' => function ($query) {
                 $query->with('customer_address');
             }])
             ->WithSaleFilters($keyword)
             ->paginate($per_page)
             ->withQueryString();
-        return view('admin.pages.sales.index', compact('orders', 'warehouses','per_page', 'keyword'));
+        return view('admin.pages.sales.index', compact('orders', 'warehouses', 'per_page', 'keyword'));
     }
 
-    public function getDataByWarehouse(Request $request,$warehouse_id)
+    public function getDataByWarehouse(Request $request, $warehouse_id)
     {
         $warehouses = Warehouse::all();
-		$per_page = \Request::get('per_page') ?: 20;
-		$keyword = $request->keyword;
+        $per_page = \Request::get('per_page') ?: 20;
+        $keyword = $request->keyword;
         $orders = ProductOrder::orderBy('id', 'DESC')
             ->with(['order_items', 'user', 'customer' => function ($query) {
                 $query->with('customer_address');
             }])
             ->where('warehouse_id', $warehouse_id)
-			->WithSaleFilters($keyword)
+            ->WithSaleFilters($keyword)
             ->paginate($per_page)
             ->withQueryString();
-        return view('admin.pages.sales.index', compact('orders', 'warehouses','per_page', 'keyword'));
+        return view('admin.pages.sales.index', compact('orders', 'warehouses', 'per_page', 'keyword'));
     }
 
     public function create()
@@ -416,17 +416,17 @@ class SaleController extends Controller
         $customer_id = $request->customer_id;
         $sale_price = $request->sale_price;
         $type = $request->type;
-		if($type == 3){
-			$product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-            ->where('products.id', $product_id)
-            ->where('product_prices.warehouse_id', $warehouse_id)->first();
-		}else{
-			$product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-            ->where('products.id', $product_id)
-            ->where('product_prices.warehouse_id', $warehouse_id)
-            ->where('product_prices.quantity', '>', 0)->first();
-		}
-        
+        if ($type == 3) {
+            $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+                ->where('products.id', $product_id)
+                ->where('product_prices.warehouse_id', $warehouse_id)->first();
+        } else {
+            $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+                ->where('products.id', $product_id)
+                ->where('product_prices.warehouse_id', $warehouse_id)
+                ->where('product_prices.quantity', '>', 0)->first();
+        }
+
 
         if ($product_details) {
 
@@ -724,7 +724,7 @@ class SaleController extends Controller
         $order_discount = $request->order_discount ? $request->order_discount : 0;
         $tax_id = $request->taxes_id;
         $taxes_value = $request->taxes_value ? $request->taxes_value : 0;
-		$coupon_discount_amount=0;
+        $coupon_discount_amount = 0;
 
         $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
 
@@ -739,7 +739,7 @@ class SaleController extends Controller
             $item_Qty = 0;
 
             $product_items = [];
-			$total_price_value=0;
+            $total_price_value = 0;
             foreach ($products as $product) {
                 $product_item = [
                     'product_id' => $product['product_id'],
@@ -771,8 +771,7 @@ class SaleController extends Controller
                 $unit_price += $product['price'];
                 $item_Qty += $product['quantity'];
                 $without_discount_total_amount = $unit_price * $item_Qty;
-				$total_price_value=$total_price_value+($product['sale_price'] * $product['quantity']);
-				
+                $total_price_value = $total_price_value + ($product['sale_price'] * $product['quantity']);
             }
 
             // if ($request->hasfile('attachment')) {
@@ -780,19 +779,19 @@ class SaleController extends Controller
             //     $folder = 'files';
             //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
             // }
-			
-		
-			$sub_total=$request->sub_total_amount + $taxes_value;
-			$due_total=$request->due;
-			if($old_order_data->coupon_code!='' && $old_order_data->coupon_code!=0.00){
-				$couponData = Coupon::where('coupon_code', $old_order_data->coupon_code)->first();
-				if ($couponData->coupon_type == 'percentage'){
-					$coupon_discount_amount=floor(($total_price_value/100)*$couponData->value);
-					$sub_total=$sub_total-$coupon_discount_amount;
-					$due_total=$due_total-$coupon_discount_amount;
-				}
-			}
-			
+
+
+            $sub_total = $request->sub_total_amount + $taxes_value;
+            $due_total = $request->due;
+            if ($old_order_data->coupon_code != '' && $old_order_data->coupon_code != 0.00) {
+                $couponData = Coupon::where('coupon_code', $old_order_data->coupon_code)->first();
+                if ($couponData->coupon_type == 'percentage') {
+                    $coupon_discount_amount = floor(($total_price_value / 100) * $couponData->value);
+                    $sub_total = $sub_total - $coupon_discount_amount;
+                    $due_total = $due_total - $coupon_discount_amount;
+                }
+            }
+
             $product_order = [
                 'customer_id' => $request->customer_id,
                 'biller_id' => Auth::user()->id,
@@ -823,12 +822,12 @@ class SaleController extends Controller
                 'total_amount' => $request->sub_total_amount,
                 'tax_rate_id' => $request->taxes_id,
                 'taxes_value' => $taxes_value,
-				'coupon_discount' => $coupon_discount_amount,
+                'coupon_discount' => $coupon_discount_amount,
                 'shipping_charge' => $shipping,
                 'sub_total' =>  $sub_total + $shipping,
                 'order_discount' => $order_discount,
                 'total_qty' => $total_qty,
-                'grand_total' => $sub_total+$shipping-$order_discount,
+                'grand_total' => $sub_total + $shipping - $order_discount,
 
                 'paid' => $request->paid,
                 'due' => $due_total,
@@ -887,7 +886,7 @@ class SaleController extends Controller
 
             return redirect()->back()->with('error', 'Plese add minimum one items !!!');
         }
-	}
+    }
 
     public function destroy($id)
     {
@@ -995,18 +994,18 @@ class SaleController extends Controller
     }
     public function printInvoice($id)
     {
-        $product_order=['print_status' => 1];
-		
-		$productOrder = ProductOrder::findOrFail($id);
+        $product_order = ['print_status' => 1];
+
+        $productOrder = ProductOrder::findOrFail($id);
         $productOrder->update($product_order);
-		
-		$data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
-		$sales_return = ProductReturn::with(['customer', 'user', 'warehouse', 'product_return_item' => function ($q) {
+
+        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
+        $sales_return = ProductReturn::with(['customer', 'user', 'warehouse', 'product_return_item' => function ($q) {
             $q->with(['product' => function ($q) {
                 $q->with('brand');
             }]);
         }])->where('order_id', $id)->get();
-        return view('admin.pages.sales.printInvoice', compact('data','sales_return'));
+        return view('admin.pages.sales.printInvoice', compact('data', 'sales_return'));
     }
 
     public function salesSearch(Request $request, $id)
@@ -1251,10 +1250,10 @@ class SaleController extends Controller
     {
         //return $request->order_id;
         $productOrder = ProductOrder::findOrFail($request->order_id);
-		//return $productOrder;
-        $order_items =  ProductOrderItem::where('product_order_id',$request->order_id)->get();
-		
-		//return $order_items;
+        //return $productOrder;
+        $order_items =  ProductOrderItem::where('product_order_id', $request->order_id)->get();
+
+        //return $order_items;
 
         if ($request->order_status == 0) {
             foreach ($order_items  as $item) {
@@ -1268,41 +1267,67 @@ class SaleController extends Controller
 
         return back()->with('success', 'Change Order Status Successfully!');
     }
-	public function sales_orderaddressmodal(Request $request){
-		$result = ProductOrder::with(['order_items' => function ($query) {
+    public function sales_orderaddressmodal(Request $request)
+    {
+        $result = ProductOrder::with(['order_items' => function ($query) {
             $query->orderBy('id', 'DESC');
         }, 'user', 'area', 'district', 'warehouse', 'customer'])->findOrFail($request->id);
 
-		$districts = District::orderBy('district_name', 'ASC')->get();
-		
-        $view = view('admin.pages.sales.show-addresseditmodal', compact('result','districts'))->render();
+        $districts = District::orderBy('district_name', 'ASC')->get();
+
+        $view = view('admin.pages.sales.show-addresseditmodal', compact('result', 'districts'))->render();
         return response()->json(['html' => $view]);
-	}
-	public function orderaddressupdate(Request $request, $id)
+    }
+    public function orderaddressupdate(Request $request, $id)
     {
+        $product_order = [];
+
         
+        if ($request->same_as) {
 
             $product_order = [
                 'district_id' => $request->district_id,
                 'area_id' => $request->area_id,
-
                 'name' => $request->name,
                 'phone' => $request->phone,
                 'email' => $request->email,
                 'address' => $request->address,
-                
 
+                'billing_district_id' => $request->district_id,
+                'billing_area_id' => $request->area_id,
+                'billing_name' => $request->name,
+                'billing_phone' => $request->phone,
+                'billing_email' => $request->email,
+                'billing_address' => $request->address,
             ];
+        } else {
 
-            // return $product_order;
+            $product_order = [
+                'district_id' => $request->district_id,
+                'area_id' => $request->area_id,
+                'name' => $request->name,
+                'phone' => $request->phone,
+                'email' => $request->email,
+                'address' => $request->address,
 
-            $productOrder = ProductOrder::findOrFail($id);
-            $productOrder->update($product_order);
-		//if($productOrder){
-            // 
+                'billing_district_id' => $request->billing_district_id,
+                'billing_area_id' => $request->billing_area_id,
+                'billing_name' => $request->billing_name,
+                'billing_phone' => $request->billing_phone,
+                'billing_email' => $request->billing_email,
+                'billing_address' => $request->billing_address,
+            ];
+        }
+
+        // return $product_order;
+
+        $productOrder = ProductOrder::findOrFail($id);
+        $productOrder->update($product_order);
+        //if($productOrder){
+        // 
         // } else {
-           
-            return redirect('admin/sales/list')->with('success', 'Order Info & Address Updated Successfully!!!');
+
+        return redirect('admin/sales/list')->with('success', 'Order Info & Address Updated Successfully!!!');
         //}
     }
 }

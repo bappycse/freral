@@ -255,6 +255,7 @@
                                 <tr>
                                     <th class="text-right"></th>
                                     <th class="text-right"></th>
+                                    <th class="text-right"></th>
                                     <th class="text-right">({{ $total_purchases }})
                                         <strong>{{ $total_purchase_amount }}</strong>
                                     </th>
