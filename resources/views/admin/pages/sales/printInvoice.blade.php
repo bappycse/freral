@@ -82,10 +82,26 @@
                                                 @endif
                                             </b><br />
                                         </h3>
-                                        <h3 class="addressHead" style="line-height:16px;">
-                                            <br />{{ $data->warehouse ? $data->warehouse->address : '' }}<br />{{ $data->warehouse ? $data->warehouse->phone : '' }}
-                                            <br />{{ $data->warehouse ? $data->warehouse->email : '' }}
-                                        </h3>
+										@if ($data->warehouse)
+											@if ($data->warehouse_id == 1)
+												@if ($data->web_id == 2)
+													<h3 class="addressHead" style="line-height:16px;">
+														<br />{{ $data->warehouse ? $data->warehouse->address : '' }}<br />01889841414
+														<br />{{ $data->warehouse ? $data->warehouse->email : '' }}
+													</h3>
+													@else
+													<h3 class="addressHead" style="line-height:16px;">
+														<br />{{ $data->warehouse ? $data->warehouse->address : '' }}<br />01300535353
+														<br />{{ $data->warehouse ? $data->warehouse->email : '' }}
+													</h3>
+												@endif
+											@else
+												<h3 class="addressHead" style="line-height:16px;">
+													<br />{{ $data->warehouse ? $data->warehouse->address : '' }}<br />{{ $data->warehouse ? $data->warehouse->phone : '' }}
+													<br />{{ $data->warehouse ? $data->warehouse->email : '' }}
+												</h3>
+											@endif
+										@endif
                                     </td>
                                 </tr>
                                 <tr>
