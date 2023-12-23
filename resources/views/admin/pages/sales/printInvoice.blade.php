@@ -507,7 +507,7 @@
 
                         </div>
 
-                        <div class="col-xs-6" style="text-align:right">
+                        <div class="col-xs-6" style="text-align:left">
                             <b>From:</b>
                             @if ($data->warehouse)
                                 @if ($data->warehouse_id == 1)
