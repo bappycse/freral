@@ -82,26 +82,10 @@
                                                 @endif
                                             </b><br />
                                         </h3>
-										@if ($data->warehouse)
-											@if ($data->warehouse_id == 1)
-												@if ($data->web_id == 2)
-													<h3 class="addressHead" style="line-height:16px;">
-														<br />{{ $data->warehouse ? $data->warehouse->address : '' }}<br />01889841414
-														<br />{{ $data->warehouse ? $data->warehouse->email : '' }}
-													</h3>
-													@else
-													<h3 class="addressHead" style="line-height:16px;">
-														<br />{{ $data->warehouse ? $data->warehouse->address : '' }}<br />01300535353
-														<br />{{ $data->warehouse ? $data->warehouse->email : '' }}
-													</h3>
-												@endif
-											@else
-												<h3 class="addressHead" style="line-height:16px;">
-													<br />{{ $data->warehouse ? $data->warehouse->address : '' }}<br />{{ $data->warehouse ? $data->warehouse->phone : '' }}
-													<br />{{ $data->warehouse ? $data->warehouse->email : '' }}
-												</h3>
-											@endif
-										@endif
+                                        <h3 class="addressHead" style="line-height:16px;">
+                                            <br />{{ $data->warehouse ? $data->warehouse->address : '' }}<br />{{ $data->warehouse ? $data->warehouse->phone : '' }}
+                                            <br />{{ $data->warehouse ? $data->warehouse->email : '' }}
+                                        </h3>
                                     </td>
                                 </tr>
                                 <tr>
@@ -238,132 +222,218 @@
                                 </tr>
                                 <tr>
                                     <td colspan="2">
-                                        <table width="100%" border="0" cellpadding="0" cellspacing="0"
-                                            id="list_table">
-                                            <tr>
-                                                <td width="8%" style="font-weight:bold;text-align:center;"
-                                                    class="borderLt padding15x10 tableText">SKU</td>
-                                                <td width="35%" style="font-weight:bold;text-align:center;"
-                                                    class="borderLt padding15x10 tableText">Item</td>
-                                                {{-- <td width="10%" style="font-weight:bold;text-align:center;"
+                                        <table width="100%" border="0" class="table table table-bordered"
+                                            cellpadding="0" cellspacing="0" id="list_table">
+                                            <thead>
+                                                <tr>
+                                                    <td width="8%" style="font-weight:bold;text-align:center;"
+                                                        class="borderLt borderRb padding15x10 tableText">SKU</td>
+                                                    <td width="35%" style="font-weight:bold;text-align:center;"
+                                                        class="borderLt borderRb padding15x10 tableText">Item</td>
+                                                    {{-- <td width="10%" style="font-weight:bold;text-align:center;"
 													class="borderLt padding15x10 tableText">Packaging</td> --}}
-                                                <td width="13%" style="font-weight:bold;text-align:center;"
-                                                    class="borderLt padding15x10 tableText">Unit Price</td>
-                                                <td width="13%" style="font-weight:bold;text-align:center;"
-                                                    class="borderLt padding15x10 tableText">Sell Price</td>
-                                                <td width="8%" style="font-weight:bold;text-align:center;"
-                                                    class="borderLt padding15x10 tableText">Quantity</td>
-                                                <td width="13%" style="font-weight:bold;text-align:center;"
-                                                    class="borderLt borderR padding15x10 tableText">Total Price</td>
-                                            </tr>
-                                            @php
-                                                $sub_total = 0;
-                                            @endphp
-                                            @forelse ($data->order_items as $item)
-                                                <tr>
-                                                    <td style='text-align:center;' width="10%"
-                                                        class="borderLt padding15x10">
-                                                        {{ $item->product_sku }}</td>
-                                                    <td style='text-align:center;' class="borderLt padding15x10">
-                                                        <span style="float:left;">{{ $item->product_name }}</span>
-                                                    </td>
-                                                    {{-- <td style='text-align:center;' class="borderLt padding15x10">{{ $item->product_sku }}</td> --}}
-                                                    <td style='text-align:center;' class="borderLt padding15x10"
-                                                        valign="middle">
-                                                        {{ $item->unit_price }}৳</td>
-                                                    <td style='text-align:center;' class="borderLt padding15x10"
-                                                        valign="middle">
-                                                        {{ $item->price }}৳</td>
-                                                    <td style='text-align:center;' class="borderLt padding15x10"
-                                                        valign="middle">
-                                                        {{ $item->quantity }}</td>
-                                                    <td style='text-align:center;'
-                                                        class="borderLt borderR padding15x10">
-                                                        {{ $item->total_amount }}৳</td>
-                                                </tr>
-                                            @empty
-                                                <tr>
-                                                    <td colspan="7" class=red18bold>There are currently no Product
-                                                        Order found
+                                                    <td width="13%" style="font-weight:bold;text-align:center;"
+                                                        class="borderLt borderRb padding15x10 tableText">Unit Price</td>
+                                                    <td width="13%" style="font-weight:bold;text-align:center;"
+                                                        class="borderLt borderRb padding15x10 tableText">Sell Price</td>
+                                                    <td width="8%" style="font-weight:bold;text-align:center;"
+                                                        class="borderLt borderRb padding15x10 tableText">Quantity</td>
+                                                    <td width="13%" style="font-weight:bold;text-align:center;"
+                                                        class="borderLt borderRb borderR padding15x10 tableText">Total
+                                                        Price
                                                     </td>
                                                 </tr>
-                                            @endforelse
-                                            <tr>
-                                                <td colspan="4" class="borderLt  padding15x10"
-                                                    style="border-left:none;">
-                                                    &nbsp;</td>
-                                                <td colspan="1" class="borderLt padding15x10 tableText">Sub Total
-                                                </td>
+                                            </thead>
+                                            <tbody>
                                                 @php
-                                                    $sub_total += $data->total_amount;
+                                                    $sub_total = 0;
                                                 @endphp
-                                                <td class="borderLt borderR padding15x10 tableText"
-                                                    style="text-align:center;">
-                                                    {{ $sub_total }} ৳</td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="4" class="borderLt  padding15x10"
-                                                    style="border-left:none;">
-                                                    &nbsp;</td>
-                                                <td colspan="1" class="borderLt padding15x10 tableText">Coupon
-                                                    Discount</td>
 
-                                                <td class="borderLt borderR padding15x10 tableText"
-                                                    style="text-align:center;">
-                                                    {{ $data->coupon_discount ? $data->coupon_discount : 0 }}৳</td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="4">
-                                                    This order is PROUDLY processed by
-                                                </td>
-                                                <td colspan="1" class="borderLt padding15x10 tableText">Shipping &
-                                                    Handling
-                                                </td>
-                                                <td class="borderLt borderR padding15x10" style="text-align:center;">
-                                                    {{ $data->shipping_charge ? $data->shipping_charge : 0 }} ৳
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="4"> </td>
-                                                <td colspan="1" class="borderLt padding15x10 tableText">Tax</td>
-                                                <td class="borderLt borderR padding15x10" style="text-align:center;">
-                                                    {{ $data->taxes_value ? $data->taxes_value : 0 }} ৳
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="4">
-                                                    <b>-----------------------------------</b>
-                                                </td>
-                                                <td colspan="1" class="borderLt borderB padding15x10 tableText"><b
-                                                        style="text-size:16px;">ORDER TOTAL</b></td>
-                                                <td class="borderLt borderRb padding15x10" style="text-align:center;">
-                                                    <b style="text-size:16px;">{{ $data->grand_total }} ৳</b>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="7"></td>
-                                            </tr>
 
-                                            <tr style="text-align:center;">
-                                                <td align="left" valign="middle" colspan="3">
-                                                    <label for="">Note:</label>
-                                                    <div class="note_div">
-                                                        <b style="font-size:12px;position:relative;">{!! $data->sale_note !!}
-                                                        </b>
-                                                    </div>
-                                                </td>
-                                                <td align="right" valign="middle" colspan="4">
-                                                    <div class="discount_div">
-                                                        @php
-                                                            $save_amout = $item->unit_price * $item->quantity - $item->total_amount + $data->coupon_discount;
-                                                        @endphp
-                                                        <b
-                                                            style="font-size:12px;position:relative;top:40px; color: red">You
-                                                            saved
-                                                            {{ $save_amout }} ৳ with this order!; </b>
-                                                    </div>
-                                                </td>
-                                            </tr>
+                                                @forelse ($data->order_items as $item)
+                                                    @if ($item->quantity > 0)
+                                                        <tr>
+                                                            <td style='text-align:center;' width="10%"
+                                                                class="borderLt borderRb padding15x10">
+                                                                {{ $item->product_sku }}</td>
+                                                            <td style='text-align:center;'
+                                                                class="borderLt borderRb padding15x10">
+                                                                <span
+                                                                    style="float:left;">{{ $item->product_name }}</span>
+                                                            </td>
+                                                            {{-- <td style='text-align:center;' class="borderLt padding15x10">{{ $item->product_sku }}</td> --}}
+                                                            <td style='text-align:center;'
+                                                                class="borderLt borderRb padding15x10"
+                                                                valign="middle">
+                                                                {{ $item->unit_price }}৳</td>
+                                                            <td style='text-align:center;'
+                                                                class="borderLt borderRb padding15x10"
+                                                                valign="middle">
+                                                                {{ $item->price }}৳</td>
+                                                            <td style='text-align:center;'
+                                                                class="borderLt borderRb padding15x10"
+                                                                valign="middle">
+                                                                {{ $item->quantity }}</td>
+                                                            <td style='text-align:center;'
+                                                                class="borderLt borderRb borderR padding15x10">
+                                                                {{ $item->total_amount }}৳</td>
+                                                        </tr>
+                                                    @endif
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="7" class=red18bold>There are currently no
+                                                            Product
+                                                            Order found
+                                                        </td>
+                                                    </tr>
+                                                @endforelse
+
+                                                @if ($sales_return->isNotEmpty())
+                                                    <tr>
+
+                                                        <th colspan="" style="padding: 5px 0"><strong> Returned
+                                                                Items</strong></th>
+                                                    </tr>
+                                                @endif
+
+                                                @php $return_total = 0; @endphp
+
+                                                @foreach ($sales_return as $return_item)
+                                                    @foreach ($return_item->product_return_item as $item)
+                                                        {{-- {{ $return_item->purchase_return_item }} --}}
+
+                                                        <tr style="background: #f0ad4e30">
+                                                            <td style='text-align:center;' width="10%"
+                                                                class="borderLt borderRb padding15x10">
+                                                                {{ $item->product_sku }}</td>
+                                                            <td style='text-align:center;'
+                                                                class="borderLt borderRb padding15x10">
+                                                                <span
+                                                                    style="float:left;">{{ $item->product_name }}</span>
+                                                            </td>
+                                                            {{-- <td style='text-align:center;' class="borderLt padding15x10">{{ $item->product_sku }}</td> --}}
+                                                            <td style='text-align:center;'
+                                                                class="borderLt borderRb padding15x10"
+                                                                valign="middle">
+                                                                {{ $item->unit_price }}৳</td>
+                                                            <td style='text-align:center;'
+                                                                class="borderLt borderRb padding15x10"
+                                                                valign="middle">
+                                                                {{ $item->price }}৳</td>
+                                                            <td style='text-align:center;'
+                                                                class="borderLt borderRb padding15x10"
+                                                                valign="middle">
+                                                                {{ $item->quantity }}</td>
+
+                                                            <td style='text-align:center;'
+                                                                class="borderLt borderRb borderR padding15x10"
+                                                                valign="middle">
+                                                                -{{ number_format($item->total_amount, 2) }}
+                                                            </td>
+                                                        </tr>
+
+                                                        @php $return_total += $item->total_amount;  @endphp
+                                                    @endforeach
+                                                @endforeach
+                                            </tbody>
+
+                                            <tfoot>
+                                                @if ($sales_return->isNotEmpty())
+                                                    <tr>
+                                                        <td colspan="5" class="borderLt borderRb "
+                                                            style="text-align:right; padding-right:10px;">Total Return
+                                                            (BDT)
+                                                        </td>
+                                                        <td class="borderL borderR"
+                                                            style="text-align:center; padding-right:10px;">
+                                                            {{ number_format($return_total, 2) }}</td>
+                                                    </tr>
+                                                @endif
+
+                                                <tr>
+                                                    <td colspan="4" class="borderLt  padding15x10"
+                                                        style="border-left:none;">
+                                                        &nbsp;</td>
+                                                    <td colspan="1" class="borderLt padding15x10 tableText">Sub
+                                                        Total
+                                                    </td>
+                                                    @php
+                                                        $sub_total += $data->total_amount;
+                                                    @endphp
+                                                    <td class="borderLt borderR padding15x10 tableText"
+                                                        style="text-align:center;">
+                                                        {{ $sub_total }} ৳</td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="4" class="borderLt  padding15x10"
+                                                        style="border-left:none;">
+                                                        &nbsp;</td>
+                                                    <td colspan="1" class="borderLt padding15x10 tableText">Coupon
+                                                        Discount</td>
+
+                                                    <td class="borderLt borderR padding15x10 tableText"
+                                                        style="text-align:center;">
+                                                        {{ $data->coupon_discount ? $data->coupon_discount : 0 }}৳</td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="4">
+                                                        This order is PROUDLY processed by
+                                                    </td>
+                                                    <td colspan="1" class="borderLt padding15x10 tableText">
+                                                        Shipping &
+                                                        Handling
+                                                    </td>
+                                                    <td class="borderLt borderR padding15x10"
+                                                        style="text-align:center;">
+                                                        {{ $data->shipping_charge ? $data->shipping_charge : 0 }} ৳
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="4"> </td>
+                                                    <td colspan="1" class="borderLt padding15x10 tableText">Tax
+                                                    </td>
+                                                    <td class="borderLt borderR padding15x10"
+                                                        style="text-align:center;">
+                                                        {{ $data->taxes_value ? $data->taxes_value : 0 }} ৳
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="4">
+                                                        <b>-----------------------------------</b>
+                                                    </td>
+                                                    <td colspan="1"
+                                                        class="borderLt borderB padding15x10 tableText"><b
+                                                            style="text-size:16px;">ORDER TOTAL</b></td>
+                                                    <td class="borderLt borderRb padding15x10"
+                                                        style="text-align:center;">
+                                                        <b style="text-size:16px;">{{ $data->grand_total }} ৳</b>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="7"></td>
+                                                </tr>
+
+                                                <tr style="text-align:center;">
+                                                    <td align="left" valign="middle" colspan="3">
+                                                        <label for="">Note:</label>
+                                                        <div class="note_div">
+                                                            <b style="font-size:12px;position:relative;">{!! $data->sale_note !!}
+                                                            </b>
+                                                        </div>
+                                                    </td>
+                                                    <td align="right" valign="middle" colspan="4">
+                                                        <div class="discount_div">
+                                                            @php
+                                                                $save_amout = $item->unit_price * $item->quantity - $item->total_amount + $data->coupon_discount;
+                                                            @endphp
+                                                            <b
+                                                                style="font-size:12px;position:relative;top:40px; color: red">You
+                                                                saved
+                                                                {{ $save_amout }} ৳ with this order!; </b>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
                                         </table>
                                     </td>
                                 </tr>
@@ -507,12 +577,12 @@
 
                         </div>
 
-                        <div class="col-xs-6" style="text-align:left">
+                        <div class="col-xs-6" style="text-align:right">
                             <b>From:</b>
                             @if ($data->warehouse)
                                 @if ($data->warehouse_id == 1)
                                     @if ($data->web_id == 2)
-                                        <h2 style="margin-top:10px;">Eurasia Supplies</h2>
+                                        <h2 style="margin-top:10px;">Eurasia Supplies </h2>
                                     @else
                                         <h2 style="margin-top:10px;">{{ ucfirst($data->warehouse->name) }}</h2>
                                     @endif
@@ -595,6 +665,7 @@
                                         <td></td>
                                     </tr>
                                 @endforelse
+
                                 @if ($sales_return->isNotEmpty())
                                     <tr style="background: #f0ad4e30">
                                         <td></td>
@@ -908,12 +979,12 @@
 
                     </div>
 
-                    <div class="col-xs-6" style="text-align:left">
+                    <div class="col-xs-6" style="text-align:right">
                         <b>From:</b>
                         @if ($data->warehouse)
                             @if ($data->warehouse_id == 1)
                                 @if ($data->web_id == 2)
-                                    <h2 style="margin-top:10px;">Eurasia Supplies</h2>
+                                    <h2 style="margin-top:10px;">Eurasia Supplies </h2>
                                 @else
                                     <h2 style="margin-top:10px;">{{ ucfirst($data->warehouse->name) }}</h2>
                                 @endif
@@ -996,6 +1067,7 @@
                                     <td></td>
                                 </tr>
                             @endforelse
+
                             @if ($sales_return->isNotEmpty())
                                 <tr style="background: #f0ad4e30">
                                     <td></td>
@@ -1123,7 +1195,7 @@
                                 </tr>
                             @endif
 
-                            
+
                             @if ($save_amout > 0)
                                 <tr>
                                     <td colspan="3" style="text-align:right; font-weight:bold;color:red"> You saved

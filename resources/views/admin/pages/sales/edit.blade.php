@@ -362,11 +362,14 @@
                                             class="form-control" id="paid" onKeyup="paidAmount()" readonly>
                                     </div>
                                 </div>
+                                @php
+                                    $dueAmount =  ((($s_total + $product_orders->taxes_value) + $product_orders->shipping_charge) - $product_orders->order_discount) - $product_orders->paid
+                                @endphp
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
                                         <input type="text" name="due" id="due"
-                                            value="{{ $product_orders->due }}" class="form-control" readonly>
+                                            value="{{  $dueAmount }}" class="form-control" readonly>
 
                                     </div>
                                 </div>
@@ -465,7 +468,7 @@
                                             <div class="form-group">
                                                 <label for="sale_note">Sale Note</label>
                                                 <div>
-                                                    <textarea name="sale_note" cols="40" rows="10" class="form-control" id="sale_note" dir="ltr">
+                                                    <textarea name="sale_note" cols="40" rows="10" class="form-control" id="sale_note" dir="ltr" >
                                                         {{ $product_orders->sale_note }}
                                                     </textarea>
                                                 </div>
