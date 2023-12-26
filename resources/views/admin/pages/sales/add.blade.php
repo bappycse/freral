@@ -87,37 +87,8 @@
                                     <div class="panel panel-warning">
                                         <div class="panel-heading">Please select these before adding any product</div>
                                         <div class="panel-body" style="padding: 5px;">
-                                            <div class="col-md-4">
-                                                <div class="form-group">
-                                                    <label for="warehouse_id">Warehouse </label>
-                                                    <select name="warehouse_id" id="warehouse_id" required="required"
-                                                        class="form-control select">
-                                                        @if (Session::has('order_warehouse_customer'))
-                                                            @foreach (Session::get('order_warehouse_customer') as $key => $value)
-                                                                @php
-                                                                    $warehouse = Session::get('order_warehouse_customer');
-                                                                    $warehouse_id = $warehouse['warehouse_id'];
-                                                                @endphp
-                                                                @foreach ($warehouses as $item)
-                                                                    @if ($warehouse_id == $item->id)
-                                                                        <option value="{{ $warehouse_id }}">
-                                                                            {{ ucfirst($item->name) }}</option>
-                                                                    @endif
-                                                                @endforeach
-                                                            @endforeach
-                                                        @else
-                                                            <option value="">Select Warehouse
-                                                            </option>
-                                                            @foreach ($warehouses as $item)
-                                                                <option value="{{ $item->id }}">
-                                                                    {{ ucfirst($item->name) }}
-                                                                </option>
-                                                            @endforeach
-                                                        @endif
-                                                    </select>
 
-                                                </div>
-                                            </div>
+
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="">Customer </label>
@@ -128,20 +99,20 @@
                                                                 onchange="getCustomer();" class="form-control select"
                                                                 required>
                                                                 @if (Session::has('order_warehouse_customer'))
-                                                                    @foreach (Session::get('order_warehouse_customer') as $key => $value)
-                                                                        @php
-                                                                            $customer = Session::get('order_warehouse_customer');
-                                                                            $customer_id = $customer['customer_id'];
-                                                                        @endphp
-                                                                        @foreach ($customers as $item)
-                                                                            @if ($customer_id == $item->id)
-                                                                                <option value="{{ $customer_id }}">
-                                                                                    {{ ucfirst($item->name) }} -
-                                                                                    {{ $item->phone }}
-                                                                                </option>
-                                                                            @endif
-                                                                        @endforeach
+                                                                    {{-- @foreach (Session::get('order_warehouse_customer') as $key => $value) --}}
+                                                                    @php
+                                                                        $customer = Session::get('order_warehouse_customer');
+                                                                        $customer_id = $customer['customer_id'];
+                                                                    @endphp
+                                                                    @foreach ($customers as $item)
+                                                                        @if ($customer_id == $item->id)
+                                                                            <option value="{{ $customer_id }}">
+                                                                                {{ ucfirst($item->name) }} -
+                                                                                {{ $item->phone }}
+                                                                            </option>
+                                                                        @endif
                                                                     @endforeach
+                                                                    {{-- @endforeach --}}
                                                                 @else
                                                                     <option value="">Select Customer
                                                                     </option>
@@ -184,6 +155,65 @@
                                                     @enderror
                                                 </div>
                                             </div>
+
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="warehouse_id">Warehouse </label>
+                                                    <select name="warehouse_id" id="warehouse_id" required="required"
+                                                        class="form-control select" onchange="show_online_option();">
+                                                        @if (Session::has('order_warehouse_customer'))
+                                                            {{-- @foreach (Session::get('order_warehouse_customer') as $key => $value) --}}
+                                                            @php
+                                                                $warehouse = Session::get('order_warehouse_customer');
+                                                                $warehouse_id = $warehouse['warehouse_id'];
+                                                            @endphp
+                                                            @foreach ($warehouses as $item)
+                                                                @if ($warehouse_id == $item->id)
+                                                                    <option value="{{ $warehouse_id }}">
+                                                                        {{ ucfirst($item->name) }}</option>
+                                                                @endif
+                                                            @endforeach
+                                                            {{-- @endforeach --}}
+                                                        @else
+                                                            <option value="">Select Warehouse
+                                                            </option>
+                                                            @foreach ($warehouses as $item)
+                                                                <option value="{{ $item->id }}">
+                                                                    {{ ucfirst($item->name) }}
+                                                                </option>
+                                                            @endforeach
+                                                        @endif
+                                                    </select>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4 form-group" id="show_web_option">
+
+                                                @if (Session::has('order_warehouse_customer'))
+                                                    @php
+                                                        $warehouse = Session::get('order_warehouse_customer');
+                                                        $web_id = $warehouse['web_id'];
+                                                    @endphp
+                                                    <label for="warehouse_id">Shop </label>
+
+                                                    <select name="web_id" id="web_id" required="required"
+                                                        class="form-control pos-input-tip">
+                                                        @if ($web_id == 1)
+                                                            <option value="1">
+                                                                Savers Hall</option>
+                                                        @endif
+                                                        @if ($web_id == 2)
+                                                            <option value="2">
+                                                                Eurasia Supplies</option>
+                                                        @endif
+
+
+                                                    </select>
+                                                @else
+                                                @endif
+                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
@@ -194,6 +224,7 @@
                                         <div class="controls table-controls">
                                             <table id="slTable"
                                                 class="table items table-striped table-bordered table-condensed table-hover">
+                                                
                                                 <thead>
                                                     <tr>
                                                         <th style="width: 50%">Product (Code - Name)</th>
@@ -204,9 +235,10 @@
                                                         <th>Action</th>
                                                     </tr>
                                                 </thead>
+
                                                 <tbody class="ui-sortable">
                                                     @php
-                                                        
+
                                                         $pr = 0;
                                                         $offer_pr = 0;
                                                         $qty = 0;
@@ -234,14 +266,14 @@
                                                                 $warehouse_id = $value['warehouse_id'];
                                                                 $quantity = $value['quantity'];
                                                                 $sale_quantity = $value['sale_quantity'];
-                                                                
+
                                                                 if ($value['offer_price'] > 0) {
                                                                     // $discount = ($value['price'] - $value['offer_price']) * $value['sale_quantity'];
                                                                     // $tax_value = ceil(($value['offer_price'] / 100) * $value['tax_rate'] * $value['sale_quantity']);
                                                                     $total_sale = $value['offer_price'] * $value['sale_quantity'];
                                                                     $sub_total = $total_sale;
                                                                     $sale_price = $value['offer_price'];
-                                                                
+
                                                                     $pr += $value['price'];
                                                                     $offer_pr += $value['offer_price'];
                                                                     $qty += $value['sale_quantity'];
@@ -254,7 +286,7 @@
                                                                     $total_sale = $value['price'] * $value['sale_quantity'];
                                                                     $sub_total = $total_sale;
                                                                     $sale_price = $value['price'];
-                                                                
+
                                                                     $pr += $value['price'];
                                                                     $offer_pr += $value['offer_price'];
                                                                     $qty += $value['sale_quantity'];
@@ -319,7 +351,7 @@
                                                         @endforeach
                                                     @else
                                                         @php
-                                                            
+
                                                             $qty = 0;
                                                             // $disc = 0;
                                                             $s_total = 0;
@@ -733,6 +765,7 @@
                 if (ui.item.total_item == 1) {
                     var product_id = ui.item.data;
                     var warehouse_id = $('#warehouse_id').val();
+                    var web_id = $('#web_id').val();
                     var customer_id = $('#customer_id').val();
                     var titems = parseInt($('#titem').val());
                     // console.log(titems);
@@ -742,6 +775,7 @@
                         data: {
                             id: product_id,
                             warehouse_id: warehouse_id,
+                            web_id: web_id,
                             sale_quantity: 1,
                             customer_id: customer_id,
                             type: 1
@@ -752,6 +786,229 @@
                             if (response.data == 0) {
                                 alert(response.msg);
                             } else {
+                                if (web_id == 2) {
+                                    $('#cart_quantity').val(1);
+                                    var unit_price = response.price_2;
+                                    var offer_price = response.offer_price_2;
+                                    var quantity = response.quantity;
+                                    // var tax_rate = response.tax_rate;
+
+                                    var offer_start_date = Date.parse(response.offer_start_date_2);
+                                    var offer_end_date = Date.parse(response.offer_end_date_2);
+
+                                    if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                        offer_end_date >= Date.now()) {
+                                        var discount = unit_price - offer_price;
+                                        var sale_price = offer_price;
+                                        // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                        var sub_total = sale_price;
+                                    } else {
+                                        var sale_price = unit_price;
+                                        var discount = 0;
+                                        // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                        var sub_total = sale_price;
+                                    }
+                                    // console.log(response.id);
+                                    var ckdup = $('#checkDuplicate_' + response.product_id + '')
+                                        .val();
+                                    if (ckdup) {
+                                        var oldQty = $('#quantity_' + response.product_id + '')
+                                            .val();
+                                        oldQty++;
+                                        var total_amount = sale_price * oldQty;
+                                        // alert(total_amount);
+                                        $('#subTotal_' + response.product_id + '').html(
+                                            total_amount);
+                                        $('#quantity_' + response.product_id + '').val(oldQty);
+                                        sales_get_total_amount_quantity();
+                                    } else {
+                                        $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                        <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                            ${response.sku} - ${response.name}
+                                            <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                        </td>
+                                        <td class="text-center">${unit_price}</td>
+                                        <td>
+                                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
+                                            onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
+                                        </td>
+                                        <td>
+                                            <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
+                                            onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
+                                        </td>
+                                        <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
+                                        <td style="width: 30px !important; text-align: center;">
+                                            <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                        </td>
+                                    </tr>`);
+                                        var ntitems = titems + 1;
+                                        $('#titems').html(ntitems);
+                                        $('#titem').val(ntitems);
+
+                                        sales_get_total_amount_quantity();
+                                    }
+                                } else {
+                                    $('#cart_quantity').val(1);
+                                    var unit_price = response.price;
+                                    var offer_price = response.offer_price;
+                                    var quantity = response.quantity;
+                                    // var tax_rate = response.tax_rate;
+
+                                    var offer_start_date = Date.parse(response.offer_start_date);
+                                    var offer_end_date = Date.parse(response.offer_end_date);
+
+                                    if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                        offer_end_date >= Date.now()) {
+                                        var discount = unit_price - offer_price;
+                                        var sale_price = offer_price;
+                                        // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                        var sub_total = sale_price;
+                                    } else {
+                                        var sale_price = unit_price;
+                                        var discount = 0;
+                                        // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                        var sub_total = sale_price;
+                                    }
+                                    // console.log(response.id);
+                                    var ckdup = $('#checkDuplicate_' + response.product_id + '')
+                                        .val();
+                                    if (ckdup) {
+                                        var oldQty = $('#quantity_' + response.product_id + '')
+                                            .val();
+                                        oldQty++;
+                                        var total_amount = sale_price * oldQty;
+                                        // alert(total_amount);
+                                        $('#subTotal_' + response.product_id + '').html(
+                                            total_amount);
+                                        $('#quantity_' + response.product_id + '').val(oldQty);
+                                        sales_get_total_amount_quantity();
+                                    } else {
+                                        $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                        <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                            ${response.sku} - ${response.name}
+                                            <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                        </td>
+                                        <td class="text-center">${unit_price}</td>
+                                        <td>
+                                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
+                                            onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
+                                        </td>
+                                        <td>
+                                            <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
+                                            onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
+                                        </td>
+                                        <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
+                                        <td style="width: 30px !important; text-align: center;">
+                                            <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                        </td>
+                                    </tr>`);
+                                        var ntitems = titems + 1;
+                                        $('#titems').html(ntitems);
+                                        $('#titem').val(ntitems);
+
+                                        sales_get_total_amount_quantity();
+                                    }
+                                }
+
+                            }
+                            sales_get_total_amount_quantity();
+                            $(event.target).autocomplete("close");
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
+            },
+            open: function() {
+                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+            },
+            select: function(event, ui) {
+                var product_id = ui.item.data;
+                var warehouse_id = $('#warehouse_id').val();
+                var web_id = $('#web_id').val();
+                var customer_id = $('#customer_id').val();
+                var titems = parseInt($('#titem').val());
+                // console.log(titems);
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_product_details') }}',
+                    data: {
+                        id: product_id,
+                        warehouse_id: warehouse_id,
+                        web_id: web_id,
+                        sale_quantity: 1,
+                        customer_id: customer_id,
+                        type: 1
+                    },
+                    success: function(response) {
+                        // console.log(response);
+                        $("#add_item").val('');
+                        if (response.data == 0) {
+                            alert(response.msg);
+                        } else {
+                            if (web_id == 2) {
+
+                                $('#cart_quantity').val(1);
+                                var unit_price = response.price_2;
+                                var offer_price = response.offer_price_2;
+                                var quantity = response.quantity;
+                                // var tax_rate = response.tax_rate;
+
+                                var offer_start_date = Date.parse(response.offer_start_date_2);
+                                var offer_end_date = Date.parse(response.offer_end_date_2);
+
+                                if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                    offer_end_date >= Date.now()) {
+                                    var discount = unit_price - offer_price;
+                                    var sale_price = offer_price;
+                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price;
+                                } else {
+                                    var sale_price = unit_price;
+                                    var discount = 0;
+                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price;
+                                }
+                                // console.log(response.id);
+                                var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                                if (ckdup) {
+                                    var oldQty = $('#quantity_' + response.product_id + '').val();
+                                    oldQty++;
+                                    var total_amount = sale_price * oldQty;
+                                    // alert(total_amount);
+                                    $('#subTotal_' + response.product_id + '').html(total_amount);
+                                    $('#quantity_' + response.product_id + '').val(oldQty);
+                                    sales_get_total_amount_quantity();
+                                } else {
+                                    $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                    <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name}
+                                        <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                    </td>
+                                    <td class="text-center">${unit_price}</td>
+                                    <td>
+                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
+                                        onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
+                                    </td>
+                                    <td>
+                                        <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
+                                        onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
+                                    </td>
+                                    <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
+                                    <td style="width: 30px !important; text-align: center;">
+                                        <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                    </td>
+                                </tr>`);
+                                    var ntitems = titems + 1;
+                                    $('#titems').html(ntitems);
+                                    $('#titem').val(ntitems);
+
+                                    sales_get_total_amount_quantity();
+                                }
+
+                            } else {
+
                                 $('#cart_quantity').val(1);
                                 var unit_price = response.price;
                                 var offer_price = response.offer_price;
@@ -809,98 +1066,9 @@
 
                                     sales_get_total_amount_quantity();
                                 }
-                            }
-                            sales_get_total_amount_quantity();
-                            $(event.target).autocomplete("close");
-                        },
-                        dataType: 'json',
-                        maxResults: 10,
-                        delay: 100
-                    });
-                }
-            },
-            open: function() {
-                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
-            },
-            select: function(event, ui) {
-                var product_id = ui.item.data;
-                var warehouse_id = $('#warehouse_id').val();
-                var customer_id = $('#customer_id').val();
-                var titems = parseInt($('#titem').val());
-                // console.log(titems);
-                $.ajax({
-                    type: "get",
-                    url: '{{ URL::route('admin.product.search_product_details') }}',
-                    data: {
-                        id: product_id,
-                        warehouse_id: warehouse_id,
-                        sale_quantity: 1,
-                        customer_id: customer_id,
-                        type: 1
-                    },
-                    success: function(response) {
-                        // console.log(response);
-                        $("#add_item").val('');
-                        if (response.data == 0) {
-                            alert(response.msg);
-                        } else {
-                            $('#cart_quantity').val(1);
-                            var unit_price = response.price;
-                            var offer_price = response.offer_price;
-                            var quantity = response.quantity;
-                            // var tax_rate = response.tax_rate;
 
-                            var offer_start_date = Date.parse(response.offer_start_date);
-                            var offer_end_date = Date.parse(response.offer_end_date);
-
-                            if (offer_price > 0 && offer_start_date <= Date.now() &&
-                                offer_end_date >= Date.now()) {
-                                var discount = unit_price - offer_price;
-                                var sale_price = offer_price;
-                                // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
-                                var sub_total = sale_price;
-                            } else {
-                                var sale_price = unit_price;
-                                var discount = 0;
-                                // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
-                                var sub_total = sale_price;
                             }
-                            // console.log(response.id);
-                            var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
-                            if (ckdup) {
-                                var oldQty = $('#quantity_' + response.product_id + '').val();
-                                oldQty++;
-                                var total_amount = sale_price * oldQty;
-                                // alert(total_amount);
-                                $('#subTotal_' + response.product_id + '').html(total_amount);
-                                $('#quantity_' + response.product_id + '').val(oldQty);
-                                sales_get_total_amount_quantity();
-                            } else {
-                                $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
-                                    <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
-                                        ${response.sku} - ${response.name}
-                                        <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
-                                    </td>
-                                    <td class="text-center">${unit_price}</td>
-                                    <td>
-                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
-                                        onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
-                                    </td>
-                                    <td>
-                                        <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
-                                        onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
-                                    </td>
-                                    <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
-                                    <td style="width: 30px !important; text-align: center;">
-                                        <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
-                                    </td>
-                                </tr>`);
-                                var ntitems = titems + 1;
-                                $('#titems').html(ntitems);
-                                $('#titem').val(ntitems);
 
-                                sales_get_total_amount_quantity();
-                            }
 
                         }
                         sales_get_total_amount_quantity();
@@ -1531,6 +1699,22 @@
                     $('#replace_customer_section').html(response.html);
                 }
             });
+        }
+
+
+        function show_online_option() {
+            var warehouse_id = $('#warehouse_id').val();
+            var we_option_html = `<label for="warehouse_id">Warehouse *</label> <select name="web_id" id="web_id" required
+                                                class="form-control pos-input-tip">
+                                                    <option value="">Select Warehouse</option>
+                                                    <option value="1">Savers Hall</option>
+                                                    <option value="2">Eurasia Supplies</option>
+                                            </select>`;
+            if (warehouse_id == 1) {
+                $('#show_web_option').html(we_option_html);
+            } else {
+                $('#show_web_option').html('');
+            }
         }
     </script>
 @endpush
