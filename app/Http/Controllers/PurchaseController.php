@@ -29,24 +29,27 @@ class PurchaseController extends Controller
     }
     public function index(Request $request)
     {
-        // $per_page = \Request::get('per_page') ?: 10;
-        // $keyword = $request->keyword;
-        // $warehouse_id = $request->warehouse_id;
-        // $supplier_id = $request->supplier_id;
+        $per_page = \Request::get('per_page') ?: 10;
+        $keyword = $request->keyword;
+        $warehouse_id = $request->warehouse_id;
+        $supplier_id = $request->supplier_id;
         $warehouses = Warehouse::all();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
         $purchases = Purchase::orderBy('id', 'DESC')
             ->with('supplier', 'warehouse')
-            // ->WithFilters($keyword, $warehouse_id, $supplier_id)
-            // ->paginate($per_page)
-            // ->withQueryString();
-            ->get();
+            ->WithFilters($keyword, $warehouse_id, $supplier_id)
+            ->paginate($per_page)
+            ->withQueryString();
+            // ->get();
 
         return view('admin.pages.purchases.index', compact(
             'purchases',
             'suppliers',
-            'warehouses'
+            'warehouses',
+            'per_page',
+            'warehouse_id',
+            'supplier_id',
         ));
     }
     public function getDataByWarehouse($warehouse_id)

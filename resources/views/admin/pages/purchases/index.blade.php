@@ -42,7 +42,7 @@
                             <li class="divider"></li>
                         </ul>
                     </li>
-                    <li class="dropdown">
+                    {{-- <li class="dropdown">
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                             <i class="icon fa fa-building-o tip" data-placement="left" title=""
                                 data-original-title="Warehouses">
@@ -67,7 +67,7 @@
                             @endforeach
 
                         </ul>
-                    </li>
+                    </li> --}}
                 </ul>
             </div>
         </div>
@@ -79,12 +79,12 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="">
-                        {{-- <form id="filter-form" action="{{ route('admin.purchase.index') }}" method="GET">
+                        <form id="filter-form" action="{{ route('admin.purchase.index') }}" method="GET">
                             <table class="table">
                                 <th style="width: 15%">
-                                    <select name="per_page" id="per_page" class="form-control">
+                                    <select name="per_page" id="per_page" class="form-control" onchange="getProductsByFilter()">
                                         <option value="">Select One</option>
-                                        <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>5</option>
+                                        <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
                                         <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
                                         <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
                                         <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100
@@ -125,9 +125,9 @@
                                         placeholder="Search" onkeyup="getProductsByFilter()" value="{{ @$keyword }}">
                                 </th>
                             </table>
-                        </form> --}}
-                        <table id="example"
-                            class="table table-bordered table-hover table-striped reports-table dataTable">
+                        </form> 
+                        <table id="examplee"
+                            class="table table-bordered table-hover table-striped reports-table table-condensed">
                             <thead>
                                 <tr class="active" role="row">
                                     <th>SL</th>
@@ -344,6 +344,13 @@
                                 @endforeach
                             </tbody>
                         </table>
+
+                        
+                        <div class="row">
+							<div class="col-sm-6 col-md-6"></div>
+							<div class="text-right col-sm-6 col-md-6"> {{ $purchases->links() }}</div>
+						</div>
+                         
                     </div>
                 </div>
             </div>
