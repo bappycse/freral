@@ -193,9 +193,11 @@
                                                 @if (Session::has('order_warehouse_customer'))
                                                     @php
                                                         $warehouse = Session::get('order_warehouse_customer');
+														$warehouse_id = $warehouse['warehouse_id'];
+														if($warehouse_id==1){
                                                         $web_id = $warehouse['web_id'];
                                                     @endphp
-                                                    <label for="warehouse_id">Shop </label>
+                                                    <label for="warehouse_id">Warehouse </label>
 
                                                     <select name="web_id" id="web_id" required="required"
                                                         class="form-control pos-input-tip">
@@ -210,6 +212,9 @@
 
 
                                                     </select>
+													@php
+														}
+													@endphp
                                                 @else
                                                 @endif
                                             </div>
