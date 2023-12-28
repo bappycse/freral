@@ -86,8 +86,10 @@
     <div class="col-xs-12">
     </div>
     <div class="col-xs-4 pull-left">
-        <p>Created by: {{ Auth::user()->name }} </p>
-        <p>Updated by: {{ Auth::user()->name }} </p>
+        <p>Created by: {{ ucfirst($result->biller->name) }}</p>
+		@if($transfer_details->updateuser)
+			<p>Updated by: {{ $result->updateuser ? ucfirst($result->updateuser->name) : '' }} </p>
+		@endif
         <p>&nbsp;</p>
         <hr>
         <p>Stamp &amp; Signature</p>

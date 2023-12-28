@@ -108,7 +108,7 @@ class TransferController extends Controller
     {
         $transfer_details = Transfer::with(['transfer_items' => function ($query) {
             $query->with('product');
-        }, 'warehouse', 'toWarehouse'])->findOrFail($id);
+        }, 'warehouse', 'toWarehouse','biller','updateuser'])->findOrFail($id);
         return view('admin.pages.transfers.transfer_details', compact('transfer_details'));
         // return 'opps';
     }
@@ -190,7 +190,7 @@ class TransferController extends Controller
 
         $product_transfer = [
 
-            'created_by' => Auth::user()->id,
+            'updated_by' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
             'to_warehouse_id' => $request->to_warehouse_id,
             'reference_no' => $request->reference_no,
@@ -631,7 +631,7 @@ class TransferController extends Controller
     {
         $result = Transfer::with(['transfer_items' => function ($query) {
             $query->with('product');
-        }, 'warehouse', 'toWarehouse'])->findOrFail($request->id);
+        }, 'warehouse', 'toWarehouse','biller','updateuser'])->findOrFail($request->id);
         $view = view('admin.pages.transfers.transfer_modal', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
@@ -639,7 +639,7 @@ class TransferController extends Controller
     public function generatePDF($id){
         $transfer_details = Transfer::with(['transfer_items' => function ($query) {
             $query->with('product');
-        }, 'warehouse', 'toWarehouse','biller'])->findOrFail($id);
+        }, 'warehouse', 'toWarehouse', 'biller','updateuser'])->findOrFail($id);
         view()->share('transfer_details', $transfer_details);
         $pdf = PDF::loadView('admin.pages.transfers.myPDF', $transfer_details);
         return $pdf->download('Transfer-' . $transfer_details->date.'-'. $transfer_details->id.'.pdf');
