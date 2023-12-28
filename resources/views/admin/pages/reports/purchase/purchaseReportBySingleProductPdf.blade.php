@@ -10,7 +10,7 @@
                 <th>Product</th>
                 <th>Date</th>
                 <th>Warehouse</th>
-                <th>Purchased By</th>
+                <!--th>Purchased By</th-->
                 <th>Purchased To</th>
                 <th>Payment Type</th>
                 <th>Quantity</th>
@@ -46,9 +46,9 @@
                     <td>{!! $item->product ? '<strong>' . $item->product->sku . '</strong>' . '--' . ucfirst($item->product->name) : '' !!}</td>
                     <td>{{ $item->purchase_date ? $item->purchase_date : '' }}</td>
                     <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                    <td>
+                    <!--td>
                         {{ $item->user ? ucfirst($item->user->name) : '' }}
-                    </td>
+                    </td-->
                     <td>
                         {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
                     </td>
