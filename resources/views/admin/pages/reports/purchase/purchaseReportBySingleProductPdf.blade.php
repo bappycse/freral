@@ -107,7 +107,7 @@
         </tbody>
         <tfoot>
             <tr>
-                <th colspan="8">TOTAL</th>
+                <th colspan="7">TOTAL</th>
                 <th class="text-right">{{ $quantity_received }}</th>
                 <th class="text-right">{{ $return_quantity }}</th>
                 <th class="text-right">{{ $cost_price }}</th>
