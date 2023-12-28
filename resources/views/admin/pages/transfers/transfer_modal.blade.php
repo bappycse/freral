@@ -87,7 +87,7 @@
     </div>
     <div class="col-xs-4 pull-left">
         <p>Created by: {{ ucfirst($result->biller->name) }}</p>
-		@if($transfer_details->updateuser)
+		@if($result->updateuser)
 			<p>Updated by: {{ $result->updateuser ? ucfirst($result->updateuser->name) : '' }} </p>
 		@endif
         <p>&nbsp;</p>
