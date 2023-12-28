@@ -104,7 +104,9 @@
                 </div>
                 <div class="col-xs-4 pull-left">
                     <p>Created by: {{ ucfirst($transfer_details->biller->name) }}</p>
-					<p>Updated by: {{ $transfer_details->updateuser ? ucfirst($transfer_details->updateuser->name) : '' }}</p>
+					@if($transfer_details->updateuser)
+						<p>Updated by: {{ $transfer_details->updateuser ? ucfirst($transfer_details->updateuser->name) : '' }}</p>
+					@endif
                     <p>&nbsp;</p>
                     <hr>
                     <p>Stamp &amp; Signature</p>
