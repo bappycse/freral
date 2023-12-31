@@ -279,7 +279,7 @@ class CategoryController extends Controller
         // return $catData;
         Category::where('id', $id)->update($catData);
 
-        return redirect(route('category.special'))->with('info', 'Special Category Update Successfully');
+        return redirect(route('admin.category.special'))->with('info', 'Special Category Update Successfully');
     }
     public function activeInactive(Request $request)
     {
