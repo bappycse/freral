@@ -134,7 +134,17 @@
 					@endif
 					Email: {{ $result->warehouse->email }}
 					<br>
-					Tel: {{ $result->warehouse->phone }}
+					Tel: @if ($result->warehouse)
+							@if ($result->warehouse_id == 1)
+								@if ($result->web_id == 2)
+									01889841414
+								@else
+									01300535353
+								@endif
+							@else
+								{{ $result->warehouse->phone }}
+							@endif
+						@endif
 					<br>
 					Address: {{ $result->warehouse->address }}
 				@endif

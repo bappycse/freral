@@ -134,7 +134,17 @@
 								<div class="col-xs-10">
 									<h2 class="">Eurasia Supplies</h2>
 									@if ($order_detail->warehouse)
-										Tel: {{ $order_detail->warehouse->phone }} <br>
+										Tel: @if ($order_detail->warehouse)
+											@if ($order_detail->warehouse_id == 1)
+												@if ($order_detail->web_id == 2)
+													01889841414
+												@else
+													01300535353
+												@endif
+											@else
+												{{ $order_detail->warehouse->phone }}
+											@endif
+										@endif <br>
 										Email: {{ $order_detail->warehouse->email }}<br>
 										Address: {!! $order_detail->warehouse->address !!}
 									@endif
