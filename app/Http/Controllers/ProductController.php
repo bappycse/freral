@@ -731,10 +731,16 @@ class ProductController extends Controller
         if ($product == '') {
             $product = Product::select("id", "name")
                 ->where('status', 1)
-                ->orWhere('status_2', 1)
                 ->where('product_type', 3)
                 ->where('sku', $search_result)
                 ->first();
+			if ($product == '') {
+					$product = Product::select("id", "name")
+                ->where('status_2', 1)
+                ->where('product_type', 3)
+                ->where('sku', $search_result)
+                ->first();
+			}
         }
 
         if ($product == '' || $product == null) {
