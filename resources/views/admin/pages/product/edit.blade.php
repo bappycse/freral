@@ -886,13 +886,13 @@
                 success: function(res) {
                     console.log(res);
                     if (res == 0) {
-                        $("#slug").val(Text);
+                       // $("#slug").val(Text);
 
                     } else {
-                        $("#slug").val(Text);
+                        //$("#slug").val(Text);
                         $("#name_error").html('<b style="color:red;">' + 'It has already been used!' +
                             '</b><br/>');
-                        $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+                        //$("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
                     }
 
                 }

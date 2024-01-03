@@ -791,17 +791,25 @@
                     if (res == 0) {
                         $("#slug").val(Text);
                         $("#name_error").html(' ');
+						cheekSlug();
                     } else {
-                        $("#slug").val(Text);
+                        //$("#slug").val(Text);
                         $("#name_error").html('<b style="color:red;">' + 'It has already been used!' +
                             '</b><br/>');
                         $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+						
+						cheekSlug();
                     }
                 }
             });
         });
+		
         $("#slug").keyup(function() {
-            var name = $(this).val();
+              cheekSlug();
+        });
+		
+		 function cheekSlug() {
+            var name = $("#slug").val();
             Text = name.toLowerCase();
             Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
             $.ajax({
@@ -828,7 +836,7 @@
                 }
             });
 
-        });
+        }
 
         $("#sku").keyup(function() {
             setTimeout(() => {
