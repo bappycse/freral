@@ -507,8 +507,8 @@ class ProductController extends Controller
         //print_r($product_model);exit;
 
         $data = $sdata;
-        // $data['slug'] = $product_model->slug;
-        // $data['name'] = $product_model->name;
+        $data['slug'] = $product_model->slug;
+        $data['name'] = $product_model->name;
 
         //$data['sku'] = $sdata->sku;
         $data['visibility'] = $request->visibility;
@@ -586,6 +586,7 @@ class ProductController extends Controller
             'product_type',
             'name',
             'sku',
+			'slug',
             'brand_id',
             'product_size_id',
             'product_color_id',
