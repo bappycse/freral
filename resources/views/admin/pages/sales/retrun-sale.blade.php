@@ -41,8 +41,8 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
-                                        <input type="text" name="reference_no" value="" class="form-control input-tip"
-                                            id="reference_no">
+                                        <input type="text" name="reference_no" value=""
+                                            class="form-control input-tip" id="reference_no">
                                         @error('reference_no')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -70,6 +70,7 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
+                                                
                                                 <div class="form-group">
                                                     <label for="">Customer </label>
                                                     <input type="text" class="form-control" id="customerID"
@@ -141,6 +142,7 @@
                                                             $subtotal = 0;
                                                         @endphp
                                                         @forelse (Session::get('product_order_data') as $item)
+                                                      
                                                             @if ($item['quantity'] == 0)
                                                             @else
                                                                 <tr id="rowId_{{ $item['product_id'] }}">
@@ -180,8 +182,8 @@
                                                                             id="quantity_{{ $item['product_id'] }}"
                                                                             onKeyup="count_return_total({{ $item['product_id'] }})"
                                                                             onChange="count_return_total({{ $item['product_id'] }})"
-                                                                            value="{{ $item['quantity'] }}" min="1"
-                                                                            max="{{ $item['quantity'] }}"
+                                                                            value="{{ $item['quantity'] }}"
+                                                                            min="1" max="{{ $item['quantity'] }}"
                                                                             class="form-control">
                                                                     </th>
                                                                     <th class="text-right"
@@ -192,7 +194,8 @@
                                                                             id="total_amount_{{ $item['product_id'] }}"
                                                                             value="{{ $item['total_amount'] }}">
                                                                     </th>
-                                                                    <th style="width: 30px !important; text-align: center;">
+                                                                    <th
+                                                                        style="width: 30px !important; text-align: center;">
                                                                         <i onClick="deleteRow({{ $item['product_id'] }})"
                                                                             class="fa fa-trash-o"
                                                                             style="opacity:0.5; filter:alpha(opacity=50);"></i>
@@ -239,9 +242,18 @@
 
                                 <div class="clearfix"></div>
 
-                                <input type="hidden" name="total_items" value="" id="total_items" required="required"
-                                    data-bv-field="total_items">
+                                <input type="hidden" name="total_items" value="" id="total_items"
+                                    required="required" data-bv-field="total_items">
 
+                                <div class="row ">
+                                    <div class="col-md-12 ">
+                                        <div style="margin-left: 15px">
+                                            <input type="checkbox" class="form-control" value="1" name="deleveryChearge"
+                                                id="deleveryChearge">
+                                            <label for="deleveryChearge" class="form-label">With Delevery Chearge</label>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="row" id="bt">
                                     <div class="col-md-12">
                                         <div class="col-md-6">
@@ -256,8 +268,8 @@
                                             <div class="form-group">
                                                 <label for="return_note">Reson for cancellation</label>
                                                 <div>
-                                                    <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control" id="reson_for_cancellation"
-                                                        dir="ltr"></textarea>
+                                                    <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control"
+                                                        id="reson_for_cancellation" dir="ltr"></textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -266,8 +278,8 @@
                                 </div>
                                 <div class="col-md-12">
                                     <div class="fprom-group">
-                                        <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
-                                            style="padding: 6px 15px; margin:15px 0;">
+                                        <input type="submit" name="add_sale" value="Submit" id=""
+                                            class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
                                         <a href="{{ route('admin.product_return_session_destroy') }}"
                                             class="btn btn-danger">Reset</a>
                                     </div>
@@ -425,4 +437,3 @@
         }
     </script>
 @endpush
-

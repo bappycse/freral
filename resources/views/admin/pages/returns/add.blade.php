@@ -166,6 +166,15 @@
 
                                 <input type="hidden" name="total_items" value="" id="total_items" required="required"
                                     data-bv-field="total_items">
+								<div class="row ">
+                                    <div class="col-md-12 ">
+                                        <div style="margin-left: 15px">
+                                            <input type="checkbox" class="form-control" value="1" name="deleveryChearge"
+                                                id="deleveryChearge">
+                                            <label for="deleveryChearge" class="form-label">With Delevery Chearge</label>
+                                        </div>
+                                    </div>
+                                </div>
 
                                 <div class="row" id="bt">
                                     <div class="col-md-12">

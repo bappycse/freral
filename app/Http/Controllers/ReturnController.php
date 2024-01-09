@@ -90,10 +90,17 @@ class ReturnController extends Controller
 
     public function store(Request $request)
     {
-        // return $request->all();
+        
+
+        
+        $shipping_charge =0;
+
+
         if ($request->product_id) {
 
             $product_order_data = $request->session()->get('product_order_data');
+            $shipping_charge = ProductOrder::findOrFail($product_order_data[0]['product_order_id'])->shipping_charge ?? 0;
+
             $total_qty = 0;
             $grand_total_amount = 0;
             $return_items = [];
@@ -202,6 +209,18 @@ class ReturnController extends Controller
         ProductOrder::where('id', $product_return['order_id'])
             ->decrement('due', $product_return['total_amount']);
 
+            
+            // add new
+        if ($request->deleveryChearge) {
+            ProductOrder::where('id', $product_return['order_id'])
+            ->decrement('shipping_charge', $shipping_charge);
+
+            ProductOrder::where('id', $product_return['order_id'])
+            ->decrement('grand_total', $shipping_charge);
+
+            ProductOrder::where('id', $product_return['order_id'])
+            ->decrement('due', $shipping_charge);
+        }
 
         $request->session()->forget('product_order_data');
         return redirect()->route('admin.sales.index')->with('success', 'Product Return Successfully!!!');
