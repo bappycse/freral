@@ -360,6 +360,7 @@
                                                                 data-target="#myModal"><i class="fa fa-envelope"></i>
                                                                 Email Sale </a>
                                                         </li>
+														
                                                         @if ($item->order_status == 4 || $item->order_status == 5 || $item->order_status == 0 || $item->total_qty < 1)
                                                         @else
                                                             <li><a href="{{ route('admin.sales.return', $item->id) }}">
