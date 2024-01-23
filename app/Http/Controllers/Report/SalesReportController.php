@@ -87,7 +87,7 @@ class SalesReportController extends Controller
         }
 
         //return $data;
-        //$request->session()->put('sale_data',  $data);
+        $request->session()->put('sale_data',  $data);
         return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data', 'total_data'));
     }
 
@@ -108,7 +108,7 @@ class SalesReportController extends Controller
             ->withQueryString();
             // $request->session()->flush();
         // return $data;
-        // $request->session()->put('sale_data',  $data);
+        $request->session()->put('sale_data',  $data);
         $search_data = [
             'start_date' => $request->start_date,
             'end_date' => $request->end_date,
