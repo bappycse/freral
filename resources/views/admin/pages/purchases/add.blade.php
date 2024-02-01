@@ -486,7 +486,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="address">Address</label>
+                                    <label data-error="wrong" data-success="right" for="address">Address*</label>
                                     <input type="text" name="address" id="address" class="form-control validate"
                                         required>
                                     @error('address')
