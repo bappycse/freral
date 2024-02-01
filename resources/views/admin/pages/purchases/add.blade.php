@@ -450,7 +450,7 @@
                                     <input type="text" id="company" name="company" class="form-control">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="name">Name</label>
+                                    <label data-error="wrong" data-success="right" for="name">Name*</label>
                                     <input type="text" name="name" id="name" class="form-control validate"
                                         required>
                                     @error('name')
@@ -467,7 +467,7 @@
                                     @enderror
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                                    <label data-error="wrong" data-success="right" for="phone">Phone*</label>
                                     <input type="text" name="phone" id="phone" class="form-control validate"
                                         required>
                                     <span id="phone_error"></span>
@@ -486,7 +486,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="address">Addres</label>
+                                    <label data-error="wrong" data-success="right" for="address">Address</label>
                                     <input type="text" name="address" id="address" class="form-control validate"
                                         required>
                                     @error('address')

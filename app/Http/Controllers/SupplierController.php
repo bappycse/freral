@@ -252,7 +252,7 @@ class SupplierController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            'email' => 'required|email|unique:suppliers',
+            //'email' => 'required|email|unique:suppliers',
             'phone' => 'required|unique:suppliers',
             'address' => 'required',
         ]);
