@@ -62,18 +62,20 @@
 
                     <p class="introtext">Please customize the report below</p>
 
-                    <div id="form" style="display: block;">
+                    <div id="form" class="mb-3" style="display: {{  request()->search == 1 ? 'block' : 'none' }};">
 
-                        <form action="{{ route('admin.report.inventory.details') }}" method="POST"
+                        {{-- <form action="{{ route('admin.report.inventory.details') }}" method="POST" --}}
+                        <form action="{{ route('admin.inventory.index') }}" method="get"
                             enctype="multipart/form-data">
-                            @csrf
+                            {{-- @csrf --}}
+                            <input type="hidden" name="search" value="1">
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="warehoue_id">Warehouse </label>
-                                    <select name="warehoue_id" id="warehoue_id" class="form-control" required>
+                                    <select name="warehoue_id" id="warehoue_id" class="form-control" >
                                         <option value="">Select Warehouse</option>
                                         @forelse ($warehouse as $item)
-                                            <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                            <option value="{{ $item->id }}" {{ request()->warehoue_id == $item->id ?  'selected' : ''}}>{{ ucfirst($item->name) }}</option>
                                         @empty
                                         @endforelse
                                         <option value="all">All Warehouse</option>
@@ -82,19 +84,33 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
+                                    <label class="form-label" for="brand">Brand</label>
+                                    {{-- <input type="text" class="form-control" name="brand" id="brand" value="{{ request()->brand }}"> --}}
+                                    <select class="form-control select" name="brand_id" id="brand">
+                                        <option value=""> -----Select Brand----- </option>
+                                        @forelse ($brands as $brand)
+                                            <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="md-form mb-4">
                                     <label for=""> &nbsp; </label>
-                                    <input type="submit" class="btn btn-info btn-block" value="Next">
+                                    {{-- <input type="submit" class="btn btn-info btn-block" value="Next"> --}}
+                                    <button type="submit" class="btn btn-info btn-block" value="Next">Search</button>
                                 </div>
                             </div>
 
                         </form>
                     </div>
 
-                    <div class="clearfix"></div>
+                    <div class="clearfix " style="margin-bottom: 20px" ></div>
 
-                    <div class="table-responsive">
+                    <div class="table-responsive ">
 
-                        <table id="example"
+                        <table id="examplee"
                             class="table table-striped table-bordered table-condensed table-hover reports-table">
                             <thead>
                                 <tr>
@@ -121,7 +137,7 @@
                                         <td class="text-center">{{ $loop->iteration }}</td>
                                         <td>{{ $item->sku }}</td>
                                         <td>{{ $item->name }}</td>
-                                        <td>{{ $item->brand_name}}</td>
+                                        <td>{{ $item->brand_name }}</td>
                                         <td class="text-center">
                                             {{ ucfirst($item->color_name) }}
                                         </td>
@@ -142,9 +158,9 @@
                                 @endforeach
                             </tbody>
                             <tfoot>
-                               
-								<tr>
-                                    <th colspan="4" class="text-right">Total:</th>
+
+                                <tr>
+                                    <th colspan="7" class="text-right">Total:</th>
                                     <th></th>
                                     <th></th>
                                     <th class="text-right">{{ $total_quantity }}</th>
@@ -153,6 +169,11 @@
                             </tfoot>
                         </table>
                     </div>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6"></div>
+                        <div class="text-right col-sm-6 col-md-6"> {{ $products->links() }}</div>
+                    </div>
+                    {{-- <div class="text-end">{{ $products->links() }}</div> --}}
                 </div>
             </div>
         </div>
@@ -161,7 +182,7 @@
         <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
         <script>
             $(document).ready(function() {
-                $('#form').hide();
+                // $('#form').hide();
                 $('.toggle_down').click(function() {
                     $("#form").slideDown();
                     return false;

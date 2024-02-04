@@ -1,0 +1,149 @@
+<?php
+
+namespace App\Http\Controllers\Report;
+
+use App\Exports\AllPurchaseReportByProductExport;
+use App\Exports\PurchaseItemReportExport;
+use App\Exports\PurchaseReportBySingleProductExport;
+use App\Exports\PurchaseReportExport;
+use App\Http\Controllers\Controller;
+use App\Models\Purchase;
+use App\Models\PurchaseItem;
+use App\Models\Warehouse;
+use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use PDF;
+
+class PurchaseReportController extends Controller
+{
+    public function getPurchaseReport(Request $request)
+    {
+		//$per_page = \Request::get('per_page') ?: 100;
+        $warehouse = Warehouse::orderBy('name', 'ASC')->get();
+        $data = Purchase::with('warehouse', 'supplier', 'user')
+            ->withPurchaseFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id,
+                $request->status
+            )->get();
+        $request->session()->put('purchase_data',  $data);
+
+
+        return view('admin.pages.reports.purchase.purchase-report', compact('data', 'warehouse'));
+    }
+
+    public function purchasePdf(Request $request)
+    {
+        $data = $request->session()->get('purchase_data');
+		//return view('admin.pages.reports.purchase.purchaseReportPdf', compact('data'));
+        view()->share('data', $data);
+       $data = $data->toArray();
+        $pdf = PDF::loadView('admin.pages.reports.purchase.purchaseReportPdf', $data);
+        return $pdf->download('Purchase Report.pdf');
+        // return Excel::download(new purchaseExport($data), 'Purchase Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+    }
+
+    public function purchaseExcel(Request $request)
+    {
+        $data = $request->session()->get('purchase_data');
+        $exl = Excel::download(new PurchaseReportExport($data), 'Purchase Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+
+    public function getPurchaseReportByItem(Request $request)
+    {
+		$per_page = \Request::get('per_page') ?: 100;
+        $keyword = $request->keyword;
+        $warehouse = Warehouse::orderBy('name', 'ASC')->get();
+        $data = PurchaseItem::with('purchase', 'warehouse', 'supplier', 'product', 'brand')
+            ->withReportFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id
+            )->orderBy('purchase_id', 'DESC')->paginate($per_page)
+            ->withQueryString();
+        $request->session()->put('purchase_item_data',  $data);
+        return view('admin.pages.reports.purchase.purchase-report-by-item', compact('data', 'warehouse'));
+    }
+
+    public function purchaseItemPdf(Request $request)
+    {
+        $data = $request->session()->get('purchase_item_data');
+        view()->share('data', $data);
+        $data = $data->toArray();
+        //return $data;
+        //return view('admin.pages.reports.purchase.purchaseItemReportPdf', compact('data'));
+        $pdf = PDF::loadView('admin.pages.reports.purchase.purchaseItemReportPdf', $data);
+        return $pdf->download('Purchase Items Report.pdf');
+        // return Excel::download(new purchaseExport($data), 'Purchase Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+    }
+
+    public function purchaseItemExcel(Request $request)
+    {
+        $data = $request->session()->get('purchase_item_data');
+        $exl = Excel::download(new PurchaseItemReportExport($data), 'Purchase Items Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+
+    public function getPurchaseReportByProduct(Request $request)
+    {
+		$per_page = \Request::get('per_page') ?: 100;
+        $keyword = $request->keyword;
+        $data = PurchaseItem::with(['purchase', 'user', 'supplier', 'product' => function ($q) {
+            $q->with('brand', 'productPrices', 'productColor');
+        }])->orderBy('purchase_id', 'DESC')
+			->paginate($per_page)
+            ->withQueryString();
+		//return $data;
+        $request->session()->put('purchase_data_by_product',  $data);
+        return view('admin.pages.reports.purchase.purchase-report-by-product', compact('data','per_page'));
+    }
+
+    public function allPurchaseReportExcel(Request $request)
+    {
+        $data = $request->session()->get('purchase_data_by_product');
+        $exl = Excel::download(new AllPurchaseReportByProductExport($data), 'Products Purchase Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+
+    public function allPurchaseReportPdf(Request $request)
+    {
+        $data = $request->session()->get('purchase_data_by_product');
+        view()->share('data', $data);
+        $data = $data->toArray();
+        $pdf = PDF::loadView('admin.pages.reports.purchase.allPurchaseReportPdf', $data);
+        return $pdf->download('Products Purchase Report.pdf');
+    }
+
+    public function getReportBySearchProduct(Request $request)
+    {
+        if ($request->ajax()) {
+            $product_id = $request->product_id;
+            $data = PurchaseItem::with(['purchase', 'user', 'supplier', 'product' => function ($q) {
+                $q->with('brand', 'productPrices', 'productColor');
+            }])->where('product_id', $request->product_id)->get();
+            $request->session()->put('purchase_data_by_single_product',  $data);
+            $view = view('admin.pages.reports.purchase.purchase-report-by-search-product', compact('data', 'product_id'))->render();
+            return response()->json(['html' => $view]);
+        }
+    }
+    public function purchaseReportExcelByProduct(Request $request)
+    {
+        $data = $request->session()->get('purchase_data_by_single_product');
+        $exl = Excel::download(new PurchaseReportBySingleProductExport($data), 'Single Products Purchase Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+
+    public function purchaseReportPdfByProduct(Request $request)
+    {
+        $data = $request->session()->get('purchase_data_by_single_product');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.purchase.purchaseReportBySingleProductPdf', $data);
+        return $pdf->download('Single Products Purchase Report.pdf');
+    }
+}

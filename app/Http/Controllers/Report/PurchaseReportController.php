@@ -18,7 +18,7 @@ class PurchaseReportController extends Controller
 {
     public function getPurchaseReport(Request $request)
     {
-		//$per_page = \Request::get('per_page') ?: 100;
+        //$per_page = \Request::get('per_page') ?: 100;
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
         $data = Purchase::with('warehouse', 'supplier', 'user')
             ->withPurchaseFilters(
@@ -36,9 +36,9 @@ class PurchaseReportController extends Controller
     public function purchasePdf(Request $request)
     {
         $data = $request->session()->get('purchase_data');
-		//return view('admin.pages.reports.purchase.purchaseReportPdf', compact('data'));
+        //return view('admin.pages.reports.purchase.purchaseReportPdf', compact('data'));
         view()->share('data', $data);
-       $data = $data->toArray();
+        $data = $data->toArray();
         $pdf = PDF::loadView('admin.pages.reports.purchase.purchaseReportPdf', $data);
         return $pdf->download('Purchase Report.pdf');
         // return Excel::download(new purchaseExport($data), 'Purchase Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
@@ -54,7 +54,7 @@ class PurchaseReportController extends Controller
 
     public function getPurchaseReportByItem(Request $request)
     {
-		$per_page = \Request::get('per_page') ?: 100;
+        $per_page = \Request::get('per_page') ?: 100;
         $keyword = $request->keyword;
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
         $data = PurchaseItem::with('purchase', 'warehouse', 'supplier', 'product', 'brand')
@@ -90,16 +90,16 @@ class PurchaseReportController extends Controller
 
     public function getPurchaseReportByProduct(Request $request)
     {
-		$per_page = \Request::get('per_page') ?: 100;
+        $per_page = \Request::get('per_page') ?? 100;
         $keyword = $request->keyword;
-        $data = PurchaseItem::with(['purchase', 'user', 'supplier', 'product' => function ($q) {
+        $data = PurchaseItem::with(['purchase', 'user', 'supplier','warehouse', 'product' => function ($q) {
             $q->with('brand', 'productPrices', 'productColor');
         }])->orderBy('purchase_id', 'DESC')
-			->paginate($per_page)
+            ->paginate($per_page)
             ->withQueryString();
-		//return $data;
-        $request->session()->put('purchase_data_by_product',  $data);
-        return view('admin.pages.reports.purchase.purchase-report-by-product', compact('data','per_page'));
+        // $data=[];
+        // $request->session()->put('purchase_data_by_product',  $data);
+        return view('admin.pages.reports.purchase.purchase-report-by-product', compact('data', 'per_page'));
     }
 
     public function allPurchaseReportExcel(Request $request)
