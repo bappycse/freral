@@ -1594,38 +1594,40 @@
 
                                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                                 @forelse ($data['transfer'] as $item)
-                                                    <tr class="" id="">
-                                                        <td> {{ $loop->iteration }}</td>
-                                                        <td class="text-center"
-                                                            onClick="transferDetails({{ $item->transfer->id }})"
-                                                            data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ $item->transfer->date }}</td>
-                                                        <td class="text-center">
-                                                            @php
-                                                                $extrastr = $item->transfer->id;
-                                                                if (strlen($item->transfer->id) < 6) {
-                                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->transfer->id)));
-                                                                }
-                                                            @endphp
-                                                            <a
-                                                                href="{{ route('admin.transfer.show', $item->transfer->id) }}">
-                                                                TRF-{{ date('Ymd', strtotime($item->transfer->date)) . '-' . $extrastr . $item->transfer->id }}</a>
-                                                        </td>
-                                                        <td class="text-center"
-                                                            onClick="transferDetails({{ $item->transfer->id }})"
-                                                            data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ $item->transfer->warehouse ? ucfirst($item->transfer->warehouse->name) : '' }}
-                                                        </td>
-                                                        <td class="text-center"
-                                                            onClick="transferDetails({{ $item->transfer->id }})"
-                                                            data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ $item->transfer->toWarehouse ? ucfirst($item->transfer->toWarehouse->name) : '' }}
-                                                        </td>
-                                                        <td class="text-center"
-                                                            onClick="transferDetails({{ $item->transfer->id }})"
-                                                            data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ $item->unit_quantity }}</td>
-                                                    </tr>
+													@if ($item->transfer)
+														<tr class="" id="">
+															<td> {{ $loop->iteration }}</td>
+															<td class="text-center"
+																onClick="transferDetails({{ $item->transfer->id }})"
+																data-toggle="modal" data-target="#transferModalDetails">
+																{{ $item->transfer->date }}</td>
+															<td class="text-center">
+																@php
+																	$extrastr = $item->transfer->id;
+																	if (strlen($item->transfer->id) < 6) {
+																		$extrastr = substr('000000', 0, floor(6 - strlen($item->transfer->id)));
+																	}
+																@endphp
+																<a
+																	href="{{ route('admin.transfer.show', $item->transfer->id) }}">
+																	TRF-{{ date('Ymd', strtotime($item->transfer->date)) . '-' . $extrastr . $item->transfer->id }}</a>
+															</td>
+															<td class="text-center"
+																onClick="transferDetails({{ $item->transfer->id }})"
+																data-toggle="modal" data-target="#transferModalDetails">
+																{{ $item->transfer->warehouse ? ucfirst($item->transfer->warehouse->name) : '' }}
+															</td>
+															<td class="text-center"
+																onClick="transferDetails({{ $item->transfer->id }})"
+																data-toggle="modal" data-target="#transferModalDetails">
+																{{ $item->transfer->toWarehouse ? ucfirst($item->transfer->toWarehouse->name) : '' }}
+															</td>
+															<td class="text-center"
+																onClick="transferDetails({{ $item->transfer->id }})"
+																data-toggle="modal" data-target="#transferModalDetails">
+																{{ $item->unit_quantity }}</td>
+														</tr>
+													@endif
                                                 @empty
                                                     <tr>
                                                         <td>No Data Found</td>
@@ -1693,52 +1695,54 @@
 
                                                 <tbody>
                                                     @forelse ($data['quotations'] as $item)
-                                                        <tr class="odd">
-                                                            <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center"
-                                                                onClick="quotationDetails({{ $item->quotation->id }})"
-                                                                data-toggle="modal"
-                                                                data-target="#quatationModalDetails">
-                                                                {{ $item->quotation->quotation_date }}</td>
-                                                            <td class="text-center"
-                                                                onClick="quotationDetails({{ $item->quotation->id }})"
-                                                                data-toggle="modal"
-                                                                data-target="#quatationModalDetails">
-                                                                {{ ucfirst($item->quotation->reference_no) }}</td>
-                                                            <td class="text-center"
-                                                                onClick="quotationDetails({{ $item->quotation->id }})"
-                                                                data-toggle="modal"
-                                                                data-target="#quatationModalDetails">
-                                                                {{ ucfirst($item->quotation->biller->name) }}</td>
-                                                            <td class="text-center"
-                                                                onClick="quotationDetails({{ $item->quotation->id }})"
-                                                                data-toggle="modal"
-                                                                data-target="#quatationModalDetails">
-                                                                {{ ucfirst($item->quotation->customer ? $item->quotation->customer->name : '') }}
-                                                            </td>
-                                                            <td class="text-center"
-                                                                onClick="quotationDetails({{ $item->quotation->id }})"
-                                                                data-toggle="modal"
-                                                                data-target="#quatationModalDetails">
-                                                                {{ $item->quotation->total_qty }}</td>
-                                                            <td class="text-center"
-                                                                onClick="quotationDetails({{ $item->quotation->id }})"
-                                                                data-toggle="modal"
-                                                                data-target="#quatationModalDetails">
-                                                                {{ $item->quotation->grand_total }}</td>
-                                                            <td class="text-center"
-                                                                onClick="quotationDetails({{ $item->quotation->id }})"
-                                                                data-toggle="modal"
-                                                                data-target="#quatationModalDetails">
-                                                                @if ($item->quotation->order_status == 1)
-                                                                    <span
-                                                                        class="row_status label label-info">{{ 'Pending' }}</span>
-                                                                @elseif($item->quotation->order_status == 2)
-                                                                    <span
-                                                                        class="row_status label label-seccess">{{ 'Sent' }}</span>
-                                                                @endif
-                                                            </td>
-                                                        </tr>
+														@if ($item->quotations)
+															<tr class="odd">
+																<td class="text-center">{{ $loop->iteration }}</td>
+																<td class="text-center"
+																	onClick="quotationDetails({{ $item->quotation->id }})"
+																	data-toggle="modal"
+																	data-target="#quatationModalDetails">
+																	{{ $item->quotation->quotation_date }}</td>
+																<td class="text-center"
+																	onClick="quotationDetails({{ $item->quotation->id }})"
+																	data-toggle="modal"
+																	data-target="#quatationModalDetails">
+																	{{ ucfirst($item->quotation->reference_no) }}</td>
+																<td class="text-center"
+																	onClick="quotationDetails({{ $item->quotation->id }})"
+																	data-toggle="modal"
+																	data-target="#quatationModalDetails">
+																	{{ ucfirst($item->quotation->biller->name) }}</td>
+																<td class="text-center"
+																	onClick="quotationDetails({{ $item->quotation->id }})"
+																	data-toggle="modal"
+																	data-target="#quatationModalDetails">
+																	{{ ucfirst($item->quotation->customer ? $item->quotation->customer->name : '') }}
+																</td>
+																<td class="text-center"
+																	onClick="quotationDetails({{ $item->quotation->id }})"
+																	data-toggle="modal"
+																	data-target="#quatationModalDetails">
+																	{{ $item->quotation->total_qty }}</td>
+																<td class="text-center"
+																	onClick="quotationDetails({{ $item->quotation->id }})"
+																	data-toggle="modal"
+																	data-target="#quatationModalDetails">
+																	{{ $item->quotation->grand_total }}</td>
+																<td class="text-center"
+																	onClick="quotationDetails({{ $item->quotation->id }})"
+																	data-toggle="modal"
+																	data-target="#quatationModalDetails">
+																	@if ($item->quotation->order_status == 1)
+																		<span
+																			class="row_status label label-info">{{ 'Pending' }}</span>
+																	@elseif($item->quotation->order_status == 2)
+																		<span
+																			class="row_status label label-seccess">{{ 'Sent' }}</span>
+																	@endif
+																</td>
+															</tr>
+														@endif
                                                     @empty
                                                         <tr>
                                                             <td>No Data Found!!!</td>
@@ -1807,36 +1811,38 @@
 
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                                     @forelse ($data['quantity_adjustment'] as $item)
-                                                        <tr>
-                                                            <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
-                                                                data-toggle="modal" data-target="#quantityModalDetails"
-                                                                class="tip">{{ $item->quantity_adjustment->date }}
-                                                            </td>
-                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
-                                                                data-toggle="modal" data-target="#quantityModalDetails"
-                                                                class="tip">
-                                                                {{ $item->quantity_adjustment->reference_no }}</td>
-                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
-                                                                data-toggle="modal" data-target="#quantityModalDetails"
-                                                                class="tip">
-                                                                {{ ucfirst($item->quantity_adjustment->warehouse->name) }}
-                                                            </td>
-                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
-                                                                data-toggle="modal" data-target="#quantityModalDetails"
-                                                                class="tip">
-                                                                {{ ucfirst($item->quantity_adjustment->user->name) }}
-                                                            </td>
-                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
-                                                                data-toggle="modal" data-target="#quantityModalDetails"
-                                                                class="tip">{{ $item->quantity_adjustment->note }}
-                                                            </td>
-                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
-                                                                data-toggle="modal" data-target="#quantityModalDetails"
-                                                                class="tip">
-                                                                {{ $item->product->name }}-({{ $item->quantity }})
-                                                            </td>
-                                                        </tr>
+														@if ($item->quantity_adjustment)
+															<tr>
+																<td class="text-center">{{ $loop->iteration }}</td>
+																<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+																	data-toggle="modal" data-target="#quantityModalDetails"
+																	class="tip">{{ $item->quantity_adjustment->date }}
+																</td>
+																<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+																	data-toggle="modal" data-target="#quantityModalDetails"
+																	class="tip">
+																	{{ $item->quantity_adjustment->reference_no }}</td>
+																<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+																	data-toggle="modal" data-target="#quantityModalDetails"
+																	class="tip">
+																	{{ ucfirst($item->quantity_adjustment->warehouse->name) }}
+																</td>
+																<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+																	data-toggle="modal" data-target="#quantityModalDetails"
+																	class="tip">
+																	{{ ucfirst($item->quantity_adjustment->user->name) }}
+																</td>
+																<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+																	data-toggle="modal" data-target="#quantityModalDetails"
+																	class="tip">{{ $item->quantity_adjustment->note }}
+																</td>
+																<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+																	data-toggle="modal" data-target="#quantityModalDetails"
+																	class="tip">
+																	{{ $item->product->name }}-({{ $item->quantity }})
+																</td>
+															</tr>
+														@endif
                                                     @empty
                                                         <tr>
                                                             <td>No Data found!!!</td>
