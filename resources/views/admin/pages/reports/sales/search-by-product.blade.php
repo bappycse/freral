@@ -162,10 +162,42 @@
                                 </tr>
                             </tfoot>
                         </table>
-						<div class="row">
-							<div class="col-sm-6 col-md-6"></div>
-							<div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
-						</div>
+
+
+                        <div>
+                            <table class="table table-bordered table-hover table-striped reports-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th class="text-center">Quantity</th>
+                                        <th class="text-center">Total Sale</th>
+                                    </tr>
+                                </thead>
+                                @php
+                                    $total_quantity = 0;
+                                    $total_stock_price = 0;
+                                @endphp
+                                @foreach ($total_data as $report_data)
+                                    @php
+                                        $total_quantity += $item->quantity;
+                                        $total_stock_price += $item->quantity * $item->price;
+                                    @endphp
+                                @endforeach
+                                <tbody>
+                                    <tr>
+                                        <th>TOTAL</th>
+                                        <th class="text-center">{{ $total_quantity }}</th>
+                                        <th class="text-center">{{ number_format($total_stock_price, 2) }}</th>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6"></div>
+                            <div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -231,9 +263,9 @@
             document.getElementById("add_item").value = "";
         }
         // $(document).ready(function() {
-            // var table = $('#example').DataTable({
-                // responsive: true
-            // });
+        // var table = $('#example').DataTable({
+        // responsive: true
+        // });
         // });
     </script>
 @endpush

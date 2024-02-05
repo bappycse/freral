@@ -106,7 +106,7 @@ class SalesReportController extends Controller
                 $request->order_status
             )->paginate($per_page)
             ->withQueryString();
-            // $request->session()->flush();
+        // $request->session()->flush();
         // return $data;
         $request->session()->put('sale_data',  $data);
         $search_data = [
@@ -132,7 +132,7 @@ class SalesReportController extends Controller
 
         view()->share('data', $data);
         $data = $data->toArray();
-    //   return  mb_strlen(json_encode($data), '8bit') / 1024 / 1024;
+        //   return  mb_strlen(json_encode($data), '8bit') / 1024 / 1024;
         $pdf = PDF::loadView('admin.pages.reports.sales.sales-pdf', $data);
         return $pdf->download('All Sale Report.pdf');
         // return Excel::download(new SalesExport($data), 'Sale Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
@@ -151,10 +151,18 @@ class SalesReportController extends Controller
         $keyword = $request->keyword;
         $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
             $q->with('productPrices');
-        }])->paginate($per_page)
+        }])->orderBy('id', 'DESC')->paginate($per_page)
             ->withQueryString();
+
+
+        $total_data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
+            $q->with('productPrices');
+        }])->get();
+
         $request->session()->put('get_sale_by_product',  $data);
-        return view('admin.pages.reports.sales.search-by-product', compact('data'));
+
+
+        return view('admin.pages.reports.sales.search-by-product', compact('data', 'total_data'));
     }
     public function getReportAllProductPdf(Request $request)
     {
@@ -162,7 +170,7 @@ class SalesReportController extends Controller
         $data = $data->toArray();
         view()->share('data', $data);
         // return $data;
-        
+
         $pdf = PDF::loadView('admin.pages.reports.sales.getReportAllProductPdf', $data);
         return $pdf->download('Sales Report All Product.pdf');
     }
@@ -218,13 +226,13 @@ class SalesReportController extends Controller
             )->paginate($per_page)
             ->withQueryString();
 
-            $search_data = [
-                'start_date' => $request->start_date,
-                'end_date' => $request->end_date,
-                'warehouse_id' => $request->warehouse_id,
-                'brand_id' => $request->brand_id,
-                'status' => $request->status,
-            ];
+        $search_data = [
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date,
+            'warehouse_id' => $request->warehouse_id,
+            'brand_id' => $request->brand_id,
+            'status' => $request->status,
+        ];
         $request->session()->put('sales_item_search_data', $search_data);
         return view('admin.pages.reports.sales.item-create', compact('warehouses', 'data', 'brands'));
     }
@@ -234,13 +242,13 @@ class SalesReportController extends Controller
         $search_data = $request->session()->get('sales_item_search_data');
 
         $data = ProductOrderItem::with(['order', 'warehouse', 'product'])->orderBy('id', 'DESC')
-        ->withFilters(
-            $search_data['start_date'],
-            $search_data['end_date'],
-            $search_data['warehouse_id'],
-            $search_data['brand_id'],
-            $search_data['status'],
-        )->get();
+            ->withFilters(
+                $search_data['start_date'],
+                $search_data['end_date'],
+                $search_data['warehouse_id'],
+                $search_data['brand_id'],
+                $search_data['status'],
+            )->get();
 
         $exl = Excel::download(new SalesItemExport($data), 'Sales-Item Report.xlsx');
         ob_end_clean();
@@ -252,16 +260,16 @@ class SalesReportController extends Controller
         $search_data = $request->session()->get('sales_item_search_data');
 
         $data = ProductOrderItem::with(['order', 'warehouse', 'product'])->orderBy('id', 'DESC')
-        ->withFilters(
-            $search_data['start_date'],
-            $search_data['end_date'],
-            $search_data['warehouse_id'],
-            $search_data['brand_id'],
-            $search_data['status'],
-        )->get();
-        
+            ->withFilters(
+                $search_data['start_date'],
+                $search_data['end_date'],
+                $search_data['warehouse_id'],
+                $search_data['brand_id'],
+                $search_data['status'],
+            )->get();
+
         $data = $data->toArray();
-        
+
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.sales.item-pdf', $data);
         return $pdf->download('Sales Item Report.pdf');
