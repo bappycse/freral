@@ -163,7 +163,11 @@
                             </tfoot>
                         </table>
 
-
+						<div class="row">
+                            <div class="col-sm-6 col-md-6"></div>
+                            <div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
+                        </div>
+						
                         <div>
                             <table class="table table-bordered table-hover table-striped reports-table">
                                 <thead>
@@ -179,25 +183,22 @@
                                 @endphp
                                 @foreach ($total_data as $report_data)
                                     @php
-                                        $total_quantity += $item->quantity;
-                                        $total_stock_price += $item->quantity * $item->price;
+                                        $total_quantity += $report_data->total_qty;
+                                        $total_sales_price += $report_data->total_amount-($report_data->discount+$report_data->coupon_discount);
                                     @endphp
                                 @endforeach
                                 <tbody>
                                     <tr>
                                         <th>TOTAL</th>
                                         <th class="text-center">{{ $total_quantity }}</th>
-                                        <th class="text-center">{{ number_format($total_stock_price, 2) }}</th>
+                                        <th class="text-center">{{ number_format($total_sales_price, 2) }}</th>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
 
 
-                        <div class="row">
-                            <div class="col-sm-6 col-md-6"></div>
-                            <div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
-                        </div>
+                        
                     </div>
                 </div>
             </div>
