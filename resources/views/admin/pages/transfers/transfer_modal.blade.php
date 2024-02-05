@@ -33,14 +33,14 @@
 </div>
 <div class="row">
     <div class="col-xs-6">
-        To:<br>
+        From:<br>
         <h3 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h3>
         <p>Email: {{ $result->warehouse->email }}</p>
         <p>Tel: {{ $result->warehouse->phone }}</p>
         <p>Address: {{ $result->warehouse->address }}&nbsp;</p>
     </div>
     <div class="col-xs-6">
-        From:
+        To:
         <h3 style="margin-top:10px;">{{ ucfirst($result->toWarehouse->name) }}</h3>
         <p>Email: {{ $result->toWarehouse->email }}</p>
         <p>Tel: {{ $result->toWarehouse->phone }}</p>
