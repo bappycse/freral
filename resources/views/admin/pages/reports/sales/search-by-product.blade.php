@@ -179,7 +179,7 @@
                                 </thead>
                                 @php
                                     $total_quantity = 0;
-                                    $total_stock_price = 0;
+                                    $total_sales_price = 0;
                                 @endphp
                                 @foreach ($total_data as $report_data)
                                     @php

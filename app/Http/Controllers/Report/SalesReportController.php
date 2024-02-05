@@ -155,7 +155,7 @@ class SalesReportController extends Controller
             ->withQueryString();
 
 
-        $total_data = ProductOrder::orderBy('id', 'DESC')->get();
+        $total_data = ProductOrder::where('status',1)->orderBy('id', 'DESC')->get();
 
         $request->session()->put('get_sale_by_product',  $data);
 
