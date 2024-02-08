@@ -63,9 +63,11 @@
                     <p class="introtext">Please use the input fields for query your report as you want </p>
                     @include('admin.alert_message')
 
-                    <div id="form" style="display: block;">
+                    <div id="form" style="display: {{ request()->search == '1' ? 'block' : 'none' }};">
 
                         <form action="{{ route('admin.report.item_report') }}" method="GET">
+                            <input type="hidden" name="search" value="1">
+
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
@@ -73,7 +75,7 @@
                                         <select name="warehouse_id" id="warehouse_id" class="form-control select">
                                             <option value="">All</option>
                                             @foreach ($warehouses as $item)
-                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                                <option value="{{ $item->id }}" {{ $item->id == request()->warehouse_id ? 'selected' : '' }}>{{ ucfirst($item->name) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -84,7 +86,7 @@
                                         <select name="brand_id" id="brand_id" class="form-control select">
                                             <option value="">Select Brand</option>
 											 @foreach ($brands as $brands_data)
-                                                <option value="{{ $brands_data->id }}">{{ ucfirst($brands_data->brand_name) }}</option>
+                                                <option value="{{ $brands_data->id }}" {{ $brands_data->id == request()->brand_id ? 'selected' : '' }}>{{ ucfirst($brands_data->brand_name) }}</option>
                                             @endforeach
                                             
                                         </select>
@@ -95,10 +97,10 @@
                                         <label data-error="wrong" data-success="right" for="order_status">Sale Type </label>
                                         <select name="status" id="order_status" class="form-control select">
                                             <option value="">All</option>
-                                            <option class="text-info" value="1">Order
-                                            <option class="text-warning" value="2">Partial-Returned
+                                            <option class="text-info" value="1" {{request()->status == '1' ? 'selected' : '' }}>Order
+                                            <option class="text-warning" value="2" {{request()->status == '2' ? 'selected' : '' }}>Partial-Returned
                                             </option>
-                                            <option class="text-danger" value="0">Returned
+                                            <option class="text-danger" value="0" {{request()->status == '0' ? 'selected' : '' }}>Returned
                                             </option>
                                         </select>
                                     </div>
@@ -107,21 +109,21 @@
                                     <div class="form-group">
                                         <label data-error="wrong" data-success="right" for="start_date">Start Date </label>
                                         <input type="date" name="start_date" id="start_date"
-                                            class="form-control validate" value="">
+                                            class="form-control validate" value="{{ request()->start_date }}">
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label data-error="wrong" data-success="right" for="end_date">End Date </label>
                                         <input type="date" name="end_date" id="end_date" class="form-control"
-                                            value="{{ date('Y-m-d') }}">
+                                            value="{{request()->end_date ?? date('Y-m-d') }}">
                                     </div>
                                 </div>
                                 
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="sub">&nbsp;</label>
-                                        <input type="submit" id="sub" value="Submit"
+                                        <input type="submit" id="sub" value="Search"
                                             class="form-control btn btn-primary input-xs">
                                     </div>
                                 </div>
@@ -130,7 +132,7 @@
                     </div>
                     <div class="clearfix"></div>
                     <div class="table-responsive">
-                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
+                        <table id="examplee" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th>SL</th>
@@ -250,7 +252,7 @@
     <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
     <script type="text/javascript">
         $(document).ready(function() {
-            $('#form').hide();
+            // $('#form').hide();
             $('.toggle_down').click(function() {
                 $("#form").slideDown();
                 return false;

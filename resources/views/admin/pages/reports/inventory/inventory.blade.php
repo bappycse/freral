@@ -62,20 +62,21 @@
 
                     <p class="introtext">Please customize the report below</p>
 
-                    <div id="form" class="mb-3" style="display: {{  request()->search == 1 ? 'block' : 'none' }};">
+                    <div id="form" class="mb-3" style="display: {{ request()->search == 1 ? 'block' : 'none' }};">
 
                         {{-- <form action="{{ route('admin.report.inventory.details') }}" method="POST" --}}
-                        <form action="{{ route('admin.inventory.index') }}" method="get"
-                            enctype="multipart/form-data">
+                        <form action="{{ route('admin.inventory.index') }}" method="get" enctype="multipart/form-data">
                             {{-- @csrf --}}
                             <input type="hidden" name="search" value="1">
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="warehoue_id">Warehouse </label>
-                                    <select name="warehoue_id" id="warehoue_id" class="form-control" >
+                                    <select name="warehoue_id" id="warehoue_id" class="form-control">
                                         <option value="">Select Warehouse</option>
                                         @forelse ($warehouse as $item)
-                                            <option value="{{ $item->id }}" {{ request()->warehoue_id == $item->id ?  'selected' : ''}}>{{ ucfirst($item->name) }}</option>
+                                            <option value="{{ $item->id }}"
+                                                {{ request()->warehoue_id == $item->id ? 'selected' : '' }}>
+                                                {{ ucfirst($item->name) }}</option>
                                         @empty
                                         @endforelse
                                         <option value="all">All Warehouse</option>
@@ -89,7 +90,9 @@
                                     <select class="form-control select" name="brand_id" id="brand">
                                         <option value=""> -----Select Brand----- </option>
                                         @forelse ($brands as $brand)
-                                            <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>
+                                            <option value="{{ $brand->id }}"
+                                                {{ request()->brand_id == $brand->id ? 'selected' : '' }}>
+                                                {{ $brand->brand_name }}</option>
                                         @empty
                                         @endforelse
                                     </select>
@@ -106,7 +109,7 @@
                         </form>
                     </div>
 
-                    <div class="clearfix " style="margin-bottom: 20px" ></div>
+                    <div class="clearfix " style="margin-bottom: 20px"></div>
 
                     <div class="table-responsive ">
 

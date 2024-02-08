@@ -21,7 +21,7 @@ class InventoryController extends Controller
 {
     public function index(Request $request)
     {
-        $per_page = $request->par_page ?? 25;
+        $per_page = $request->par_page ?? 100;
         $warehouse = Warehouse::all();
         $brands = Brand::select('id', 'brand_name')->get();
         // return $brands;
@@ -43,10 +43,13 @@ class InventoryController extends Controller
         }
 
 
-
         $products = $products->where('products.publish', 1)->where('product_prices.quantity', '>', '0')->paginate($per_page)->withQueryString();
 
-        $request->session()->put('products',  $products);
+        $products_search = [];
+        $products_search['warehoue_id'] = $request->warehoue_id ?? '';
+        $products_search['brand_id'] = $request->brand_id ?? '';
+
+        $request->session()->put('products_search',  $products_search);
         // return $products;
         return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products', 'brands'));
     }
@@ -55,14 +58,56 @@ class InventoryController extends Controller
 
     public function allInventoryExcel(Request $request)
     {
-        $data = $request->session()->get('products');
+        $products_search = $request->session()->get('products_search');
+
+        $products = DB::table('products')
+            ->select('products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
+            ->join('product_prices', 'product_prices.product_id', '=', 'products.id')
+            ->join('warehouses', 'warehouses.id', '=', 'product_prices.warehouse_id')
+            ->join('brands', 'brands.id', '=', 'products.brand_id')
+            ->leftJoin('product_colors', 'product_colors.id', '=', 'products.product_color_id')
+            ->leftJoin('product_sizes', 'product_sizes.id', '=', 'products.product_size_id');
+
+        if ($products_search['warehoue_id']) {
+            $products_search['warehoue_id'];
+            $products->where('product_prices.warehouse_id', $products_search['warehoue_id']);
+        }
+
+        if ($products_search['brand_id']) {
+            $products->where('products.brand_id', $products_search['brand_id']);
+        }
+
+
+        $data = $products->where('products.publish', 1)->where('product_prices.quantity', '>', '0')->get();
+
         $exl = Excel::download(new AllInventoryReportExport($data), 'All Inventory Report.xlsx');
         ob_end_clean();
         return $exl;
     }
     public function allInventoryPdf(Request $request)
     {
-        $data = $request->session()->get('products');
+        $products_search = $request->session()->get('products_search');
+
+        $products = DB::table('products')
+            ->select('products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
+            ->join('product_prices', 'product_prices.product_id', '=', 'products.id')
+            ->join('warehouses', 'warehouses.id', '=', 'product_prices.warehouse_id')
+            ->join('brands', 'brands.id', '=', 'products.brand_id')
+            ->leftJoin('product_colors', 'product_colors.id', '=', 'products.product_color_id')
+            ->leftJoin('product_sizes', 'product_sizes.id', '=', 'products.product_size_id');
+
+
+        if ($products_search['warehoue_id']) {
+            $products->where('product_prices.warehouse_id', $products_search['warehoue_id']);
+        }
+
+        if ($products_search['brand_id']) {
+            $products->where('products.brand_id', $products_search['brand_id']);
+        }
+
+
+        $data = $products->where('products.publish', 1)->where('product_prices.quantity', '>', '0')->get();
+
         view()->share('data', $data);
         $data = $data->toArray();
         $pdf = PDF::loadView('admin.pages.reports.inventory.allInventoryPdf', $data);
@@ -146,30 +191,53 @@ class InventoryController extends Controller
         $per_page = \Request::get('per_page') ?: 100;
         $keyword = $request->keyword;
         $warehouse = Warehouse::orderBy('name', 'DESC')->get();
+        $brands = Brand::get();
         $products = DB::table('products')
             ->select('products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
             ->join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->join('warehouses', 'warehouses.id', '=', 'product_prices.warehouse_id')
             ->join('brands', 'brands.id', '=', 'products.brand_id')
             ->leftJoin('product_colors', 'product_colors.id', '=', 'products.product_color_id')
-            ->leftJoin('product_sizes', 'product_sizes.id', '=', 'products.product_size_id')
-            ->where('products.publish', 1)
+            ->leftJoin('product_sizes', 'product_sizes.id', '=', 'products.product_size_id');
+
+        if ($request->warehoue_id) {
+            $products->where('product_prices.warehouse_id', $request->warehoue_id);
+        }
+
+        if ($request->brand_id) {
+            $products->where('products.brand_id', $request->brand_id);
+        }
+        $products = $products->where('products.publish', 1)
             ->where('product_prices.quantity', '<', '5')
             ->paginate($per_page)
             ->withQueryString();
-        //$request->session()->put('products',  $products);
-        return view('admin.pages.reports.inventory.low-inventory', compact('warehouse', 'products'));
+
+        $low_inventory_search = [];
+        $low_inventory_search['warehoue_id'] = $request->warehoue_id ?? '';
+        $low_inventory_search['brand_id'] = $request->brand_id ?? '';
+
+        $request->session()->put('low_inventory_search',  $low_inventory_search);
+        return view('admin.pages.reports.inventory.low-inventory', compact('warehouse', 'products', 'brands'));
     }
     public function lowInventoryExcel(Request $request)
     {
-        $data = DB::table('products')
+        $products_search = $request->session()->get('low_inventory_search');
+
+        $products = DB::table('products')
             ->select('products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
             ->join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->join('warehouses', 'warehouses.id', '=', 'product_prices.warehouse_id')
             ->join('brands', 'brands.id', '=', 'products.brand_id')
             ->leftJoin('product_colors', 'product_colors.id', '=', 'products.product_color_id')
-            ->leftJoin('product_sizes', 'product_sizes.id', '=', 'products.product_size_id')
-            ->where('products.publish', 1)
+            ->leftJoin('product_sizes', 'product_sizes.id', '=', 'products.product_size_id');
+        if ($products_search['warehoue_id']) {
+            $products->where('product_prices.warehouse_id', $products_search['warehoue_id']);
+        }
+
+        if ($products_search['brand_id']) {
+            $products->where('products.brand_id', $products_search['brand_id']);
+        }
+        $data = $products->where('products.publish', 1)
             ->where('product_prices.quantity', '<', '5')
             ->get();
         $exl = Excel::download(new LowInventoryReportExport($data), 'Low Inventory Report.xlsx');
@@ -178,14 +246,23 @@ class InventoryController extends Controller
     }
     public function lowInventoryPdf(Request $request)
     {
-        $data = DB::table('products')
+        $products_search = $request->session()->get('low_inventory_search');
+
+        $products = DB::table('products')
             ->select('products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
             ->join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->join('warehouses', 'warehouses.id', '=', 'product_prices.warehouse_id')
             ->join('brands', 'brands.id', '=', 'products.brand_id')
             ->leftJoin('product_colors', 'product_colors.id', '=', 'products.product_color_id')
-            ->leftJoin('product_sizes', 'product_sizes.id', '=', 'products.product_size_id')
-            ->where('products.publish', 1)
+            ->leftJoin('product_sizes', 'product_sizes.id', '=', 'products.product_size_id');
+        if ($products_search['warehoue_id']) {
+            $products->where('product_prices.warehouse_id', $products_search['warehoue_id']);
+        }
+
+        if ($products_search['brand_id']) {
+            $products->where('products.brand_id', $products_search['brand_id']);
+        }
+        $data = $products->where('products.publish', 1)
             ->where('product_prices.quantity', '<', '5')
             ->get();
         view()->share('data', $data);

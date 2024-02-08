@@ -94,7 +94,16 @@ class ProductReportController extends Controller
 
         // return $data;
 
-        $request->session()->put('product_report',  $data);
+        $search_data = [
+            'start_date' => $request->start_date ?? '',
+            'end_date' => $request->end_date ?? '',
+            'warehouse_id' => $request->warehouse_id ?? '',
+            'brand_id' => $request->brand_id ?? '',
+            'category_id' => $request->category_id ?? '',
+            'product_id' => $request->product_id ?? '',
+        ];
+
+        $request->session()->put('product_report_search',  $search_data);
         return view('admin.pages.reports.product.product-report', compact('data', 'categories', 'warehouse', 'brand'));
     }
 
@@ -102,14 +111,128 @@ class ProductReportController extends Controller
 
     public function getProductReportExcel(Request $request)
     {
-        $data = $request->session()->get('product_report');
+        $search_data = $request->session()->get('product_report_search');
+
+        if ($search_data['category_id']) {
+            $keyword = $request->keyword;
+            $data = Product::with(['categories' => function ($query) use ($request, $search_data) {
+                $query->where('category_id', $search_data['category_id']);
+            }, 'prs_item' => function ($query) use ($request, $search_data) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase')
+                    ->withReportFilters(
+                        $search_data['start_date'],
+                        $search_data['end_date'],
+                        $search_data['warehouse_id'],
+                    );
+            }, 'ord_item' => function ($query) use ($request, $search_data) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_amount,product_id,quantity,cost_price, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold, sum(cost_price) as total_cost_price')
+                    ->withReportFilters(
+                        $search_data['start_date'],
+                        $search_data['end_date'],
+                        $search_data['warehouse_id'],
+                    );
+            }, 'productPrice' => function ($query) {
+                $query->groupBy('product_id')
+                    ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
+            }])
+                ->withProductFilters(
+                    $search_data['product_id'],
+                    $search_data['brand_id'],
+                )->get();
+        } else {
+
+            $data = Product::with(['prs_item' => function ($query) use ($search_data) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase')
+                    ->withReportFilters(
+                        $search_data['start_date'],
+                        $search_data['end_date'],
+                        $search_data['warehouse_id'],
+                    );
+            }, 'ord_item' => function ($query) use ($search_data) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_amount,product_id,quantity,cost_price, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold, sum(cost_price) as total_cost_price')
+                    ->withReportFilters(
+                        $search_data['start_date'],
+                        $search_data['end_date'],
+                        $search_data['warehouse_id'],
+                    );
+            }, 'productPrice' => function ($query) {
+                $query->groupBy('product_id')
+                    ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
+            }])
+                ->withProductFilters(
+                    $search_data['product_id'],
+                    $search_data['brand_id'],
+                )->get();
+        }
+        // return $data;
+
         $exl = Excel::download(new ProductReportExport($data), 'Product-Report.xlsx');
         ob_end_clean();
         return $exl;
     }
     public function getProductReportPdf(Request $request)
     {
-        $data = $request->session()->get('product_report');
+        $search_data = $request->session()->get('product_report_search');
+
+        if ($search_data['category_id']) {
+            $keyword = $request->keyword;
+            $data = Product::with(['categories' => function ($query) use ($request, $search_data) {
+                $query->where('category_id', $search_data['category_id']);
+            }, 'prs_item' => function ($query) use ($request, $search_data) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase')
+                    ->withReportFilters(
+                        $search_data['start_date'],
+                        $search_data['end_date'],
+                        $search_data['warehouse_id'],
+                    );
+            }, 'ord_item' => function ($query) use ($request, $search_data) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_amount,product_id,quantity,cost_price, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold, sum(cost_price) as total_cost_price')
+                    ->withReportFilters(
+                        $search_data['start_date'],
+                        $search_data['end_date'],
+                        $search_data['warehouse_id'],
+                    );
+            }, 'productPrice' => function ($query) {
+                $query->groupBy('product_id')
+                    ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
+            }])
+                ->withProductFilters(
+                    $search_data['product_id'],
+                    $search_data['brand_id'],
+                )->get();
+        } else {
+
+            $data = Product::with(['prs_item' => function ($query) use ($search_data) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase')
+                    ->withReportFilters(
+                        $search_data['start_date'],
+                        $search_data['end_date'],
+                        $search_data['warehouse_id'],
+                    );
+            }, 'ord_item' => function ($query) use ($search_data) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_amount,product_id,quantity,cost_price, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold, sum(cost_price) as total_cost_price')
+                    ->withReportFilters(
+                        $search_data['start_date'],
+                        $search_data['end_date'],
+                        $search_data['warehouse_id'],
+                    );
+            }, 'productPrice' => function ($query) {
+                $query->groupBy('product_id')
+                    ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
+            }])
+                ->withProductFilters(
+                    $search_data['product_id'],
+                    $search_data['brand_id'],
+                )->get();
+        }
         // return view('admin.pages.reports.product.productReportPdf', compact('data'));
 
         $data = $data->toArray();
@@ -136,7 +259,7 @@ class ProductReportController extends Controller
             ->withQueryString();
 
         // return   $data;
-        $request->session()->put('product_quantity_alert', $data);
+        // $request->session()->put('product_quantity_alert', $data);
 
         return view('admin.pages.reports.product.quantity-alerts', compact('data', 'warehouse'));
     }
@@ -159,14 +282,35 @@ class ProductReportController extends Controller
             ->paginate($per_page)
             ->withQueryString();
 
-        $request->session()->put('product_quantity_alert', $data);
+        $request->session()->put('search_warehouse', $result);
 
         return view('admin.pages.reports.product.quantity-alerts', compact('data', 'warehouse'));
     }
 
     public function getProductQuantityAlertsExcel(Request $request)
     {
-        $data = $request->session()->get('product_quantity_alert');
+        $search_warehouse = $request->session()->get('search_warehouse') ?? [];
+
+        if (count($search_warehouse) > 0) {
+            $data = Product::with(['productImages', 'productPrices' => function ($query) {
+                $query->with('warehouse');
+            }])
+                ->where('status', 1)
+                ->whereIn('id', $search_warehouse)
+                ->orderBy('id', 'DESC')
+                ->get();
+        } else {
+
+            $result = ProductPrice::where('quantity', '<', 5)
+                ->pluck('product_id')->toArray();
+            $data = Product::with(['productImages', 'productPrices' => function ($query) {
+                $query->with('warehouse');
+            }])
+                ->where('status', 1)
+                ->whereIn('id', $result)
+                ->orderBy('id', 'DESC')
+                ->get();
+        }
         $exl = Excel::download(new ProductQuantityAlertExport($data), 'Product-quantity-alert.xlsx');
         ob_end_clean();
         return $exl;

@@ -98,6 +98,7 @@ class SalesReportController extends Controller
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
         $per_page = \Request::get('per_page') ?: 100;
         $keyword = $request->keyword;
+
         $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
             ->withFilters(
                 $request->start_date,
@@ -108,12 +109,12 @@ class SalesReportController extends Controller
             ->withQueryString();
         // $request->session()->flush();
         // return $data;
-        $request->session()->put('sale_data',  $data);
+        // $request->session()->put('sale_data',  $data);
         $search_data = [
-            'start_date' => $request->start_date,
-            'end_date' => $request->end_date,
-            'warehouse_id' => $request->warehouse_id,
-            'order_status' => $request->order_status,
+            'start_date' => $request->start_date ?? '',
+            'end_date' => $request->end_date ?? '',
+            'warehouse_id' => $request->warehouse_id ?? '',
+            'order_status' => $request->order_status ?? '',
         ];
         $request->session()->put('sale_search_data',  $search_data);
         return view('admin.pages.reports.sales.sales-report', compact('warehouse', 'data'));
@@ -121,13 +122,12 @@ class SalesReportController extends Controller
     public function salesPdf(Request $request)
     {
         $search_data = $request->session()->get('sale_search_data');
-
         $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
             ->withFilters(
                 $search_data['start_date'],
                 $search_data['end_date'],
                 $search_data['warehouse_id'],
-                $search_data['order_status']
+                $search_data['order_status'],
             )->get();
 
         view()->share('data', $data);
@@ -139,7 +139,15 @@ class SalesReportController extends Controller
     }
     public function salesExcel(Request $request)
     {
-        $data = $request->session()->get('sale_data');
+        $search_data = $request->session()->get('sale_search_data');
+        $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
+            ->withFilters(
+                $search_data['start_date'],
+                $search_data['end_date'],
+                $search_data['warehouse_id'],
+                $search_data['order_status'],
+            )->get();
+
         $exl = Excel::download(new SalesExport($data), 'Sales Report.xlsx');
         ob_end_clean();
         return $exl;
@@ -155,16 +163,19 @@ class SalesReportController extends Controller
             ->withQueryString();
 
 
-        $total_data = ProductOrder::where('status',1)->orderBy('id', 'DESC')->get();
+        $total_data = ProductOrder::get();
 
-        $request->session()->put('get_sale_by_product',  $data);
+        // $request->session()->put('get_sale_by_product',  $data);
 
 
         return view('admin.pages.reports.sales.search-by-product', compact('data', 'total_data'));
     }
     public function getReportAllProductPdf(Request $request)
     {
-        $data = $request->session()->get('get_sale_by_product');
+        // $data = $request->session()->get('get_sale_by_product');
+        $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
+            $q->with('productPrices');
+        }])->orderBy('id', 'DESC')->get();
         $data = $data->toArray();
         view()->share('data', $data);
         // return $data;
@@ -174,7 +185,10 @@ class SalesReportController extends Controller
     }
     public function getReportAllProductExcel(Request $request)
     {
-        $data = $request->session()->get('get_sale_by_product');
+        // $data = $request->session()->get('get_sale_by_product');
+        $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
+            $q->with('productPrices');
+        }])->orderBy('id', 'DESC')->get();
 
         $exl = Excel::download(new AllProductReportExport($data), 'Sale All Report.xlsx');
         ob_end_clean();

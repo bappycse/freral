@@ -6,7 +6,7 @@
     <div class="row">
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
-                <li><a href="#">Home</a></li>
+                <li><a href="#">Home </a></li>
                 <li><a href="#">Low Inventory</a></li>
                 <li class="active">Low Inventory </li>
                 <li class="right_log hidden-xs">
@@ -62,17 +62,20 @@
 
                     <p class="introtext">Please customize the report below</p>
 
-                    <div id="form" style="display: block;">
+                    <div id="form"  class="mb-3" style="display: {{  request()->search == 1 ? 'block' : 'none' }};">
 
-                        <form action="{{ route('admin.report.low.details') }}" method="POST" enctype="multipart/form-data">
-                            @csrf
+                        {{-- <form action="{{ route('admin.report.low.details') }}" method="GET" enctype="multipart/form-data"> --}}
+                            <form action="{{ route('admin.report.low.inventory') }}" method="get"
+                            enctype="multipart/form-data">
+                            {{-- @csrf --}}
+                            <input type="hidden" name="search" value="1">
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="warehoue_id">Warehouse </label>
-                                    <select name="warehoue_id" id="warehoue_id" class="form-control" required>
+                                    <select name="warehoue_id" id="warehoue_id" class="form-control" >
                                         <option value="">Select Warehouse</option>
                                         @forelse ($warehouse as $item)
-                                            <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                            <option value="{{ $item->id }}" {{ request()->warehoue_id == $item->id ?  'selected' : ''}}>{{ ucfirst($item->name) }}</option>
                                         @empty
                                         @endforelse
                                         <option value="all">All Warehouse</option>
@@ -81,15 +84,29 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
+                                    <label class="form-label" for="brand">Brand</label>
+                                    {{-- <input type="text" class="form-control" name="brand" id="brand" value="{{ request()->brand }}"> --}}
+                                    <select class="form-control select" name="brand_id" id="brand">
+                                        <option value=""> -----Select Brand----- </option>
+                                        @forelse ($brands as $brand)
+                                            <option value="{{ $brand->id }}" {{ request()->brand_id == $brand->id ?  'selected' : ''}}>{{ $brand->brand_name }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="md-form mb-4">
                                     <label for=""> &nbsp; </label>
-                                    <input type="submit" class="btn btn-info btn-block" value="Next">
+                                    {{-- <input type="submit" class="btn btn-info btn-block" value="Next"> --}}
+                                    <button type="submit" class="btn btn-info btn-block" value="Next">Search</button>
                                 </div>
                             </div>
 
                         </form>
                     </div>
 
-                    <div class="clearfix"></div>
+                    <div class="clearfix" style="margin-bottom: 20px"></div>
 
                     <div class="table-responsive">
 
@@ -163,7 +180,7 @@
         <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
         <script>
             $(document).ready(function() {
-                $('#form').hide();
+                // $('#form').hide();
                 $('.toggle_down').click(function() {
                     $("#form").slideDown();
                     return false;

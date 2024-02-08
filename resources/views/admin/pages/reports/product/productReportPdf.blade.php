@@ -16,6 +16,8 @@
 
         <tbody>
             @foreach ($data as $item)
+            @if (isset($item['prs_item']['total_purchase']))
+
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>
@@ -58,6 +60,7 @@
                         {{ $item['stock_aleart'] }}
                     </td>
                 </tr>
+                @endif
             @endforeach
         </tbody>
     </table>

@@ -18,16 +18,24 @@ class PurchaseReportController extends Controller
 {
     public function getPurchaseReport(Request $request)
     {
-        //$per_page = \Request::get('per_page') ?: 100;
+        $per_page = \Request::get('per_page') ?? 100;
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
+
         $data = Purchase::with('warehouse', 'supplier', 'user')
             ->withPurchaseFilters(
                 $request->start_date,
                 $request->end_date,
                 $request->warehouse_id,
                 $request->status
-            )->get();
-        $request->session()->put('purchase_data',  $data);
+            )->paginate($per_page)->withQueryString();
+
+        $purchase_data = [];
+        $purchase_data['warehouse_id'] = $request->warehouse_id ?? '';
+        $purchase_data['start_date'] = $request->start_date ?? '';
+        $purchase_data['end_date'] = $request->end_date ?? '';
+        $purchase_data['status'] = $request->status ?? '';
+
+        $request->session()->put('purchase_data',  $purchase_data);
 
 
         return view('admin.pages.reports.purchase.purchase-report', compact('data', 'warehouse'));
@@ -35,8 +43,14 @@ class PurchaseReportController extends Controller
 
     public function purchasePdf(Request $request)
     {
-        $data = $request->session()->get('purchase_data');
-        //return view('admin.pages.reports.purchase.purchaseReportPdf', compact('data'));
+        $purchase_data = $request->session()->get('purchase_data');
+        $data = Purchase::with('warehouse', 'supplier', 'user')
+            ->withPurchaseFilters(
+                $purchase_data['start_date'],
+                $purchase_data['end_date'],
+                $purchase_data['warehouse_id'],
+                $purchase_data['status']
+            )->get();
         view()->share('data', $data);
         $data = $data->toArray();
         $pdf = PDF::loadView('admin.pages.reports.purchase.purchaseReportPdf', $data);
@@ -46,7 +60,14 @@ class PurchaseReportController extends Controller
 
     public function purchaseExcel(Request $request)
     {
-        $data = $request->session()->get('purchase_data');
+        $purchase_data = $request->session()->get('purchase_data');
+        $data = Purchase::with('warehouse', 'supplier', 'user')
+            ->withPurchaseFilters(
+                $purchase_data['start_date'],
+                $purchase_data['end_date'],
+                $purchase_data['warehouse_id'],
+                $purchase_data['status']
+            )->get();
         $exl = Excel::download(new PurchaseReportExport($data), 'Purchase Report.xlsx');
         ob_end_clean();
         return $exl;
@@ -64,13 +85,27 @@ class PurchaseReportController extends Controller
                 $request->warehouse_id
             )->orderBy('purchase_id', 'DESC')->paginate($per_page)
             ->withQueryString();
-        $request->session()->put('purchase_item_data',  $data);
-        return view('admin.pages.reports.purchase.purchase-report-by-item', compact('data', 'warehouse'));
+            
+        $purchase_item_data = [];
+        $purchase_item_data['warehouse_id'] = $request->warehouse_id ?? '';
+        $purchase_item_data['start_date'] = $request->start_date ?? '';
+        $purchase_item_data['end_date'] = $request->end_date ?? '';
+        $request->session()->put('purchase_item_data',  $purchase_item_data);
+
+        return view('admin.pages.reports.purchase.purchase-report-by-item',  compact('data', 'warehouse'));
     }
 
     public function purchaseItemPdf(Request $request)
     {
-        $data = $request->session()->get('purchase_item_data');
+        $purchase_item_data = $request->session()->get('purchase_item_data');
+
+        $data = PurchaseItem::with('purchase', 'warehouse', 'supplier', 'product', 'brand')
+            ->withReportFilters(
+                $purchase_item_data['start_date'],
+                $purchase_item_data['end_date'],
+                $purchase_item_data['warehouse_id'],
+            )->orderBy('purchase_id', 'DESC')->get();
+
         view()->share('data', $data);
         $data = $data->toArray();
         //return $data;
@@ -82,7 +117,14 @@ class PurchaseReportController extends Controller
 
     public function purchaseItemExcel(Request $request)
     {
-        $data = $request->session()->get('purchase_item_data');
+        $purchase_item_data = $request->session()->get('purchase_item_data');
+
+        $data = PurchaseItem::with('purchase', 'warehouse', 'supplier', 'product', 'brand')
+            ->withReportFilters(
+                $purchase_item_data['start_date'],
+                $purchase_item_data['end_date'],
+                $purchase_item_data['warehouse_id'],
+            )->orderBy('purchase_id', 'DESC')->get();
         $exl = Excel::download(new PurchaseItemReportExport($data), 'Purchase Items Report.xlsx');
         ob_end_clean();
         return $exl;
@@ -92,7 +134,7 @@ class PurchaseReportController extends Controller
     {
         $per_page = \Request::get('per_page') ?? 100;
         $keyword = $request->keyword;
-        $data = PurchaseItem::with(['purchase', 'user', 'supplier','warehouse', 'product' => function ($q) {
+        $data = PurchaseItem::with(['purchase', 'user', 'supplier', 'warehouse', 'product' => function ($q) {
             $q->with('brand', 'productPrices', 'productColor');
         }])->orderBy('purchase_id', 'DESC')
             ->paginate($per_page)
@@ -104,7 +146,10 @@ class PurchaseReportController extends Controller
 
     public function allPurchaseReportExcel(Request $request)
     {
-        $data = $request->session()->get('purchase_data_by_product');
+        $data = PurchaseItem::with(['purchase', 'user', 'supplier', 'warehouse', 'product' => function ($q) {
+            $q->with('brand', 'productPrices', 'productColor');
+        }])->orderBy('purchase_id', 'DESC')
+            ->get();
         $exl = Excel::download(new AllPurchaseReportByProductExport($data), 'Products Purchase Report.xlsx');
         ob_end_clean();
         return $exl;
@@ -112,7 +157,10 @@ class PurchaseReportController extends Controller
 
     public function allPurchaseReportPdf(Request $request)
     {
-        $data = $request->session()->get('purchase_data_by_product');
+        $data = PurchaseItem::with(['purchase', 'user', 'supplier', 'warehouse', 'product' => function ($q) {
+            $q->with('brand', 'productPrices', 'productColor');
+        }])->orderBy('purchase_id', 'DESC')
+            ->get();
         view()->share('data', $data);
         $data = $data->toArray();
         $pdf = PDF::loadView('admin.pages.reports.purchase.allPurchaseReportPdf', $data);

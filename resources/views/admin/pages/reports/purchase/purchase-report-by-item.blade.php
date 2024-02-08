@@ -61,40 +61,45 @@
                     <p class="introtext">Please use the input fields for query your report as you want </p>
                     @include('admin.alert_message')
 
-                    <div id="form" style="display: block;">
+                    <div id="form" style="display: {{ request()->search == 1 ? 'block' : 'none' }};">
 
                         <form action="{{ route('admin.report.purchase_report_by_item') }}" method="GET">
+                            <input type="hidden" name="search" value="1">
+
                             <div class="row">
-                                <div class="col-sm-4">
+                                <div class="col-sm-3">
                                     <div class="form-group">
                                         <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
                                         <select name="warehouse_id" id="warehouse_id" class="form-control">
                                             <option value="">All</option>
                                             @foreach ($warehouse as $item)
-                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                                <option value="{{ $item->id }}"
+                                                    {{ request()->warehouse_id == $item->id ? 'selected' : '' }}>
+                                                    {{ ucfirst($item->name) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-4">
+                                <div class="col-sm-3">
                                     <div class="form-group">
                                         <label for="start_date">Start Date</label>
-                                        <input type="date" name="start_date"value="" class="form-control"
-                                            id="start_date">
+                                        <input type="date" name="start_date"value="{{ request()->start_date }}"
+                                            class="form-control" id="start_date">
                                     </div>
                                 </div>
-                                <div class="col-sm-4">
+                                <div class="col-sm-3">
                                     <div class="form-group">
                                         <label for="end_date">End Date</label>
-                                        <input type="date" name="end_date" value="{{ date('Y-m-d') }}"
-                                            class="form-control" id="end_date">
+                                        <input type="date" name="end_date"
+                                            value="{{ request()->end_date ?? date('Y-m-d') }}" class="form-control"
+                                            id="end_date">
                                     </div>
                                 </div>
 
-                                <div class="col-sm-4">
+                                <div class="col-sm-3">
                                     <div class="form-group">
                                         <label for="sub">&nbsp;</label>
-                                        <input type="submit" id="sub" value="Submit"
+                                        <input type="submit" id="sub" value="Search"
                                             class="form-control btn btn-primary input-xs">
                                     </div>
                                 </div>
@@ -128,11 +133,13 @@
                                     $quantity = 0;
                                     $total_cost = 0;
                                 @endphp
-                                @foreach ($data as $item)
+
+                                @forelse ($data as $item)
                                     <tr>
                                         <td class="text-center">{{ $loop->iteration }}</td>
 
-                                        <td class="text-center">{{ $item->purchase ? $item->purchase->purchase_date : '' }}</td>
+                                        <td class="text-center">{{ $item->purchase ? $item->purchase->purchase_date : '' }}
+                                        </td>
                                         <td class="text-center">
                                             @if ($item->purchase)
                                                 @php
@@ -186,11 +193,11 @@
                                             @endphp
                                         </td>
                                     </tr>
-                                    {{-- @empty
+                                @empty
                                     <tr>
                                         <th class="text-center" colspan="13">Data Not Found</th>
-                                    </tr> --}}
-                                @endforeach
+                                    </tr>
+                                @endforelse
                             </tbody>
                             <tfoot>
                                 <tr>
@@ -203,10 +210,10 @@
                                 </tr>
                             </tfoot>
                         </table>
-						<div class="row">
-							<div class="col-sm-6 col-md-6"></div>
-							<div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
-						</div>
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6"></div>
+                            <div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -217,7 +224,7 @@
     <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
     <script type="text/javascript">
         $(document).ready(function() {
-            $('#form').hide();
+            // $('#form').hide();
             $('.toggle_down').click(function() {
                 $("#form").slideDown();
                 return false;

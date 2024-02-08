@@ -21,59 +21,61 @@
     @endphp
     <tbody>
         @foreach ($data as $item)
-            <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $item->sku }} {{ $item->name }}</td>
-                <td class="text-right">
-                    @php
-                        $total_purchases += $item->prs_item ? $item->prs_item->total_purchase : 0;
-                    @endphp
-                    ({{ $item->prs_item ? $item->prs_item->total_purchase : 0 }})
-                    <strong>
+            @if (isset($item->prs_item->total_purchase))
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $item->sku }} {{ $item->name }}</td>
+                    <td class="text-right">
                         @php
-                            $total_purchase = $item->prs_item ? $item->prs_item->total_purchase_amount : 0;
-                            $total_purchase_amount += $total_purchase;
+                            $total_purchases += $item->prs_item ? $item->prs_item->total_purchase : 0;
                         @endphp
-                        {{ $total_purchase }}
-                    </strong>
-                </td>
-                <td class="text-right">
-                    @php
-                        $total_sales += $item->ord_item ? $item->ord_item->total_sold : 0;
-                    @endphp
-                    ({{ $item->ord_item ? $item->ord_item->total_sold : 0 }})
-                    <strong>
+                        ({{ $item->prs_item ? $item->prs_item->total_purchase : 0 }})
+                        <strong>
+                            @php
+                                $total_purchase = $item->prs_item ? $item->prs_item->total_purchase_amount : 0;
+                                $total_purchase_amount += $total_purchase;
+                            @endphp
+                            {{ $total_purchase }}
+                        </strong>
+                    </td>
+                    <td class="text-right">
                         @php
-                            $total_sold = $item->ord_item ? $item->ord_item->total_sold_amount : 0;
-                            $total_sold_amount += $total_sold;
+                            $total_sales += $item->ord_item ? $item->ord_item->total_sold : 0;
                         @endphp
-                        {{ $total_sold }}
-                    </strong>
-                </td>
-                <td class="text-right">
-                    <strong>
+                        ({{ $item->ord_item ? $item->ord_item->total_sold : 0 }})
+                        <strong>
+                            @php
+                                $total_sold = $item->ord_item ? $item->ord_item->total_sold_amount : 0;
+                                $total_sold_amount += $total_sold;
+                            @endphp
+                            {{ $total_sold }}
+                        </strong>
+                    </td>
+                    <td class="text-right">
+                        <strong>
+                            @php
+                                $profit_or_loss = $total_purchase - $total_sold;
+                                $p_or_l += $total_purchase - $total_sold;
+                            @endphp
+                            {{ $profit_or_loss }}
+                        </strong>
+                    </td>
+                    <td class="text-right">
                         @php
-                            $profit_or_loss = $total_purchase - $total_sold;
-                            $p_or_l += $total_purchase - $total_sold;
+                            $stk_quantity = $item->productPrice ? $item->productPrice->total_product_quantity : 0;
+                            $total_stk_quantity += $stk_quantity;
                         @endphp
-                        {{ $profit_or_loss }}
-                    </strong>
-                </td>
-                <td class="text-right">
-                    @php
-                        $stk_quantity = $item->productPrice ? $item->productPrice->total_product_quantity : 0;
-                        $total_stk_quantity += $stk_quantity;
-                    @endphp
-                    <strong>
-                        @php
-                            $stk_amount = $item->productPrice ? $item->productPrice->total_prooduct_price : 0;
-                            $totoal_stk_amount += $stk_amount;
-                        @endphp
-                        ({{ $stk_quantity }}) {{ $stk_amount }}
-                    </strong>
+                        <strong>
+                            @php
+                                $stk_amount = $item->productPrice ? $item->productPrice->total_prooduct_price : 0;
+                                $totoal_stk_amount += $stk_amount;
+                            @endphp
+                            ({{ $stk_quantity }}) {{ $stk_amount }}
+                        </strong>
 
-                </td>
-            </tr>
+                    </td>
+                </tr>
+            @endif
         @endforeach
     </tbody>
     <tfoot>

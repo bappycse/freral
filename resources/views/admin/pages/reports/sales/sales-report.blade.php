@@ -59,9 +59,10 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please use the input fields for query your report as you want </p>
                     @include('admin.alert_message')
-                    <div id="form" style="display: block;">
+                    <div id="form" style="display: {{ request()->search == '1' ? 'block' : 'none' }};">
 
                         <form action="{{ route('admin.report.sale_report') }}" method="GET">
+                            <input type="hidden" name="search" value="1">
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
@@ -69,7 +70,9 @@
                                         <select name="warehouse_id" id="warehouse_id" class="form-control">
                                             <option value="">All</option>
                                             @foreach ($warehouse as $item)
-                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                                <option value="{{ $item->id }}"
+                                                    {{ $item->id == request()->warehouse_id ? 'selected' : '' }}>
+                                                    {{ ucfirst($item->name) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -78,14 +81,14 @@
                                     <div class="form-group">
                                         <label data-error="wrong" data-success="right" for="start_date">Start Date </label>
                                         <input type="date" name="start_date" id="start_date"
-                                            class="form-control validate" value="">
+                                            class="form-control validate" value="{{ request()->start_date }}">
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label data-error="wrong" data-success="right" for="end_date">End Date </label>
                                         <input type="date" name="end_date" id="end_date" class="form-control"
-                                            value="{{ date('Y-m-d') }}">
+                                            value="{{ request()->end_date ?? date('Y-m-d') }}">
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
@@ -93,13 +96,13 @@
                                         <label data-error="wrong" data-success="right" for="order_status">Sale Type </label>
                                         <select name="order_status" id="order_status" class="form-control">
                                             <option value="">All</option>
-                                            <option value="0">Cancel</option>
-                                            <option value="1">Pending</option>
-                                            <option value="2">Confirm</option>
-                                            <option value="3">Hold</option>
-                                            <option value="4">Shipped</option>
-                                            <option value="5">Delivered</option>
-                                            <option value="6">Partial Delivered</option>
+                                            <option value="0" {{request()->order_status == '0' ? 'selected' : '' }}>Cancel</option>
+                                            <option value="1" {{request()->order_status == '1' ? 'selected' : '' }}>Pending</option>
+                                            <option value="2" {{request()->order_status == '2' ? 'selected' : '' }}>Confirm</option>
+                                            <option value="3" {{request()->order_status == '3' ? 'selected' : '' }}>Hold</option>
+                                            <option value="4" {{request()->order_status == '4' ? 'selected' : '' }} >Shipped</option>
+                                            <option value="5" {{request()->order_status == '5' ? 'selected' : '' }}>Delivered</option>
+                                            <option value="6" {{request()->order_status == '6' ? 'selected' : '' }}>Partial Delivered</option>
                                         </select>
                                     </div>
                                 </div>
@@ -182,20 +185,17 @@
                                             @elseif ($item->order_status == 5)
                                                 <span class="label label-success">{{ 'Delivered' }}</span>
                                             @elseif ($item->order_status == 6)
-                                                <span
-                                                    class="label label-warning">{{ 'Partial-Delivered' }}</span>
+                                                <span class="label label-warning">{{ 'Partial-Delivered' }}</span>
                                             @endif
                                         </td>
                                         <td class="text-center" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             @if ($item->payment_status == 2)
-                                                <span
-                                                    class="label label-warning">{{ 'Partial' }}</span>
+                                                <span class="label label-warning">{{ 'Partial' }}</span>
                                             @elseif($item->payment_status == 0)
                                                 <span class="label label-danger">{{ 'Due' }}</span>
                                             @elseif($item->payment_status == 1)
-                                                <span
-                                                    class="label label-success">{{ 'Paid' }}</span>
+                                                <span class="label label-success">{{ 'Paid' }}</span>
                                             @endif
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
@@ -259,10 +259,10 @@
                                 </tr>
                             </tfoot>
                         </table>
-						<div class="row">
-							<div class="col-sm-6 col-md-6"></div>
-							<div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
-						</div>
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6"></div>
+                            <div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -282,7 +282,7 @@
         <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
         <script type="text/javascript">
             $(document).ready(function() {
-                $('#form').hide();
+                // $('#form').hide();
                 $('.toggle_down').click(function() {
                     $("#form").slideDown();
                     return false;
@@ -316,9 +316,9 @@
             });
 
             // $(document).ready(function() {
-                // var table = $('#example').DataTable({
-                    // responsive: true
-                // });
+            // var table = $('#example').DataTable({
+            // responsive: true
+            // });
 
 
             // });

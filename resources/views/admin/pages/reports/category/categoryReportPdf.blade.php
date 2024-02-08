@@ -21,35 +21,35 @@
         @endphp
         <tbody>
             @foreach ($data as $item)
-                @if (isset($item->products))
-                    @forelse ($item->products as $product)
-                        @if ($product->prs_item)
+                @if (isset($item['products']))
+                    @forelse ($item['products'] as $product)
+                        @if ($product['prs_item'])
                             <tr>
-                                <td class="">{{ $item->name }}</td>
+                                <td class="">{{ $item['name'] }}</td>
                                 <td class="text-right">
                                     @php
-                                        $purchased_qty = $product->prs_item ? $product->prs_item->total_purchased : 0;
+                                        $purchased_qty = $product['prs_item'] ? $product['prs_item']['total_purchased'] : 0;
                                         $total_purchased_qty += $purchased_qty;
                                     @endphp
                                     {{ $purchased_qty }}
                                 </td>
                                 <td class="text-right">
                                     @php
-                                        $sold_qty = $product->ord_item ? $product->ord_item->total_sold : 0;
+                                        $sold_qty = $product['ord_item'] ? $product['ord_item']['total_sold'] : 0;
                                         $total_sold_qty += $sold_qty;
                                     @endphp
                                     {{ $sold_qty }}
                                 </td>
                                 <td class="text-right">
                                     @php
-                                        $purchased_amount = $product->prs_item ? $product->prs_item->total_purchased_amount : 0;
+                                        $purchased_amount = $product['prs_item'] ? $product['prs_item']['total_purchased_amount'] : 0;
                                         $total_purchased_amount += $purchased_amount;
                                     @endphp
                                     {{ $purchased_amount }}
                                 </td>
                                 <td class="text-right">
                                     @php
-                                        $sold_amount = $product->ord_item ? $product->ord_item->total_sold_amount : 0;
+                                        $sold_amount = $product['ord_item'] ? $product['ord_item']['total_sold_amount'] : 0;
                                         $total_sold_amount += $sold_amount;
                                     @endphp
                                     {{ $sold_amount }}

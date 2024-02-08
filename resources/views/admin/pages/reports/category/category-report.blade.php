@@ -62,10 +62,11 @@
 
                     <p class="introtext">Please customize the report below</p>
 
-                    <div id="form" style="display: block;">
+                    <div id="form" style="display: {{ request()->search == '1' ? "block" : 'none' }};">
 
                         <form action="{{ route('admin.report.category_report') }}" method="GET">
                             {{-- @csrf --}}
+                            <input type="hidden" name="search" value="1">
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
@@ -73,7 +74,7 @@
                                         <select name="category_id" class="form-control select input-xs" id="category_id">
                                             <option value="" selected="selected">Select Category</option>
                                             @foreach ($categories as $item)
-                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}
+                                                <option value="{{ $item->id }}" {{request()->category_id  == $item->id?  'selected' : '' }}>{{ ucfirst($item->name) }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -82,14 +83,14 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="start_date">Start Date</label>
-                                        <input type="date" name="start_date"value="" class="form-control"
+                                        <input type="date" name="start_date" value="{{ request()->start_date  }}" class="form-control"
                                             id="start_date">
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="end_date">End Date</label>
-                                        <input type="date" name="end_date" value="{{ date('Y-m-d') }}"
+                                        <input type="date" name="end_date" value="{{ request()->end_date ?? date('Y-m-d') }}"
                                             class="form-control" id="end_date">
                                     </div>
                                 </div>
@@ -101,7 +102,7 @@
                                             title="Warehouse">
                                             <option value="" selected="selected">Select Warehouse</option>
                                             @foreach ($warehouse as $item)
-                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                                <option value="{{ $item->id }}" {{request()->warehouse_id  == $item->id?  'selected' : '' }}>{{ ucfirst($item->name) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -109,7 +110,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="sub">&nbsp;</label>
-                                        <input type="submit" id="sub" value="Submit"
+                                        <input type="submit" id="sub" value="Search"
                                             class="form-control btn btn-primary input-xs">
                                     </div>
                                 </div>
@@ -222,7 +223,7 @@
 
     <script type="text/javascript">
         $(document).ready(function() {
-            $('#form').hide();
+            //$('#form').hide();
             $('.toggle_down').click(function() {
                 $("#form").slideDown();
                 return false;
