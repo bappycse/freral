@@ -35,8 +35,9 @@
                     id="total_amount_{{ $item['product_id'] }}" value="{{ $item['total_amount'] }}">
             </th>
             <th style="width: 30px !important; text-align: center;">
-                <i onClick="deleteRow({{ $item['product_id'] }})" class="fa fa-trash-o"
-                    style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                <!--i onClick="deleteRow({{ $item['product_id'] }})" class="fa fa-trash-o"
+                    style="opacity:0.5; filter:alpha(opacity=50);"></!--i-->
+                <input type="checkbox" name="delete_check[{{ $item['product_id'] }}]" id="delete_check_{{ $item['product_id'] }}" value="1" />
             </th>
         </tr>
     @endif

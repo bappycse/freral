@@ -90,21 +90,23 @@ class ReturnController extends Controller
 
     public function store(Request $request)
     {
-        
 
-        
+
+
         $shipping_charge =0;
 
-
+       // return $request->product_id;
         if ($request->product_id) {
 
             $product_order_data = $request->session()->get('product_order_data');
             $shipping_charge = ProductOrder::findOrFail($product_order_data[0]['product_order_id'])->shipping_charge ?? 0;
 
             $total_qty = 0;
+            $test='';
             $grand_total_amount = 0;
             $return_items = [];
             foreach ($request->product_id as $key => $value) {
+                $product_id=$request->product_id[$key];
                 $return_item = [
                     'warehouse_id' => $product_order_data[0]['warehouse_id'],
                     'customer_id' => $product_order_data[0]['customer_id'],
@@ -123,10 +125,17 @@ class ReturnController extends Controller
                     // 'total_discount' => $request->total_discount[$key],
                     'total_amount' => $request->total_amount[$key],
                 ];
-                array_push($return_items, $return_item);
-                $grand_total_amount += $request->total_amount[$key];
-                $total_qty += $request->quantity[$key];
+                //return $request->product_id[$key];
+               //return $request->delete_check;
+                if(isset($request->delete_check[$product_id]) && $request->delete_check[$product_id]==1){
+                   // $test.=$product_id.'-'.$request->delete_check[$product_id].',';
+                    array_push($return_items, $return_item);
+                    $grand_total_amount += $request->total_amount[$key];
+                    $total_qty += $request->quantity[$key];
+                }
+
             }
+            //return $test;
 
             $product_return = [
                 'order_id' => $product_order_data[0]['product_order_id'],
@@ -209,7 +218,7 @@ class ReturnController extends Controller
         ProductOrder::where('id', $product_return['order_id'])
             ->decrement('due', $product_return['total_amount']);
 
-            
+
             // add new
         if ($request->deleveryChearge) {
             ProductOrder::where('id', $product_return['order_id'])
@@ -603,7 +612,7 @@ class ReturnController extends Controller
         // $isOrdItem = ProductOrderItem::where('warehouse_id', $warehouse_id)
             // ->where('product_id', $product_id)
             // ->where('customer_id', $customer_id)->first();
-			
+
 		$isOrdItem = DB::table('product_orders')
             ->join('product_order_items', 'product_orders.id', '=', 'product_order_items.product_order_id')
             ->select('product_order_items.*', 'product_order_items.customer_id')
