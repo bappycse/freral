@@ -74,7 +74,8 @@
                                         <input type="text" class="form-control" name="" value=""
                                             id="add_item" placeholder="Enter Product Name or SKU for Search"
                                             autocomplete="on">
-                                        <input type="hidden" id="product_id" name="product_id" value="{{ request()->product_id }}">
+                                        <input type="hidden" id="product_id" name="product_id"
+                                            value="{{ request()->product_id }}">
 
                                     </div>
                                 </div>
@@ -84,7 +85,9 @@
                                         <select name="category_id" class="form-control select input-xs" id="category_id">
                                             <option value="" selected="selected">Select Category</option>
                                             @foreach ($categories as $item)
-                                                <option value="{{ $item->id }}" {{ $item->id == request()->category_id ? 'selected' : '' }}>{{ ucfirst($item->name) }}
+                                                <option value="{{ $item->id }}"
+                                                    {{ $item->id == request()->category_id ? 'selected' : '' }}>
+                                                    {{ ucfirst($item->name) }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -96,7 +99,9 @@
                                         <select name="brand_id" class="form-control select input-xs" id="brand_id">
                                             <option value="" selected="selected">Select Brand</option>
                                             @foreach ($brand as $item)
-                                                <option value="{{ $item->id }}" {{ $item->id == request()->brand_id ? 'selected' : '' }}>{{ ucfirst($item->brand_name) }}
+                                                <option value="{{ $item->id }}"
+                                                    {{ $item->id == request()->brand_id ? 'selected' : '' }}>
+                                                    {{ ucfirst($item->brand_name) }}
                                                 </option>
                                             @endforeach
                                         </select>
@@ -109,7 +114,9 @@
                                             title="Warehouse">
                                             <option value="" selected="selected">Select Warehouse</option>
                                             @foreach ($warehouse as $item)
-                                                <option value="{{ $item->id }}" {{ $item->id == request()->warehouse_id ? 'selected' : '' }}>{{ ucfirst($item->name) }}</option>
+                                                <option value="{{ $item->id }}"
+                                                    {{ $item->id == request()->warehouse_id ? 'selected' : '' }}>
+                                                    {{ ucfirst($item->name) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -117,15 +124,16 @@
                                 <div class="col-sm-3">
                                     <div class="form-group">
                                         <label for="start_date">Start Date</label>
-                                        <input type="date" name="start_date" value="{{ request()->start_date }}" class="form-control"
-                                            id="start_date">
+                                        <input type="date" name="start_date" value="{{ request()->start_date }}"
+                                            class="form-control" id="start_date">
                                     </div>
                                 </div>
                                 <div class="col-sm-3">
                                     <div class="form-group">
                                         <label for="end_date">End Date</label>
-                                        <input type="date" name="end_date" value="{{request()->end_date ??  date('Y-m-d') }}"
-                                            class="form-control" id="end_date">
+                                        <input type="date" name="end_date"
+                                            value="{{ request()->end_date ?? date('Y-m-d') }}" class="form-control"
+                                            id="end_date">
                                     </div>
                                 </div>
                                 <div class="col-sm-3">
@@ -153,6 +161,7 @@
                                     <th>Avg.Cost</th>
                                     <th>Purchased</th>
                                     <th>Sold</th>
+                                    <th>Adj.Quantity</th>
                                     <th>Profit and/or loss</th>
                                     <th>Stock(QTY) Amt</th>
                                 </tr>
@@ -165,6 +174,8 @@
                                 $p_or_l = 0;
                                 $totoal_stk_amount = 0;
                                 $total_stk_quantity = 0;
+                                $total_adjustment = 0;
+
                             @endphp
                             <tbody>
                                 @foreach ($data as $item)
@@ -180,12 +191,16 @@
                                             </td>
                                             <td class="text-right">
                                                 @php
-                                                    $total_purchases += $item->prs_item ? $item->prs_item->total_purchase : 0;
+                                                    $total_purchases += $item->prs_item
+                                                        ? $item->prs_item->total_purchase
+                                                        : 0;
                                                 @endphp
                                                 ({{ $item->prs_item ? $item->prs_item->total_purchase : 0 }})
                                                 <strong>
                                                     @php
-                                                        $total_purchase = $item->prs_item ? $item->prs_item->total_purchase_amount : 0;
+                                                        $total_purchase = $item->prs_item
+                                                            ? $item->prs_item->total_purchase_amount
+                                                            : 0;
                                                         $total_purchase_amount += $total_purchase;
                                                     @endphp
                                                     {{ $total_purchase }}
@@ -201,7 +216,9 @@
                                                 <strong>
                                                     @php
                                                         // $total_sold = $item->ord_item ? $item->ord_item->total_sold_amount : 0;
-                                                        $total_sold = $item->ord_item ? $item->ord_item->total_sold_amount : 0;
+                                                        $total_sold = $item->ord_item
+                                                            ? $item->ord_item->total_sold_amount
+                                                            : 0;
 
                                                         $total_sold_amount += $total_sold;
                                                     @endphp
@@ -210,13 +227,35 @@
 
                                             </td>
 
+                                            <!-- adjust qty-->
+                                            <td class="text-right">
+                                                @php
+                                                    // use App\Models\QuantityAdjustmentItem;
+                                                    $qunatity_adjustment = App\Models\QuantityAdjustmentItem::where(
+                                                        'product_id',
+                                                        $item->id,
+                                                    )->sum('quantity');
+                                                    $total_adjustment += $qunatity_adjustment;
+
+                                                    // ->pluck('quantity_adjustment_id')
+                                                    // ->toArray();
+                                                    // $adjustments = App\Models\QuantityAdjustment::whereIn(
+                                                    //     'id',
+                                                    //     $qunatity_adjustment_ids,
+                                                    // )->get();
+                                                @endphp
+                                                {{ $qunatity_adjustment }}
+                                            </td>
+
                                             <td class="text-right">
                                                 <strong>
                                                     @php
                                                         // $profit_or_loss = $total_purchase - $total_sold;
                                                         // $p_or_l += $total_purchase - $total_sold;
 
-                                                        $total_cost_price = $item->cost_price * ($item->ord_item ? $item->ord_item->total_sold : 0);
+                                                        $total_cost_price =
+                                                            $item->cost_price *
+                                                            ($item->ord_item ? $item->ord_item->total_sold : 0);
 
                                                         if ($total_sold > 0) {
                                                             $profit_or_loss = $total_sold - $total_cost_price;
@@ -232,10 +271,14 @@
                                             </td>
                                             <td class="text-right">
                                                 @php
-                                                    // $stk_quantity = $item->productPrice ? $item->productPrice->total_product_quantity : 0;
-                                                    $prs_quantity = $item->prs_item ? $item->prs_item->total_purchase : 0;
+                                                    $stk_quantity = $item->productPrice
+                                                        ? $item->productPrice->total_product_quantity
+                                                        : 0;
+                                                    $prs_quantity = $item->prs_item
+                                                        ? $item->prs_item->total_purchase
+                                                        : 0;
                                                     $sale_quantity = $item->ord_item ? $item->ord_item->total_sold : 0;
-                                                    $stk_quantity = $prs_quantity - $sale_quantity;
+                                                    // $stk_quantity = $prs_quantity - $sale_quantity;
                                                     $total_stk_quantity += $stk_quantity;
                                                 @endphp
                                                 <strong>
@@ -264,6 +307,7 @@
                                     <th class="text-right">({{ $total_sales }})
                                         <strong>{{ $total_sold_amount }}</strong>
                                     </th>
+                                    <th class="text-right">{{ $total_adjustment }}</th>
                                     <th class="text-right">{{ $p_or_l }}</th>
                                     <th class="text-right">({{ $total_stk_quantity }}) {{ $totoal_stk_amount }}</th>
                                 </tr>
