@@ -45,13 +45,33 @@ class InventoryController extends Controller
 
         $products = $products->where('products.publish', 1)->where('product_prices.quantity', '>', '0')->paginate($per_page)->withQueryString();
 
+        $all_products = DB::table('products')
+            ->select('products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', )
+            ->join('product_prices', 'product_prices.product_id', '=', 'products.id')
+            ->join('warehouses', 'warehouses.id', '=', 'product_prices.warehouse_id')
+            ->join('brands', 'brands.id', '=', 'products.brand_id');
+
+        if ($request->warehoue_id) {
+            $all_products->where('product_prices.warehouse_id', $request->warehoue_id);
+        }
+
+        if ($request->brand_id) {
+            $all_products->where('products.brand_id', $request->brand_id);
+        }
+
+        $all_products = $all_products->where('products.publish', 1)
+            ->where('product_prices.quantity', '>', 0)
+            ->get();
+
         $products_search = [];
         $products_search['warehoue_id'] = $request->warehoue_id ?? '';
         $products_search['brand_id'] = $request->brand_id ?? '';
 
         $request->session()->put('products_search',  $products_search);
         // return $products;
-        return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products', 'brands'));
+
+
+        return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products', 'brands', 'all_products'));
     }
 
 

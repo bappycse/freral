@@ -171,6 +171,33 @@
                                 </tr>
                             </tfoot>
                         </table>
+                        <table class="mt-3 table table-striped table-bordered table-condensed table-hover reports-table">
+
+                            @php
+                                $t_quantity = 0;
+                                $t_sale = 0;
+                                $t_cost = 0;
+                                foreach ($all_products as $product) {
+                                    $t_quantity += $product->quantity;
+                                    $t_sale += $product->quantity * $product->price;
+                                    $t_cost += $product->quantity * $product->cost_price;
+                                }
+                            @endphp
+                            <thead>
+                                <tr>
+                                    <th>Total Quantity </th>
+                                    <th>Total Cost </th>
+                                    <th>Total Sale </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>{{ number_format($t_quantity )}} </td>
+                                    <td>{{ number_format($t_cost, 2, ) }} </td>
+                                    <td>{{ number_format($t_sale, 2, ) }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 col-md-6"></div>
