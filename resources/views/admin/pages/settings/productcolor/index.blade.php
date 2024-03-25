@@ -47,8 +47,29 @@
                         excel and pdf.
                     </p>
                     @include('admin.alert_message')
+                    <form id="filter-form" action="{{ route('admin.productcolor.index') }}" method="GET">
+                        <table class="table">
+                            <th style="width: 15%">
+                                <select name="per_page" id="per_page" class="form-control" onchange="getProductsByFilter()">
+                                    <option value="">Select One</option>
+                                    <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
+                                    <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
+                                    <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
+                                    <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100
+                                    </option>
+                                </select>
+                            </th>
+                            <th> </th>
+                         
+                          
+                            <th style="width: 20%">
+                                <input type="text" id="keyword" name="keyword" class="form-control"
+                                    placeholder="Search" onkeyup="getProductsByFilter()" value="{{ request()->keyword }}">
+                            </th>
+                        </table>
+                    </form> 
                     <div class="table-responsive">
-                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
+                        <table id="examplee" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th>SL</th>
@@ -181,7 +202,11 @@
     {{-- End Edit Modal --}}
 @endsection
 @push('scripts')
+
     <script>
+        function getProductsByFilter() {
+            $('#filter-form').submit();
+        }
         function editColorModalForm(colorId) {
             // console.log(brandId);
             $.ajax({

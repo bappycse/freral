@@ -20,10 +20,16 @@ class ProductColorController extends Controller
    
     public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 10;
+        $per_page = \Request::get('per_page') ?: 100;
 
-        $productcolor = ProductColor::orderBy('id', 'DESC')->paginate($per_page);
-        return view('admin.pages.settings.productcolor.index', compact('productcolor'));
+        $productcolor_query = ProductColor::query();
+
+        if ($request->keyword) {
+            $productcolor_query->where('name', 'LIKE', '%'. $request->keyword . '%');
+        }
+
+        $productcolor=$productcolor_query->orderBy('id', 'DESC')->paginate($per_page)->withQueryString();
+        return view('admin.pages.settings.productcolor.index', compact('productcolor','per_page'));
     }
 
    
