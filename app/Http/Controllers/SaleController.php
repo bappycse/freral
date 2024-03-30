@@ -1527,8 +1527,9 @@ class SaleController extends Controller
                         ->where('warehouse_id', $item->warehouse_id)
                         ->increment('quantity', $item->quantity);
                 }
-            }
-        }
+				
+			}
+	   }
 
         $productOrder->update(array('order_status' => $request->order_status));
 
