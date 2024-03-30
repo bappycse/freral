@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use PDF;
+
 class TransferController extends Controller
 {
     function __construct()
@@ -19,10 +20,19 @@ class TransferController extends Controller
         $this->middleware('permission:transfer-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:transfer-delete', ['only' => ['destroy']]);
     }
-    public function index()
+    public function index(Request $request)
     {
-        $transfers = Transfer::with('transfer_items')->orderBy('id', 'DESC')->get();
-        return view('admin.pages.transfers.index', compact('transfers'));
+        $per_page = \Request::get('per_page') ?: 100;
+
+        $transfers_query = Transfer::with('transfer_items');
+
+        if ($request->keyword) {
+            $transfers_query->where('id', 'LIKE', "%" . $request->keyword . '%');
+        }
+        $transfers = $transfers_query->orderBy('id', 'DESC')
+            ->paginate($per_page)
+            ->withQueryString();
+        return view('admin.pages.transfers.index', compact('transfers', 'per_page'));
     }
 
     public function create(Request $request)
@@ -32,7 +42,7 @@ class TransferController extends Controller
         $request->session()->forget('to_warehouse_id');
 
         $billers = Auth::user();
-        $warehouses = Warehouse::where('status',1)->orderBy('id', 'ASC')->get();
+        $warehouses = Warehouse::where('status', 1)->orderBy('id', 'ASC')->get();
         return view('admin.pages.transfers.add', compact('warehouses', 'billers'));
     }
 
@@ -108,7 +118,7 @@ class TransferController extends Controller
     {
         $transfer_details = Transfer::with(['transfer_items' => function ($query) {
             $query->with('product');
-        }, 'warehouse', 'toWarehouse','biller','updateuser'])->findOrFail($id);
+        }, 'warehouse', 'toWarehouse'])->findOrFail($id);
         return view('admin.pages.transfers.transfer_details', compact('transfer_details'));
         // return 'opps';
     }
@@ -190,7 +200,7 @@ class TransferController extends Controller
 
         $product_transfer = [
 
-            'updated_by' => Auth::user()->id,
+            'created_by' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
             'to_warehouse_id' => $request->to_warehouse_id,
             'reference_no' => $request->reference_no,
@@ -422,10 +432,10 @@ class TransferController extends Controller
         $type = $request->type;
 
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-        ->where('products.id', $product_id)
-        ->where('product_prices.warehouse_id', $warehouse_id)
-        ->where('product_prices.quantity', '>', 0)
-        ->first();
+            ->where('products.id', $product_id)
+            ->where('product_prices.warehouse_id', $warehouse_id)
+            ->where('product_prices.quantity', '>', 0)
+            ->first();
 
         if ($product_details) {
             $from_warehouse_id = $request->session()->get('update_transfer_from_warehouse_id');
@@ -534,7 +544,7 @@ class TransferController extends Controller
     public function transfer_towarehouse(Request $request)
     {
         // return $request->warehouse_id;
-        $data['warehouse']  = Warehouse::where('id', '!=', $request->warehouse_id)->where('status',1)->get();
+        $data['warehouse']  = Warehouse::where('id', '!=', $request->warehouse_id)->where('status', 1)->get();
         return response()->json($data);
     }
 
@@ -631,17 +641,18 @@ class TransferController extends Controller
     {
         $result = Transfer::with(['transfer_items' => function ($query) {
             $query->with('product');
-        }, 'warehouse', 'toWarehouse','biller','updateuser'])->findOrFail($request->id);
+        }, 'warehouse', 'toWarehouse'])->findOrFail($request->id);
         $view = view('admin.pages.transfers.transfer_modal', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
 
-    public function generatePDF($id){
+    public function generatePDF($id)
+    {
         $transfer_details = Transfer::with(['transfer_items' => function ($query) {
             $query->with('product');
-        }, 'warehouse', 'toWarehouse', 'biller','updateuser'])->findOrFail($id);
+        }, 'warehouse', 'toWarehouse', 'biller'])->findOrFail($id);
         view()->share('transfer_details', $transfer_details);
         $pdf = PDF::loadView('admin.pages.transfers.myPDF', $transfer_details);
-        return $pdf->download('Transfer-' . $transfer_details->date.'-'. $transfer_details->id.'.pdf');
+        return $pdf->download('Transfer-' . $transfer_details->date . '-' . $transfer_details->id . '.pdf');
     }
 }
