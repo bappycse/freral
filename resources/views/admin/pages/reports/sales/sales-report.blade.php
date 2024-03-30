@@ -96,13 +96,20 @@
                                         <label data-error="wrong" data-success="right" for="order_status">Sale Type </label>
                                         <select name="order_status" id="order_status" class="form-control">
                                             <option value="">All</option>
-                                            <option value="0" {{request()->order_status == '0' ? 'selected' : '' }}>Cancel</option>
-                                            <option value="1" {{request()->order_status == '1' ? 'selected' : '' }}>Pending</option>
-                                            <option value="2" {{request()->order_status == '2' ? 'selected' : '' }}>Confirm</option>
-                                            <option value="3" {{request()->order_status == '3' ? 'selected' : '' }}>Hold</option>
-                                            <option value="4" {{request()->order_status == '4' ? 'selected' : '' }} >Shipped</option>
-                                            <option value="5" {{request()->order_status == '5' ? 'selected' : '' }}>Delivered</option>
-                                            <option value="6" {{request()->order_status == '6' ? 'selected' : '' }}>Partial Delivered</option>
+                                            <option value="0" {{ request()->order_status == '0' ? 'selected' : '' }}>
+                                                Cancel</option>
+                                            <option value="1" {{ request()->order_status == '1' ? 'selected' : '' }}>
+                                                Pending</option>
+                                            <option value="2" {{ request()->order_status == '2' ? 'selected' : '' }}>
+                                                Confirm</option>
+                                            <option value="3" {{ request()->order_status == '3' ? 'selected' : '' }}>
+                                                Hold</option>
+                                            <option value="4" {{ request()->order_status == '4' ? 'selected' : '' }}>
+                                                Shipped</option>
+                                            <option value="5" {{ request()->order_status == '5' ? 'selected' : '' }}>
+                                                Delivered</option>
+                                            <option value="6" {{ request()->order_status == '6' ? 'selected' : '' }}>
+                                                Partial Delivered</option>
                                         </select>
                                     </div>
                                 </div>
@@ -259,6 +266,32 @@
                                 </tr>
                             </tfoot>
                         </table>
+
+                        <table class="table table-bordered table-hover table-striped reports-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th class="text-center">Quantity</th>
+                                    <th class="text-center">Subtotal</th>
+                                    <th class="text-center">Discount</th>
+                                    <th class="text-center">Shipping Charge</th>
+                                    <th class="text-center">Total</th>
+                                </tr>
+                            </thead>
+                            
+                            <tbody>
+                                <tr>
+                                    <th>TOTAL</th>
+                                    <th class="text-center">{{ $reportData?->total_quantity ?? 0 }}</th>
+                                    <th class="text-center">{{ number_format($reportData?->total_sub_total,2) }}</th>
+                                    <th class="text-center">{{ number_format($reportData?->total_order_discount, 2) }}</th>
+                                    <th class="text-center">{{ number_format($reportData?->total_shipping_charge, 2) }}</th>
+                                    <th class="text-center">{{ number_format($reportData?->total_grand_total, 2) }}</th>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
                         <div class="row">
                             <div class="col-sm-6 col-md-6"></div>
                             <div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>

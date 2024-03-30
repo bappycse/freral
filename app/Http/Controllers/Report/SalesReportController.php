@@ -117,7 +117,17 @@ class SalesReportController extends Controller
             'order_status' => $request->order_status ?? '',
         ];
         $request->session()->put('sale_search_data',  $search_data);
-        return view('admin.pages.reports.sales.sales-report', compact('warehouse', 'data'));
+
+        
+        $reportData = ProductOrder::withFilters(
+            $request->start_date,
+            $request->end_date,
+            $request->warehouse_id,
+            $request->order_status
+        )->selectRaw('SUM(total_qty) as total_quantity, SUM(sub_total) as total_sub_total, SUM(order_discount) as total_order_discount, SUM(shipping_charge) as total_shipping_charge, SUM(grand_total) as total_grand_total')->first();
+
+        
+        return view('admin.pages.reports.sales.sales-report', compact('warehouse', 'data', 'reportData'));
     }
     public function salesPdf(Request $request)
     {
