@@ -1505,13 +1505,30 @@ class SaleController extends Controller
 
         //return $order_items;
 
-        if ($request->order_status == 0) {
+        // if ($request->order_status == 0) {
+            // foreach ($order_items  as $item) {
+                // ProductPrice::where('product_id', $item->product_id)
+                    // ->where('warehouse_id', $item->warehouse_id)
+                    // ->increment('quantity', $item->quantity);
+            // }
+        // }
+		
+		if ($request->order_status == 0) {
             foreach ($order_items  as $item) {
-                ProductPrice::where('product_id', $item->product_id)
-                    ->where('warehouse_id', $item->warehouse_id)
-                    ->increment('quantity', $item->quantity);
-            }
-        }
+                if ($item->product_type == '3') {
+                    $comboProducts = ComboProduct::where('combo_product_id', $item->product_id)->get();
+                   foreach ($comboProducts as $comboProduct) {
+                    ProductPrice::where('product_id', $comboProduct->product_id)
+                        ->where('warehouse_id', $item->warehouse_id)
+                        ->increment('quantity', $item->quantity);
+                   }
+                } else {
+                    ProductPrice::where('product_id', $item->product_id)
+                        ->where('warehouse_id', $item->warehouse_id)
+                        ->increment('quantity', $item->quantity);
+                }
+            }
+        }
 
         $productOrder->update(array('order_status' => $request->order_status));
 
