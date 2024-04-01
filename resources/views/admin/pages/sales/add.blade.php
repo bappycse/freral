@@ -57,7 +57,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="order_date">Date</label>
-                                        <input type="date" name="order_date" max="{{ date('Y-m-d') }}" value="{{ date('Y-m-d') }}" class="form-control input-tip " id="order_date" data-bv-field="order_date">
+                                        <input type="date" name="order_date" max="2024-04-01" value="{{ date('Y-m-d') }}" class="form-control input-tip " id="order_date" data-bv-field="order_date">
                                         @error('order_date')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
