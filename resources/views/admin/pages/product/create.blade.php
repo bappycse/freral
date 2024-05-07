@@ -91,12 +91,15 @@
                                 <option value="1">Single</option>
                             </select>
                             <label for="name">Product Name </label>
-                            <input class="form-control" type="text" name="name" id="name" autocomplete="off" required>
+                            <input class="form-control" type="text" name="name" id="name" autocomplete="off"
+                                required>
                             <div class="error-msg" id="name_error"></div>
 
                             <label for="sku">SKU </label>
                             <input class="form-control" type="text" name="sku" id="sku" required>
                             <div class="error-msg" id="sku_error"></div>
+                            <input type="text" hidden  value="" id="sku_error2">
+
 
                             <label for="slug">Slug </label>
                             <input class="form-control" type="text" name="slug" id="slug" required>
@@ -129,8 +132,8 @@
                             <label for="stock_aleart">Stock aleart</label>
                             <input class="form-control set_null" type="number" min="1" value="5"
                                 name="stock_aleart" id="stock_aleart" required>
-								
-							<label for="top_selling">Buy With Points</label>
+
+                            <label for="top_selling">Buy With Points</label>
                             <select class="form-control" name="buy_with_point" id="buy_with_point" required>
                                 <option value="0">No</option>
                                 <option value="1">Yes</option>
@@ -229,11 +232,11 @@
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
                     @forelse ($warehouses as $item)
-                    @if ($item->id == 1)
-                        <div class="row">
-                        @else
-                        <div class="row" style="display: none">
-                    @endif
+                        @if ($item->id == 1)
+                            <div class="row">
+                            @else
+                                <div class="row" style="display: none">
+                        @endif
 
                         <div class="col-md-12">
                             <div class="row">
@@ -318,7 +321,7 @@
                                 <div class="col-md-6">
                                     <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
                                     <input class="form-control set_null" type="number" min="1" value="0"
-                                        name="tier_price_one[]"  id="tier_price_one_{{ $item->id }}">
+                                        name="tier_price_one[]" id="tier_price_one_{{ $item->id }}">
                                     <div class="error-msg" id=""></div>
                                 </div>
                                 <div class="col-md-6">
@@ -358,147 +361,147 @@
                             </div>
                             <div class="row"></div>
                         </div>
-                        </div>
-                    {{-- <hr style="border: solid 1px black;"> --}}
-                    @empty
-                    @endforelse
-                </form>
             </div>
-
-            <div id="step-3" class="tab-pane" role="tabpanel">
-                <form action="" enctype="multipart/form-data">
-                    {{-- @csrf --}}
-                    <input type="hidden" name="step" value="step_3">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <label for="unit">Product Unit</label>
-                            <select class="form-control" name="product_unit_id" id="unit" required>
-
-                                @forelse ($product_units as $item)
-                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                @empty
-                                    <option value="">Data Not Found!</option>
-                                @endforelse
-                            </select>
-                            <span class="error-msg" id="unit_error"></span>
-
-                            <label for="weight">Weight</label>
-                            <input class="form-control" type="text" name="weight" id="weight">
-                            <label for="length">length</label>
-                            <input class="form-control" type="text" name="length" id="length">
-                            <label for="width">Width</label>
-                            <input class="form-control" type="text" name="width" id="width">
-                            <label for="height">Height</label>
-                            <input class="form-control" type="text" name="height" id="height">
-                        </div>
-                        <div class="col-md-6">
-
-                            <label for="tax_rate">Tax Rate </label>
-                            <input class="form-control" type="number" min="1" name="tax_rate" id="tax_rate">
-                            <label for="featured">Featured</label>
-                            <input class="form-control" type="text" name="featured" id="featured">
-                            <label for="hsn_code">HSN Code</label>
-                            <input class="form-control" type="text" name="hsn_code" id="hsn_code">
-
-                        </div>
-                    </div>
-                </form>
-            </div>
-
-            <div id="step-4" class="tab-pane" role="tabpanel">
-                <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <input type="hidden" name="step" value="step_4">
-                    <div class="row">
-                        <div class="col-md-6 descripDiv" style="height: 590px; overflow-y:auto;">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="product_created_date">Product Created Date</label>
-                                    <input class="form-control" type="date" name="product_created_date"
-                                        id="product_created_date">
-                                    <span class="error-msg" id="product_created_date_error"></span>
-
-                                    <label for="visibility">Visibility</label>
-                                    <select class="form-control" name="visibility" id="visibility">
-                                        <option value="CatalogSearch">CatalogSearch</option>
-                                        <option value="Catalog">Catalog</option>
-                                    </select>
-
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="product_exp_date">Product Expired Date</label>
-                                    <input class="form-control" type="date" name="product_exp_date"
-                                        id="product_exp_date">
-                                    <span class="error-msg" id="product_exp_date_error"></span>
-
-                                    <label for="group_display_type">Group Display Type</label>
-                                    <select class="form-control" name="group_display_type" id="group_display_type">
-                                        <option value="0">Single</option>
-                                        <option value="1">Group</option>
-                                    </select>
-
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="mfr_part_number">MFR Part Number</label>
-                                    <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="packaging">Packaging</label>
-                                    <input class="form-control" type="text" name="packaging" id="packaging">
-                                </div>
-                            </div>
-
-                            <label for="manual">Manual</label>
-                            <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
-
-                            <label for="meta_title">Meta Title</label>
-                            <input class="form-control" type="text" name="meta_title" id="meta_title">
-                            <label for="meta_keyword">Meta Keyword</label>
-                            <input class="form-control" type="text" name="meta_keyword" id="meta_keyword">
-                            <label for="meta_description">Meta Description</label>
-                            <input class="form-control" type="text" name="meta_description" id="meta_description">
-                            <div class="row">
-                                <div class="col-md-6">
-
-                                    <label><input type="checkbox" name="hide_pos" id="hide_pos"> <strong>Hide in POS
-                                            Module</strong></label>
-                                </div>
-                                <div class="col-md-6">
-                                    <label><input type="checkbox" name="hide_shop" id="hide_shop"> <strong>Hide in Shop
-                                            Module</strong></label>
-                                </div>
-                            </div>
-
-                            <div class="">
-                                <label for="image">Images</label>
-                                <input type="file" class="form-control" name="image[]"
-                                    accept=".jpg, .jpeg, .png, .jfif, .gif" id="image" multiple required />
-                                <span class="error-msg" id="image_error"></span>
-                            </div>
-                            <div id="files-area">
-                                <span id="filesList">
-                                    <span id="files-names"></span>
-                                </span>
-                            </div>
-
-                        </div>
-                        <div class="col-md-6 descripDiv">
-                            <label for="method">Description</label>
-                            <textarea name="description" id="description" cols="30" rows="10"></textarea>
-                            <label for="short_description">Short Description</label>
-                            <textarea name="short_description" id="short_description" cols="30" rows="10"></textarea>
-                            <label for="specifications">Specifications</label>
-                            <textarea name="specifications" id="specifications" cols="30" rows="10"></textarea>
-                            <label for="warning">Warning</label>
-                            <textarea name="warning" id="warning" cols="30" rows="10"></textarea>
-                        </div>
-                    </div>
-
-                </form>
-            </div>
+            {{-- <hr style="border: solid 1px black;"> --}}
+        @empty
+            @endforelse
+            </form>
         </div>
+
+        <div id="step-3" class="tab-pane" role="tabpanel">
+            <form action="" enctype="multipart/form-data">
+                {{-- @csrf --}}
+                <input type="hidden" name="step" value="step_3">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="unit">Product Unit</label>
+                        <select class="form-control" name="product_unit_id" id="unit" required>
+
+                            @forelse ($product_units as $item)
+                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                            @empty
+                                <option value="">Data Not Found!</option>
+                            @endforelse
+                        </select>
+                        <span class="error-msg" id="unit_error"></span>
+
+                        <label for="weight">Weight</label>
+                        <input class="form-control" type="text" name="weight" id="weight">
+                        <label for="length">length</label>
+                        <input class="form-control" type="text" name="length" id="length">
+                        <label for="width">Width</label>
+                        <input class="form-control" type="text" name="width" id="width">
+                        <label for="height">Height</label>
+                        <input class="form-control" type="text" name="height" id="height">
+                    </div>
+                    <div class="col-md-6">
+
+                        <label for="tax_rate">Tax Rate </label>
+                        <input class="form-control" type="number" min="1" name="tax_rate" id="tax_rate">
+                        <label for="featured">Featured</label>
+                        <input class="form-control" type="text" name="featured" id="featured">
+                        <label for="hsn_code">HSN Code</label>
+                        <input class="form-control" type="text" name="hsn_code" id="hsn_code">
+
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div id="step-4" class="tab-pane" role="tabpanel">
+            <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <input type="hidden" name="step" value="step_4">
+                <div class="row">
+                    <div class="col-md-6 descripDiv" style="height: 590px; overflow-y:auto;">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="product_created_date">Product Created Date</label>
+                                <input class="form-control" type="date" name="product_created_date"
+                                    id="product_created_date">
+                                <span class="error-msg" id="product_created_date_error"></span>
+
+                                <label for="visibility">Visibility</label>
+                                <select class="form-control" name="visibility" id="visibility">
+                                    <option value="CatalogSearch">CatalogSearch</option>
+                                    <option value="Catalog">Catalog</option>
+                                </select>
+
+                            </div>
+                            <div class="col-md-6">
+                                <label for="product_exp_date">Product Expired Date</label>
+                                <input class="form-control" type="date" name="product_exp_date"
+                                    id="product_exp_date">
+                                <span class="error-msg" id="product_exp_date_error"></span>
+
+                                <label for="group_display_type">Group Display Type</label>
+                                <select class="form-control" name="group_display_type" id="group_display_type">
+                                    <option value="0">Single</option>
+                                    <option value="1">Group</option>
+                                </select>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="mfr_part_number">MFR Part Number</label>
+                                <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="packaging">Packaging</label>
+                                <input class="form-control" type="text" name="packaging" id="packaging">
+                            </div>
+                        </div>
+
+                        <label for="manual">Manual</label>
+                        <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
+
+                        <label for="meta_title">Meta Title</label>
+                        <input class="form-control" type="text" name="meta_title" id="meta_title">
+                        <label for="meta_keyword">Meta Keyword</label>
+                        <input class="form-control" type="text" name="meta_keyword" id="meta_keyword">
+                        <label for="meta_description">Meta Description</label>
+                        <input class="form-control" type="text" name="meta_description" id="meta_description">
+                        <div class="row">
+                            <div class="col-md-6">
+
+                                <label><input type="checkbox" name="hide_pos" id="hide_pos"> <strong>Hide in POS
+                                        Module</strong></label>
+                            </div>
+                            <div class="col-md-6">
+                                <label><input type="checkbox" name="hide_shop" id="hide_shop"> <strong>Hide in Shop
+                                        Module</strong></label>
+                            </div>
+                        </div>
+
+                        <div class="">
+                            <label for="image">Images</label>
+                            <input type="file" class="form-control" name="image[]"
+                                accept=".jpg, .jpeg, .png, .jfif, .gif" id="image" multiple required />
+                            <span class="error-msg" id="image_error"></span>
+                        </div>
+                        <div id="files-area">
+                            <span id="filesList">
+                                <span id="files-names"></span>
+                            </span>
+                        </div>
+
+                    </div>
+                    <div class="col-md-6 descripDiv">
+                        <label for="method">Description</label>
+                        <textarea name="description" id="description" cols="30" rows="10"></textarea>
+                        <label for="short_description">Short Description</label>
+                        <textarea name="short_description" id="short_description" cols="30" rows="10"></textarea>
+                        <label for="specifications">Specifications</label>
+                        <textarea name="specifications" id="specifications" cols="30" rows="10"></textarea>
+                        <label for="warning">Warning</label>
+                        <textarea name="warning" id="warning" cols="30" rows="10"></textarea>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
     </div>
 
 @endsection
@@ -578,6 +581,8 @@
                             return false;
                         } else if ($('#sku').val() == "") {
                             $("#sku_error").html('<b style="color:red;">SKU field is required</b><br/>');
+                            return false;
+                        } else if ($('#sku_error2').val() == "500") {
                             return false;
                         } else if ($('#slug').val() == "") {
                             $("#slug_error").html('<b style="color:red;">Slug field is required</b><br/>');
@@ -721,7 +726,7 @@
                 // }
                 // console.log(stepIndex);
                 var result = $('#step-' + stepIndex + ' form').serialize();
-                    // console.log(result);
+                // console.log(result);
                 // Ajax call to fetch your content
                 $.ajax({
                     type: "POST",
@@ -791,24 +796,27 @@
                     if (res == 0) {
                         $("#slug").val(Text);
                         $("#name_error").html(' ');
-						cheekSlug();
+                        cheakSlug()
+
                     } else {
-                        //$("#slug").val(Text);
+                        // $("#slug").val(Text);
                         $("#name_error").html('<b style="color:red;">' + 'It has already been used!' +
                             '</b><br/>');
-                        $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
-						
-						cheekSlug();
+                        $("#slug").val(Text + '-' + Math.floor(Math.random() * 9) + 1);
+                        cheakSlug()
                     }
                 }
             });
+
+            // cheakSlug()
         });
-		
         $("#slug").keyup(function() {
-              cheekSlug();
+
+            cheakSlug()
+
         });
-		
-		 function cheekSlug() {
+
+        function cheakSlug() {
             var name = $("#slug").val();
             Text = name.toLowerCase();
             Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
@@ -827,11 +835,12 @@
                     console.log(res);
                     if (res == 0) {
                         $("#slug").val(Text);
-                        $("#slug_error").html(' ');
+                        $("#slug_error").html('');
                     } else {
                         $("#slug").val(Text);
                         $("#slug_error").html('<b style="color:red;">' + 'It has already been used!' +
                             '</b><br/>');
+
                     }
                 }
             });
@@ -859,9 +868,11 @@
                         if (res == 0) {
                             // $("#sku").val(sku);
                             $("#sku_error").html(' ');
+                            $("#sku_error2").val('');
                         } else {
                             $("#sku_error").html('<b style="color:red;">' + sku +
                                 '</b> has already been used<br/>');
+                                $("#sku_error2").val('500');
                         }
                     }
                 });

@@ -109,15 +109,14 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="start_date">Start Date</label>
-                                        <input type="date" name="start_date"value="" class="form-control"
-                                            >
+                                        <input type="date" name="start_date"value="" class="form-control">
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="end_date">End Date</label>
                                         <input type="date" name="end_date" value="{{ date('Y-m-d') }}"
-                                            class="form-control" >
+                                            class="form-control">
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
@@ -156,19 +155,32 @@
                                         <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">{{ $item->date }}</td>
                                         <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">{{ $item->reference_no }}</td>
+                                            data-target="#modalDetails">
+                                            @php
+                                                $extrastr = $item->id;
+
+                                                if (strlen($item->id) < 6) {
+                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                }
+
+                                            @endphp
+
+                                            AD-{{ date('Ymd', strtotime($item->date)) . '-' . $extrastr . $item->id }}
+                                        </td>
                                         <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
                                             {{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
                                         <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">{{ $item->user ? $item->user->name : '' }}</td>
+
                                         <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">{{ $item->note }}</td>
                                         <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
                                             @foreach ($item->adjustment_items as $p)
                                                 <span> {{ $p->product ? $p->product->name : '' }} (<strong>
-                                                        {{ $p->quantity }}</strong>) </span> <br>
+                                                        {{ $p->quantity }}</strong>) </span> -->
+                                                <b>({{ $p->type }})</b> <br>
                                             @endforeach
                                         </td>
                                     </tr>
@@ -308,6 +320,5 @@
             });
 
         });
-        
     </script>
 @endpush
