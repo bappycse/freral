@@ -823,21 +823,21 @@ class ProductController extends Controller
         $search_result = $request->term;
 
         $product = Product::select("id", "name")
-            ->where('status', 1)
+           // ->where('status', 1)
             ->where('product_type', 3)
             ->where('sku', $search_result)
             ->first();
 
         if ($product == '' || $product == null) {
             $products = Product::select("id", "name")
-                ->where('status', 1)
+               // ->where('status', 1)
                 ->where('product_type', 3)
                 ->where('name', 'LIKE', "%$search_result%")
                 ->get();
 
             if ($products->isEmpty()) {
                 $products = Product::select("id", "name")
-                    ->where('status', 1)
+                    //->where('status', 1)
                     ->where('product_type', 3)
                     ->where('sku', 'LIKE', "%$search_result%")
                     ->get();
