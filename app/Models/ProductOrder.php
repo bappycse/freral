@@ -29,10 +29,10 @@ class ProductOrder extends Model
     {
         return $this->hasMany(ProductOrderItem::class);
     }
-	
-	public function order_items_by_id(): HasMany
+
+    public function order_items_by_id(): HasMany
     {
-        return $this->hasMany(ProductOrderItem::class,'order_id');
+        return $this->hasMany(ProductOrderItem::class, 'order_id');
     }
     public function customer_payments(): HasMany
     {
@@ -106,7 +106,7 @@ class ProductOrder extends Model
         /*when status 0 then not run starus Query for when filter
         thats why change status value
         */
-        if ($order_status == 0 && $order_status!= null) {
+        if ($order_status == 0 && $order_status != null) {
             $order_status = -1;
         }
 
@@ -134,13 +134,13 @@ class ProductOrder extends Model
     public function scopeWithSaleFilters($query, $keyword)
     {
         $result = substr($keyword, 0, 4);
-		$lenth = strlen($keyword);
+        $lenth = strlen($keyword);
         if ($result == 'ORD-') {
-            
+
             if ($lenth == 19) {
                 $rest = str_replace('ORD-', '', $keyword);
                 $rest = substr($rest, 9);
-            }else {
+            } else {
                 $remove_number = $lenth - 7;
                 $rest = substr($keyword, $remove_number);
             }
@@ -148,18 +148,26 @@ class ProductOrder extends Model
             return $query->when($keyword, function ($query) use ($keyword) {
                 $query->where("id", $keyword);
             });
-        }elseif($lenth<7 && $lenth>2){
-			$keyword = "$keyword";
-			$keyword = (int)$keyword;
-			return $query->when($keyword, function ($query) use ($keyword) {
-                $query->where("id", $keyword);
-            });
-		} else {
-            return $query->when($keyword, function ($query) use ($keyword) {
-                $query->orWhere("name", 'LIKE', "%$keyword%");
-                $query->orWhere("phone", 'LIKE', "%$keyword%");
-                $query->orWhere("reference_no", 'LIKE', "%$keyword%");
-            });
+        }
+        // elseif($lenth<7 && $lenth>2){
+        // 	$keyword = "$keyword";
+        // 	$keyword = (int)$keyword;
+        // 	return $query->when($keyword, function ($query) use ($keyword) {
+        //         $query->where("id", $keyword);
+        //     });
+        // } 
+        else {
+            
+            if (ctype_digit($keyword) && strlen($keyword) >= 3 && strlen($keyword) <= 6) {
+                // Filter by numeric ID
+                return $query->where("id", $keyword);
+            } else {
+                return $query->when($keyword, function ($query) use ($keyword) {
+                    $query->where("name", 'LIKE', "%$keyword%");
+                    $query->orWhere("phone", 'LIKE', "%$keyword%");
+                    $query->orWhere("reference_no", 'LIKE', "%$keyword%");
+                });
+            }
         }
     }
 }
