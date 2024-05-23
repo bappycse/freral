@@ -50,6 +50,20 @@ class QuantityAdjustmentController extends Controller
                 array_push($adjustment_items, $adjustment_item);
             }
 
+            //for more quantity
+            // foreach ($adjustment_items as $item) {
+            //     // return  $item['product_id'];
+            //     if ($item['type'] == 'subtraction') {
+            //         $productPrice=ProductPrice::where('product_id', $item['product_id'])
+            //             ->where('warehouse_id', $item['warehouse_id'])
+            //             ->first();
+            //          if ($productPrice->quantity < $item['quantity']) {
+            //             return redirect()->back()->withErrors('New quantity more then old quantity');
+            //          }   
+
+            //     }
+            // }
+
             // if ($request->hasfile('attachment')) {
             //     $attachment = $request->file('attachment');
             //     $folder = 'files';
@@ -178,7 +192,7 @@ class QuantityAdjustmentController extends Controller
             // 'adjustment_items' =>$adjustment_items 
 
         ];
-         $adjustmentModel = QuantityAdjustment::with('adjustment_items')->findOrFail($id);
+        $adjustmentModel = QuantityAdjustment::with('adjustment_items')->findOrFail($id);
 
         // this method for return back Product Price model quantity
         $old_values = $adjustmentModel->adjustment_items;
@@ -192,9 +206,7 @@ class QuantityAdjustmentController extends Controller
                 ProductPrice::where('product_id', $item->product_id)
                     ->where('warehouse_id', $item->warehouse_id)
                     ->decrement('quantity', $item->quantity);
-
             }
-            
         }
         // return  $item->product_id;
 
@@ -366,6 +378,11 @@ class QuantityAdjustmentController extends Controller
 
     public function quantity_adjustment_product_delete(Request $request)
     {
+        if ($request->product_id == null && $request->clear_cart == true) {
+            session()->forget('adjustment_warehouse');
+            session()->forget('cart_adjustment_list');
+            return 'done';
+        }
         $product_id = $request->product_id;
         $cart_list = $request->session()->get('cart_adjustment_list');
         if (!$cart_list) {

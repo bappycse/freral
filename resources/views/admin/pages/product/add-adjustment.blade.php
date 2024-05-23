@@ -64,8 +64,8 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="warehouse_id">Warehouse </label>
-                                        <select name="warehouse_id" id="warehouse_id" required="required"
-                                            class="form-control select">
+                                        <select name="warehouse_id" id="warehouse_id" onchange="clearCart()"
+                                            required="required" class="form-control select">
                                             @if (Session::has('adjustment_warehouse'))
                                                 @php
                                                     $warehouse_supplier = Session::get('adjustment_warehouse');
@@ -149,14 +149,18 @@
 
                                                         @foreach (Session::get('cart_adjustment_list') as $key => $value)
                                                             @php
-                                                                
-                                                                $cart_adjustment_list = Session::get('cart_adjustment_list');
+
+                                                                $cart_adjustment_list = Session::get(
+                                                                    'cart_adjustment_list',
+                                                                );
                                                                 $product_name = $cart_adjustment_list[$key]['name'];
                                                                 $product_sku = $cart_adjustment_list[$key]['sku'];
                                                                 $product_id = $cart_adjustment_list[$key]['product_id'];
-                                                                $action_type = $cart_adjustment_list[$key]['action_type'];
+                                                                $action_type =
+                                                                    $cart_adjustment_list[$key]['action_type'];
                                                                 $quantity = $cart_adjustment_list[$key]['quantity'];
-                                                                $changble_quantity = $cart_adjustment_list[$key]['changble_quantity'];
+                                                                $changble_quantity =
+                                                                    $cart_adjustment_list[$key]['changble_quantity'];
                                                                 // $qty += $cart_adjustment_list[$key]['changble_quantity'];
                                                             @endphp
                                                             <tr>
@@ -261,6 +265,11 @@
     </div>
     @include('admin.pages.product.product_details_modal');
 @endsection
+
+{{-- @php
+    session()->forget('adjustment_warehouse');
+    session()->forget('cart_adjustment_list');
+@endphp --}}
 
 @push('scripts')
     <script>
@@ -405,8 +414,7 @@
                 },
                 success: function(response) {
                     // console.log(response);
-                    if (response == 0) {
-                    } else {
+                    if (response == 0) {} else {
                         $('.ui-sortable').html('');
                         $.each(response, function(key, value) {
                             // console.log(value);
@@ -463,5 +471,24 @@
                 event.preventDefault();
             }
         });
+
+        function clearCart() {
+            // sessionStorage.removeItem('cart_adjustment_list');
+            // sessionStorage.removeItem('adjustment_warehouse');
+            // sessionStorage.clear();
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.quantity_adjustment_product_delete') }}',
+                data: {
+                    product_id: null,
+                    clear_cart: true,
+                },
+                success: function(response) {
+                    // console.log(response);
+                    $('.ui-sortable').html('');
+                }
+
+            });
+        }
     </script>
 @endpush
