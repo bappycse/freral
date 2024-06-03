@@ -20,6 +20,7 @@ use App\Models\ProductPrice;
 use App\Models\ProductSize;
 use App\Models\ProductUnit;
 use App\Models\Warehouse;
+use App\Models\ComboProduct;
 use App\Traits\ImageUpload;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Arr;
@@ -507,8 +508,8 @@ class ProductController extends Controller
         //print_r($product_model);exit;
 
         $data = $sdata;
-        //$data['slug'] = $product_model->slug;
-        //$data['name'] = $product_model->name;
+        // $data['slug'] = $product_model->slug;
+        // $data['name'] = $product_model->name;
 
         //$data['sku'] = $sdata->sku;
         $data['visibility'] = $request->visibility;
@@ -586,7 +587,6 @@ class ProductController extends Controller
             'product_type',
             'name',
             'sku',
-			'slug',
             'brand_id',
             'product_size_id',
             'product_color_id',
@@ -734,13 +734,13 @@ class ProductController extends Controller
                 ->where('product_type', 3)
                 ->where('sku', $search_result)
                 ->first();
-			if ($product == '') {
-					$product = Product::select("id", "name")
-                ->where('status_2', 1)
-                ->where('product_type', 3)
-                ->where('sku', $search_result)
-                ->first();
-			}
+            if ($product == '') {
+                $product = Product::select("id", "name")
+                    ->where('status_2', 1)
+                    ->where('product_type', 3)
+                    ->where('sku', $search_result)
+                    ->first();
+            }
         }
 
         if ($product == '' || $product == null) {
@@ -823,21 +823,21 @@ class ProductController extends Controller
         $search_result = $request->term;
 
         $product = Product::select("id", "name")
-           // ->where('status', 1)
+            ->where('status', 1)
             ->where('product_type', 3)
             ->where('sku', $search_result)
             ->first();
 
         if ($product == '' || $product == null) {
             $products = Product::select("id", "name")
-               // ->where('status', 1)
+                ->where('status', 1)
                 ->where('product_type', 3)
                 ->where('name', 'LIKE', "%$search_result%")
                 ->get();
 
             if ($products->isEmpty()) {
                 $products = Product::select("id", "name")
-                    //->where('status', 1)
+                    ->where('status', 1)
                     ->where('product_type', 3)
                     ->where('sku', 'LIKE', "%$search_result%")
                     ->get();
@@ -1401,6 +1401,7 @@ class ProductController extends Controller
     /* for product all details with tabing */
     public function all_details(Request $request, $id)
     {
+
         $data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
             $query->with('parent');
         }, 'productPrices' => function ($query) {
@@ -1444,6 +1445,15 @@ class ProductController extends Controller
             $query->with('user', 'warehouse');
         }])->where('product_id', $id)->get();
         $request->session()->put('quantity_adjustment',  $data['quantity_adjustment']);
+
+        $comboProduct =  ComboProduct::where('product_id', $id)->first();
+
+          $data['ComboSales'] = ProductOrderItem::orderBy('id', 'DESC')
+            ->with(['order' => function ($query) {
+                $query->with(['warehouse', 'customer', 'user']);
+            }])
+            ->where('product_id', $comboProduct?->combo_product_id)->get();
+        $request->session()->put('combo_sales',  $data['sales']);
 
         return view('admin.pages.product.all-details', compact('data'));
     }

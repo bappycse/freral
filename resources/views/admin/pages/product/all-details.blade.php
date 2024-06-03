@@ -14,6 +14,7 @@
             </ul>
         </div>
     </div>
+
     <div class="row">
         <div class="col-lg-12">
             <div class="alerts-con"></div>
@@ -21,6 +22,9 @@
                 <li class=""><a href="#details" class="tab-grey">Product Details</a></li>
                 <li class=""><a href="#chart" class="tab-grey">Chart</a></li>
                 <li class="active"><a href="#sales" class="tab-grey">Sales</a></li>
+                @if (count($data['ComboSales']) > 0)
+                    <li class="active"><a href="#combo-sales" class="tab-grey">Combo Sales</a></li>
+                @endif
                 <li class=""><a href="#return" class="tab-grey">Return</a></li>
                 <li class=""><a href="#purchases" class="tab-grey">Purchases</a></li>
                 <li class=""><a href="#purchaseReturn" class="tab-grey">Purchases Return</a></li>
@@ -159,12 +163,12 @@
                                                         <tr>
                                                             <td>Last Purchase Cost</td>
                                                             <td>
-															@if($data['product']->last_cost_price!='' || $data['product']->last_cost_price!=0.00)
-																{{ $data['product']->last_cost_price }}
-															@else
-																{{ $data['product']->cost_price }}
-															@endif
-															</td>
+                                                                @if ($data['product']->last_cost_price != '' || $data['product']->last_cost_price != 0.0)
+                                                                    {{ $data['product']->last_cost_price }}
+                                                                @else
+                                                                    {{ $data['product']->cost_price }}
+                                                                @endif
+                                                            </td>
                                                         </tr>
                                                         <tr>
                                                             <td>Avg Cost</td>
@@ -206,7 +210,8 @@
                                                                                 <strong>{{ number_format($item->price, 2) }}</strong>
                                                                             </td>
                                                                             <td class="text-center">
-                                                                                <strong>{{ $item->price_2 }}</strong></td>
+                                                                                <strong>{{ $item->price_2 }}</strong>
+                                                                            </td>
                                                                         </tr>
                                                                     @endif
                                                                 @empty
@@ -502,8 +507,8 @@
                                                                         <desc>Created with Highcharts 4.1.4</desc>
                                                                         <defs>
                                                                             <clipPath id="highcharts-1">
-                                                                                <rect x="0" y="0"
-                                                                                    width="523" height="400">
+                                                                                <rect x="0" y="0" width="523"
+                                                                                    height="400">
                                                                                 </rect>
                                                                             </clipPath>
                                                                             <radialGradient cx="0.5" cy="0.3"
@@ -523,26 +528,22 @@
                                                                                     stop-opacity="1"></stop>
                                                                             </radialGradient>
                                                                         </defs>
-                                                                        <rect x="0" y="0"
-                                                                            width="579" height="450" strokeWidth="0"
-                                                                            fill="#FFFFFF" class="highcharts-background">
+                                                                        <rect x="0" y="0" width="579" height="450"
+                                                                            strokeWidth="0" fill="#FFFFFF"
+                                                                            class="highcharts-background">
                                                                         </rect>
                                                                         <g class="highcharts-grid" zIndex="1"></g>
                                                                         <g class="highcharts-grid" zIndex="1">
-                                                                            <path fill="none"
-                                                                                d="M 46 410.5 L 569 410.5"
+                                                                            <path fill="none" d="M 46 410.5 L 569 410.5"
                                                                                 stroke="#D8D8D8" stroke-width="1"
                                                                                 zIndex="1" opacity="1"></path>
-                                                                            <path fill="none"
-                                                                                d="M 46 330.5 L 569 330.5"
+                                                                            <path fill="none" d="M 46 330.5 L 569 330.5"
                                                                                 stroke="#D8D8D8" stroke-width="1"
                                                                                 zIndex="1" opacity="1"></path>
-                                                                            <path fill="none"
-                                                                                d="M 46 250.5 L 569 250.5"
+                                                                            <path fill="none" d="M 46 250.5 L 569 250.5"
                                                                                 stroke="#D8D8D8" stroke-width="1"
                                                                                 zIndex="1" opacity="1"></path>
-                                                                            <path fill="none"
-                                                                                d="M 46 170.5 L 569 170.5"
+                                                                            <path fill="none" d="M 46 170.5 L 569 170.5"
                                                                                 stroke="#D8D8D8" stroke-width="1"
                                                                                 zIndex="1" opacity="1"></path>
                                                                             <path fill="none" d="M 46 90.5 L 569 90.5"
@@ -568,8 +569,7 @@
                                                                             <path fill="none" d="M 45.5 410 L 45.5 420"
                                                                                 stroke="#C0D0E0" stroke-width="1"
                                                                                 opacity="1"></path>
-                                                                            <path fill="none"
-                                                                                d="M 46 410.5 L 569 410.5"
+                                                                            <path fill="none" d="M 46 410.5 L 569 410.5"
                                                                                 stroke="#C0D0E0" stroke-width="1"
                                                                                 zIndex="7" visibility="visible">
                                                                             </path>
@@ -783,8 +783,8 @@
                                                                         <desc>Created with Highcharts 4.1.4</desc>
                                                                         <defs>
                                                                             <clipPath id="highcharts-7">
-                                                                                <rect x="0" y="0"
-                                                                                    width="523" height="400">
+                                                                                <rect x="0" y="0" width="523"
+                                                                                    height="400">
                                                                                 </rect>
                                                                             </clipPath>
                                                                             <radialGradient cx="0.5" cy="0.3"
@@ -804,38 +804,31 @@
                                                                                     stop-opacity="1"></stop>
                                                                             </radialGradient>
                                                                         </defs>
-                                                                        <rect x="0" y="0"
-                                                                            width="579" height="450" strokeWidth="0"
-                                                                            fill="#FFFFFF" class="highcharts-background">
+                                                                        <rect x="0" y="0" width="579" height="450"
+                                                                            strokeWidth="0" fill="#FFFFFF"
+                                                                            class="highcharts-background">
                                                                         </rect>
                                                                         <g class="highcharts-grid" zIndex="1"></g>
                                                                         <g class="highcharts-grid" zIndex="1">
-                                                                            <path fill="none"
-                                                                                d="M 46 410.5 L 569 410.5"
+                                                                            <path fill="none" d="M 46 410.5 L 569 410.5"
                                                                                 stroke="#D8D8D8" stroke-width="1"
                                                                                 zIndex="1" opacity="1"></path>
-                                                                            <path fill="none"
-                                                                                d="M 46 366.5 L 569 366.5"
+                                                                            <path fill="none" d="M 46 366.5 L 569 366.5"
                                                                                 stroke="#D8D8D8" stroke-width="1"
                                                                                 zIndex="1" opacity="1"></path>
-                                                                            <path fill="none"
-                                                                                d="M 46 321.5 L 569 321.5"
+                                                                            <path fill="none" d="M 46 321.5 L 569 321.5"
                                                                                 stroke="#D8D8D8" stroke-width="1"
                                                                                 zIndex="1" opacity="1"></path>
-                                                                            <path fill="none"
-                                                                                d="M 46 277.5 L 569 277.5"
+                                                                            <path fill="none" d="M 46 277.5 L 569 277.5"
                                                                                 stroke="#D8D8D8" stroke-width="1"
                                                                                 zIndex="1" opacity="1"></path>
-                                                                            <path fill="none"
-                                                                                d="M 46 232.5 L 569 232.5"
+                                                                            <path fill="none" d="M 46 232.5 L 569 232.5"
                                                                                 stroke="#D8D8D8" stroke-width="1"
                                                                                 zIndex="1" opacity="1"></path>
-                                                                            <path fill="none"
-                                                                                d="M 46 188.5 L 569 188.5"
+                                                                            <path fill="none" d="M 46 188.5 L 569 188.5"
                                                                                 stroke="#D8D8D8" stroke-width="1"
                                                                                 zIndex="1" opacity="1"></path>
-                                                                            <path fill="none"
-                                                                                d="M 46 143.5 L 569 143.5"
+                                                                            <path fill="none" d="M 46 143.5 L 569 143.5"
                                                                                 stroke="#D8D8D8" stroke-width="1"
                                                                                 zIndex="1" opacity="1"></path>
                                                                             <path fill="none" d="M 46 99.5 L 569 99.5"
@@ -864,8 +857,7 @@
                                                                             <path fill="none" d="M 45.5 410 L 45.5 420"
                                                                                 stroke="#C0D0E0" stroke-width="1"
                                                                                 opacity="1"></path>
-                                                                            <path fill="none"
-                                                                                d="M 46 410.5 L 569 410.5"
+                                                                            <path fill="none" d="M 46 410.5 L 569 410.5"
                                                                                 stroke="#C0D0E0" stroke-width="1"
                                                                                 zIndex="7" visibility="visible">
                                                                             </path>
@@ -1161,7 +1153,11 @@
                                                                 @php
                                                                     $extrastr = $item->order->id;
                                                                     if (strlen($item->order->id) < 6) {
-                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
+                                                                        $extrastr = substr(
+                                                                            '000000',
+                                                                            0,
+                                                                            floor(6 - strlen($item->order->id)),
+                                                                        );
                                                                 } @endphp
                                                                 <a
                                                                     href="{{ route('admin.sales.view', $item->order->id) }}">
@@ -1212,6 +1208,145 @@
                         </div>
                     </div>
                 </div>
+                @if (count($data['ComboSales']) > 0)
+                    <div id="combo-sales" class="tab-pane active">
+                        <div class="box sales-table">
+                            <div class="box-header">
+                                <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>
+                                    {{ $data['product']->name }}</h2>
+
+                                <div class="box-icon">
+                                    <ul class="btn-tasks">
+                                        <li class="dropdown">
+                                            <a href="{{ route('admin.product.sales_pdf') }}" class="tip"
+                                                title="" data-original-title="Download as PDF">
+                                                <i class="icon fa fa-file-pdf-o"></i>
+                                            </a>
+                                        </li>
+                                        <li class="dropdown">
+                                            <a href="{{ route('admin.product.sales_excel') }}" class="tip"
+                                                title="" data-original-title="Download as XLS">
+                                                <i class="icon fa fa-file-excel-o"></i>
+                                            </a>
+                                        </li>
+                                        <li class="dropdown">
+                                            <a href="#" id="image" class="tip image" title=""
+                                                data-original-title="Save Image">
+                                                <i class="icon fa fa-file-picture-o"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="box-content">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <p class="introtext">Please use the table below to navigate or filter the
+                                            results. You can download the table as excel and pdf.</p>
+
+                                        <div class="table-responsive">
+                                            <div id="SlRData_wrapper" class="dataTables_wrapper form-inline"
+                                                role="grid">
+                                                <table id=""
+                                                    class="table table-bordered table-hover table-striped table-condensed dataTable"
+                                                    aria-describedby="SlRData_info">
+                                                    <thead>
+                                                        <tr role="row">
+                                                            <th> SL</th>
+                                                            <th> Date </th>
+                                                            <th> Reference No </th>
+                                                            <th> Biller </th>
+                                                            <th> Customer </th>
+                                                            <th> Order Id </th>
+                                                            <th> Quantity </th>
+                                                            <th> Price </th>
+                                                            <th> Grand Total </th>
+                                                            <th> Status</th>
+                                                        </tr>
+                                                    </thead>
+
+                                                    <tbody role="alert" aria-live="polite" aria-relevant="all">
+                                                        @forelse ($data['ComboSales'] as $item)
+                                                            <tr class="" id="">
+                                                                <td class="text-center">{{ $loop->iteration }}</td>
+                                                                <td class="text-center"
+                                                                    onClick="saleDetails({{ $item->order->id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $item->order->order_date }}</td>
+                                                                <td onClick="saleDetails({{ $item->order->id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $item->order->reference_no }}</td>
+                                                                <td onClick="saleDetails({{ $item->order->id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $item->order->user ? ucfirst($item->order->user->name) : '' }}
+                                                                </td>
+                                                                <td onClick="saleDetails({{ $item->order->id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $item->order->customer ? ucfirst($item->order->customer->name) : '' }}
+                                                                </td>
+                                                                <td class="text-center">
+                                                                    @php
+                                                                        $extrastr = $item->order->id;
+                                                                        if (strlen($item->order->id) < 6) {
+                                                                            $extrastr = substr(
+                                                                                '000000',
+                                                                                0,
+                                                                                floor(6 - strlen($item->order->id)),
+                                                                            );
+                                                                    } @endphp
+                                                                    <a
+                                                                        href="{{ route('admin.sales.view', $item->order->id) }}">
+                                                                        ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
+                                                                    </a>
+                                                                </td>
+                                                                <td class="text-center"
+                                                                    onClick="saleDetails({{ $item->id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ (float) $item->quantity, 5, '.', '' }}</td>
+                                                                <td class="text-center"
+                                                                    onClick="saleDetails({{ $item->id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $item->price }}</td>
+                                                                <td class=""
+                                                                    onClick="saleDetails({{ $item->id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    <div class="text-right">
+                                                                        {{ $item->order->grand_total }}</div>
+                                                                </td>
+                                                                <td>
+                                                                    @if ($item->status == 0)
+                                                                        <div class="text-center"><span
+                                                                                class=" label label-danger">Returned</span>
+                                                                        </div>
+                                                                    @elseif($item->status == 2)
+                                                                        <div class="text-center"><span
+                                                                                class=" label label-warning">Partial-Returned</span>
+                                                                        </div>
+                                                                    @else
+                                                                        <div class="text-center"><span
+                                                                                class=" label label-success">In
+                                                                                Order</span>
+                                                                        </div>
+                                                                    @endif
+                                                                </td>
+                                                            </tr>
+
+                                                        @empty
+                                                            <tr>
+                                                                <td>No Date found</td>
+                                                            </tr>
+                                                        @endforelse
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
                 <div id="return" class="tab-pane">
                     <div class="box return-table">
                         <div class="box-header">
@@ -1279,7 +1414,16 @@
                                                                 @php
                                                                     $extrastr = $item->product_return;
                                                                     if (strlen($item->product_return->order_id) < 6) {
-                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->product_return->order_id)));
+                                                                        $extrastr = substr(
+                                                                            '000000',
+                                                                            0,
+                                                                            floor(
+                                                                                6 -
+                                                                                    strlen(
+                                                                                        $item->product_return->order_id,
+                                                                                    ),
+                                                                            ),
+                                                                        );
                                                                 } @endphp
 
                                                                 @if ($item->product_return->order_id)
@@ -1395,7 +1539,11 @@
                                                                     @php
                                                                         $extrastr = $item->purchase->id;
                                                                         if (strlen($item->purchase->id) < 6) {
-                                                                            $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id)));
+                                                                            $extrastr = substr(
+                                                                                '000000',
+                                                                                0,
+                                                                                floor(6 - strlen($item->purchase->id)),
+                                                                            );
                                                                         }
                                                                     @endphp
                                                                     <a
@@ -1502,8 +1650,22 @@
                                                                 @if ($item->purchase_return->purchase_id)
                                                                     @php
                                                                         $extrastr = $item->purchase_return->purchase_id;
-                                                                        if (strlen($item->purchase_return->purchase_id) < 6) {
-                                                                            $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase_return->purchase_id)));
+                                                                        if (
+                                                                            strlen(
+                                                                                $item->purchase_return->purchase_id,
+                                                                            ) < 6
+                                                                        ) {
+                                                                            $extrastr = substr(
+                                                                                '000000',
+                                                                                0,
+                                                                                floor(
+                                                                                    6 -
+                                                                                        strlen(
+                                                                                            $item->purchase_return
+                                                                                                ->purchase_id,
+                                                                                        ),
+                                                                                ),
+                                                                            );
                                                                         }
                                                                     @endphp
                                                                     <a
@@ -1564,8 +1726,7 @@
                                     </li>
                                     <li class="dropdown">
                                         <a href="#" id="image4" class="tip image" title=""
-                                            data-original-title="Save Image"><i
-                                                class="icon fa fa-file-picture-o"></i></a>
+                                            data-original-title="Save Image"><i class="icon fa fa-file-picture-o"></i></a>
                                     </li>
                                 </ul>
                             </div>
@@ -1594,40 +1755,42 @@
 
                                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                                 @forelse ($data['transfer'] as $item)
-													@if ($item->transfer)
-														<tr class="" id="">
-															<td> {{ $loop->iteration }}</td>
-															<td class="text-center"
-																onClick="transferDetails({{ $item->transfer->id }})"
-																data-toggle="modal" data-target="#transferModalDetails">
-																{{ $item->transfer->date }}</td>
-															<td class="text-center">
-																@php
-																	$extrastr = $item->transfer->id;
-																	if (strlen($item->transfer->id) < 6) {
-																		$extrastr = substr('000000', 0, floor(6 - strlen($item->transfer->id)));
-																	}
-																@endphp
-																<a
-																	href="{{ route('admin.transfer.show', $item->transfer->id) }}">
-																	TRF-{{ date('Ymd', strtotime($item->transfer->date)) . '-' . $extrastr . $item->transfer->id }}</a>
-															</td>
-															<td class="text-center"
-																onClick="transferDetails({{ $item->transfer->id }})"
-																data-toggle="modal" data-target="#transferModalDetails">
-																{{ $item->transfer->warehouse ? ucfirst($item->transfer->warehouse->name) : '' }}
-															</td>
-															<td class="text-center"
-																onClick="transferDetails({{ $item->transfer->id }})"
-																data-toggle="modal" data-target="#transferModalDetails">
-																{{ $item->transfer->toWarehouse ? ucfirst($item->transfer->toWarehouse->name) : '' }}
-															</td>
-															<td class="text-center"
-																onClick="transferDetails({{ $item->transfer->id }})"
-																data-toggle="modal" data-target="#transferModalDetails">
-																{{ $item->unit_quantity }}</td>
-														</tr>
-													@endif
+                                                    <tr class="" id="">
+                                                        <td> {{ $loop->iteration }}</td>
+                                                        <td class="text-center"
+                                                            onClick="transferDetails({{ $item?->transfer?->id }})"
+                                                            data-toggle="modal" data-target="#transferModalDetails">
+                                                            {{ $item?->transfer?->date }}</td>
+                                                        <td class="text-center">
+                                                            @php
+                                                                $extrastr = $item?->transfer?->id;
+                                                                if (strlen($item?->transfer?->id) < 6) {
+                                                                    $extrastr = substr(
+                                                                        '000000',
+                                                                        0,
+                                                                        floor(6 - strlen($item->transfer->id)),
+                                                                    );
+                                                                }
+                                                            @endphp
+                                                            <a
+                                                                href="{{ route('admin.transfer.show', $item?->transfer?->id) }}">
+                                                                TRF-{{ date('Ymd', strtotime($item?->transfer?->date)) . '-' . $extrastr . $item?->transfer?->id }}</a>
+                                                        </td>
+                                                        <td class="text-center"
+                                                            onClick="transferDetails({{ $item?->transfer?->id }})"
+                                                            data-toggle="modal" data-target="#transferModalDetails">
+                                                            {{ $item?->transfer?->warehouse ? ucfirst($item?->transfer?->warehouse?->name) : '' }}
+                                                        </td>
+                                                        <td class="text-center"
+                                                            onClick="transferDetails({{ $item?->transfer?->id }})"
+                                                            data-toggle="modal" data-target="#transferModalDetails">
+                                                            {{ $item?->transfer?->toWarehouse ? ucfirst($item?->transfer?->toWarehouse?->name) : '' }}
+                                                        </td>
+                                                        <td class="text-center"
+                                                            onClick="transferDetails({{ $item?->transfer?->id }})"
+                                                            data-toggle="modal" data-target="#transferModalDetails">
+                                                            {{ $item?->unit_quantity }}</td>
+                                                    </tr>
                                                 @empty
                                                     <tr>
                                                         <td>No Data Found</td>
@@ -1695,54 +1858,52 @@
 
                                                 <tbody>
                                                     @forelse ($data['quotations'] as $item)
-														@if ($item->quotations)
-															<tr class="odd">
-																<td class="text-center">{{ $loop->iteration }}</td>
-																<td class="text-center"
-																	onClick="quotationDetails({{ $item->quotation->id }})"
-																	data-toggle="modal"
-																	data-target="#quatationModalDetails">
-																	{{ $item->quotation->quotation_date }}</td>
-																<td class="text-center"
-																	onClick="quotationDetails({{ $item->quotation->id }})"
-																	data-toggle="modal"
-																	data-target="#quatationModalDetails">
-																	{{ ucfirst($item->quotation->reference_no) }}</td>
-																<td class="text-center"
-																	onClick="quotationDetails({{ $item->quotation->id }})"
-																	data-toggle="modal"
-																	data-target="#quatationModalDetails">
-																	{{ ucfirst($item->quotation->biller->name) }}</td>
-																<td class="text-center"
-																	onClick="quotationDetails({{ $item->quotation->id }})"
-																	data-toggle="modal"
-																	data-target="#quatationModalDetails">
-																	{{ ucfirst($item->quotation->customer ? $item->quotation->customer->name : '') }}
-																</td>
-																<td class="text-center"
-																	onClick="quotationDetails({{ $item->quotation->id }})"
-																	data-toggle="modal"
-																	data-target="#quatationModalDetails">
-																	{{ $item->quotation->total_qty }}</td>
-																<td class="text-center"
-																	onClick="quotationDetails({{ $item->quotation->id }})"
-																	data-toggle="modal"
-																	data-target="#quatationModalDetails">
-																	{{ $item->quotation->grand_total }}</td>
-																<td class="text-center"
-																	onClick="quotationDetails({{ $item->quotation->id }})"
-																	data-toggle="modal"
-																	data-target="#quatationModalDetails">
-																	@if ($item->quotation->order_status == 1)
-																		<span
-																			class="row_status label label-info">{{ 'Pending' }}</span>
-																	@elseif($item->quotation->order_status == 2)
-																		<span
-																			class="row_status label label-seccess">{{ 'Sent' }}</span>
-																	@endif
-																</td>
-															</tr>
-														@endif
+                                                        <tr class="odd">
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                {{ $item->quotation->quotation_date }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                {{ ucfirst($item->quotation->reference_no) }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                {{ ucfirst($item->quotation->biller->name) }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                {{ ucfirst($item->quotation->customer ? $item->quotation->customer->name : '') }}
+                                                            </td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                {{ $item->quotation->total_qty }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                {{ $item->quotation->grand_total }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                @if ($item->quotation->order_status == 1)
+                                                                    <span
+                                                                        class="row_status label label-info">{{ 'Pending' }}</span>
+                                                                @elseif($item->quotation->order_status == 2)
+                                                                    <span
+                                                                        class="row_status label label-seccess">{{ 'Sent' }}</span>
+                                                                @endif
+                                                            </td>
+                                                        </tr>
                                                     @empty
                                                         <tr>
                                                             <td>No Data Found!!!</td>
@@ -1811,38 +1972,36 @@
 
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                                     @forelse ($data['quantity_adjustment'] as $item)
-														@if ($item->quantity_adjustment)
-															<tr>
-																<td class="text-center">{{ $loop->iteration }}</td>
-																<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
-																	data-toggle="modal" data-target="#quantityModalDetails"
-																	class="tip">{{ $item->quantity_adjustment->date }}
-																</td>
-																<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
-																	data-toggle="modal" data-target="#quantityModalDetails"
-																	class="tip">
-																	{{ $item->quantity_adjustment->reference_no }}</td>
-																<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
-																	data-toggle="modal" data-target="#quantityModalDetails"
-																	class="tip">
-																	{{ ucfirst($item->quantity_adjustment->warehouse->name) }}
-																</td>
-																<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
-																	data-toggle="modal" data-target="#quantityModalDetails"
-																	class="tip">
-																	{{ ucfirst($item->quantity_adjustment->user->name) }}
-																</td>
-																<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
-																	data-toggle="modal" data-target="#quantityModalDetails"
-																	class="tip">{{ $item->quantity_adjustment->note }}
-																</td>
-																<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
-																	data-toggle="modal" data-target="#quantityModalDetails"
-																	class="tip">
-																	{{ $item->product->name }}-({{ $item->quantity }})
-																</td>
-															</tr>
-														@endif
+                                                        <tr>
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                                data-toggle="modal" data-target="#quantityModalDetails"
+                                                                class="tip">{{ $item->quantity_adjustment->date }}
+                                                            </td>
+                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                                data-toggle="modal" data-target="#quantityModalDetails"
+                                                                class="tip">
+                                                                {{ $item->quantity_adjustment->reference_no }}</td>
+                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                                data-toggle="modal" data-target="#quantityModalDetails"
+                                                                class="tip">
+                                                                {{ ucfirst($item->quantity_adjustment->warehouse->name) }}
+                                                            </td>
+                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                                data-toggle="modal" data-target="#quantityModalDetails"
+                                                                class="tip">
+                                                                {{ ucfirst($item->quantity_adjustment->user->name) }}
+                                                            </td>
+                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                                data-toggle="modal" data-target="#quantityModalDetails"
+                                                                class="tip">{{ $item->quantity_adjustment->note }}
+                                                            </td>
+                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                                data-toggle="modal" data-target="#quantityModalDetails"
+                                                                class="tip">
+                                                                {{ $item->product->name }}-({{ $item->quantity }})
+                                                            </td>
+                                                        </tr>
                                                     @empty
                                                         <tr>
                                                             <td>No Data found!!!</td>
