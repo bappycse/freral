@@ -1754,48 +1754,52 @@
 
 
                                             <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                                @forelse ($data['transfer'] as $item)
-                                                    <tr class="" id="">
-                                                        <td> {{ $loop->iteration }}</td>
-                                                        <td class="text-center"
-                                                            onClick="transferDetails({{ $item?->transfer?->id }})"
-                                                            data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ $item?->transfer?->date }}</td>
-                                                        <td class="text-center">
-                                                            @php
-                                                                $extrastr = $item?->transfer?->id;
-                                                                if (strlen($item?->transfer?->id) < 6) {
-                                                                    $extrastr = substr(
-                                                                        '000000',
-                                                                        0,
-                                                                        floor(6 - strlen($item->transfer->id)),
-                                                                    );
-                                                                }
-                                                            @endphp
-                                                            <a
-                                                                href="{{ route('admin.transfer.show', $item?->transfer?->id) }}">
-                                                                TRF-{{ date('Ymd', strtotime($item?->transfer?->date)) . '-' . $extrastr . $item?->transfer?->id }}</a>
-                                                        </td>
-                                                        <td class="text-center"
-                                                            onClick="transferDetails({{ $item?->transfer?->id }})"
-                                                            data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ $item?->transfer?->warehouse ? ucfirst($item?->transfer?->warehouse?->name) : '' }}
-                                                        </td>
-                                                        <td class="text-center"
-                                                            onClick="transferDetails({{ $item?->transfer?->id }})"
-                                                            data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ $item?->transfer?->toWarehouse ? ucfirst($item?->transfer?->toWarehouse?->name) : '' }}
-                                                        </td>
-                                                        <td class="text-center"
-                                                            onClick="transferDetails({{ $item?->transfer?->id }})"
-                                                            data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ $item?->unit_quantity }}</td>
-                                                    </tr>
-                                                @empty
-                                                    <tr>
-                                                        <td>No Data Found</td>
-                                                    </tr>
-                                                @endforelse
+                                              
+                                                    @forelse ($data['transfer'] as $item)
+                                                    @if ($item->transfer)
+                                                        <tr class="" id="">
+                                                            <td> {{ $loop->iteration }}</td>
+                                                            <td class="text-center"
+                                                                onClick="transferDetails({{ $item?->transfer?->id  }})"
+                                                                data-toggle="modal" data-target="#transferModalDetails">
+                                                                {{ $item?->transfer?->date ?? '' }}</td>
+                                                            <td class="text-center">
+                                                                @php
+                                                                    $extrastr = $item?->transfer?->id ;
+                                                                    if (strlen($item?->transfer?->id ) < 6) {
+                                                                        $extrastr = substr(
+                                                                            '000000',
+                                                                            0,
+                                                                            floor(6 - strlen($item?->transfer?->id )),
+                                                                        );
+                                                                    }
+                                                                @endphp
+                                                                <a
+                                                                    href="{{ route('admin.transfer.show', $item?->transfer?->id) }}">
+                                                                    TRF-{{ date('Ymd', strtotime($item?->transfer?->date)) . '-' . $extrastr . $item?->transfer?->id }}</a>
+                                                            </td>
+                                                            <td class="text-center"
+                                                                onClick="transferDetails({{ $item?->transfer?->id }})"
+                                                                data-toggle="modal" data-target="#transferModalDetails">
+                                                                {{ $item?->transfer?->warehouse ? ucfirst($item?->transfer?->warehouse?->name) : '' }}
+                                                            </td>
+                                                            <td class="text-center"
+                                                                onClick="transferDetails({{ $item?->transfer?->id }})"
+                                                                data-toggle="modal" data-target="#transferModalDetails">
+                                                                {{ $item?->transfer?->toWarehouse ? ucfirst($item?->transfer?->toWarehouse?->name) : '' }}
+                                                            </td>
+                                                            <td class="text-center"
+                                                                onClick="transferDetails({{ $item?->transfer?->id }})"
+                                                                data-toggle="modal" data-target="#transferModalDetails">
+                                                                {{ $item?->unit_quantity }}</td>
+                                                        </tr>
+                                                         @endif
+                                                    @empty
+                                                        <tr>
+                                                            <td>No Data Found</td>
+                                                        </tr>
+                                                    @endforelse
+                                               
                                             </tbody>
                                         </table>
                                     </div>
