@@ -191,6 +191,9 @@
                             </td>
                             <td style="text-align:center">
                                 {{ $details->quantity }}</td>
+                            <td class="text-right">
+                                {{ $item->product->cost_price }}
+                            </td>
                             <td style="text-align:center">{{ $details->price }}</td>
                             <td style="text-align:right">
                                 @php
