@@ -244,6 +244,7 @@
                                     <th style="text-align:center">Name</th>
                                     <th style="text-align:center">Quantity</th>
                                     {{-- <th style="text-align:center">Unit Price</th> --}}
+                                    <th style="text-align:center">Cost Price</th>
                                     <th style="text-align:center">Sale Price</th>
                                     <th style="text-align:center">Subtotal</th>
                                 </tr>
@@ -274,13 +275,14 @@
                                             <td style="text-align:center">
                                                 {{ $details->quantity }}</td>
                                             {{-- <td style="text-align:center">{{ $details->unit_price }}</td> --}}
+                                            <td style="text-align:center">{{ $details->product->cost_price }}</td>
                                             <td style="text-align:right; width:120px; padding-right:10px;">
                                                 {{ $details->price }} </td>
                                             <td style="text-align:right">
                                                 @php
                                                     $sub_total = $details->quantity * $details->price;
                                                     $grand_total += $sub_total;
-                                                    
+
                                                     $sub_sale_total = $details->quantity * $details->price;
                                                     $sale_grand_total += $sub_sale_total;
                                                 @endphp
