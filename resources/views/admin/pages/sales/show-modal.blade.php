@@ -73,7 +73,7 @@
             </div>
             <div class="col-xs-7">
                 @php
-                    
+
                     $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                 @endphp
                 <div class="row" style="display: flex; align-items: center;">
@@ -124,10 +124,10 @@
 					@if ($result->warehouse_id==1)
 						@if($result->web_id==2)
 							<h2 style="margin-top:10px;">Eurasia Supplies</h2>
-							
+
 						@else
 							<h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
-							
+
 						@endif
 					@else
 						<h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
@@ -160,6 +160,7 @@
                     <th>No.</th>
                     <th>Description</th>
                     <th>Quantity</th>
+                    <th>Cost Price</th>
                     <th>Sale Price</th>
                     <th>Subtotal</th>
                 </tr>
@@ -195,7 +196,7 @@
                                 @php
                                     $sub_total = $details->quantity * $details->price;
                                     $grand_total += $sub_total;
-                                    
+
                                     $sub_sale_total = $details->quantity * $details->price;
                                     $sale_grand_total += $sub_sale_total;
                                 @endphp
@@ -236,6 +237,9 @@
                             </td>
                             <td class="text-right">
                                 {{ $item->quantity }}
+                            </td>
+                            <td class="text-right">
+                                {{ $item->product->cost_price }}
                             </td>
                             <td class="text-right">
                                 {{ $item->price }} </td>
@@ -296,7 +300,7 @@
                         </td>
                     </tr>
                 @endif
-				
+
 				@if ($result->coupon_code != '')
                     <tr>
                         <td colspan="4" style="text-align:right; padding-right:10px;">Coupon Code</td>
@@ -349,13 +353,13 @@
                 @endif
 
                 @if ($result->due > 0)
-					
+
 					<tr>
 						<td colspan="4" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
 						</td>
 						<td style="text-align:right; font-weight:bold;">{{ number_format($result->due, 2) }}</td>
 					</tr>
-					
+
                 @endif
 
 
