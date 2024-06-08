@@ -160,7 +160,6 @@
                     <th>No.</th>
                     <th>Description</th>
                     <th>Quantity</th>
-                    <th>Cost Price</th>
                     <th>Sale Price</th>
                     <th>Subtotal</th>
                 </tr>
@@ -191,9 +190,6 @@
                             </td>
                             <td style="text-align:center">
                                 {{ $details->quantity }}</td>
-                            <td class="text-right">
-                                {{ $item->product->cost_price }}
-                            </td>
                             <td style="text-align:center">{{ $details->price }}</td>
                             <td style="text-align:right">
                                 @php
@@ -240,9 +236,6 @@
                             </td>
                             <td class="text-right">
                                 {{ $item->quantity }}
-                            </td>
-                            <td class="text-right">
-                                {{ $item->product->cost_price }}
                             </td>
                             <td class="text-right">
                                 {{ $item->price }} </td>
