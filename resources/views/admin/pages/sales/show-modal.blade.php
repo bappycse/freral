@@ -2,8 +2,8 @@
     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
         <span aria-hidden="true">&times;</span>
     </button>
-    <a href="{{ route('admin.sales.printInvoice', $result->id) }}" class="btn btn-xs btn-default no-print pull-right"
-        style="margin-right:15px;">
+    <a href="{{ route('admin.sales.printInvoice', $result->id) }}" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+        >
         <i class="fa fa-print"></i> Print </a>
     <h4 class="modal-title" id="myModalLabel">
         @if ($result)
@@ -21,20 +21,20 @@
 
 
     <div class="text-center" style="margin-bottom:20px;">
-        @if ($result->warehouse)
-            @if ($result->warehouse_id == 1)
-                @if ($result->web_id == 2)
-                    <img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/w-jZ2eMeR0sjweaf0i284h4jYpn5Jcte.png' }}"
-                        style="width:200px;height:95px" alt="Eurasia Supplies">
-                @else
-                    <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
-                        style="width:200px;height:95px" alt="{{ $result->warehouse->name }}">
-                @endif
-            @else
-                <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
-                    alt="{{ $result->warehouse->name }}">
-            @endif
-        @endif
+		@if ($result->warehouse)
+			@if ($result->warehouse_id==1)
+				@if($result->web_id==2)
+					<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/w-jZ2eMeR0sjweaf0i284h4jYpn5Jcte.png' }}" style="width:200px;height:95px"
+						alt="Eurasia Supplies">
+				@else
+					<img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}" style="width:200px;height:95px"
+						alt="{{ $result->warehouse->name }}">
+				@endif
+			@else
+				<img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
+					alt="{{ $result->warehouse->name }}">
+			@endif
+		@endif
     </div>
     <div class="well well-sm">
         <div class="row bold">
@@ -60,11 +60,11 @@
                     @endif
                     <br>
                     Payment Status:
-                    @if ($result->payment_status == 2 && $result->due != 0)
+                    @if ($result->payment_status == 2 && $result->due!=0)
                         <span class="payment_status label label-warning">{{ 'Partial' }}</span>
                     @elseif($result->payment_status == 0)
                         <span class="payment_status label label-danger">{{ 'Due' }}</span>
-                    @elseif($result->payment_status == 1 || $result->due == 0)
+                    @elseif($result->payment_status == 1 || $result->due==0)
                         <span class="payment_status label label-success">{{ 'Paid' }}</span>
                     @endif
                     <br>
@@ -120,22 +120,34 @@
 
         <div class="col-xs-6">
             From:
-            @if ($result->warehouse)
-                @if ($result->warehouse_id == 1)
-                    @if ($result->web_id == 2)
-                        <h2 style="margin-top:10px;">Eurasia Supplies</h2>
-                    @else
-                        <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
-                    @endif
-                @else
-                    <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
-                @endif
-                Email: {{ $result->warehouse->email }}
-                <br>
-                Tel: {{ $result->warehouse->phone }}
-                <br>
-                Address: {{ $result->warehouse->address }}
-            @endif
+			@if ($result->warehouse)
+					@if ($result->warehouse_id==1)
+						@if($result->web_id==2)
+							<h2 style="margin-top:10px;">Eurasia Supplies</h2>
+
+						@else
+							<h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
+
+						@endif
+					@else
+						<h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
+					@endif
+					Email: {{ $result->warehouse->email }}
+					<br>
+					Tel: @if ($result->warehouse)
+							@if ($result->warehouse_id == 1)
+								@if ($result->web_id == 2)
+									01889841414
+								@else
+									01300535353
+								@endif
+							@else
+								{{ $result->warehouse->phone }}
+							@endif
+						@endif
+					<br>
+					Address: {{ $result->warehouse->address }}
+				@endif
         </div>
 
     </div>
@@ -148,12 +160,6 @@
                     <th>No.</th>
                     <th>Description</th>
                     <th>Quantity</th>
-
-
-                     {{-- new cost_price for temp--}}
-                    <th>Cost Price</th>
-                    <th>Cost subTotal</th>
-
                     <th>Sale Price</th>
                     <th>Subtotal</th>
                 </tr>
@@ -165,7 +171,6 @@
                 @php
                     $grand_total = 0;
                     $sale_grand_total = 0;
-                    $grand_cost_total=0;
                 @endphp
                 @forelse ($result->order_items as $details)
                     @if ($details->quantity > 0)
@@ -185,20 +190,6 @@
                             </td>
                             <td style="text-align:center">
                                 {{ $details->quantity }}</td>
-
-
-
-
-                                {{-- new cost_price for temp--}}
-                            <td style="text-align:center">{{ $details->cost_price }}</td>
-                            @php
-                                $cost_total = $details->quantity * $details->cost_price;
-                                $grand_cost_total += $cost_total;
-                            @endphp
-                            <td style="text-align:center">{{ $cost_total }}</td>
-
-
-
                             <td style="text-align:center">{{ $details->price }}</td>
                             <td style="text-align:right">
                                 @php
@@ -259,128 +250,7 @@
                 @endforeach
 
             </tbody>
-
-            {{-- new footer for temp--}}
             <tfoot>
-                @if ($sales_return->isNotEmpty())
-                    <tr>
-                        <td colspan="4" style="text-align:right; padding-right:10px;">Total Return (BDT)
-                        </td>
-                        <td style="text-align:right; padding-right:10px;">{{ number_format($return_total, 2) }}</td>
-                    </tr>
-                @endif
-                <tr>
-                    <td colspan="4" style="text-align:right; padding-right:10px;">Cost Total (BDT)
-                    </td>
-                    <td style="text-align:right; padding-right:10px;">{{ $grand_cost_total }}</td>
-                    <td>Unit Total (BDT)</td>
-                    <td style="text-align:right; padding-right:10px;">{{ number_format($grand_total, 2) }}</td>
-                </tr>
-                @php
-                    $order_discount = $result->order_discount ? $result->order_discount : 0;
-                @endphp
-                @if ($order_discount > 0)
-                    <tr>
-                        <td colspan="6" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
-                        <td style="text-align:right; padding-right:10px;">
-                            @php
-                                $total_discount = $grand_total - $sale_grand_total;
-                            @endphp
-                            {{ number_format($order_discount, 2) }}
-
-                        </td>
-                    </tr>
-                @endif
-                @if ($result->point_complete == 1)
-                    <tr>
-                        <td colspan="6" style="text-align:right; padding-right:10px;">Reduce Amount by Point (BDT)
-                        </td>
-                        <td style="text-align:right; padding-right:10px;">{{ number_format($result->point_value, 2) }}
-                        </td>
-                    </tr>
-                @endif
-                @php
-                    $tax = $result->taxes_value ? $result->taxes_value : 0;
-                @endphp
-                @if ($tax > 0)
-                    <tr>
-                        <td colspan="6" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
-                        <td style="text-align:right; padding-right:10px;">
-                            {{ $tax }}
-                        </td>
-                    </tr>
-                @endif
-
-                @if ($result->coupon_code != '')
-                    <tr>
-                        <td colspan="6" style="text-align:right; padding-right:10px;">Coupon Code</td>
-                        <td style="text-align:right; padding-right:10px;">
-                            {{ $result->coupon_code }}
-                        </td>
-                    </tr>
-                @endif
-                @if ($result->coupon_discount > 0)
-                    <tr>
-                        <td colspan="6" style="text-align:right; padding-right:10px;">Discount Amount</td>
-                        <td style="text-align:right; padding-right:10px;">
-                            {{ $result->coupon_discount }}
-                        </td>
-                    </tr>
-                @endif
-                @php
-                    $shipping = $result->shipping_charge;
-                @endphp
-                @if ($shipping > 0)
-                    <tr>
-                        <td colspan="6" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
-                        <td style="text-align:right; padding-right:10px;">
-
-                            {{ number_format($shipping, 2) }}
-                        </td>
-                    </tr>
-                @endif
-                <tr>
-                    <td colspan="6" style="text-align:right; font-weight:bold;">Total Amount (BDT)
-                    </td>
-                    <td style="text-align:right; padding-right:10px; font-weight:bold;">
-                        @php
-                            $total =
-                                $sale_grand_total +
-                                $shipping +
-                                $tax -
-                                ($result->order_discount ? $result->order_discount : 0) -
-                                $result->point_value -
-                                $result->coupon_discount;
-                        @endphp
-                        {{ number_format($total, 2) }}
-
-                    </td>
-                </tr>
-
-                @if ($result->paid > 0)
-                    <tr>
-                        <td colspan="6" style="text-align:right; font-weight:bold;">Paid (BDT)
-                        </td>
-                        <td style="text-align:right; font-weight:bold;">
-
-                            {{ number_format($result->paid, 2) }}
-                        </td>
-                    </tr>
-                @endif
-
-                @if ($result->due > 0)
-                    <tr>
-                        <td colspan="6" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
-                        </td>
-                        <td style="text-align:right; font-weight:bold;">{{ number_format($result->due, 2) }}</td>
-                    </tr>
-                @endif
-
-
-            </tfoot>
-
-            {{-- old --}}
-            {{-- <tfoot>
                 @if ($sales_return->isNotEmpty())
                     <tr>
                         <td colspan="4" style="text-align:right; padding-right:10px;">Total Return (BDT)
@@ -408,7 +278,7 @@
                         </td>
                     </tr>
                 @endif
-				@if ($result->point_complete == 1)
+				@if ($result->point_complete==1)
                     <tr>
                         <td colspan="4" style="text-align:right; padding-right:10px;">Reduce Amount by Point  (BDT)
                         </td>
@@ -426,7 +296,7 @@
                         </td>
                     </tr>
                 @endif
-				
+
 				@if ($result->coupon_code != '')
                     <tr>
                         <td colspan="4" style="text-align:right; padding-right:10px;">Coupon Code</td>
@@ -479,17 +349,17 @@
                 @endif
 
                 @if ($result->due > 0)
-					
+
 					<tr>
 						<td colspan="4" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
 						</td>
 						<td style="text-align:right; font-weight:bold;">{{ number_format($result->due, 2) }}</td>
 					</tr>
-					
+
                 @endif
 
 
-            </tfoot> --}}
+            </tfoot>
         </table>
     </div>
     <div class="row">
@@ -498,18 +368,18 @@
 
         <div class="col-xs-4 pull-left">
             @if ($result->sale_note)
-                <div class="well well-sm">
-                    <p> <strong>Sale Note:</strong> </p>
-                    <p>{!! $result->sale_note !!}</p>
-                </div>
+            <div class="well well-sm">
+                <p> <strong>Sale Note:</strong> </p>
+                <p>{!! $result->sale_note !!}</p>
+            </div>
             @endif
         </div>
         <div class="col-xs-4 pull-left">
             @if ($result->staff_note)
-                <div class="well well-sm">
-                    <p> <strong>Staff Note:</strong> </p>
-                    <p>{!! $result->staff_note !!}</p>
-                </div>
+            <div class="well well-sm">
+                <p> <strong>Staff Note:</strong> </p>
+                <p>{!! $result->staff_note !!}</p>
+            </div>
             @endif
         </div>
         <div class="col-xs-4 pull-right">
@@ -522,8 +392,8 @@
     <div class="buttons">
         <div class="btn-group btn-group-justified">
             <div class="btn-group">
-                <a href="" class="tip btn btn-primary" title="" data-toggle="modal"
-                    data-target="#myModal2" data-original-title="Add Payment">
+                <a href="" class="tip btn btn-primary" title="" data-toggle="modal" data-target="#myModal2"
+                    data-original-title="Add Payment">
                     <i class="fa fa-dollar"></i>
                     <span class="hidden-sm hidden-xs">Payment</span>
                 </a>
@@ -549,11 +419,10 @@
                     <span class="hidden-sm hidden-xs">PDF</span>
                 </a>
             </div>
-            @if (
-                $result->order_status == 0 ||
-                    $result->order_status == 4 ||
-                    $result->order_status == 5 ||
-                    $result->order_status == 6)
+            @if ($result->order_status == 0 ||
+                $result->order_status == 4 ||
+                $result->order_status == 5 ||
+                $result->order_status == 6)
             @else
                 <div class="btn-group">
                     <a href="{{ route('admin.sales.edit', $result->id) }}" class="tip btn btn-warning sledit"
@@ -564,12 +433,11 @@
                 </div>
             @endif
 
-            @if (
-                $result->payment_status == 1 ||
-                    $result->payment_status == 2 ||
-                    $result->order_status == 4 ||
-                    $result->order_status == 5 ||
-                    $result->order_status == 6)
+            @if ($result->payment_status == 1 ||
+                $result->payment_status == 2 ||
+                $result->order_status == 4 ||
+                $result->order_status == 5 ||
+                $result->order_status == 6)
             @else
                 <div class="btn-group">
                     <a href="#" class="tip btn btn-danger bpo" title=""
