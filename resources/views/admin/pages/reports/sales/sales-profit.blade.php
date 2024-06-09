@@ -198,7 +198,7 @@
                                             @php
                                                 $total_cost = 0;
                                             @endphp
-                                            @foreach ($item->order_items as $sales_item)
+                                            {{-- @foreach ($item->order_items as $sales_item)
                                                 @php
                                                     if ($item->total_qty == 0) {
                                                         $total_cost = 0;
@@ -213,6 +213,21 @@
                                             @endforeach
                                             @php
                                                 $total_sale_cost = $total_sale_cost + $total_cost;
+                                            @endphp --}}
+                                            @foreach ($item->order_items as $sales_item)
+                                                @php
+                                                    if ($item->total_qty == 0) {
+                                                        $total_cost = 0;
+                                                    } else {
+                                                        $total_cost +=
+                                                            $sales_item->quantity *
+                                                                $sales_item->cost_price;
+                                                    }
+
+                                                @endphp
+                                            @endforeach
+                                            @php
+                                                $total_sale_cost += $total_cost;
                                             @endphp
                                             {{ $total_cost }}
                                         </td>
