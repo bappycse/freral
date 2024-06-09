@@ -220,8 +220,7 @@
                                                         $total_cost = 0;
                                                     } else {
                                                         $total_cost +=
-                                                            $sales_item->quantity *
-                                                                $sales_item->cost_price;
+                                                            $sales_item->quantity * $sales_item->product->cost_price;
                                                     }
 
                                                 @endphp
