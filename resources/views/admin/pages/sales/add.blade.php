@@ -57,8 +57,8 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="order_date">Date</label>
-                                        <input type="date" name="order_date" max="@php echo date('Y-m-d'); @endphp" value="{{ date('Y-m-d') }}"
-                                            class="form-control input-tip " id="order_date" data-bv-field="order_date">
+                                        <input type="date" name="order_date" value="{{ date('Y-m-d') }}"
+                                            class="form-control input-tip " max="{{ date('Y-m-d') }}" id="order_date" data-bv-field="order_date">
                                         @error('order_date')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -188,6 +188,35 @@
                                                 </div>
                                             </div>
 
+                                            {{-- <div class="col-md-4 form-group" id="show_web_option">
+
+                                                @if (Session::has('order_warehouse_customer'))
+                                                    @php
+                                                        $warehouse = Session::get('order_warehouse_customer');
+                                                        $warehouse_id = $warehouse['warehouse_id'];
+                                                        $web_id = $warehouse['web_id'];
+                                                    @endphp
+                                                    @if ($warehouse_id == 1)
+                                                        <label for="warehouse_id">Shop </label>
+
+                                                        <select name="web_id" id="web_id" required="required"
+                                                            class="form-control pos-input-tip">
+                                                            @if ($web_id == 1)
+                                                                <option value="1">
+                                                                    Savers Hall</option>
+                                                            @endif
+                                                            @if ($web_id == 2)
+                                                                <option value="2">
+                                                                    Eurasia Supplies</option>
+                                                            @endif
+
+
+                                                        </select>
+                                                    @endif
+                                                @else
+                                                @endif
+                                            </div> --}}
+
                                             <div class="col-md-4 form-group" id="show_web_option">
 
                                                 @if (Session::has('order_warehouse_customer'))
@@ -196,7 +225,7 @@
 														$warehouse_id = $warehouse['warehouse_id'];
 														if($warehouse_id==1){
                                                         $web_id = $warehouse['web_id'];
-                                                    @endphp
+                                                        @endphp
                                                     <label for="warehouse_id">Warehouse </label>
 
                                                     <select name="web_id" id="web_id" required="required"
@@ -217,7 +246,7 @@
 													@endphp
                                                 @else
                                                 @endif
-                                            </div>
+                                            </div>
 
                                         </div>
                                     </div>
@@ -229,7 +258,7 @@
                                         <div class="controls table-controls">
                                             <table id="slTable"
                                                 class="table items table-striped table-bordered table-condensed table-hover">
-                                                
+
                                                 <thead>
                                                     <tr>
                                                         <th style="width: 50%">Product (Code - Name)</th>
@@ -278,7 +307,7 @@
                                                                     $total_sale = $value['offer_price'] * $value['sale_quantity'];
                                                                     $sub_total = $total_sale;
                                                                     $sale_price = $value['offer_price'];
-
+                                                                    $cost_price = $value['cost_price'];
                                                                     $pr += $value['price'];
                                                                     $offer_pr += $value['offer_price'];
                                                                     $qty += $value['sale_quantity'];
@@ -291,6 +320,7 @@
                                                                     $total_sale = $value['price'] * $value['sale_quantity'];
                                                                     $sub_total = $total_sale;
                                                                     $sale_price = $value['price'];
+                                                                    $cost_price = $value['cost_price'];
 
                                                                     $pr += $value['price'];
                                                                     $offer_pr += $value['offer_price'];
@@ -319,6 +349,7 @@
                                                                         onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         onChange="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         name="net_price[]" value="{{ $sale_price }}"
+                                                                        onblur="checkPrice({{ $product_id }},{{ $cost_price }}, {{ $sale_price }}, this.value,{{ $warehouse_id }})"
                                                                         class="form-control">
                                                                 </td>
                                                                 <td>
@@ -1720,6 +1751,19 @@
             } else {
                 $('#show_web_option').html('');
             }
+        }
+
+        //checkPrice
+        function checkPrice(product_id, cost_price, sale_price, new_price, warehouse_id) {
+            if (cost_price > new_price) {
+                let confirmChange = confirm('Sale price is less than the cost price. Do you want to proceed?');
+                if (!confirmChange) {
+                    document.getElementById('net_price_' + product_id).value = sale_price;
+                    salePriceCheck(product_id,warehouse_id);
+
+                }
+            }
+
         }
     </script>
 @endpush
