@@ -344,9 +344,12 @@
                                                                         value="{{ $product_price }}">
                                                                 </td>
                                                                 <td>
-                                                                    <input type="number" id="net_price_{{ $product_id }}" onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
+                                                                    <input type="number"
+                                                                        id="net_price_{{ $product_id }}"
+                                                                        onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         onChange="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
-                                                                        name="net_price[]" value="{{ $sale_price }}" onblur="checkPrice({{ $product_id }},{{ $cost_price }}, {{ $sale_price }}, this.value,{{ $warehouse_id }})"
+                                                                        name="net_price[]" value="{{ $sale_price }}"
+                                                                        onblur="checkPrice({{ $product_id }},{{ $cost_price }}, {{ $sale_price }}, this.value,{{ $warehouse_id }})"
                                                                         class="form-control">
                                                                 </td>
                                                                 <td>
