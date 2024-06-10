@@ -330,7 +330,7 @@
                                                                     // $total_tax += $tax_value;
                                                                 }
                                                             @endphp
-                                                            <tr>
+                                                            <tr id="rowId_{{ $product_id }}">
                                                                 <td onClick="productDetails({{ $product_id }})"
                                                                     data-toggle="modal" data-target="#modalDetails">
                                                                     {{ $product_sku }} - {{ $product_name }}
@@ -349,7 +349,7 @@
                                                                         onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         onChange="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         name="net_price[]" value="{{ $sale_price }}"
-                                                                        onblur="checkPrice({{ $product_id }},{{ $cost_price }}, {{ $sale_price }}, this.value,{{ $warehouse_id }})"
+                                                                        onblur="checkPrice({{ $product_id }},{{ $cost_price }}, {{ $sale_price }},{{ $warehouse_id }})"
                                                                         class="form-control">
                                                                 </td>
                                                                 <td>
@@ -866,7 +866,7 @@
                                         <td class="text-center">${unit_price}</td>
                                         <td>
                                             <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
-                                            onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
+                                            onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})" onblur="checkPrice(${ response.product_id },${ response.cost_price },${sale_price},${response.warehouse_id})">
                                         </td>
                                         <td>
                                             <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
@@ -927,7 +927,7 @@
                                         <td class="text-center">${unit_price}</td>
                                         <td>
                                             <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
-                                            onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
+                                            onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})" onblur="checkPrice(${ response.product_id },${ response.cost_price },${sale_price},${response.warehouse_id})">
                                         </td>
                                         <td>
                                             <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
@@ -1025,7 +1025,7 @@
                                     <td class="text-center">${unit_price}</td>
                                     <td>
                                         <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
-                                        onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
+                                        onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})" onblur="checkPrice(${ response.product_id },${ response.cost_price }, ${sale_price},${response.warehouse_id})">
                                     </td>
                                     <td>
                                         <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
@@ -1085,7 +1085,7 @@
                                     <td class="text-center">${unit_price}</td>
                                     <td>
                                         <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
-                                        onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
+                                        onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})" onblur="checkPrice(${ response.product_id },${ response.cost_price },${sale_price},${response.warehouse_id})">
                                     </td>
                                     <td>
                                         <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
@@ -1286,7 +1286,7 @@
                     },
                     success: function(result) {
                         var tax_rate = result.tax_rate;
-
+                        var cost_price = result.cost_price;
                         var unit_price = result.price;
                         var discount_price = (quantity * unit_price) - (sale_price * quantity);
                         var total_product_price = sale_price * quantity;
@@ -1298,6 +1298,7 @@
                         $("#subTotal_" + id + "").html(sub_total);
                         // $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
                         sales_get_total_amount_quantity();
+                        // checkPrice(id, cost_price, sale_price, warehouse_id)
                     },
                     dataType: 'json',
                     maxResults: 10,
@@ -1753,17 +1754,33 @@
             }
         }
 
-        //checkPrice
-        function checkPrice(product_id, cost_price, sale_price, new_price, warehouse_id) {
-            if (cost_price > new_price) {
-                let confirmChange = confirm('Sale price is less than the cost price. Do you want to proceed?');
-                if (!confirmChange) {
-                    document.getElementById('net_price_' + product_id).value = sale_price;
-                    salePriceCheck(product_id,warehouse_id);
+        // //checkPrice
+        // function checkPrice(product_id, cost_price, sale_price, warehouse_id) {
+        //     console.log('cost', cost_price);
+        //     if (cost_price > document.getElementById('net_price_' + product_id).value) {
+        //         let confirmChange = confirm('Sale price is less than the cost price. Do you want to proceed?');
+        //         if (!confirmChange) {
+        //             document.getElementById('net_price_' + product_id).value = sale_price;
+        //             salePriceCheck(product_id,warehouse_id);
 
-                }
-            }
+        //         }
+        //     }
 
-        }
+        // }
     </script>
+    <script>
+     //checkPrice
+     function checkPrice(product_id, cost_price, sale_price, warehouse_id) {
+         console.log('cost', cost_price);
+         if (cost_price > document.getElementById('net_price_' + product_id).value) {
+             let confirmChange = confirm('Sale price is less than the cost price. Do you want to proceed?');
+             if (!confirmChange) {
+                 document.getElementById('net_price_' + product_id).value = sale_price;
+                 salePriceCheck(product_id,warehouse_id);
+
+             }
+         }
+
+     }
+ </script>
 @endpush
