@@ -248,8 +248,7 @@
                                                                             class="form-control">
                                                                     </th>
                                                                     @php
-                                                                        $maxValue =
-                                                                            $sale_quantity + $available_quantity;
+                                                                        $maxValue =$quantity + $available_quantity;
                                                                     @endphp
                                                                     <th>
                                                                         <input type="number" name="sale_quantity[]"
@@ -259,7 +258,7 @@
                                                                             onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                             id="quantity_{{ $product_id }}"
                                                                             class="form-control">
-																			&nbps;{{$available_quantity}}
+																			&nbps;{{$available_quantity}} {{$maxValue}}
                                                                     </th>
                                                                     {{-- <th class="text-right"
                                                                     id="discount_{{ $product_id }}">
