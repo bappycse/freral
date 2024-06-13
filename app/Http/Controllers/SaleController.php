@@ -137,6 +137,7 @@ class SaleController extends Controller
                 "available_quantity" => $product_details->quantity,
                 "quantity" => $product_details->quantity,
                 "sale_quantity" => $item->quantity,
+                "sale_quantity_main" => $item->quantity,
 
                 "tax_rate" => $item->tax_rate,
                 "offer_start_date" => $product_details->offer_start_date,
