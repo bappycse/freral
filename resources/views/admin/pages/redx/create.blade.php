@@ -29,109 +29,109 @@
                         <div class="row">
                             <div class="col-lg-6">
                                 <h4>Order Details</h4>
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <b>Order Id: </p>
-                                        </div>
-                                        <div class="col-lg-9">
-                                            @php
-                                                $extrastr = $productOrder->id;
-                                                if (strlen($productOrder->id) < 6) {
-                                                    $extrastr = substr('000000', 0, floor(6 - strlen($productOrder->id)));
-                                            } @endphp
-                                            <p class="text-muted">:
-                                                ORD-{{ date('Ymd', strtotime($productOrder->order_date)) . '-' . $extrastr . $productOrder->id }}
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <b>Customer Name </p>
-                                        </div>
-                                        <div class="col-lg-9">
-                                            <p class="text-muted">: {{ $productOrder->name }}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <b>Phone </p>
-                                        </div>
-                                        <div class="col-lg-9">
-                                            <p class="text-muted">: {{ $productOrder->phone }}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <b>Email</p>
-                                        </div>
-                                        <div class="col-lg-9">
-                                            <p class="text-muted">: {{ $productOrder?->email }}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <b>Total products</p>
-                                        </div>
-                                        <div class="col-lg-9">
-                                            <p class="text-muted">: {{ $productOrder?->total_qty }}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <b>Total Amount (BDT)</p>
-                                        </div>
-                                        <div class="col-lg-9">
-                                            <p class="text-muted">: {{ $productOrder?->grand_total }}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <b>Paid Amount(BDT)</p>
-                                        </div>
-                                        <div class="col-lg-9">
-                                            <p class="text-muted">: {{ $productOrder?->paid }}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <b>Paid Amount(BDT)</p>
-                                        </div>
-                                        <div class="col-lg-9">
-                                            <p class="text-muted">: {{ $productOrder?->due }}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <b>Division</p>
-                                        </div>
-                                        <div class="col-lg-9">
-                                            <p class="text-muted">: {{ $productOrder?->division?->division_name }}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <b>District</p>
-                                        </div>
-                                        <div class="col-lg-9">
-                                            <p class="text-muted">: {{ $productOrder?->district?->district_name }}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <b>Area</p>
-                                        </div>
-                                        <div class="col-lg-9">
-                                            <p class="text-muted">: {{ $productOrder?->area?->name }}</p>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg-3">
-                                            <b>Address</p>
-                                        </div>
-                                        <div class="col-lg-9">
-                                            <p class="text-muted">: {{ $productOrder?->address }}</p>
-                                        </div>
-                                    </div>
+								<div class="row">
+									<div class="col-lg-5">
+										<b>Order Id: </p>
+									</div>
+									<div class="col-lg-7">
+										@php
+											$extrastr = $productOrder->id;
+											if (strlen($productOrder->id) < 6) {
+												$extrastr = substr('000000', 0, floor(6 - strlen($productOrder->id)));
+										} @endphp
+										<p class="text-muted">:
+											ORD-{{ date('Ymd', strtotime($productOrder->order_date)) . '-' . $extrastr . $productOrder->id }}
+										</p>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-5">
+										<b>Customer Name </p>
+									</div>
+									<div class="col-lg-7">
+										<p class="text-muted">: {{ $productOrder->name }}</p>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-5">
+										<b>Phone </p>
+									</div>
+									<div class="col-lg-7">
+										<p class="text-muted">: {{ $productOrder->phone }}</p>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-5">
+										<b>Email</p>
+									</div>
+									<div class="col-lg-7">
+										<p class="text-muted">: {{ $productOrder?->email }}</p>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-5">
+										<b>Total products</p>
+									</div>
+									<div class="col-lg-7">
+										<p class="text-muted">: {{ $productOrder?->total_qty }}</p>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-5">
+										<b>Total Amount (BDT)</p>
+									</div>
+									<div class="col-lg-7">
+										<p class="text-muted">: {{ $productOrder?->grand_total }}</p>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-5">
+										<b>Paid Amount(BDT)</p>
+									</div>
+									<div class="col-lg-7">
+										<p class="text-muted">: {{ $productOrder?->paid }}</p>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-5">
+										<b>Due Amount(BDT)</p>
+									</div>
+									<div class="col-lg-7">
+										<p class="text-muted">: {{ $productOrder?->due }}</p>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-5">
+										<b>Division</p>
+									</div>
+									<div class="col-lg-7">
+										<p class="text-muted">: {{ $productOrder?->division?->division_name }}</p>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-5">
+										<b>District</p>
+									</div>
+									<div class="col-lg-7">
+										<p class="text-muted">: {{ $productOrder?->district?->district_name }}</p>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-5">
+										<b>Area</p>
+									</div>
+									<div class="col-lg-7">
+										<p class="text-muted">: {{ $productOrder?->area?->name }}</p>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-5">
+										<b>Address</p>
+									</div>
+									<div class="col-lg-7">
+										<p class="text-muted">: {{ $productOrder?->address }}</p>
+									</div>
+								</div>
                             </div>
                             <div class="col-lg-6">
                                 <div class="row">
