@@ -259,6 +259,7 @@
                                                                             onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                             id="quantity_{{ $product_id }}"
                                                                             class="form-control">
+																			&nbps;{{$available_quantity}}
                                                                     </th>
                                                                     {{-- <th class="text-right"
                                                                     id="discount_{{ $product_id }}">
