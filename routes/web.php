@@ -217,8 +217,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     // Notifications
     Route::resource('notifications', NotificationController::class);
-
-
+	
+	//redx api
+    Route::get('redx/api/{districtName}', [RedxController::class, 'getAreasByDistrict'])->name('getAreasByDistrict');
+    Route::post('redx/parcel_store', [RedxController::class, 'parcel_store'])->name('parcel_store');
+    
 });
 Route::controller(FacebookController::class)->group(function(){
 

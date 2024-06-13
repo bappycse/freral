@@ -11,6 +11,8 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
         ->name('sales.view');
     Route::get('sales-modal/{id}', [SaleController::class, 'sales_modal'])
         ->name('sales.modal');
+	Route::get('send_parcel/{id}', [RedxController::class, 'create_new_parcel'])
+    ->name('sales.sendParcel');
     Route::get('generate-pdf/{id}', [SaleController::class, 'generatePDF'])
         ->name('sales.generatePDF');
 
