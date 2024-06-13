@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\SaleController;
+use App\Http\Controllers\RedxController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['auth']], function () {
