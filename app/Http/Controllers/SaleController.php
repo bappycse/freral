@@ -1066,7 +1066,6 @@ class SaleController extends Controller
 
                 // 'product_items' =>$product_items
 
-
             ];
 
             // return $product_order;
