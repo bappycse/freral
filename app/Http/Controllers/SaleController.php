@@ -938,7 +938,7 @@ class SaleController extends Controller
 
     public function update(Request $request, $id)
     {
-        print_r($request);exit;
+        //print_r($request);exit;
         $total_qty = $request->quantity1;
         $sub_total = $request->sub_total_amount;
         $shipping = $request->shipping_charge ? $request->shipping_charge : 0;
