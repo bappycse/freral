@@ -980,7 +980,6 @@ class SaleController extends Controller
                     'price' => $product['sale_price'],
                     'quantity' => $product['quantity'],
                     'sale_quantity' => $product['quantity'],
-                    'sale_quantity_main' => $product['sale_quantity'],
                     'discount' => $request->discounts,
                     // 'tax_rate_id' => $request->taxes_id,
                     // 'taxes_value' => ceil(($product['sale_price'] / 100) * $product['tax_rate']),
