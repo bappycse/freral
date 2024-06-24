@@ -213,11 +213,13 @@
     <script>
         function getAreasByDistrict(district) {
             // Send AJAX request to the server
+            //console.log(district);
             $.ajax({
-                url: '/admin/redx/api/' + district, // URL to the server-side handler
+                url: '/suadmin/admin/redx/api/'+district, // URL to the server-side handler
                 method: 'GET',
                 success: function(response) {
                     // On success, update the Delivery Area dropdown
+                    console.log(response);
                     var options = '<option value="">Select Delivery Area</option>';
                     response.forEach(function(area) {
                         options += '<option value="' + area.id + '">' + area.name + '</option>';

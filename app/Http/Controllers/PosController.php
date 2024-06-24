@@ -649,7 +649,7 @@ class PosController extends Controller
 						$request->session()->push('pos_product_list', $pos_product_list);
 					}
 				}
-			
+
 			}
             //$request->session()->forget('pos_product_list');
 
@@ -745,4 +745,8 @@ class PosController extends Controller
         $request->session()->forget('pos_product_list');
         return back()->with('info', 'Session Clear Successfully!');
     }
+public function testroute(){
+    return 'Testing here';
+}
+    
 }

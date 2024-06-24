@@ -24,14 +24,14 @@ class RedxController extends Controller
         // $storeId=399245;
         // return RedxCourier::store()->storeDetails($storeId);
         // return $request->all();
-        
+
         $order_id = $request->order_id;
         $productOrder = ProductOrder::with('order_items.product')->find($order_id);
 
-  
 
 
-     
+
+
 
         $parcel_details_json = $productOrder->order_items->map(function ($item) {
             return [
@@ -61,18 +61,18 @@ class RedxController extends Controller
             // "pickup_store_id"        => "1", // store id
             "parcel_details_json"    => $parcel_details_json,
 
-           
+
         ];
 
         // return $data;
 
         $response = RedxCourier::order()->create($data);
         return redirect()->back()->withSuccess("parcel has been created Successfully");
-        return $response;
+       // return $response;
     }
 
-    public function getAreasByDistrict($districtName)
-    {
+    public function getAreasByDistrict($districtName){
         return  RedxCourier::area()->listByDistrict($districtName)->areas;
+        //return "ok";
     }
 }
