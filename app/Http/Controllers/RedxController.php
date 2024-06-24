@@ -47,8 +47,8 @@ class RedxController extends Controller
 
 
         $data = [
-            // "customer_name"          => $productOrder->name,
-            "customer_name"          => "test_delebery",
+            "customer_name"          => $productOrder->name,
+            //"customer_name"          => "test_delebery",
             "customer_phone"         => $productOrder->phone,
             "delivery_area"          => $request->delivery_area, // delivery area name
             "delivery_area_id"       => $request->delivery_area_id, // area id
