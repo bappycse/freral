@@ -867,7 +867,6 @@ class ProductController extends Controller
         $search_result = $request->term;
 
         $product = Product::select("id", "name")
-            ->where('status', 1)
             ->where(function($query) {
                 $query->where('product_type', 1)
                       ->orWhere('product_type', 3);
@@ -877,7 +876,6 @@ class ProductController extends Controller
 
         if ($product == '' || $product == null) {
             $products = Product::select("id", "name")
-                ->where('status', 1)
                 ->where(function($query) {
                     $query->where('product_type', 1)
                           ->orWhere('product_type', 3);
@@ -887,7 +885,6 @@ class ProductController extends Controller
 
             if ($products->isEmpty()) {
                 $products = Product::select("id", "name")
-                    ->where('status', 1)
                     ->where(function($query) {
                         $query->where('product_type', 1)
                               ->orWhere('product_type', 3);
