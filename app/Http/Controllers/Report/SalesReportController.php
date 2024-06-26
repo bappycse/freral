@@ -118,7 +118,7 @@ class SalesReportController extends Controller
         ];
         $request->session()->put('sale_search_data',  $search_data);
 
-        
+
         $reportData = ProductOrder::withFilters(
             $request->start_date,
             $request->end_date,
@@ -126,7 +126,7 @@ class SalesReportController extends Controller
             $request->order_status
         )->selectRaw('SUM(total_qty) as total_quantity, SUM(sub_total) as total_sub_total, SUM(order_discount) as total_order_discount, SUM(shipping_charge) as total_shipping_charge, SUM(grand_total) as total_grand_total')->first();
 
-        
+
         return view('admin.pages.reports.sales.sales-report', compact('warehouse', 'data', 'reportData'));
     }
     public function salesPdf(Request $request)
@@ -167,18 +167,29 @@ class SalesReportController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 100;
         $keyword = $request->keyword;
+
         $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
             $q->with('productPrices');
-        }])->orderBy('id', 'DESC')->paginate($per_page)
+        }])
+            // ->withFilters(
+            //     $request->start_date,
+            //     $request->end_date,
+            //     $request->warehouse_id,
+            //     $request->brand_id,
+            //     $request->order_status
+            // )
+            ->orderBy('id', 'DESC')->paginate($per_page)
             ->withQueryString();
 
 
         $total_data = ProductOrder::get();
 
+        $warehouse = Warehouse::get();
+
         // $request->session()->put('get_sale_by_product',  $data);
 
 
-        return view('admin.pages.reports.sales.search-by-product', compact('data', 'total_data'));
+        return view('admin.pages.reports.sales.search-by-product', compact('data', 'total_data', 'warehouse'));
     }
     public function getReportAllProductPdf(Request $request)
     {
@@ -204,15 +215,28 @@ class SalesReportController extends Controller
         ob_end_clean();
         return $exl;
     }
+
     public function getReportByProduct(Request $request)
     {
         if ($request->ajax()) {
             $product_id = $request->product_id;
             $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
                 $q->with('productPrices');
-            }])->where('product_id', $request->product_id)->get();
+            }])
+                ->withFilters(
+                    $request->start_date,
+                    $request->end_date,
+                    $request->warehouse_id,
+                    $request->brand_id,
+                    $request->order_status
+                )
+                ->where('product_id', $request->product_id)->get();
             $request->session()->put('get_sale_by_single_product',  $data);
-            $view = view('admin.pages.reports.sales.report-by-product', compact('data', 'product_id'))->render();
+            $warehouse = Warehouse::get();
+
+            // $total_data = ProductOrder::get();
+
+            $view = view('admin.pages.reports.sales.report-by-product', compact('data', 'product_id', 'warehouse', ))->render();
             return response()->json(['html' => $view]);
         }
     }

@@ -11,7 +11,9 @@ use App\Models\ManufactureCountry;
 use App\Models\Product;
 use App\Models\ProductAvailability;
 use App\Models\ProductColor;
+use App\Models\ProductOrderItem;
 use App\Models\ProductPrice;
+use App\Models\ProductReturnItem;
 use App\Models\ProductSize;
 use App\Models\ProductUnit;
 use App\Models\Warehouse;
@@ -156,11 +158,11 @@ class ComboProductController extends Controller
 
                 $warehouses = Warehouse::where('status', 1)->get();
                 foreach ($warehouses as $key => $value) {
-					if($value->id==1){
-						$quantity=$request->quantity[$key];
-					}else{
-						$quantity=0;
-					}
+                    if ($value->id == 1) {
+                        $quantity = $request->quantity[$key];
+                    } else {
+                        $quantity = 0;
+                    }
 
                     $price = [
                         'warehouse_id' => $value->id,
@@ -250,7 +252,7 @@ class ComboProductController extends Controller
                     'large_image' => $url_l,
                     'image_thumb' => $url_th,
                     'image_thumb2' => $url_th2,
-					'web_id' => 1,
+                    'web_id' => 1,
                 ];
                 array_push($product_img, $img);
             }
@@ -355,6 +357,16 @@ class ComboProductController extends Controller
         $data['max_price'] = ProductPrice::whereIn('product_id', $combo_product_id)
             ->max('price');
 
+        $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
+            ->with(['order' => function ($query) {
+                $query->with(['warehouse', 'customer', 'user']);
+            }])
+            ->where('product_id', $id)->get();
+        request()->session()->put('combo_sales',  $data['sales']);
+
+        $data['return'] = ProductReturnItem::with('product_return', 'customer', 'biller')->where('product_id', $id)->get();
+        request()->session()->put('return',  $data['return']);
+
 
         return view('admin.pages.product.combo.combo-product-details', compact('data'));
     }
@@ -372,8 +384,8 @@ class ComboProductController extends Controller
 
         $comboIds = $product->comboProducts->pluck('product_id');
 
-        $oldProduct = Product::whereIn('id', $comboIds)->select('id' ,'sku', 'name')->get();
-        
+        $oldProduct = Product::whereIn('id', $comboIds)->select('id', 'sku', 'name')->get();
+
 
         $catgories = Category::with(['subcategories' => function ($query) {
             $query->with('subcategories');
@@ -468,7 +480,7 @@ class ComboProductController extends Controller
                     'large_image' => $url_l,
                     'image_thumb' => $url_th,
                     'image_thumb2' => $url_th2,
-					'web_id' => 1,
+                    'web_id' => 1,
                 ];
                 array_push($product_img, $img);
             }
