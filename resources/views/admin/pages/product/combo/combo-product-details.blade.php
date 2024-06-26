@@ -665,9 +665,41 @@
                                                     </tr>
 
                                                     <tr>
+                                                        <td>Savers Hall Price</td>
+                                                        <td>
+                                                            <strong> {{ $data['product_details']->productPrice->price }}
+                                                            </strong>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Eurasiasupplies Price</td>
+                                                        <td>
+                                                            <strong> {{ $data['product_details']->productPrice->price_2 }}
+                                                            </strong>
+                                                        </td>
+                                                    </tr>
+
+
+                                                    {{-- <tr>
                                                         <td>Price</td>
                                                         <td><strong> {{ $data['min_price'] }}</strong> -
                                                             <strong>{{ $data['max_price'] }} </strong>
+                                                        </td>
+                                                    </tr> --}}
+                                                    @php
+                                                        $cost_price = 0;
+
+                                                        foreach ($data['product_details']['comboProducts'] as $item) {
+                                                            $price = $item->product->cost_price;
+                                                            $cost_price += $price;
+                                                        }
+
+                                                    @endphp
+
+                                                 
+                                                    <tr>
+                                                        <td>Cost Price</td>
+                                                        <td><strong> {{ $cost_price }}</strong>
                                                         </td>
                                                     </tr>
 
@@ -1054,7 +1086,7 @@
                     </div>
                 @endif --}}
 
-                 <div id="return" class="tab-pane">
+                <div id="return" class="tab-pane">
                     <div class="box return-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-star nb"></i>{{ $data['product_details']->name }}
@@ -1179,7 +1211,7 @@
                             </div>
                         </div>
                     </div>
-                </div> 
+                </div>
 
             </div>
 

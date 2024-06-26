@@ -148,7 +148,20 @@
                 <td>{{ $item->product_sku }}--{{ $item->product_name }}</td>
                 <td>{{ $item->order->name }}</td>
                 <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                <td class="text-right">{{ $item->product ? $item->product->cost_price : 0 }}</td>
+                @if ($item?->product?->product_type == 3)
+                    @php
+                        $cost_price = 0;
+
+                        foreach ($item?->product?->comboProducts as $item2) {
+                            $price = $item2->product->cost_price;
+                            $cost_price += $price;
+                        }
+
+                    @endphp
+                    <td class="text-right">{{ $cost_price }}</td>
+                @else
+                    <td class="text-right">{{ $item->product ? $item->product->cost_price : 0 }}</td>
+                @endif
                 <td class="text-right">{{ $item->price }}</td>
                 <td class="text-right">{{ $item->quantity }}</td>
                 <td class="text-right">
@@ -160,7 +173,12 @@
             @php
                 $total_quantity += $item->quantity;
                 $total_price += $item->quantity * $item->price;
-                $total_cost += $item->quantity * ($item->product ? $item->product->cost_price : 0);
+
+                if ($item?->product?->product_type == 3) {
+                    $total_cost +=$cost_price*$item->quantity;
+                } else {
+                    $total_cost += $item->quantity * ($item->product ? $item->product->cost_price : 0);
+                }
             @endphp
         @endforeach
     </tbody>

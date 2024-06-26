@@ -349,8 +349,9 @@
                                                                 data-target="#myModal"><i class="fa fa-truck"></i> Add
                                                                 Delivery</a></li> --}}
 														<li>
-                                                            <a href="{{ route('admin.sales.sendParcel', $item->id) }}"><i
-                                                                    class="fa fa-file-text-o"></i> Send to RedX</a>
+                                                            <a href="{{ route('admin.sales.sendParcel', $item->id) }}">
+																<i class="fa fa-file-text-o"></i> Send to RedX
+															</a>
                                                         </li>
 
                                                         <li><a href="{{ route('admin.sales.generatePDF', $item->id) }}"><i

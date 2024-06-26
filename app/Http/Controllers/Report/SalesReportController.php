@@ -221,7 +221,11 @@ class SalesReportController extends Controller
         if ($request->ajax()) {
             $product_id = $request->product_id;
             $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
-                $q->with('productPrices');
+                $q->with(['productPrices', 'comboProducts' => function ($q) {
+                        $q->with(['product' => function ($q) {
+                            $q->with('brand', 'productPrices');
+                        }]);
+                    }]);
             }])
                 ->withFilters(
                     $request->start_date,
@@ -231,6 +235,10 @@ class SalesReportController extends Controller
                     $request->order_status
                 )
                 ->where('product_id', $request->product_id)->get();
+
+// return $data;
+
+
             $request->session()->put('get_sale_by_single_product',  $data);
             $warehouse = Warehouse::get();
 

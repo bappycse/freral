@@ -822,7 +822,7 @@ class ProductController extends Controller
         $products = [];
         $search_result = $request->term;
 
-         $product = Product::select("id", "name")
+        $product = Product::select("id", "name")
             // ->where('status', 1)
             ->where('product_type', 3)
             ->where('sku', $search_result)
@@ -868,21 +868,30 @@ class ProductController extends Controller
 
         $product = Product::select("id", "name")
             ->where('status', 1)
-            ->where('product_type', 1)
+            ->where(function($query) {
+                $query->where('product_type', 1)
+                      ->orWhere('product_type', 3);
+            })
             ->where('sku', $search_result)
             ->first();
 
         if ($product == '' || $product == null) {
             $products = Product::select("id", "name")
                 ->where('status', 1)
-                ->where('product_type', 1)
+                ->where(function($query) {
+                    $query->where('product_type', 1)
+                          ->orWhere('product_type', 3);
+                })
                 ->where('sku', 'LIKE', "%$search_result%")
                 ->get();
 
             if ($products->isEmpty()) {
                 $products = Product::select("id", "name")
                     ->where('status', 1)
-                    ->where('product_type', 1)
+                    ->where(function($query) {
+                        $query->where('product_type', 1)
+                              ->orWhere('product_type', 3);
+                    })
                     ->where('name', 'LIKE', "%$search_result%")
                     ->get();
             }
@@ -1448,7 +1457,7 @@ class ProductController extends Controller
 
         $comboProduct =  ComboProduct::where('product_id', $id)->first();
 
-          $data['ComboSales'] = ProductOrderItem::orderBy('id', 'DESC')
+        $data['ComboSales'] = ProductOrderItem::orderBy('id', 'DESC')
             ->with(['order' => function ($query) {
                 $query->with(['warehouse', 'customer', 'user']);
             }])
