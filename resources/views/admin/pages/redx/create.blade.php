@@ -214,6 +214,9 @@
         function getAreasByDistrict(district) {
             // Send AJAX request to the server
             //console.log(district);
+			if(district=='Dhaka Inside' || district=='Dhaka Outside'){
+				district='Dhaka';
+			}
             $.ajax({
                 url: '/suadmin/admin/redx/api/'+district, // URL to the server-side handler
                 method: 'GET',
