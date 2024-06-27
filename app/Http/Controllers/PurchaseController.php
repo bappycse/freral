@@ -534,6 +534,10 @@ class PurchaseController extends Controller
 
         $product_details = Product::find($product_id);
         if ($product_details) {
+            $cart_product_list_data = Session::get('cart_purchase_list');
+
+            $product_details['last_sl'] = $cart_product_list_data ? count($cart_product_list_data) : 0;
+
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
             if (!$purchase_warehouse_supplier) {
                 $purchase_warehouse_suppliers = array(

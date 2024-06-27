@@ -139,11 +139,11 @@
                 <td>{{ $loop->iteration }}</td>
                 <td>
                     @php
-                        $extrastr = $item->id;
-                        if (strlen($item->id) < 6) {
-                            $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                        $extrastr = $item->order->id;
+                        if (strlen($item->order->id) < 6) {
+                            $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
                     } @endphp
-                    ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                    ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
                 </td>
                 <td>{{ $item->product_sku }}--{{ $item->product_name }}</td>
                 <td>{{ $item->order->name }}</td>

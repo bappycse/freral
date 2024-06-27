@@ -182,14 +182,26 @@ class SalesReportController extends Controller
             ->withQueryString();
 
 
-        $total_data = ProductOrder::get();
+        //   return  $total_data = ProductOrder::sum('total_qty');
+
+
+        $sum_quantity = ProductOrder::sum('total_qty') ?? 0;
+        // $total_data = ProductOrder::get();
+        // $total_stock_price = 0;
+        // foreach ($total_data as $report_data) {
+        //     $total_stock_price += $report_data->total_amount - ($report_data->discount + $report_data->coupon_discount);
+        // }
+
+        $total_stock_price = ProductOrder::selectRaw('SUM(total_amount - (discount + coupon_discount)) as total_stock_price')->value('total_stock_price');
+
+        // $total_data = [];
 
         $warehouse = Warehouse::get();
 
         // $request->session()->put('get_sale_by_product',  $data);
 
 
-        return view('admin.pages.reports.sales.search-by-product', compact('data', 'total_data', 'warehouse'));
+        return view('admin.pages.reports.sales.search-by-product', compact('data', 'sum_quantity', 'warehouse', 'total_stock_price'));
     }
     public function getReportAllProductPdf(Request $request)
     {
@@ -222,10 +234,10 @@ class SalesReportController extends Controller
             $product_id = $request->product_id;
             $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
                 $q->with(['productPrices', 'comboProducts' => function ($q) {
-                        $q->with(['product' => function ($q) {
-                            $q->with('brand', 'productPrices');
-                        }]);
+                    $q->with(['product' => function ($q) {
+                        $q->with('brand', 'productPrices');
                     }]);
+                }]);
             }])
                 ->withFilters(
                     $request->start_date,
@@ -236,7 +248,7 @@ class SalesReportController extends Controller
                 )
                 ->where('product_id', $request->product_id)->get();
 
-// return $data;
+            // return $data;
 
 
             $request->session()->put('get_sale_by_single_product',  $data);
@@ -244,7 +256,7 @@ class SalesReportController extends Controller
 
             // $total_data = ProductOrder::get();
 
-            $view = view('admin.pages.reports.sales.report-by-product', compact('data', 'product_id', 'warehouse', ))->render();
+            $view = view('admin.pages.reports.sales.report-by-product', compact('data', 'product_id', 'warehouse',))->render();
             return response()->json(['html' => $view]);
         }
     }

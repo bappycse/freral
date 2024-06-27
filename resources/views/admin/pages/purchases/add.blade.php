@@ -198,6 +198,8 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
+                                                        <th>SL</th>
+
                                                         <th style="width: 50%">Product (Code - Name)</th>
                                                         <th style="width: 100px">Unit&nbsp;Price</th>
                                                         <th>Purchase Price</th>
@@ -215,12 +217,14 @@
                                                     @if (Session::has('cart_purchase_list'))
                                                         @php
                                                             $cart_quantity = 1;
+                                                            $cart_purchase_list = Session::get('cart_purchase_list');
+
                                                         @endphp
 
-                                                        @foreach (Session::get('cart_purchase_list') as $key => $value)
+                                                        @foreach ( $cart_purchase_list as $key => $value)
                                                             @php
                                                                 
-                                                                $cart_purchase_list = Session::get('cart_purchase_list');
+                                                                // $cart_purchase_list = Session::get('cart_purchase_list');
                                                                 $product_name = $cart_purchase_list[$key]['name'];
                                                                 $product_exp_date = $cart_purchase_list[$key]['product_exp_date'];
                                                                 $product_sku = $cart_purchase_list[$key]['sku'];
@@ -234,6 +238,8 @@
                                                                 
                                                             @endphp
                                                             <tr>
+                                                                <td class="text-center">{{ count($cart_purchase_list) - $loop->index }}</td>
+
                                                                 <th onClick="productDetails({{ $product_id }})"
                                                                     data-toggle="modal" data-target="#modalDetails">
                                                                     {{ $product_sku }} - {{ $product_name }}
@@ -285,13 +291,8 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th class="text-right">Total</th>
-                                                        <th class="text-center">
-                                                            <input type="hidden" name="total_price"
-                                                                value="{{ $pr }}">
-                                                        </th>
-
-                                                        <th></th>
+                                                        <th class="text-right" colspan="4">Total</th>
+                                                        
                                                         <th>&nbsp;&nbsp;&nbsp;
                                                             <strong id="total_purchase_qty"> {{ $qty }} </strong>
                                                             <input type="hidden" id="purchase_total_qty"
@@ -450,7 +451,7 @@
                                     <input type="text" id="company" name="company" class="form-control">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="name">Name*</label>
+                                    <label data-error="wrong" data-success="right" for="name">Name</label>
                                     <input type="text" name="name" id="name" class="form-control validate"
                                         required>
                                     @error('name')
@@ -467,7 +468,7 @@
                                     @enderror
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="phone">Phone*</label>
+                                    <label data-error="wrong" data-success="right" for="phone">Phone</label>
                                     <input type="text" name="phone" id="phone" class="form-control validate"
                                         required>
                                     <span id="phone_error"></span>
@@ -486,7 +487,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="address">Address*</label>
+                                    <label data-error="wrong" data-success="right" for="address">Addres</label>
                                     <input type="text" name="address" id="address" class="form-control validate"
                                         required>
                                     @error('address')
@@ -640,6 +641,7 @@
                                     count_purchase_total(response.id);
                                 } else {
                                     $('.ui-sortable').prepend(`<tr>
+                                        <td class="text-center">${response.last_sl+1}</td>
                                         <th onClick="productDetails(${response.id})" data-toggle="modal" data-target="#modalDetails">
                                             ${response.sku} - ${response.name}
                                             <input type="hidden" name="product_id" id="checkDuplicate_${response.id}" value="${response.id}">
@@ -707,6 +709,7 @@
                                 count_purchase_total(response.id);
                             } else {
                                 $('.ui-sortable').prepend(`<tr>
+                                    <td class="text-center">${response.last_sl+1}</td>
                                     <th onClick="productDetails(${response.id})" data-toggle="modal" data-target="#modalDetails">
                                         ${response.sku} - ${response.name}
                                         <input type="hidden" name="product_id" id="checkDuplicate_${response.id}" value="${response.id}">
@@ -842,6 +845,7 @@
 
                         var sub_total = value.price * value.quantity;
                         $('.ui-sortable').prepend(`<tr>
+                            <td class="text-center">${key+1}</td>
 							<th onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
                                 ${value.sku} - ${value.name}
                                 <input type="hidden" name="product_id" id="checkDuplicate_${value.product_id}" value="${value.product_id}">

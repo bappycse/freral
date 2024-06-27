@@ -867,27 +867,30 @@ class ProductController extends Controller
         $search_result = $request->term;
 
         $product = Product::select("id", "name")
-            ->where(function($query) {
+            // ->where('status', 1)
+            ->where(function ($query) {
                 $query->where('product_type', 1)
-                      ->orWhere('product_type', 3);
+                    ->orWhere('product_type', 3);
             })
             ->where('sku', $search_result)
             ->first();
 
         if ($product == '' || $product == null) {
             $products = Product::select("id", "name")
-                ->where(function($query) {
+                // ->where('status', 1)
+                ->where(function ($query) {
                     $query->where('product_type', 1)
-                          ->orWhere('product_type', 3);
+                        ->orWhere('product_type', 3);
                 })
                 ->where('sku', 'LIKE', "%$search_result%")
                 ->get();
 
             if ($products->isEmpty()) {
                 $products = Product::select("id", "name")
-                    ->where(function($query) {
+                    // ->where('status', 1)
+                    ->where(function ($query) {
                         $query->where('product_type', 1)
-                              ->orWhere('product_type', 3);
+                            ->orWhere('product_type', 3);
                     })
                     ->where('name', 'LIKE', "%$search_result%")
                     ->get();
@@ -931,6 +934,9 @@ class ProductController extends Controller
             ->first();
 
         if ($product_details) {
+            $cart_product_list_data = Session::get('cart_product_list');
+
+            $product_details['last_sl'] = $cart_product_list_data ? count($cart_product_list_data) : 0;
             $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
             if (!$order_warehouse_customer) {
                 $order_warehouse_customers = array(

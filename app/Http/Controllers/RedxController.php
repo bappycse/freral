@@ -24,14 +24,14 @@ class RedxController extends Controller
         // $storeId=399245;
         // return RedxCourier::store()->storeDetails($storeId);
         // return $request->all();
-
+        
         $order_id = $request->order_id;
         $productOrder = ProductOrder::with('order_items.product')->find($order_id);
 
+  
 
 
-
-
+     
 
         $parcel_details_json = $productOrder->order_items->map(function ($item) {
             return [
@@ -47,8 +47,8 @@ class RedxController extends Controller
 
 
         $data = [
-            "customer_name"          => $productOrder->name,
-            //"customer_name"          => "test_delebery",
+            // "customer_name"          => $productOrder->name,
+            "customer_name"          => "test_delebery",
             "customer_phone"         => $productOrder->phone,
             "delivery_area"          => $request->delivery_area, // delivery area name
             "delivery_area_id"       => $request->delivery_area_id, // area id
@@ -61,18 +61,27 @@ class RedxController extends Controller
             // "pickup_store_id"        => "1", // store id
             "parcel_details_json"    => $parcel_details_json,
 
-
+           
         ];
 
         // return $data;
 
         $response = RedxCourier::order()->create($data);
         return redirect()->back()->withSuccess("parcel has been created Successfully");
-       // return $response;
+        return $response;
     }
 
-    public function getAreasByDistrict($districtName){
-        return  RedxCourier::area()->listByDistrict($districtName)->areas;
-        //return "ok";
+    public function getAreasByDistrict($districtName)
+    {
+        // return  RedxCourier::area()->listByDistrict($districtName)->areas;
+        $areasObject = RedxCourier::area()->listByDistrict($districtName)->areas;
+
+        // Convert the stdClass object to an array
+        $areasArray = json_decode(json_encode($areasObject), true);
+    
+        // Convert the array to a collection and sort by the 'name' key
+        $sortedAreas = collect($areasArray)->sortBy('name')->values()->all();
+    
+        return $sortedAreas;
     }
 }

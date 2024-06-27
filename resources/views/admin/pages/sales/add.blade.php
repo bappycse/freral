@@ -261,6 +261,7 @@
 
                                                 <thead>
                                                     <tr>
+                                                        <th>SL</th>
                                                         <th style="width: 50%">Product (Code - Name)</th>
                                                         <th style="width: 100px">Unit&nbsp;Price</th>
                                                         <th>Sale Price</th>
@@ -286,9 +287,11 @@
                                                             $cart_quantity = 1;
                                                             $s_total = 0;
                                                             $totalItem = 0;
+                                                                $cart_product_list = Session::get('cart_product_list');
+
                                                         @endphp
 
-                                                        @foreach (Session::get('cart_product_list') as $key => $value)
+                                                        @foreach ($cart_product_list as $key => $value)
                                                             @php
                                                                 $totalItem += 1;
                                                                 // $cart_product_list = Session::get('cart_product_list');
@@ -330,7 +333,9 @@
                                                                     // $total_tax += $tax_value;
                                                                 }
                                                             @endphp
+
                                                             <tr id="rowId_{{ $product_id }}">
+                                                                <td class="text-center">{{ count($cart_product_list) - $loop->index }}</td>
                                                                 <td onClick="productDetails({{ $product_id }})"
                                                                     data-toggle="modal" data-target="#modalDetails">
                                                                     {{ $product_sku }} - {{ $product_name }}
@@ -398,8 +403,8 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th class="text-right">Total</th>
-                                                        <th class="text-center">
+                                                       
+                                                        <th class="text-right" colspan="3">Total</th>
 
                                                         <th class="text-right">
                                                             {{-- <input type="hidden" value="{{ $offer_pr }}" name="offer_pr" id="offer_pr"> --}}
@@ -859,6 +864,7 @@
                                         sales_get_total_amount_quantity();
                                     } else {
                                         $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                        <td class="text-center">${response.last_sl+1}</td>
                                         <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
                                             ${response.sku} - ${response.name}
                                             <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
@@ -920,6 +926,7 @@
                                         sales_get_total_amount_quantity();
                                     } else {
                                         $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                        <td class="text-center">${response.last_sl+1}</td>
                                         <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
                                             ${response.sku} - ${response.name}
                                             <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
@@ -978,7 +985,7 @@
                         type: 1
                     },
                     success: function(response) {
-                        // console.log(response);
+                        console.log('response',response.last_sl);
                         $("#add_item").val('');
                         if (response.data == 0) {
                             alert(response.msg);
@@ -1018,6 +1025,7 @@
                                     sales_get_total_amount_quantity();
                                 } else {
                                     $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                        <td class="text-center">${response.last_sl+1}</td>
                                     <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
                                         ${response.sku} - ${response.name}
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
@@ -1078,6 +1086,7 @@
                                     sales_get_total_amount_quantity();
                                 } else {
                                     $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                    <td class="text-center">${response.last_sl+1}</td>
                                     <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
                                         ${response.sku} - ${response.name}
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
@@ -1160,6 +1169,7 @@
                             }
                             // console.log(value.id);
                             $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
+                                <td class="text-center">${key+1}</td>
                                 <td onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
                                     ${value.sku} - ${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
                                 <td class="text-center">${unit_price}</td>
