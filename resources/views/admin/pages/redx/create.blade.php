@@ -221,7 +221,7 @@
 			}
 
             $.ajax({
-                url: '/admin/redx/api/' + district, // URL to the server-side handler
+                url: '/suadmin/admin/redx/api/' + district, // URL to the server-side handler
                 method: 'GET',
                 success: function(response) {
                     // On success, update the Delivery Area dropdown
