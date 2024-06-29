@@ -126,6 +126,8 @@
                                     <th>Sold To</th>
                                     <th>Order</th>
                                     <th>Quantity</th>
+                                    <th>Shipping</th>
+
                                     <th>Total Cost</th>
                                     <th>Total Sale</th>
                                     <th>Profit</th>
@@ -136,7 +138,7 @@
                                     $sub_total = null;
                                     $quantity = null;
                                     $discounts = null;
-                                    $shipping_charge = null;
+                                    $total_shipping_charge = 0;
                                     $tax = null;
                                     $grand_total = null;
                                     $profit = 0;
@@ -195,6 +197,14 @@
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
+                                            {{ $item->shipping_charge }}
+                                            @php
+                                                $total_shipping_charge += $item->shipping_charge;
+                                            @endphp
+
+                                        </td>
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             @php
                                                 $total_cost = 0;
                                             @endphp
@@ -216,11 +226,19 @@
                                             @endphp --}}
                                             @foreach ($item->order_items as $sales_item)
                                                 @php
-                                                    if ($item->total_qty == 0) {
-                                                        $total_cost = 0;
+                                                    if ($sales_item->product_type != 3) {
+                                                        if ($item->total_qty == 0) {
+                                                            $total_cost = 0;
+                                                        } else {
+                                                            $total_cost +=
+                                                                $sales_item->quantity *
+                                                                $sales_item->product->cost_price;
+                                                        }
                                                     } else {
-                                                        $total_cost +=
-                                                            $sales_item->quantity * $sales_item->product->cost_price;
+                                                        foreach ($sales_item?->product?->comboProducts as $item2) {
+                                                            $price = $item2->product->cost_price;
+                                                            $total_cost += $price;
+                                                        }
                                                     }
 
                                                 @endphp
@@ -228,6 +246,7 @@
                                             @php
                                                 $total_sale_cost += $total_cost;
                                             @endphp
+
                                             {{ $total_cost }}
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
@@ -240,8 +259,8 @@
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             @php
-                                                $profit = $item->grand_total - $total_cost;
-                                                $total_profit = $total_profit + $profit;
+                                                $profit = $item->grand_total - $item->shipping_charge - $total_cost;
+                                                $total_profit += $profit;
                                             @endphp
                                             {{ $profit }}
                                         </td>
@@ -252,6 +271,7 @@
                                 <tr>
                                     <th colspan="7">TOTAL Per Page</th>
                                     <th class="text-right">{{ $quantity }}</th>
+                                    <th class="text-right">{{ $total_shipping_charge }}</th>
                                     <th class="text-right">{{ $total_sale_cost }}</th>
                                     <th class="text-right">{{ number_format($grand_total, 2) }}</th>
                                     <th class="text-right">{{ number_format($total_profit, 2) }}</th>
@@ -274,18 +294,18 @@
                             <tr>
                                 <th>#</th>
                                 <th class="text-center">Quantity</th>
-                                <th class="text-center">Total sale cost</th>
-                                <th class="text-center">Grand Total</th>
-                                <th class="text-center">Total Profit</th>
+                                <th class="text-center">Total Shipping Charge (TK)</th>
+                                <th class="text-center">Total sale cost (TK)</th>
+                                <th class="text-center">Grand Total (TK)</th>
+                                <th class="text-center">Total Profit (TK)</th>
                             </tr>
                         </thead>
                         @php
-                            $report_grand_total = 0;
-                            $report_total_profit = 0;
                             $report_quantity = 0;
-                            $report_total_cost = 0;
+                            $report_shipping_charge = 0;
+                            $report_grand_total = 0;
                             $report_total_sale_cost = 0;
-                            $report_profit = 0;
+                            $report_total_profit = 0;
                         @endphp
                         @foreach ($total_data as $report_data)
                             @php
@@ -293,29 +313,38 @@
                             @endphp
                             @foreach ($report_data->order_items as $report_sales_item)
                                 @php
-                                    if ($report_data->total_qty == 0) {
-                                        $report_total_cost = 0;
-                                    } else {
-                                        $report_total_cost =
-                                            $report_total_cost +
-                                            $report_sales_item['sale_quantity'] *
+                                    if ($sales_item->product_type != 3) {
+                                        if ($report_data->total_qty == 0) {
+                                            $report_total_cost = 0;
+                                        } else {
+                                            $report_total_cost +=
+                                                $report_sales_item['sale_quantity'] *
                                                 $report_sales_item->product->cost_price;
+                                        }
+                                    } else {
+                                        foreach ($report_sales_item?->product?->comboProducts as $item3) {
+                                            $price2 = $item3->product->cost_price;
+                                            $report_total_cost += $price2 * $report_sales_item['sale_quantity'];
+                                        }
                                     }
-
                                 @endphp
                             @endforeach
                             @php
-                                $report_quantity = $report_quantity + $report_data->total_qty;
-                                $report_total_sale_cost = $report_total_sale_cost + $report_total_cost;
-                                $report_grand_total = $report_grand_total + $report_data->grand_total;
-                                $report_profit = $report_data->grand_total - $report_total_cost;
-                                $report_total_profit = $report_total_profit + $report_profit;
+                                $report_quantity += $report_data->total_qty;
+                                $report_shipping_charge += $report_data->shipping_charge;
+                                $report_total_sale_cost += $report_total_cost;
+                                $report_grand_total += $report_data->grand_total;
+
+                                $report_profit =
+                                    $report_data->grand_total - $report_data->shipping_charge - $report_total_cost;
+                                $report_total_profit += $report_profit;
                             @endphp
                         @endforeach
                         <tbody>
                             <tr>
                                 <th>TOTAL</th>
                                 <th class="text-center">{{ $report_quantity }}</th>
+                                <th class="text-center">{{ $report_shipping_charge }}</th>
                                 <th class="text-center">{{ $report_total_sale_cost }}</th>
                                 <th class="text-center">{{ number_format($report_grand_total, 2) }}</th>
                                 <th class="text-center">{{ number_format($report_total_profit, 2) }}</th>

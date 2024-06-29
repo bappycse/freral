@@ -17,7 +17,7 @@ class DistrictController extends Controller
     }
     public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 20;
+        $per_page = \Request::get('per_page') ?: 100;
         $keyword = $request->keyword;
 
         $districts = District::orderBy('division_id', 'ASC')

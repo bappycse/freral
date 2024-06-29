@@ -63,7 +63,7 @@ class SalesReportController extends Controller
                 ->get();
         } else {
             $data = ProductOrder::with(['order_items' => function ($query) {
-                $query->with('product');
+                $query->with('product.comboProducts');
             }, 'warehouse', 'customer', 'user'])
                 ->withFilters(
                     $start_date,
@@ -76,7 +76,7 @@ class SalesReportController extends Controller
                 ->withQueryString();
 
             $total_data = ProductOrder::with(['order_items' => function ($query) {
-                $query->with('product');
+                $query->with('product.comboProducts');
             }, 'warehouse'])->withFilters(
                 $start_date,
                 $end_date,
