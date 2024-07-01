@@ -1459,7 +1459,8 @@ class ProductController extends Controller
         $request->session()->put('quantity_adjustment',  $data['quantity_adjustment']);
 
    
-        $comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('id');
+        //$comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('id');
+		$comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('combo_product_id');
 
 
          $data['ComboSales'] = ProductOrderItem::orderBy('id', 'DESC')

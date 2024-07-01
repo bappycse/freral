@@ -67,7 +67,8 @@ class RedxController extends Controller
         // return $data;
 
         $response = RedxCourier::order()->create($data);
-        return redirect()->back()->withSuccess("parcel has been created Successfully");
+       // return redirect()->back()->withSuccess("parcel has been created Successfully");
+	   return redirect()->route("admin.sales.index")->withSuccess("Parcel has been Send RedX Successfully");
         return $response;
     }
 
