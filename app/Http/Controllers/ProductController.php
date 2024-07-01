@@ -1458,13 +1458,17 @@ class ProductController extends Controller
         }])->where('product_id', $id)->get();
         $request->session()->put('quantity_adjustment',  $data['quantity_adjustment']);
 
-        $comboProduct =  ComboProduct::where('product_id', $id)->first();
+   
+        $comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('id');
 
-        $data['ComboSales'] = ProductOrderItem::orderBy('id', 'DESC')
+
+         $data['ComboSales'] = ProductOrderItem::orderBy('id', 'DESC')
             ->with(['order' => function ($query) {
                 $query->with(['warehouse', 'customer', 'user']);
             }])
-            ->where('product_id', $comboProduct?->combo_product_id)->get();
+            ->whereIn('product_id', $comboProductId)->get();
+       
+
         $request->session()->put('combo_sales',  $data['sales']);
 
         return view('admin.pages.product.all-details', compact('data'));

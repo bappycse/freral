@@ -1,3 +1,6 @@
+@php
+    use App\Models\Coupon;
+@endphp
 <div class="box-header">
     <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Single Product Sale Report
     </h2>
@@ -135,6 +138,7 @@
     @endphp
     <tbody>
         @foreach ($data as $item)
+            {{-- {{ $item->order . 'dgdfgdg' }} --}}
             <tr>
                 <td>{{ $loop->iteration }}</td>
                 <td>
@@ -165,17 +169,36 @@
                 <td class="text-right">{{ $item->price }}</td>
                 <td class="text-right">{{ $item->quantity }}</td>
                 <td class="text-right">
-                    {{ number_format($item->price * $item->quantity, 2) }}</td>
+                    @php
+                        $lineTotal = 0;
+                        if ($item->order->coupon_code && $item->order->coupon_type == 'percentage') {
+
+                            $coupon = Coupon::where('coupon_code', $item->order->coupon_code)->first();
+                           
+                            if ($coupon) {
+                                $value = $coupon->value;
+                                $preLineTotal = $item->price * $item->quantity;
+                                $discount = ($preLineTotal * $value) / 100;
+                                $lineTotal = $preLineTotal - $discount;
+                            } 
+                        } else {
+                            // Calculate line total without coupon
+                            $lineTotal = $item->price * $item->quantity;
+                        }
+                    @endphp
+                    {{ number_format($lineTotal, 2) }}
+                    {{-- {{ $coupon }} --}}
+                </td>
 
                 <input type="hidden" name="" value="{{ $item->product?->id }}" id="product_id">
             </tr>
 
             @php
                 $total_quantity += $item->quantity;
-                $total_price += $item->quantity * $item->price;
+                $total_price += $lineTotal;
 
                 if ($item?->product?->product_type == 3) {
-                    $total_cost +=$cost_price*$item->quantity;
+                    $total_cost += $cost_price * $item->quantity;
                 } else {
                     $total_cost += $item->quantity * ($item->product ? $item->product->cost_price : 0);
                 }
