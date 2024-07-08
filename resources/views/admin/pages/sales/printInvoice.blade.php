@@ -735,7 +735,7 @@
                                 @endforeach
 
                             </tbody>
-                            <tfoot>
+                            <tfoot id="paid_image">
                                 @if ($sales_return->isNotEmpty())
                                     <tr>
                                         <td colspan="5" style="text-align:right; padding-right:10px;">Total Return
@@ -996,7 +996,7 @@
                     </div>
                     <div class="clearfix"></div>
                 </div>
-                <div class="row" id="paid_image" style="margin-bottom:15px;padding-left:10px;padding-right:10px;">
+                <div class="row" style="margin-bottom:15px;padding-left:10px;padding-right:10px;">
                     <div class="col-xs-6">
                         <b>Shipping Address:</b><br>
                         {{ ucfirst($data->name) }} <br />
@@ -1152,7 +1152,7 @@
                             @endforeach
 
                         </tbody>
-                        <tfoot>
+                        <tfoot id="paid_image">
                             @if ($sales_return->isNotEmpty())
                                 <tr>
                                     <td colspan="5" style="text-align:right; padding-right:10px;">Total Return
