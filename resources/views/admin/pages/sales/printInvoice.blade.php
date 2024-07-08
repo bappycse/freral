@@ -33,7 +33,7 @@
         .addressHead {
             text-align: right !important;
         }
-		.list_table{
+		.print-paid-image{
 			background: url("https://eurasiasupplies.com/eurasia/images/paid_trans.png") no-repeat;
 		}
 		
@@ -111,7 +111,7 @@
                                 <tr>
                                     <td colspan="2"><br /><br /></td>
                                 </tr>
-                                <tr>
+                                <tr id="print-paid-image">
                                     <td align="left" valign="top" width="50%">
                                         <table width="95%" border="0" cellpadding="0" cellspacing="0">
                                             <tr>
