@@ -33,10 +33,6 @@
         .addressHead {
             text-align: right !important;
         }
-		.print-paid-image{
-			background: url("https://eurasiasupplies.com/eurasia/images/paid_trans.png") no-repeat;
-		}
-		
     </style>
 </head>
 
@@ -111,7 +107,7 @@
                                 <tr>
                                     <td colspan="2"><br /><br /></td>
                                 </tr>
-                                <tr id="print-paid-image">
+                                <tr>
                                     <td align="left" valign="top" width="50%">
                                         <table width="95%" border="0" cellpadding="0" cellspacing="0">
                                             <tr>
@@ -568,6 +564,11 @@
                                         <span class="payment_status label label-danger">{{ 'Due' }}</span>
                                     @elseif($data->payment_status == 1 || $data->due == 0)
                                         <span class="payment_status label label-success">{{ 'Paid' }}</span>
+										<style>
+											#list_table {
+												background: url("https://eurasiasupplies.com/eurasia/images/paid_trans.png") no-repeat;
+											}
+										</style>
                                     @endif
                                     <br>
                                     Due Date: {{ $data->due_date }}
