@@ -33,6 +33,10 @@
         .addressHead {
             text-align: right !important;
         }
+		.print-table{
+			background: url("https://eurasiasupplies.com/eurasia/images/paid_trans.png") no-repeat;
+		}
+		
     </style>
 </head>
 
