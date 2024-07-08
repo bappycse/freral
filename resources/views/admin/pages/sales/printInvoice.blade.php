@@ -565,7 +565,7 @@
                                     @elseif($data->payment_status == 1 || $data->due == 0)
                                         <span class="payment_status label label-success">{{ 'Paid' }}</span>
 										<style>
-											#list_table {
+											#paid_image {
 												background: url("https://eurasiasupplies.com/eurasia/images/paid_trans.png") no-repeat;
 											}
 										</style>
@@ -579,7 +579,7 @@
                         </div>
                         <div class="clearfix"></div>
                     </div>
-                    <div class="row" style="margin-bottom:15px;padding-left:10px;padding-right:10px;">
+                    <div class="row" id="paid_image" style="margin-bottom:15px;padding-left:10px;padding-right:10px;">
                         <div class="col-xs-6">
                             <b>Shipping Address:</b><br>
                             {{ ucfirst($data->name) }} <br />
@@ -981,6 +981,11 @@
                                     <span class="payment_status label label-danger">{{ 'Due' }}</span>
                                 @elseif($data->payment_status == 1)
                                     <span class="payment_status label label-success">{{ 'Paid' }}</span>
+									<style>
+										#paid_image {
+											background: url("https://eurasiasupplies.com/eurasia/images/paid_trans.png") no-repeat;
+										}
+									</style>
                                 @endif
                                 <br>
                                 Due Date: {{ $data->due_date }}
@@ -991,7 +996,7 @@
                     </div>
                     <div class="clearfix"></div>
                 </div>
-                <div class="row" style="margin-bottom:15px;padding-left:10px;padding-right:10px;">
+                <div class="row" id="paid_image" style="margin-bottom:15px;padding-left:10px;padding-right:10px;">
                     <div class="col-xs-6">
                         <b>Shipping Address:</b><br>
                         {{ ucfirst($data->name) }} <br />
