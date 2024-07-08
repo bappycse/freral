@@ -567,6 +567,7 @@
 										<style>
 											#paid_image {
 												background: url("https://eurasiasupplies.com/eurasia/images/paid_trans.png") no-repeat;
+												background-position-y: center;
 											}
 										</style>
                                     @endif
@@ -984,6 +985,7 @@
 									<style>
 										#paid_image {
 											background: url("https://eurasiasupplies.com/eurasia/images/paid_trans.png") no-repeat;
+											background-position-y: center;
 										}
 									</style>
                                 @endif
