@@ -566,7 +566,7 @@
                                         <span class="payment_status label label-success">{{ 'Paid' }}</span>
 										<style>
 											#paid_image {
-												background: url("https://eurasiasupplies.com/eurasia/images/paid_trans.png") no-repeat;
+												background: url("https://www.savershall.com/suadmin/public/images/paid_trans.png") no-repeat;
 												background-position-y: center;
 											}
 										</style>
@@ -984,7 +984,7 @@
                                     <span class="payment_status label label-success">{{ 'Paid' }}</span>
 									<style>
 										#paid_image {
-											background: url("https://eurasiasupplies.com/eurasia/images/paid_trans.png") no-repeat;
+											background: url("https://www.savershall.com/suadmin/public/images/paid_trans.png") no-repeat;
 											background-position-y: center;
 										}
 									</style>
