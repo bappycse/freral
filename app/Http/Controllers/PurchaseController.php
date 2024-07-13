@@ -33,15 +33,19 @@ class PurchaseController extends Controller
         $keyword = $request->keyword;
         $warehouse_id = $request->warehouse_id;
         $supplier_id = $request->supplier_id;
+        $start_date= $request->start_date;
+        $end_date =$request->end_date;
         $warehouses = Warehouse::all();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
         $purchases = Purchase::orderBy('id', 'DESC')
             ->with('supplier', 'warehouse')
-            ->WithFilters($keyword, $warehouse_id, $supplier_id)
+            ->WithFilters($keyword, $warehouse_id, $supplier_id,$start_date,$end_date)
             ->paginate($per_page)
             ->withQueryString();
             // ->get();
+            $total_data= Purchase::with('supplier', 'warehouse')
+            ->WithFilters($keyword, $warehouse_id, $supplier_id,$start_date,$end_date)->get();
 
         return view('admin.pages.purchases.index', compact(
             'purchases',
@@ -50,6 +54,7 @@ class PurchaseController extends Controller
             'per_page',
             'warehouse_id',
             'supplier_id',
+            'total_data',
         ));
     }
     public function getDataByWarehouse($warehouse_id)

@@ -30,8 +30,7 @@
                             <li><a href="{{ route('admin.purchase.create') }}"><i class="fa fa-plus"></i>Add
                                     Purchase</a>
                             </li>
-                            <li><a href="#"><i
-                                        class="fa fa-file-excel-o"></i> Export
+                            <li><a href="#"><i class="fa fa-file-excel-o"></i> Export
                                     to Excel file </a>
                             </li>
                             <li>
@@ -82,7 +81,8 @@
                         <form id="filter-form" action="{{ route('admin.purchase.index') }}" method="GET">
                             <table class="table">
                                 <th style="width: 15%">
-                                    <select name="per_page" id="per_page" class="form-control" onchange="getProductsByFilter()">
+                                    <select name="per_page" id="per_page" class="form-control"
+                                        onchange="getProductsByFilter()">
                                         <option value="">Select One</option>
                                         <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
                                         <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
@@ -120,12 +120,25 @@
                                         @endforelse
                                     </select>
                                 </th>
+
+                                <th style="width: 20%">
+                                    <input type="date" name="start_date" id="start_date" class="form-control validate"
+                                        value="{{ request()->start_date != null ? request()->start_date : '' }}" onchange="getProductsByFilter()">
+                                </th>
+                                
+                                <th >
+                                    To
+                                </th>
+                                <th style="width: 20%">
+                                    <input type="date" name="end_date" id="end_date" class="form-control"
+                                        value="{{ request()->end_date != null ? request()->end_date : date('Y-m-d') }}" onchange="getProductsByFilter()">
+                                </th>
                                 <th style="width: 20%">
                                     <input type="text" id="keyword" name="keyword" class="form-control"
                                         placeholder="Search" onkeyup="getProductsByFilter()" value="{{ @$keyword }}">
                                 </th>
                             </table>
-                        </form> 
+                        </form>
                         <table id="examplee"
                             class="table table-bordered table-hover table-striped reports-table table-condensed">
                             <thead>
@@ -148,7 +161,13 @@
                                 </tr>
                             </thead>
 
+                            @php
+                                $total_quantity = 0;
+                                $total_purchase = 0;
+                                $total_paid = 0;
+                            @endphp
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
+
                                 @foreach ($purchases as $purchase)
                                     <tr>
                                         <td>
@@ -203,31 +222,36 @@
                                                 @endif
                                             </div>
                                         </td>
-                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             <div class="text-right">
                                                 <strong>{{ $purchase->total_qty }}</strong>
                                             </div>
+                                            @php
+                                                $total_quantity += $purchase->total_qty;
+                                                $total_purchase += $purchase->total_amount;
+                                                $total_paid += $purchase->total_paid;
+                                            @endphp
                                         </td>
-                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             <div class="text-right">
                                                 <strong>{{ $purchase->total_amount }}</strong>
                                             </div>
                                         </td>
-                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             <div class="text-right"> <strong>{{ $purchase->paid }}</strong>
                                             </div>
                                         </td>
-                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             <div class="text-right">
                                                 <strong>{{ $purchase->total_amount - $purchase->paid }}</strong>
                                             </div>
                                         </td>
-                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
-                                        data-target="#modalDetails">
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             <div class="text-center">
 
                                                 @if ($purchase->payment_status == 1)
@@ -269,15 +293,15 @@
                                                         </li>
                                                         @if ($purchase->payment_status == 1 || $purchase->status == 0)
                                                         @else
-                                                        <li>
-                                                            <a href="" data-toggle="modal"
-                                                                data-target="#addPaymentForm"
-                                                                onClick="addPayment({{ $purchase->id }})">
-                                                                <i class="fa fa-money">
-                                                                </i> Add Payment
-                                                            </a>
+                                                            <li>
+                                                                <a href="" data-toggle="modal"
+                                                                    data-target="#addPaymentForm"
+                                                                    onClick="addPayment({{ $purchase->id }})">
+                                                                    <i class="fa fa-money">
+                                                                    </i> Add Payment
+                                                                </a>
 
-                                                        </li>
+                                                            </li>
                                                         @endif
                                                         @if ($purchase->payment_status == 1 || $purchase->status == 0 || $purchase->status == 2)
                                                         @else
@@ -303,7 +327,8 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="{{ route('admin.purchase.printInvoice', $purchase->id) }}">
+                                                            <a
+                                                                href="{{ route('admin.purchase.printInvoice', $purchase->id) }}">
                                                                 <i class="fa fa-print">
                                                                 </i> Print Purchase Invoice
                                                             </a>
@@ -320,7 +345,11 @@
                                                             </li>
                                                         @endif
 
-                                                        @if ($purchase->payment_status == 1 || $purchase->payment_status == 2 || $purchase->status == 0 || $purchase->status == 2)
+                                                        @if (
+                                                            $purchase->payment_status == 1 ||
+                                                                $purchase->payment_status == 2 ||
+                                                                $purchase->status == 0 ||
+                                                                $purchase->status == 2)
                                                         @else
                                                             <li>
                                                                 <a class="" href="#" class="po"
@@ -328,8 +357,7 @@
                                                                     onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $purchase->id }}').submit(); }">
                                                                     <i class="fa fa-trash-o"></i> Delete Purchase
                                                                 </a>
-                                                                <form method="POST"
-                                                                    id="delete-form-{{ $purchase->id }}"
+                                                                <form method="POST" id="delete-form-{{ $purchase->id }}"
                                                                     action="{{ route('admin.purchase.destroy', [$purchase->id]) }}">
                                                                     {{ csrf_field() }}
                                                                     <input type="hidden" name="_method" value="DELETE">
@@ -343,14 +371,92 @@
                                     </tr>
                                 @endforeach
                             </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="7" class="text-right">Total=</td>
+                                    <td class="text-right">{{ $total_quantity }}</td>
+                                    <td class="text-right">{{ $total_purchase }}</td>
+                                    <td class="text-right">{{ $total_paid }}</td>
+                                    <td class="text-right">{{ $total_purchase - $total_paid }}</td>
+                                    <td class="text-right"><br></td>
+                                    <td class="text-right"><br></td>
+                                </tr>
+                            </tfoot>
                         </table>
 
-                        
+
+                        @hasanyrole('SuperAdmin')
+                            <div>
+                                <table class="table table-bordered table-hover table-striped reports-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th class="text-center">Quantity</th>
+                                            <th class="text-center">Grand Total (TK)</th>
+                                            <th class="text-center">Paid (TK)</th>
+                                            <th class="text-center">Due (TK)</th>
+                                        </tr>
+                                    </thead>
+                                    @php
+                                        $report_quantity = 0;
+                                        $report_total_amount = 0;
+                                        $report_total_paid = 0;
+                                        // $report_total_sale_cost = 0;
+                                        // $report_total_profit = 0;
+                                    @endphp
+                                    @foreach ($total_data as $report_data)
+                                        {{-- @php
+                                        $report_total_cost = 0;
+                                    @endphp
+                                    @foreach ($report_data->order_items as $report_sales_item)
+                                        @php
+                                            if ($sales_item->product_type != 3) {
+                                                if ($report_data->total_qty == 0) {
+                                                    $report_total_cost = 0;
+                                                } else {
+                                                    $report_total_cost +=
+                                                        $report_sales_item['sale_quantity'] *
+                                                        $report_sales_item->product->cost_price;
+                                                }
+                                            } else {
+                                                foreach ($report_sales_item?->product?->comboProducts as $item3) {
+                                                    $price2 = $item3->product->cost_price;
+                                                    $report_total_cost += $price2 * $report_sales_item['sale_quantity'];
+                                                }
+                                            }
+                                        @endphp
+                                    @endforeach --}}
+                                        @php
+                                            $report_quantity += $report_data->total_qty;
+                                            $report_total_amount += $report_data->total_amount;
+                                            $report_total_paid += $report_data->paid;
+                                            // $report_grand_total += $report_data->grand_total;
+
+                                            // $report_profit =
+                                            //     $report_data->grand_total - $report_data->shipping_charge - $report_total_cost;
+                                            // $report_total_profit += $report_profit;
+                                        @endphp
+                                    @endforeach
+                                    <tbody>
+                                        <tr>
+                                            <th>TOTAL</th>
+                                            <th class="text-center">{{ $report_quantity }}</th>
+                                            <th class="text-center">{{ number_format($report_total_amount, 2) }}</th>
+                                            <th class="text-center">{{ number_format($report_total_paid, 2) }}</th>
+                                            <th class="text-center">
+                                                {{ number_format($report_total_amount - $report_total_paid, 2) }}</th>
+                                            {{--  </th> --}}
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        @endhasanyrole
+
                         <div class="row">
-							<div class="col-sm-6 col-md-6"></div>
-							<div class="text-right col-sm-6 col-md-6"> {{ $purchases->links() }}</div>
-						</div>
-                         
+                            <div class="col-sm-6 col-md-6"></div>
+                            <div class="text-right col-sm-6 col-md-6"> {{ $purchases->links() }}</div>
+                        </div>
+
                     </div>
                 </div>
             </div>

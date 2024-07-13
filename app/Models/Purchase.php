@@ -65,7 +65,7 @@ class Purchase extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
-    public function scopeWithFilters($query, $keyword, $warehouse_id, $supplier_id)
+    public function scopeWithFilters($query, $keyword, $warehouse_id, $supplier_id,$start_date,$end_date)
     {
         $result = substr($keyword, 0, 4);
 
@@ -86,9 +86,17 @@ class Purchase extends Model
             return $query->when($keyword, function ($query) use ($keyword) {
                 $query->orWhere("purchase_date", 'LIKE', "%$keyword%");
                 $query->orWhere("reference_no", 'LIKE', "%$keyword%");
-            })->when($warehouse_id, function ($query) use ($warehouse_id) {
+            })
+            ->when($start_date, function ($query) use ($start_date) {
+                $query->where("purchase_date", '>=', $start_date);
+            })
+            ->when($end_date, function ($query) use ($end_date) {
+                $query->where("purchase_date", '<=', $end_date);
+            })
+            ->when($warehouse_id, function ($query) use ($warehouse_id) {
                 $query->where("warehouse_id", 'LIKE', "%$warehouse_id%");
-            })->when($supplier_id, function ($query) use ($supplier_id) {
+            })
+            ->when($supplier_id, function ($query) use ($supplier_id) {
                 $query->where("supplier_id", 'LIKE', "%$supplier_id%");
             });
         }
