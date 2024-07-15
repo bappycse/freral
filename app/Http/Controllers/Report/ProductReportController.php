@@ -36,28 +36,39 @@ class ProductReportController extends Controller
 
         if ($request->category_id) {
             $keyword = $request->keyword;
-            $data = Product::with(['categories' => function ($query) use ($request) {
+              $data = Product::with([
+                // 'categories' => function ($query) use ($request) {
+                //     $query->where('category_id', $request->category_id);
+                // },
+                'categories' => function ($query) use ($request) {
+                    $query->select('categories.*')
+                        ->join('category_product as cp', 'categories.id', '=', 'cp.category_id')
+                        ->where('cp.category_id', $request->category_id) ;
+                },
+                'prs_item' => function ($query) use ($request) {
+                    $query->groupBy('product_id')
+                        ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase')
+                        ->withReportFilters(
+                            $request->start_date,
+                            $request->end_date,
+                            $request->warehouse_id,
+                        );
+                },
+                'ord_item' => function ($query) use ($request) {
+                    $query->groupBy('product_id')
+                        ->selectRaw('total_amount,product_id,quantity,cost_price, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold, sum(cost_price) as total_cost_price')
+                        ->withReportFilters(
+                            $request->start_date,
+                            $request->end_date,
+                            $request->warehouse_id,
+                        );
+                }, 'productPrice' => function ($query) {
+                    $query->groupBy('product_id')
+                        ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
+                }
+            ])->whereHas('categories', function ($query) use ($request) {
                 $query->where('category_id', $request->category_id);
-            }, 'prs_item' => function ($query) use ($request) {
-                $query->groupBy('product_id')
-                    ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase')
-                    ->withReportFilters(
-                        $request->start_date,
-                        $request->end_date,
-                        $request->warehouse_id,
-                    );
-            }, 'ord_item' => function ($query) use ($request) {
-                $query->groupBy('product_id')
-                    ->selectRaw('total_amount,product_id,quantity,cost_price, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold, sum(cost_price) as total_cost_price')
-                    ->withReportFilters(
-                        $request->start_date,
-                        $request->end_date,
-                        $request->warehouse_id,
-                    );
-            }, 'productPrice' => function ($query) {
-                $query->groupBy('product_id')
-                    ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
-            }])
+            })
                 ->withProductFilters(
                     $request->product_id,
                     $request->brand_id

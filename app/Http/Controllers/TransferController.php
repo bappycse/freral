@@ -29,10 +29,45 @@ class TransferController extends Controller
         if ($request->keyword) {
             $transfers_query->where('id', 'LIKE', "%" . $request->keyword . '%');
         }
+        if ($request->warehouse_id) {
+            $transfers_query->where('warehouse_id',  $request->warehouse_id);
+        }
+        if ($request->to_warehouse_id) {
+            $transfers_query->where('to_warehouse_id',  $request->to_warehouse_id);
+        }
+        if ($request->start_date) {
+            $transfers_query->where('date', '>=', $request->start_date);
+        }
+        if ($request->start_date) {
+            $transfers_query->where('date', '<=', $request->end_date);
+        }
+
         $transfers = $transfers_query->orderBy('id', 'DESC')
             ->paginate($per_page)
             ->withQueryString();
-        return view('admin.pages.transfers.index', compact('transfers', 'per_page'));
+
+        //report_total_query
+        $report_total_query = Transfer::query();
+        if ($request->keyword) {
+            $report_total_query->where('id', 'LIKE', "%" . $request->keyword . '%');
+        }
+        if ($request->warehouse_id) {
+            $report_total_query->where('warehouse_id',  $request->warehouse_id);
+        }
+        if ($request->to_warehouse_id) {
+            $report_total_query->where('to_warehouse_id',  $request->to_warehouse_id);
+        }
+        if ($request->start_date) {
+            $report_total_query->where('date', '>=', $request->start_date);
+        }
+        if ($request->start_date) {
+            $report_total_query->where('date', '<=', $request->end_date);
+        }
+        $report_total_quantity = $report_total_query->sum('quantity');
+
+        $warehouses = Warehouse::where('status', 1)->orderBy('id', 'ASC')->get();
+
+        return view('admin.pages.transfers.index', compact('transfers', 'per_page', 'report_total_quantity', 'warehouses'));
     }
 
     public function create(Request $request)

@@ -16,7 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-star-o"></i>Transfers fg</h2>
+            <h2 class="blue"><i class="fa-fw fa fa-star-o"></i>Transfers </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
@@ -38,7 +38,7 @@
                                     <i class="fa fa-file-pdf-o"></i>Download to Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                           
+
                         </ul>
                     </li>
                 </ul>
@@ -54,21 +54,70 @@
 
                     <form id="filter-form" action="{{ route('admin.transfer.index') }}" method="GET">
 
-                        <table class="table">
+                        <table class="table" >
                             <tr>
                                 <th style="width: 255px">
-                                    <select class="form-control" name="per_page" onChange="getProductsByFilter()"
-                                        id="per_page">
-                                        <option value="">Per Page</option>
-                                        <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
-                                        <option value="25" {{ $per_page == '25' ? 'selected' : '' }}>25</option>
-                                        <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
-                                        <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
-                                    </select>
+                                    <div class="form-group">
+                                        <label data-error="wrong" data-success="right" for="start_date">Per Page </label>
+                                        <select class="form-control" name="per_page" onChange="getProductsByFilter()"
+                                            id="per_page">
+                                            <option value="">Per Page</option>
+                                            <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
+                                            <option value="25" {{ $per_page == '25' ? 'selected' : '' }}>25</option>
+                                            <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
+                                            <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
+                                        </select>
+                                    </div>
                                 </th>
-                                <th></th>
+                                <th style="width: 255px">
+                                    <div class="form-group">
+                                        <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse
+                                            (From)</label>
+                                        <select name="warehouse_id" onchange="getProductsByFilter()" id="warehouse_id" class="form-control">
+                                            <option value="">All</option>
+                                            @foreach ($warehouses as $item)
+                                                <option value="{{ $item->id }}" {{ $item->id == request()->warehouse_id ? 'selected' : '' }}>{{ ucfirst($item->name) }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </th>
+                                <th style="width: 255px">
+                                    <div class="form-group">
+                                        <label data-error="wrong" data-success="right" for="to_warehouse_id">Warehouse
+                                            (To)</label>
+                                        <select name="to_warehouse_id" onchange="getProductsByFilter()" id="to_warehouse_id" class="form-control">
+                                            <option value="">All</option>
+                                            @foreach ($warehouses as $item)
+                                                <option value="{{ $item->id }}"
+                                                    {{ $item->id == request()->to_warehouse_id ? 'selected' : '' }}>
+                                                    {{ ucfirst($item->name) }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </th>
+
+                                <th style="width: 255px">
+                                    <div class="form-group">
+                                        <label data-error="wrong" data-success="right" for="start_date">Start Date </label>
+                                        <input type="date" name="start_date" id="start_date"
+                                            class="form-control validate" value="{{ request()->start_date ? request()->start_date : '' }}" onchange="getProductsByFilter()">
+                                    </div>
+                                </th>
+                                <th style="width: 255px">
+                                    <div class="form-group">
+                                        <label data-error="wrong" data-success="right" for="end_date">End Date </label>
+                                        <input type="date" name="end_date" onchange="getProductsByFilter()" id="end_date" class="form-control"
+                                            value="{{ request()->end_date ? request()->end_date : date('Y-m-d') }}">
+                                    </div>
+                                </th>
                                 <th style="width: 300px">
-                                    <input type="text" name="keyword" value="{{ request()->keyword }}" onkeyup="getProductsByFilter()" id="keyword" class="form-control ui-autocomplete-input" placeholder="Search" autocomplete="on">
+                                    <div class="form-group">
+                                        <label data-error="wrong" data-success="right" for="start_date">Search </label>
+                                        <input type="text" name="keyword" value="{{ request()->keyword }}"
+                                            onkeyup="getProductsByFilter()" id="keyword"
+                                            class="form-control ui-autocomplete-input" placeholder="Search"
+                                            autocomplete="on">
+                                    </div>
                                 </th>
                             </tr>
                         </table>
@@ -94,8 +143,9 @@
                                     </tr>
 
                                 </thead>
-                                <tfoot class="dtFilter">
-                                </tfoot>
+                                @php
+                                    $total_quantity = 0;
+                                @endphp
                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                     @foreach ($transfers as $transfer)
                                         <tr class="">
@@ -108,13 +158,19 @@
                                                 {{ $loop->iteration }}
                                             </td>
                                             <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
-                                                data-toggle="modal" data-target="#modalDetails">{{ $transfer->date }}</td>
+                                                data-toggle="modal" data-target="#modalDetails">{{ $transfer->date }}
+                                            </td>
                                             <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
                                                 data-toggle="modal" data-target="#modalDetails">
                                                 @php
+                                                    $total_quantity += $transfer->quantity;
                                                     $extrastr = $transfer->id;
                                                     if (strlen($transfer->id) < 6) {
-                                                        $extrastr = substr('000000', 0, floor(6 - strlen($transfer->id)));
+                                                        $extrastr = substr(
+                                                            '000000',
+                                                            0,
+                                                            floor(6 - strlen($transfer->id)),
+                                                        );
                                                     }
                                                 @endphp
                                                 TRF-{{ date('Ymd', strtotime($transfer->date)) . '-' . $extrastr . $transfer->id }}
@@ -179,10 +235,13 @@
                                                                 </li>
                                                             @endif
 
-                                                            <li><a href="{{ route('admin.transfer.generatePDF', $transfer->id) }}"><i class="fa fa-file-pdf-o"></i> Download as
+                                                            <li><a
+                                                                    href="{{ route('admin.transfer.generatePDF', $transfer->id) }}"><i
+                                                                        class="fa fa-file-pdf-o"></i> Download as
                                                                     PDF</a></li>
-                                                            <li><a href="#" data-toggle="modal" data-target="#myModal"><i
-                                                                        class="fa fa-envelope"></i> Email Transfer</a></li>
+                                                            <li><a href="#" data-toggle="modal"
+                                                                    data-target="#myModal"><i class="fa fa-envelope"></i>
+                                                                    Email Transfer</a></li>
                                                             <li><a href="#"><i class="fa fa-print"></i> Print
                                                                     Barcodes</a></li>
                                                             @if ($transfer->transfer_status == 1)
@@ -196,7 +255,8 @@
                                                                         id="delete-form-{{ $transfer->id }}"
                                                                         action="{{ route('admin.transfer.destroy', [$transfer->id]) }}">
                                                                         @csrf
-                                                                        <input type="hidden" name="_method" value="DELETE">
+                                                                        <input type="hidden" name="_method"
+                                                                            value="DELETE">
                                                                     </form>
 
                                                                 </li>
@@ -208,7 +268,45 @@
                                         </tr>
                                     @endforeach
                                 </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="6" class="text-right">Total=</td>
+                                        <td class="text-right">{{ $total_quantity }}</td>
+                                        <td class="text-right"><br></td>
+                                        <td class="text-right"><br></td>
+                                    </tr>
+                                </tfoot>
                             </table>
+                            <br>
+                            @hasanyrole('SuperAdmin')
+                                <div class="mt-3">
+                                    <table class="table table-bordered table-hover table-striped reports-table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th class="text-center">Quantity</th>
+                                            </tr>
+                                        </thead>
+                                        {{-- @php
+                                            $report_quantity = 0;
+                                        @endphp
+                                        @foreach ($transfers as $report_data)
+                                           
+                                            @php
+                                                $report_quantity += $report_data->quantity;
+                                         
+                                            @endphp
+                                        @endforeach --}}
+                                        <tbody>
+                                            <tr>
+                                                <th>TOTAL</th>
+                                                <th class="text-center">{{ $report_total_quantity }}</th>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            @endhasanyrole
+
                             <div class="row">
                                 <div class="col-sm-6 col-md-6"></div>
                                 <div class="text-right col-sm-6 col-md-6"> {{ $transfers->links() }}</div>
@@ -389,7 +487,8 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" onclick="closeprint();" class="close" data-dismiss="modal" aria-label="Close">
+                    <button type="button" onclick="closeprint();" class="close" data-dismiss="modal"
+                        aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                     <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
@@ -420,11 +519,12 @@
             }, 2000);
         }
 
-		function closeprint(){
-			$("#modalDetails").css("display", "none");
-			$("#modal-loading").css("display", "none");
-			$(".modal-backdrop").css("display", "none");
-		}
+        function closeprint() {
+            $("#modalDetails").css("display", "none");
+            $("#modal-loading").css("display", "none");
+            $(".modal-backdrop").css("display", "none");
+        }
+
         function transferDetails(transferId) {
             // console.log(transferId);
             $.ajax({
@@ -446,15 +546,13 @@
                     alert("server not responding....");
                 })
         }
-		
+
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true
             });
 
         });
-		
-		
     </script>
     <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush
