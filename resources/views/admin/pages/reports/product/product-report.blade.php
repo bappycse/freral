@@ -179,121 +179,120 @@
                             @endphp
                             <tbody>
                                 @foreach ($data as $item)
-                                    @if (isset($item->prs_item->total_purchase))
-                                        <tr>
-                                            <td>{{ $loop->iteration }}</td>
-                                            <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
-                                                data-target="#modalDetails" class="tip" data-original-title="">
-                                                {{ $item->sku }}--{{ $item->name }}</td>
-                                            <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
-                                                data-target="#modalDetails" class="tip" data-original-title="">
-                                                {{ $item->cost_price }}
-                                            </td>
-                                            <td class="text-right">
+                                    {{-- @if (isset($item->prs_item->total_purchase)) --}}
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails" class="tip" data-original-title="">
+                                            {{ $item->sku }}--{{ $item->name }}</td>
+                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails" class="tip" data-original-title="">
+                                            {{ $item->cost_price }}
+                                        </td>
+                                        <td class="text-right">
+                                            @php
+                                                $total_purchases += $item->prs_item
+                                                    ? $item->prs_item->total_purchase
+                                                    : 0;
+                                            @endphp
+                                            ({{ $item->prs_item ? $item->prs_item->total_purchase : 0 }})
+                                            <strong>
                                                 @php
-                                                    $total_purchases += $item->prs_item
-                                                        ? $item->prs_item->total_purchase
+                                                    $total_purchase = $item->prs_item
+                                                        ? $item->prs_item->total_purchase_amount
                                                         : 0;
+                                                    $total_purchase_amount += $total_purchase;
                                                 @endphp
-                                                ({{ $item->prs_item ? $item->prs_item->total_purchase : 0 }})
-                                                <strong>
-                                                    @php
-                                                        $total_purchase = $item->prs_item
-                                                            ? $item->prs_item->total_purchase_amount
-                                                            : 0;
-                                                        $total_purchase_amount += $total_purchase;
-                                                    @endphp
-                                                    {{ $total_purchase }}
-                                                </strong>
-                                            </td>
+                                                {{ $total_purchase }}
+                                            </strong>
+                                        </td>
 
-                                            <td class="text-right">
+                                        <td class="text-right">
+                                            @php
+                                                $total_sales += $item->ord_item ? $item->ord_item->total_sold : 0;
+                                            @endphp
+                                            ({{ $item->ord_item ? $item->ord_item->total_sold : 0 }})
+
+                                            <strong>
                                                 @php
-                                                    $total_sales += $item->ord_item ? $item->ord_item->total_sold : 0;
-                                                @endphp
-                                                ({{ $item->ord_item ? $item->ord_item->total_sold : 0 }})
-
-                                                <strong>
-                                                    @php
-                                                        // $total_sold = $item->ord_item ? $item->ord_item->total_sold_amount : 0;
-                                                        $total_sold = $item->ord_item
-                                                            ? $item->ord_item->total_sold_amount
-                                                            : 0;
-
-                                                        $total_sold_amount += $total_sold;
-                                                    @endphp
-                                                    {{ $total_sold }}
-                                                </strong>
-
-                                            </td>
-
-                                            <!-- adjust qty-->
-                                            <td class="text-right">
-                                                @php
-                                                    // use App\Models\QuantityAdjustmentItem;
-                                                    $qunatity_adjustment = App\Models\QuantityAdjustmentItem::where(
-                                                        'product_id',
-                                                        $item->id,
-                                                    )->sum('quantity');
-                                                    $total_adjustment += $qunatity_adjustment;
-
-                                                    // ->pluck('quantity_adjustment_id')
-                                                    // ->toArray();
-                                                    // $adjustments = App\Models\QuantityAdjustment::whereIn(
-                                                    //     'id',
-                                                    //     $qunatity_adjustment_ids,
-                                                    // )->get();
-                                                @endphp
-                                                {{ $qunatity_adjustment }}
-                                            </td>
-
-                                            <td class="text-right">
-                                                <strong>
-                                                    @php
-                                                        // $profit_or_loss = $total_purchase - $total_sold;
-                                                        // $p_or_l += $total_purchase - $total_sold;
-
-                                                        $total_cost_price =
-                                                            $item->cost_price *
-                                                            ($item->ord_item ? $item->ord_item->total_sold : 0);
-
-                                                        if ($total_sold > 0) {
-                                                            $profit_or_loss = $total_sold - $total_cost_price;
-                                                        } else {
-                                                            $profit_or_loss = 0;
-                                                        }
-                                                        $p_or_l += $profit_or_loss;
-                                                    @endphp
-                                                    {{ $profit_or_loss }}
-
-
-                                                </strong>
-                                            </td>
-                                            <td class="text-right">
-                                                @php
-                                                    $stk_quantity = $item->productPrice
-                                                        ? $item->productPrice->total_product_quantity
+                                                    // $total_sold = $item->ord_item ? $item->ord_item->total_sold_amount : 0;
+                                                    $total_sold = $item->ord_item
+                                                        ? $item->ord_item->total_sold_amount
                                                         : 0;
-                                                    $prs_quantity = $item->prs_item
-                                                        ? $item->prs_item->total_purchase
-                                                        : 0;
-                                                    $sale_quantity = $item->ord_item ? $item->ord_item->total_sold : 0;
-                                                    // $stk_quantity = $prs_quantity - $sale_quantity;
-                                                    $total_stk_quantity += $stk_quantity;
-                                                @endphp
-                                                <strong>
-                                                    @php
-                                                        // $stk_amount = $item->productPrice ? $item->productPrice->total_prooduct_price : 0;
-                                                        // $stk_amount = $total_purchase - $total_cost_price;
-                                                        $stk_amount = $stk_quantity * ($item->cost_price ?? 0);
-                                                        $totoal_stk_amount += $stk_amount;
-                                                    @endphp
-                                                    ({{ $stk_quantity }}) {{ $stk_amount }}
-                                                </strong>
 
-                                            </td>
-                                        </tr>
-                                    @endif
+                                                    $total_sold_amount += $total_sold;
+                                                @endphp
+                                                {{ $total_sold }}
+                                            </strong>
+
+                                        </td>
+
+                                        <!-- adjust qty-->
+                                        <td class="text-right">
+                                            @php
+                                                // use App\Models\QuantityAdjustmentItem;
+                                                $qunatity_adjustment = App\Models\QuantityAdjustmentItem::where(
+                                                    'product_id',
+                                                    $item->id,
+                                                )->sum('quantity');
+                                                $total_adjustment += $qunatity_adjustment;
+
+                                                // ->pluck('quantity_adjustment_id')
+                                                // ->toArray();
+                                                // $adjustments = App\Models\QuantityAdjustment::whereIn(
+                                                //     'id',
+                                                //     $qunatity_adjustment_ids,
+                                                // )->get();
+
+                                            @endphp
+                                            {{ $qunatity_adjustment }}
+                                        </td>
+
+                                        <td class="text-right">
+                                            <strong>
+                                                @php
+                                                    // $profit_or_loss = $total_purchase - $total_sold;
+                                                    // $p_or_l += $total_purchase - $total_sold;
+
+                                                    $total_cost_price =
+                                                        $item->cost_price *
+                                                        ($item->ord_item ? $item->ord_item->total_sold : 0);
+
+                                                    if ($total_sold > 0) {
+                                                        $profit_or_loss = $total_sold - $total_cost_price;
+                                                    } else {
+                                                        $profit_or_loss = 0;
+                                                    }
+                                                    $p_or_l += $profit_or_loss;
+                                                @endphp
+                                                {{ $profit_or_loss }}
+
+
+                                            </strong>
+                                        </td>
+                                        <td class="text-right">
+                                            @php
+                                                $stk_quantity = $item->productPrice
+                                                    ? $item->productPrice->total_product_quantity
+                                                    : 0;
+                                                $prs_quantity = $item->prs_item ? $item->prs_item->total_purchase : 0;
+                                                $sale_quantity = $item->ord_item ? $item->ord_item->total_sold : 0;
+                                                // $stk_quantity = $prs_quantity - $sale_quantity;
+                                                $total_stk_quantity += $stk_quantity;
+                                            @endphp
+                                            <strong>
+                                                @php
+                                                    // $stk_amount = $item->productPrice ? $item->productPrice->total_prooduct_price : 0;
+                                                    // $stk_amount = $total_purchase - $total_cost_price;
+                                                    $stk_amount = $stk_quantity * ($item->cost_price ?? 0);
+                                                    $totoal_stk_amount += $stk_amount;
+                                                @endphp
+                                                ({{ $stk_quantity }}) {{ $stk_amount }}
+                                            </strong>
+
+                                        </td>
+                                    </tr>
+                                    {{-- @endif --}}
                                 @endforeach
                             </tbody>
                             <tfoot>
@@ -312,6 +311,125 @@
                                     <th class="text-right">({{ $total_stk_quantity }}) {{ $totoal_stk_amount }}</th>
                                 </tr>
                             </tfoot>
+                        </table>
+
+                        <table class="table table-bordered table-hover table-striped reports-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th class="text-center">Total Purchased</th>
+                                    <th class="text-center">Total Sold</th>
+                                    <th class="text-center">Total Profit and/or loss</th>
+                                    <th class="text-center">Total Stock(QTY) Amt</th>
+
+                                </tr>
+                            </thead>
+
+                            @php
+                                $report_total_purchases = 0;
+                                $report_total_purchase_amount = 0;
+                                $report_total_sales = 0;
+                                $report_total_sold_amount = 0;
+                                $report_p_or_l = 0;
+                                $report_totoal_stk_amount = 0;
+                                $report_total_stk_quantity = 0;
+                                $report_total_adjustment = 0;
+
+                            @endphp
+
+                            @foreach ($total_data as $item)
+                                @php
+                                    $report_total_purchases += $item->prs_item ? $item->prs_item->total_purchase : 0;
+                                @endphp
+
+
+                                @php
+                                    $total_purchase = $item->prs_item ? $item->prs_item->total_purchase_amount : 0;
+                                    $report_total_purchase_amount += $total_purchase;
+                                @endphp
+
+
+
+
+
+                                @php
+                                    $report_total_sales += $item->ord_item ? $item->ord_item->total_sold : 0;
+                                @endphp
+
+
+                                @php
+                                    // $total_sold = $item->ord_item ? $item->ord_item->total_sold_amount : 0;
+                                    $total_sold = $item->ord_item ? $item->ord_item->total_sold_amount : 0;
+
+                                    $report_total_sold_amount += $total_sold;
+                                @endphp
+
+
+
+
+
+                                <!-- adjust qty-->
+
+                                @php
+
+                                    $qunatity_adjustment = App\Models\QuantityAdjustmentItem::where(
+                                        'product_id',
+                                        $item->id,
+                                    )->sum('quantity');
+                                    $report_total_adjustment += $qunatity_adjustment;
+
+                                @endphp
+
+
+
+                                @php
+
+                                    $total_cost_price =
+                                        $item->cost_price * ($item->ord_item ? $item->ord_item->total_sold : 0);
+
+                                    if ($total_sold > 0) {
+                                        $profit_or_loss = $total_sold - $total_cost_price;
+                                    } else {
+                                        $profit_or_loss = 0;
+                                    }
+                                    $report_p_or_l += $profit_or_loss;
+                                @endphp
+
+
+
+
+                                @php
+                                    $stk_quantity = $item->productPrice
+                                        ? $item->productPrice->total_product_quantity
+                                        : 0;
+                                    $prs_quantity = $item->prs_item ? $item->prs_item->total_purchase : 0;
+                                    $sale_quantity = $item->ord_item ? $item->ord_item->total_sold : 0;
+                                    // $stk_quantity = $prs_quantity - $sale_quantity;
+                                    $report_total_stk_quantity += $stk_quantity;
+                                @endphp
+
+                                @php
+                                    // $stk_amount = $item->productPrice ? $item->productPrice->total_prooduct_price : 0;
+                                    // $stk_amount = $total_purchase - $total_cost_price;
+                                    $stk_amount = $stk_quantity * ($item->cost_price ?? 0);
+                                    $report_totoal_stk_amount += $stk_amount;
+                                @endphp
+                            @endforeach
+                            <tbody>
+                                <tr>
+                                    <th>TOTAL</th>
+                                    <th class="text-center">({{ $report_total_purchases }})
+                                        {{ number_format($report_total_purchase_amount, 2) }}
+                                    </th>
+                                    <th class="text-center">({{ $total_sales }})
+                                        {{ number_format($report_total_purchase_amount, 2) }}
+                                    </th>
+                                    <th class="text-center">{{ number_format($report_p_or_l, 2) }}</th>
+                                    <th class="text-center">({{ $report_total_stk_quantity }}) {{ number_format($report_totoal_stk_amount, 2) }}
+                                    </th>
+                                   
+                                </tr>
+                            </tbody>
                         </table>
                         <div class="row">
                             <div class="col-sm-6 col-md-6"></div>
