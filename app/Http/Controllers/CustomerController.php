@@ -32,10 +32,28 @@ class CustomerController extends Controller
         $this->middleware('permission:customers-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:customers-delete', ['only' => ['destroy']]);
     }
-    public function index()
+    public function index(Request $request)
     {
-        $customers = Customer::orderBy('id', 'DESC')->get();
+        $per_page = \Request::get('per_page') ?: 100;
+
+        $customers_query = Customer::query();
+
+        if($request->name){
+            $customers_query->where('name', 'LIKE', '%'.$request->name.'%');
+        }
+        if($request->email){
+            $customers_query->where('email',$request->email);
+        }
+        if($request->phone){
+            $customers_query->where('phone', $request->phone);
+        }
+
+        $customers = $customers_query->orderBy('id', 'DESC')
+            ->paginate($per_page)
+            ->withQueryString();
+
         $districts = District::orderBy('district_name', 'ASC')->get();
+        
         return view('admin.pages.people.customer.index', compact('customers', 'districts'));
     }
 
@@ -95,11 +113,11 @@ class CustomerController extends Controller
     {
         $result = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')
             ->findOrFail($request->id);
-		$customer_point_earn=CustomerPoint::where('customer_id',$request->id)->sum('earned_point');
-		$customer_point_use=CustomerPoint::where('customer_id',$request->id)->sum('used_point');
-		//return $customer_point;
+        $customer_point_earn = CustomerPoint::where('customer_id', $request->id)->sum('earned_point');
+        $customer_point_use = CustomerPoint::where('customer_id', $request->id)->sum('used_point');
+        //return $customer_point;
 
-        $view = view('admin.pages.people.customer.customer-details', compact('result','customer_point_earn','customer_point_use'))->render();
+        $view = view('admin.pages.people.customer.customer-details', compact('result', 'customer_point_earn', 'customer_point_use'))->render();
         return response()->json(['html' => $view]);
     }
 
@@ -308,7 +326,7 @@ class CustomerController extends Controller
             return response()->json($data);
         }
     }
-	 public function getallDistrict(Request $request)
+    public function getallDistrict(Request $request)
     {
         if ($request->ajax()) {
             $data['districts'] = District::where('status', 1)->get();
@@ -439,12 +457,12 @@ class CustomerController extends Controller
         ];
 
         $created_customer = Customer::create($customerData);
-		$customer_id=$created_customer->id;
+        $customer_id = $created_customer->id;
         $created_customer->customer_address()->create($customer_details);
 
         $customers = Customer::orderBy('id', 'DESC')->get();
 
-        $view = view('admin.pages.people.customer.updatelist', compact('customers','customer_id'))->render();
+        $view = view('admin.pages.people.customer.updatelist', compact('customers', 'customer_id'))->render();
         return response()->json(['html' => $view]);
     }
     public function editStoreFromPos(request $request)
@@ -543,8 +561,9 @@ class CustomerController extends Controller
         ob_end_clean();
         return $exl;
     }
-    public function getAllCustomersPoints(){
-        $customerpoints = CustomerPoint::with(['customers','product_orders'])->orderBy('id', 'DESC')->get();
+    public function getAllCustomersPoints()
+    {
+        $customerpoints = CustomerPoint::with(['customers', 'product_orders'])->orderBy('id', 'DESC')->get();
         //return $customerpoints;
         $districts = District::orderBy('district_name', 'ASC')->get();
         return view('admin.pages.people.customer.pointslist', compact('customerpoints', 'districts'));
