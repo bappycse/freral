@@ -142,7 +142,7 @@
                                 </a>
                             </li>
                         @endcan
-						{{ @can('quantity_adjustments-list')
+						{{-- @can('quantity_adjustments-list')
                             <li id=""
                                 class="{{ request()->is('admin/product/quantity_adjustments') ? 'active' : '' }}">
                                 <a class="submenu" href="{{ route('admin.quantity_adjustments.index') }}"> <i
@@ -157,7 +157,7 @@
                                         class="fa fa-plus-circle"></i> <span class="text">Add Adjustment</span>
                                 </a>
                             </li>
-                        @endcan }}
+                        @endcan --}}
 
                         <li id="" class="{{ request()->is('admin/product/stock-notify') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.product.stock_notify') }}"> <i
