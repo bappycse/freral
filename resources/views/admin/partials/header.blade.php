@@ -67,7 +67,8 @@
                     <span class="fa fa-th-large"></span>
                 </a>
                 <li class="dropdown hidden-sm">
-                    <a class="btn tip" title="Settings" data-placement="bottom" href="{{ route('admin.system_settings') }}">
+                    <a class="btn tip" title="Settings" data-placement="bottom"
+                        href="{{ route('admin.system_settings') }}">
                         <i class="fa fa-cogs"></i>
                     </a>
                 </li>
@@ -138,20 +139,24 @@
                         <i class="fa fa-exclamation-triangle"></i>
                     </a>
                 </li>
-                
+
                 <li class="dropdown hidden-xs">
                     <a class="btn bdarkGreen tip" title="POS" data-placement="bottom"
                         href="{{ route('admin.pos.create') }}">
                         <i class="fa fa-th-large"></i> <span class="padding05">POS</span>
                     </a>
                 </li>
-                <li class="dropdown">
-                    <a class="btn bdarkGreen tip" id="today_profit" title="<span>Today's Profit</span>"
-                        data-placement="bottom" data-html="true" href="{{ route('admin.report.sale_profit') }}"
-                        data-target="">
-                        <i class="fa fa-hourglass-2"></i>
-                    </a>
-                </li>
+
+
+                @hasanyrole('SuperAdmin')
+                    <li class="dropdown">
+                        <a class="btn bdarkGreen tip" id="today_profit" title="<span>Today's Profit</span>"
+                            data-placement="bottom" data-html="true" href="{{ route('admin.report.sale_profit') }}"
+                            data-target="">
+                            <i class="fa fa-hourglass-2"></i>
+                        </a>
+                    </li>
+                @endhasanyrole
                 <li class="dropdown hidden-xs">
                     <a class="btn bblue tip" title="List Open Registers" data-placement="bottom"
                         href="{{ route('admin.customers.index') }}">

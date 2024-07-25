@@ -21,6 +21,20 @@
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
+                        <a href="#" class="toggle_up tip" title="" data-original-title="Hide Form">
+                            <i class="icon fa fa-toggle-up"></i>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="toggle_down tip" title="" data-original-title="Show Form">
+                            <i class="icon fa fa-toggle-down"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="box-icon">
+                <ul class="btn-tasks">
+                    <li class="dropdown">
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
@@ -52,10 +66,55 @@
                         or filter the results. You can download the table as
                         excel and pdf.
                     </p>
+
+                    <div id="form" style="display: {{ request()->search == '1' ? 'block' : 'none' }};">
+
+                        <form action="{{ route('admin.suppliers.index') }}" method="GET" accept-charset="utf-8">
+                            <input type="hidden" name="search" value="1">
+
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="name">Name</label>
+                                        <input type="text" class="form-control" name="name" value="{{ request()->name }}"
+                                            id="name" placeholder="Enter Supplier Name "
+                                            autocomplete="on" >
+                                        
+
+                                    </div>
+                                </div>
+                              
+                              
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label for="email">Email</label>
+                                        <input type="email" name="email" value="{{ request()->email }}"
+                                            class="form-control" id="email">
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label for="phone">Phone</label>
+                                        <input type="text" name="phone"
+                                            value="{{ request()->phone  }}" class="form-control"
+                                            id="phone">
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="form-group">
+                                        <label for="sub">&nbsp;</label>
+                                        <input type="submit" id="sub" name="submit_report" value="Submit"
+                                            class="form-control btn btn-primary input-xs">
+                                    </div>
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
                     @include('admin.alert_message')
                     <div class="table-responsive">
 
-                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
+                        <table id="examplee" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th style="min-width:30px; width: 30px; text-align: center;">
@@ -141,6 +200,10 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6"></div>
+                            <div class="text-right col-sm-6 col-md-6"> {{ $suppliers->links() }}</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -474,5 +537,18 @@
             $('#deactive_supplier_id').val(supplierID);
             $('#active_supplier_id').val(supplierID);
         }
+    </script>
+       <script type="text/javascript">
+        $(document).ready(function() {
+            // $('#form').hide();
+            $('.toggle_down').click(function() {
+                $("#form").slideDown();
+                return false;
+            });
+            $('.toggle_up').click(function() {
+                $("#form").slideUp();
+                return false;
+            });
+        });
     </script>
 @endpush

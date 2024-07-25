@@ -25,9 +25,27 @@ class SupplierController extends Controller
         $this->middleware('permission:suppliers-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:suppliers-delete', ['only' => ['destroy']]);
     }
-    public function index()
+    public function index(Request $request)
     {
-        $suppliers = Supplier::orderBy('id', 'DESC')->get();
+        // $suppliers = Supplier::orderBy('id', 'DESC')->get();
+        $per_page = \Request::get('per_page') ?: 100;
+
+        $suppliers_query = Supplier::query();
+
+        if($request->name){
+            $suppliers_query->where('name', 'LIKE', '%'.$request->name.'%');
+        }
+        if($request->email){
+            $suppliers_query->where('email',$request->email);
+        }
+        if($request->phone){
+            $suppliers_query->where('phone', $request->phone);
+        }
+
+        $suppliers = $suppliers_query->orderBy('id', 'DESC')
+            ->paginate($per_page)
+            ->withQueryString();
+            
         return view('admin.pages.people.supplier.index', compact('suppliers'));
     }
 
@@ -252,7 +270,7 @@ class SupplierController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            //'email' => 'required|email|unique:suppliers',
+            'email' => 'required|email|unique:suppliers',
             'phone' => 'required|unique:suppliers',
             'address' => 'required',
         ]);

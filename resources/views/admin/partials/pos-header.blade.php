@@ -67,7 +67,8 @@
                     <span class="fa fa-th-large"></span>
                 </a>
                 <li class="dropdown hidden-sm">
-                    <a class="btn tip" title="Settings" data-placement="bottom" href="{{ route('admin.system_settings') }}">
+                    <a class="btn tip" title="Settings" data-placement="bottom"
+                        href="{{ route('admin.system_settings') }}">
                         <i class="fa fa-cogs"></i>
                     </a>
                 </li>
@@ -138,7 +139,7 @@
                         <i class="fa fa-exclamation-triangle"></i>
                     </a>
                 </li>
-                
+
                 <li class="dropdown hidden-xs">
                     <a class="btn bdarkGreen tip" title="POS" data-placement="bottom"
                         href="{{ route('admin.pos.create') }}">
@@ -148,17 +149,19 @@
                 <li class="dropdown">
                     <a class="btn blightOrange tip" id="opened_bills" title="<span>Suspended Sales</span>"
                         data-placement="bottom" data-html="true" href="" data-toggle="modal"
-                        onClick="posSaleSuspend()"  data-target="#suspendSalesModal">
+                        onClick="posSaleSuspend()" data-target="#suspendSalesModal">
                         <i class="fa fa-th"></i>
                     </a>
                 </li>
-                <li class="dropdown">
-                    <a class="btn bdarkGreen tip" id="today_profit" title="<span>Today's Profit</span>"
-                        data-placement="bottom" data-html="true" href="admin/reports/profit" data-toggle="modal"
-                        data-target="#myModal">
-                        <i class="fa fa-hourglass-2"></i>
-                    </a>
-                </li>
+                @hasanyrole('SuperAdmin')
+                    <li class="dropdown">
+                        <a class="btn bdarkGreen tip" id="today_profit" title="<span>Today's Profit</span>"
+                            data-placement="bottom" data-html="true" href="admin/reports/profit" data-toggle="modal"
+                            data-target="#myModal">
+                            <i class="fa fa-hourglass-2"></i>
+                        </a>
+                    </li>
+                @endhasanyrole
                 <li class="dropdown hidden-xs">
                     <a class="btn bblue tip" title="List Open Registers" data-placement="bottom"
                         href="{{ route('admin.customers.index') }}">
@@ -176,17 +179,17 @@
     </div>
 </header>
 <div class="modal fade" id="suspendSalesModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-aria-hidden="true">
-<div class="modal-dialog" role="document">
-    <div class="modal-content">
-        <span id="suspend_content"></span>
-        <script type="text/javascript">
-            $(document).ready(function() {
-                $('.tip').tooltip();
-            });
-        </script>
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <span id="suspend_content"></span>
+            <script type="text/javascript">
+                $(document).ready(function() {
+                    $('.tip').tooltip();
+                });
+            </script>
+        </div>
     </div>
-</div>
 </div>
 <script>
     function posSaleSuspend() {
@@ -194,8 +197,7 @@ aria-hidden="true">
         $.ajax({
                 url: '{{ URL::route('admin.pos.suspend_show') }}',
                 type: 'GET',
-                data: {
-                },
+                data: {},
 
             })
 
