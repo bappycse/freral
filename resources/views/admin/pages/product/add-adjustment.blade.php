@@ -576,12 +576,14 @@
                             $('#otpBtn').hide();
                             $('#submitBtn').show();
 
+                            setTimeout(function() {
+                            alert(response.message);
+                        }, 2000);
+
                         }else{
                             $('#otp-error').html(response.message);
                         }
-                        setTimeout(function() {
-                            alert(response.message);
-                        }, 2000);
+                       
                     }
 
                 });
