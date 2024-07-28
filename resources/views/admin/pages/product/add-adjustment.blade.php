@@ -181,6 +181,7 @@
                                                                         id="action_type_{{ $product_id }}"
                                                                         class="form-control"
                                                                         onchange="count_adjustment_quantity({{ $product_id }},{{ $warehouse_id }})">
+																		<option value="">Select Type</option>
                                                                         <option value="addition"
                                                                             {{ $action_type == 'addition' ? 'selected' : '' }}>
                                                                             Addition</option>
@@ -291,7 +292,8 @@
                         <h4 class="modal-title" id="myModalLabel">Submit otp here</h4>
                 </div>
                 <div class="modal-body">
-                    <div action="" method="GET">
+                    <div>
+					<div class="text-center text-success" id="otp-success"> </div>
                         <div class="from-group">
                             <label for="">OTP</label>
                             <input class="form-control" id="otp" name="otp" type="text">
@@ -300,11 +302,11 @@
                         <div style="margin-top: 20px">
                             <button class="btn btn-primary mt-3" type="submit" onclick="submitOtp()">Submit</button>
                         </div>
-                        </form>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
 
     @endsection
@@ -389,6 +391,7 @@
                                     <th>
                                         <select name="action_type" id="action_type_${response.product_id}" class="form-control" 
                                         onchange="count_adjustment_quantity(${response.product_id},${response.warehouse_id})">
+                                        <option value="">Select Type</option>
                                         <option value="addition">Addition</option>
                                         <option value="subtraction">Subtraction</option>
                                         </select>
@@ -473,6 +476,7 @@
                         <th>
                             <select name="action_type" id="action_type_${value.product_id}" class="form-control" 
                             onchange="count_adjustment_quantity(${value.product_id},${value.warehouse_id})">
+                            <option value="">Select Type</option>
                             <option value="addition">Addition</option>
                             <option value="subtraction">Subtraction</option>
                             </select>
@@ -571,13 +575,15 @@
                         // console.log(response.message);
 
                         if (response.otp) {
-                            $('#OtpModal').modal('hide');
+							$("#otp-success").html("<h4>"+response.message+"</h4>");
+							
+                            
 
                             $('#otpBtn').hide();
                             $('#submitBtn').show();
 
                             setTimeout(function() {
-                            alert(response.message);
+								$('#OtpModal').modal('hide');
                         }, 2000);
 
                         }else{
