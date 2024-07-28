@@ -75,7 +75,7 @@
                         <div id="dmpData_wrapper" class="dataTables_wrapper form-inline" role="grid">
 
                             <table class="table table-bordered table-condensed table-hover table-striped dataTable"
-                                id="example" aria-describedby="dmpData_info">
+                                id="examplee" aria-describedby="dmpData_info">
                                 <thead>
                                     <tr class="primary" role="row">
                                         <th>SL</th>
@@ -108,7 +108,8 @@
                                             <td></td>
                                             <td></td>
                                             <td>
-                                                <div class="text-center"><a href="{{ route('admin.quantity_adjustments.edit', [$item->id]) }}"><i class="fa fa-edit"></i></a>
+                                                <div class="text-center">
+												<!--a href="{{ route('admin.quantity_adjustments.edit', [$item->id]) }}"><i class="fa fa-edit"></i></a-->
                                                     <a href="#" href="#"
                                                         onclick="
                                                 var result = confirm('Are you sure you want to delete this record?');
@@ -128,7 +129,10 @@
                                     @endforeach
                                 </tbody>
                             </table>
-							
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6"></div>
+                                <div class="text-right col-sm-6 col-md-6"> {{ $quantity_adjustments->links() }}</div>
+                            </div>
                         </div>
                     </div>
                 </div>

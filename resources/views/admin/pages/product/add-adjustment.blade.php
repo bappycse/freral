@@ -16,6 +16,7 @@
             </ul>
         </div>
     </div>
+
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Adjustment</h2>
@@ -110,7 +111,8 @@
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="sellGiftCard" class="tip" title=""
                                                         data-original-title="Sell Gift Card" tabindex="-1"> <i
-                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                             </div>
                                         </div>
@@ -243,14 +245,23 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12">
-                                    <div class="fprom-group"><input type="submit" name="add_sale" value="Submit"
-                                            id="" class="btn btn-primary"
-                                            style="padding: 6px 15px; margin:15px 0;">
+
+                                {{-- @if (!$otp) --}}
+                                <div class="col-md-12" id="otpBtn">
+                                    <div class="fprom-group">
+                                        <a onclick="openOtpModal()" class="btn btn-primary">Request for OTP</a>
+                                    </div>
+                                </div>
+                                {{-- @else --}}
+                                <div class="col-md-12" id="submitBtn" style="display: none">
+                                    <div class="fprom-group">
+                                        <input type="submit" name="add_sale" value="Submit" id=""
+                                            class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
                                         <a href="{{ route('admin.adjustment_details_session_forget') }}"
                                             class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
+                                {{-- @endif --}}
                                 <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
                                     data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
                                     value
@@ -263,79 +274,110 @@
         </div>
     </div>
     </div>
-    @include('admin.pages.product.product_details_modal');
-@endsection
+    @include('admin.pages.product.product_details_modal')
 
-{{-- @php
+
+    {{-- //otp modal --}}
+    <div class="modal fade" id="OtpModal" tabindex="-1" role="dialog" aria-labelledby="OtpModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;">
+
+                        <h4 class="modal-title" id="myModalLabel">Submit otp here</h4>
+                </div>
+                <div class="modal-body">
+                    <div action="" method="GET">
+                        <div class="from-group">
+                            <label for="">OTP</label>
+                            <input class="form-control" id="otp" name="otp" type="text">
+                        </div>
+                        <div style="margin-top: 20px">
+                            <button class="btn btn-primary mt-3" type="submit" onclick="submitOtp()">Submit</button>
+                        </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    @endsection
+
+    {{-- @php
     session()->forget('adjustment_warehouse');
     session()->forget('cart_adjustment_list');
 @endphp --}}
 
-@push('scripts')
-    <script>
-        // $("#customer_id").select2();
+    @push('scripts')
+        <script>
+            // $("#customer_id").select2();
 
-        $("#add_item").autocomplete({
+            $("#add_item").autocomplete({
 
-            minLength: 2,
-            source: function(request, response) {
-                var warehouse_id = $('#warehouse_id').val();
-                if (warehouse_id == '') {
+                minLength: 2,
+                source: function(request, response) {
+                    var warehouse_id = $('#warehouse_id').val();
+                    if (warehouse_id == '') {
 
-                    alert('Please Select Warehouse');
+                        alert('Please Select Warehouse');
 
-                } else {
+                    } else {
+                        $.ajax({
+                            type: "get",
+                            url: '{{ URL::route('admin.product.search_product_for_purchase') }}',
+                            data: {
+                                term: request.term
+                            },
+                            success: response,
+                            dataType: 'json',
+                            maxResults: 10,
+                            delay: 100
+                        });
+
+                    }
+                },
+
+                // response: function(event, ui){
+                // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+                // },
+                //minLength: 2,
+                autoFocus: true,
+                open: function(event) {},
+                close: function() {},
+                focus: function(event, ui) {
+
+                },
+                open: function() {
+                    //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+                },
+                select: function(event, ui) {
+                    var product_id = ui.item.data;
+                    var warehouse_id = $('#warehouse_id').val();
                     $.ajax({
                         type: "get",
-                        url: '{{ URL::route('admin.product.search_product_for_purchase') }}',
+                        url: '{{ URL::route('admin.adjustment_details') }}',
                         data: {
-                            term: request.term
+                            product_id: product_id,
+                            warehouse_id: warehouse_id,
                         },
-                        success: response,
-                        dataType: 'json',
-                        maxResults: 10,
-                        delay: 100
-                    });
-
-                }
-            },
-
-            // response: function(event, ui){
-            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
-            // },
-            //minLength: 2,
-            autoFocus: true,
-            open: function(event) {},
-            close: function() {},
-            focus: function(event, ui) {
-
-            },
-            open: function() {
-                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
-            },
-            select: function(event, ui) {
-                var product_id = ui.item.data;
-                var warehouse_id = $('#warehouse_id').val();
-                $.ajax({
-                    type: "get",
-                    url: '{{ URL::route('admin.adjustment_details') }}',
-                    data: {
-                        product_id: product_id,
-                        warehouse_id: warehouse_id,
-                    },
-                    success: function(response) {
-                        // console.log(response);
-                        $("#add_item").val('');
-                        if (response == 0) {
-                            alert('ok');
-                        } else {
-                            var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
-                            if (ckdup) {
-                                alert('Product Already Addedd!!!')
-                                // sales_get_total_amount_quantity();
+                        success: function(response) {
+                            // console.log(response);
+                            $("#add_item").val('');
+                            if (response == 0) {
+                                alert('ok');
                             } else {
-                                var quantity = response.quantity;
-                                $('.ui-sortable').prepend(` <tr>
+                                var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                                if (ckdup) {
+                                    alert('Product Already Addedd!!!')
+                                    // sales_get_total_amount_quantity();
+                                } else {
+                                    var quantity = response.quantity;
+                                    $('.ui-sortable').prepend(` <tr>
                                     <th onClick="productDetails(${response.product_id })"
                                                                 data-toggle="modal" data-target="#modalDetails">${response.sku}-${response.name}
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}"
@@ -359,67 +401,67 @@
                                     style="opacity:0.5; filter:alpha(opacity=50);" onclick="delete_adjustment_items(${response.product_id})"></i>
                                     </th>
                                 </tr>`);
+                                }
                             }
-                        }
-                    },
-                    dataType: 'json',
-                    maxResults: 10,
-                    delay: 100
-                });
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
 
+                }
+            });
+
+            function count_adjustment_quantity(id, warehouse_id) {
+                var avialable_quantity = parseInt($("#quantity_" + id + "").val());
+                var quantity = parseInt($("#changble_quantity_" + id + "").val());
+                var action_type = $("#action_type_" + id + " option:selected").val();
+                // alert("opss " + action_type);
+
+                if (action_type == 'subtraction' && quantity > avialable_quantity) {
+                    alert("Qunatity less than " + avialable_quantity + " ");
+                    $('#changble_quantity_' + id + '').val(avialable_quantity);
+                }
+                quantity = parseInt($("#changble_quantity_" + id + "").val());
+                setTimeout(() => {
+                    // alert(avialable_quantity);
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.adjustment_details') }}',
+                        data: {
+                            product_id: id,
+                            warehouse_id: warehouse_id,
+                            changble_quantity: quantity,
+                            action_type: action_type,
+                        },
+                        success: function(result) {
+                            // $("#total_adjustment_qty").html(quantity);
+                            // $("#adjustment_total_qty").val(result.changble_quantity);
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+
+                }, 1000);
             }
-        });
 
-        function count_adjustment_quantity(id, warehouse_id) {
-            var avialable_quantity = parseInt($("#quantity_" + id + "").val());
-            var quantity = parseInt($("#changble_quantity_" + id + "").val());
-            var action_type = $("#action_type_" + id + " option:selected").val();
-            // alert("opss " + action_type);
-
-            if (action_type == 'subtraction' && quantity > avialable_quantity) {
-                alert("Qunatity less than " + avialable_quantity + " ");
-                $('#changble_quantity_' + id + '').val(avialable_quantity);
-            }
-            quantity = parseInt($("#changble_quantity_" + id + "").val());
-            setTimeout(() => {
-                // alert(avialable_quantity);
+            function delete_adjustment_items(id) {
+                // alert(id);
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.adjustment_details') }}',
+                    url: '{{ URL::route('admin.quantity_adjustment_product_delete') }}',
                     data: {
                         product_id: id,
-                        warehouse_id: warehouse_id,
-                        changble_quantity: quantity,
-                        action_type: action_type,
                     },
-                    success: function(result) {
-                        // $("#total_adjustment_qty").html(quantity);
-                        // $("#adjustment_total_qty").val(result.changble_quantity);
-                    },
-                    dataType: 'json',
-                    maxResults: 10,
-                    delay: 100
-                });
-
-            }, 1000);
-        }
-
-        function delete_adjustment_items(id) {
-            // alert(id);
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.quantity_adjustment_product_delete') }}',
-                data: {
-                    product_id: id,
-                },
-                success: function(response) {
-                    // console.log(response);
-                    if (response == 0) {} else {
-                        $('.ui-sortable').html('');
-                        $.each(response, function(key, value) {
-                            // console.log(value);
-                            var quantity = value.quantity;
-                            $('.ui-sortable').prepend(` <tr>
+                    success: function(response) {
+                        console.log(response);
+                        if (response != '0') {
+                            $('.ui-sortable').html('');
+                            $.each(response, function(key, value) {
+                                // console.log(value);
+                                var quantity = value.quantity;
+                                $('.ui-sortable').prepend(` <tr>
                         <th  onClick="productDetails(${response.product_id })"
                                                                 data-toggle="modal" data-target="#modalDetails">${value.sku}-${value.name}
                             <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}"
@@ -444,51 +486,101 @@
                         </th>
                     </tr>`);
 
-                        });
-                    }
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
-        }
-
-        function checkValue() {
-            var cart_quantity = $('#cart_quantity').val();
-            if (cart_quantity == 0) {
-                alert('Select Mimimum One Product in the cart');
-                return false;
+                            });
+                        }
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
             }
-        }
 
-        function set_null() {
-            document.getElementById("add_item").value = "";
-        }
-
-        // barcode scanner double enter preventDefault
-        $(":input").keypress(function(event) {
-            if (event.which == '13') {
-                event.preventDefault();
-            }
-        });
-
-        function clearCart() {
-            // sessionStorage.removeItem('cart_adjustment_list');
-            // sessionStorage.removeItem('adjustment_warehouse');
-            // sessionStorage.clear();
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.quantity_adjustment_product_delete') }}',
-                data: {
-                    product_id: null,
-                    clear_cart: true,
-                },
-                success: function(response) {
-                    // console.log(response);
-                    $('.ui-sortable').html('');
+            function checkValue() {
+                var cart_quantity = $('#cart_quantity').val();
+                if (cart_quantity == 0) {
+                    alert('Select Mimimum One Product in the cart');
+                    return false;
                 }
+            }
 
+            function set_null() {
+                document.getElementById("add_item").value = "";
+            }
+
+            // barcode scanner double enter preventDefault
+            $(":input").keypress(function(event) {
+                if (event.which == '13') {
+                    event.preventDefault();
+                }
             });
-        }
-    </script>
-@endpush
+
+            function clearCart() {
+                // sessionStorage.removeItem('cart_adjustment_list');
+                // sessionStorage.removeItem('adjustment_warehouse');
+                // sessionStorage.clear();
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.quantity_adjustment_product_delete') }}',
+                    data: {
+                        product_id: null,
+                        clear_cart: true,
+                    },
+                    success: function(response) {
+                        // console.log(response);
+                        $('.ui-sortable').html('');
+                    }
+
+                });
+            }
+
+            function openOtpModal() {
+                if ($('.ui-sortable tr').length === 0) {
+                    alert('Please select product first!')
+                } else {
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.create_adjustment_otp') }}',
+                        data: {
+                            product_id: null,
+                            clear_cart: true,
+                        },
+                        success: function(response) {
+                            // console.log(response.message);
+                            if (response.data) {
+                                $('#OtpModal').modal('show');
+                            } else {
+                                alert(response.message)
+                            }
+                        }
+
+                    });
+                }
+            }
+
+            function submitOtp() {
+                var otp = $("#otp").val();
+                console.log(otp);
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.check_adjustment_otp') }}',
+                    data: {
+                        otp: otp,
+                    },
+                    success: function(response) {
+                        // console.log(response.message);
+                        $('#OtpModal').modal('hide');
+
+                        if (response.otp) {
+                            $('#otpBtn').hide();
+                            $('#submitBtn').show();
+                        }
+                        setTimeout(function() {
+                            alert(response.message);
+                        }, 2000);
+                    }
+
+                });
+
+            }
+        </script>
+    @endpush

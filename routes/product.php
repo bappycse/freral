@@ -117,7 +117,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
 
     Route::group(['prefix' => 'product'], function () {
-        Route::resource('/quantity_adjustments', QuantityAdjustmentController::class);
+        Route::resource('quantity_adjustments', QuantityAdjustmentController::class);
         Route::get('/adjustment-details', [QuantityAdjustmentController::class, 'adjustment_details'])
             ->name('adjustment_details');
         Route::get('/adjustment-details-session-forget', [QuantityAdjustmentController::class, 'adjustment_details_session_forget'])
@@ -126,6 +126,12 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
             ->name('count_adjustment_quantity');
         Route::get('/quantity-adjustment-product-delete', [QuantityAdjustmentController::class, 'quantity_adjustment_product_delete'])
             ->name('quantity_adjustment_product_delete');
+        Route::get('/create_adjustment_otp', [QuantityAdjustmentController::class, 'create_adjustment_otp'])
+            ->name('create_adjustment_otp');
+        Route::get('/adjustment_otp', [QuantityAdjustmentController::class, 'adjustment_otp'])
+            ->name('adjustment_otp');
+        Route::get('/check_adjustment_otp', [QuantityAdjustmentController::class, 'check_adjustment_otp'])
+            ->name('check_adjustment_otp');
 
         Route::get('/product/update-adjustment-details', [QuantityAdjustmentController::class, 'update_adjustment_details'])
             ->name('update_adjustment_details');

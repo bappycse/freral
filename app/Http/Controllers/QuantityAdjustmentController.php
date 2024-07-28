@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AdjustmentOtp;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Auth;
@@ -9,6 +10,8 @@ use App\Models\Product;
 use App\Models\ProductPrice;
 use App\Models\QuantityAdjustment;
 use App\Models\Warehouse;
+use Illuminate\Support\Str;
+use Carbon\Carbon;
 
 class QuantityAdjustmentController extends Controller
 {
@@ -21,13 +24,16 @@ class QuantityAdjustmentController extends Controller
     }
     public function index()
     {
-        $quantity_adjustments = QuantityAdjustment::orderBy('id', 'DESC')->get();
+        $per_page = request()->par_page ?? 100;
+        $quantity_adjustments = QuantityAdjustment::orderBy('id', 'DESC')->paginate($per_page)
+            ->withQueryString();
         return view('admin.pages.product.quantity-adjustments', compact('quantity_adjustments'));
     }
 
     public function create()
     {
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+
         return view('admin.pages.product.add-adjustment', compact('warehouses'));
     }
 
@@ -389,27 +395,39 @@ class QuantityAdjustmentController extends Controller
             $request->session()->forget('cart_adjustment_list');
             return 0;
         } else {
+            // $quantity_adjustment_list_pp = Session::get('cart_adjustment_list');
+            // foreach ($quantity_adjustment_list_pp as $key => $value) {
+
+            //     if ($value['product_id'] == $product_id) {
+            //     } else {
+
+            //         $quantity_adjustment_list_ar = array(
+            //             "product_id" => $value['product_id'],
+            //             "sku" => $value['sku'],
+            //             "name" => $value['name'],
+            //             "quantity" => $value['quantity'],
+            //             "changble_quantity" => $value['changble_quantity'],
+            //             "action_type" => $value['action_type']
+            //         );
+            //         $cart_adjustment_list[] = $quantity_adjustment_list_ar;
+            //     }
+            // }
+            // $request->session()->forget('cart_adjustment_list');
+
+            // $request->session()->put('cart_adjustment_list', $cart_adjustment_list);
+            // return $cart_adjustment_list;
+
             $quantity_adjustment_list_pp = Session::get('cart_adjustment_list');
-            foreach ($quantity_adjustment_list_pp as $key => $value) {
+            $product_id_to_remove = $product_id;
 
-                if ($value['product_id'] == $product_id) {
-                } else {
+            $cart_adjustment_list = array_filter($quantity_adjustment_list_pp, function ($item) use ($product_id_to_remove) {
+                return $item['product_id'] != $product_id_to_remove;
+            });
 
-                    $quantity_adjustment_list_ar = array(
-                        "product_id" => $value['product_id'],
-                        "sku" => $value['sku'],
-                        "name" => $value['name'],
-                        "quantity" => $value['quantity'],
-                        "changble_quantity" => $value['changble_quantity'],
-                        "action_type" => $value['action_type']
-                    );
-                    $cart_adjustment_list[] = $quantity_adjustment_list_ar;
-                }
-            }
-            $request->session()->forget('cart_adjustment_list');
-
+            // Reset the session with the updated cart adjustment list
             $request->session()->put('cart_adjustment_list', $cart_adjustment_list);
-            return $cart_adjustment_list;
+
+            // return $cart_adjustment_list;
             return response()->json($cart_adjustment_list);
         }
     }
@@ -548,5 +566,72 @@ class QuantityAdjustmentController extends Controller
 
         return redirect()->back()
             ->with('info', 'Adjustment Reset Successfully!');
+    }
+
+    public function create_adjustment_otp(Request $request)
+    {
+
+        // Get the current user ID
+        $userId = Auth::user()->id;
+
+        // Check if the user has created an OTP in the last 15 minutes
+        $recentOtp = AdjustmentOtp::where('user_id', $userId)
+            ->where('created_at', '>=', Carbon::now()->subMinutes(15))
+            ->first();
+
+        // if ($recentOtp) {
+        //     return response()->json(['message' => 'You have already created an OTP in the last 15 minutes. Please wait before creating another.']);
+        // }
+
+        // Generate a random 3-letter and 3-digit OTP
+        $letters = Str::random(3);
+        $digits = str_pad(rand(0, 999), 3, '0', STR_PAD_LEFT);
+        $otp = $letters . $digits;
+
+        //check last 15 minite same user create any otp
+        $time = Carbon::now()->addMinutes(15);
+
+        //save data
+        if ($recentOtp) {
+            $data = $recentOtp;
+        } else {
+            $data = AdjustmentOtp::create([
+                'user_id' => Auth::user()->id,
+                'otp' => $otp,
+                'end_time' => Carbon::now()->addMinutes(15),
+            ]);
+        }
+
+        if ($data) {
+            return response()->json(['data' => $data], 200);
+        } else {
+            return response()->json(['message' => 'OTP not send.']);
+        }
+    }
+    public function adjustment_otp(Request $request)
+    {
+        $per_page = $request->per_page ?? 100;
+        //save data
+        $data = AdjustmentOtp::with('user')->orderBy('id', 'DESC')->paginate($per_page)
+            ->withQueryString();
+
+        return view('admin.pages.product.adjustment_otp', compact('data'));
+    }
+
+
+    public function check_adjustment_otp(Request $request)
+    {
+
+        if ($request->otp) {
+            $findOtp = AdjustmentOtp::where('otp', request()->otp)->first();
+            if ($findOtp && Carbon::now()->lessThanOrEqualTo(Carbon::parse($findOtp->end_time))) {
+                $otp = $request->otp;
+                return response()->json(['message' => 'OTP match successfully', 'otp' => $otp]);
+            } else {
+                return response()->json(['message' => 'OTP not found or expired']);
+            }
+        }
+
+        return response()->json(['message' => 'OTP not found']);
     }
 }
