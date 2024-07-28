@@ -295,6 +295,7 @@
                         <div class="from-group">
                             <label for="">OTP</label>
                             <input class="form-control" id="otp" name="otp" type="text">
+                            <small id="otp-error" class="text-danger"></small>
                         </div>
                         <div style="margin-top: 20px">
                             <button class="btn btn-primary mt-3" type="submit" onclick="submitOtp()">Submit</button>
@@ -568,11 +569,15 @@
                     },
                     success: function(response) {
                         // console.log(response.message);
-                        $('#OtpModal').modal('hide');
 
                         if (response.otp) {
+                            $('#OtpModal').modal('hide');
+
                             $('#otpBtn').hide();
                             $('#submitBtn').show();
+
+                        }else{
+                            $('#otp-error').html(response.message);
                         }
                         setTimeout(function() {
                             alert(response.message);
