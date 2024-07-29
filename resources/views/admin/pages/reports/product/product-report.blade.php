@@ -235,10 +235,13 @@
                                             <td class="text-right">
                                                 @php
                                                     // use App\Models\QuantityAdjustmentItem;
-                                                    $qunatity_adjustment = App\Models\QuantityAdjustmentItem::where(
-                                                        'product_id',
-                                                        $item->id,
-                                                    )->sum('quantity');
+                                                    $qunatity_adjustment_query = App\Models\QuantityAdjustmentItem::query();
+                                                    
+                                                    if (request()->warehouse_id) {
+                                                        $qunatity_adjustment_query->where('warehouse_id', request()->warehouse_id);
+                                                    }
+
+                                                    $qunatity_adjustment = $qunatity_adjustment_query->where('product_id',$item->id)->sum('quantity');
                                                     $total_adjustment += $qunatity_adjustment;
 
                                                     // ->pluck('quantity_adjustment_id')
@@ -476,6 +479,7 @@
         </div>
     </div>
 @endsection
+
 @push('scripts')
     <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
     <script type="text/javascript">

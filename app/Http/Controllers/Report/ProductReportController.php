@@ -122,7 +122,10 @@ class ProductReportController extends Controller
 
 
             $data = Product::with([
-                'productPrice' => function ($query) {
+                'productPrice' => function ($query) use ($request) {
+                    if ($request->warehouse_id) {
+                        $query->where('warehouse_id', $request->warehouse_id);
+                    }
                     $query->groupBy('product_id')
                         ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
                 }, 'prs_item' => function ($query) use ($request) {

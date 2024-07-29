@@ -181,7 +181,6 @@
                                                                         id="action_type_{{ $product_id }}"
                                                                         class="form-control"
                                                                         onchange="count_adjustment_quantity({{ $product_id }},{{ $warehouse_id }})">
-																		<option value="">Select Type</option>
                                                                         <option value="addition"
                                                                             {{ $action_type == 'addition' ? 'selected' : '' }}>
                                                                             Addition</option>
@@ -246,6 +245,8 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                <input type="hidden" name="otp" id="otp-input" value="">
 
                                 {{-- @if (!$otp) --}}
                                 <div class="col-md-12" id="otpBtn">
@@ -391,7 +392,6 @@
                                     <th>
                                         <select name="action_type" id="action_type_${response.product_id}" class="form-control" 
                                         onchange="count_adjustment_quantity(${response.product_id},${response.warehouse_id})">
-                                        <option value="">Select Type</option>
                                         <option value="addition">Addition</option>
                                         <option value="subtraction">Subtraction</option>
                                         </select>
@@ -476,7 +476,6 @@
                         <th>
                             <select name="action_type" id="action_type_${value.product_id}" class="form-control" 
                             onchange="count_adjustment_quantity(${value.product_id},${value.warehouse_id})">
-                            <option value="">Select Type</option>
                             <option value="addition">Addition</option>
                             <option value="subtraction">Subtraction</option>
                             </select>

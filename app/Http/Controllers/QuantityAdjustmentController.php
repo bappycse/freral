@@ -83,6 +83,7 @@ class QuantityAdjustmentController extends Controller
                 'attachment' => 1,
                 'status' => 1,
                 'date' => $request->date,
+                'otp' => $request->otp,
                 'created_by' => Auth::user()->id,
                 // 'adjustment_items' =>$adjustment_items 
 

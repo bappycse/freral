@@ -83,6 +83,7 @@
                                         <th style="width: 198px;">Reference No</th>
                                         <th style="width: 198px;">Warehouse</th>
                                         <th style="width: 198px;">Created by</th>
+                                        <th style="width: 198px;">Used OTP</th>
                                         <th style="width: 273px;">Note</th>
                                         <th style="min-width: 30px; width: 18px; text-align: center;"><i
                                                 class="fa fa-chain"></i></th>
@@ -104,12 +105,13 @@
                                                 data-target="#modalDetails" class="tip">
                                                 {{ ucfirst($item->warehouse->name) }}</td>
                                             <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
-                                                data-target="#modalDetails" class="tip">{{ Auth::user()->name }}</td>
-                                            <td></td>
+                                                data-target="#modalDetails" class="tip">{{ $item->user->name }}</td>
+                                            <td>{{ $item->otp }}</td>
+                                            <td>{!! $item->note !!}</td>
                                             <td></td>
                                             <td>
                                                 <div class="text-center">
-												<!--a href="{{ route('admin.quantity_adjustments.edit', [$item->id]) }}"><i class="fa fa-edit"></i></a-->
+                                                   <!-- <a href="{{ route('admin.quantity_adjustments.edit', [$item->id]) }}"><i class="fa fa-edit"></i></a> -->
                                                     <a href="#" href="#"
                                                         onclick="
                                                 var result = confirm('Are you sure you want to delete this record?');
