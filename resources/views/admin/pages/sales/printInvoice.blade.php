@@ -649,7 +649,7 @@
 
                     </div>
                     <div class="table-responsive">
-                        <table class="table table-bordered table-hover table-striped print-table order-table">
+                        <table width="100%" border="0" class="table table table-bordered" cellpadding="0" cellspacing="0" id="list_table">
 
                             <thead>
 
@@ -1076,7 +1076,7 @@
 
                 </div>
                 <div class="table-responsive">
-                    <table class="table table-bordered table-hover table-striped print-table order-table">
+                    <table width="100%" border="0" class="table table table-bordered" cellpadding="0" cellspacing="0" id="list_table">
 
                         <thead>
 
