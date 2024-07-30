@@ -218,6 +218,15 @@
                                                                             #list_table {
                                                                                 background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat;
                                                                             }
+																			@media print {
+                                                                                #list_table {
+                                                                                    background: url("https://eurasiasupplies.com/eurasia/images/paid_trans.png") no-repeat !important;
+                                                                                    -webkit-print-color-adjust: exact;
+                                                                                    /* For webkit browsers */
+                                                                                    print-color-adjust: exact;
+                                                                                    /* For other browsers */
+                                                                                }
+                                                                            }
                                                                         </style>
                                                                     </b>
                                                                 @else
@@ -568,6 +577,15 @@
 											#paid_image {
 												background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat;
 												background-position-y: center;
+											}
+											@media print {
+												#paid_image {
+													background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat !important;
+													-webkit-print-color-adjust: exact;
+													/* For webkit browsers */
+													print-color-adjust: exact;
+													/* For other browsers */
+												}
 											}
 										</style>
                                     @endif
@@ -987,6 +1005,15 @@
 											background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat;
 											background-position-y: center;
 										}
+										@media print {
+												#paid_image {
+													background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat !important;
+													-webkit-print-color-adjust: exact;
+													/* For webkit browsers */
+													print-color-adjust: exact;
+													/* For other browsers */
+												}
+											}
 									</style>
                                 @endif
                                 <br>
