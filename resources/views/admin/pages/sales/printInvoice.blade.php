@@ -577,11 +577,13 @@
 											#paid_image {
 												background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat;
 												background-position-y: center;
+												backgorund-size:contain;
 											}
 											@media print {
 												#paid_image {
 													background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat !important;
 													-webkit-print-color-adjust: exact;
+													backgorund-size:contain;
 													/* For webkit browsers */
 													print-color-adjust: exact;
 													/* For other browsers */
@@ -649,7 +651,7 @@
 
                     </div>
                     <div class="table-responsive">
-                        <table width="100%" border="0" class="table table table-bordered" cellpadding="0" cellspacing="0" id="list_table">
+                        <table width="100%" border="0" class="table table table-bordered" cellpadding="0" cellspacing="0" id="paid_image">
 
                             <thead>
 
@@ -754,7 +756,7 @@
                                 @endforeach
 
                             </tbody>
-                            <tfoot id="paid_image">
+                            <tfoot>
                                 @if ($sales_return->isNotEmpty())
                                     <tr>
                                         <td colspan="5" style="text-align:right; padding-right:10px;">Total Return
@@ -1004,11 +1006,13 @@
 										#paid_image {
 											background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat;
 											background-position-y: center;
+											backgorund-size:contain;
 										}
 										@media print {
 												#paid_image {
 													background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat !important;
 													-webkit-print-color-adjust: exact;
+													backgorund-size:contain;
 													/* For webkit browsers */
 													print-color-adjust: exact;
 													/* For other browsers */
@@ -1076,7 +1080,7 @@
 
                 </div>
                 <div class="table-responsive">
-                    <table width="100%" border="0" class="table table table-bordered" cellpadding="0" cellspacing="0" id="list_table">
+                    <table width="100%" border="0" class="table table table-bordered" cellpadding="0" cellspacing="0" id="paid_image">
 
                         <thead>
 
@@ -1181,7 +1185,7 @@
                             @endforeach
 
                         </tbody>
-                        <tfoot id="paid_image">
+                        <tfoot>
                             @if ($sales_return->isNotEmpty())
                                 <tr>
                                     <td colspan="5" style="text-align:right; padding-right:10px;">Total Return
