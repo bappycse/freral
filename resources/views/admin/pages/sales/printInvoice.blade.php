@@ -578,6 +578,7 @@
 												background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat;
 												background-position-y: center;
 												backgorund-size:contain;
+												background-color: transparent;
 											}
 											@media print {
 												#paid_image {
@@ -587,6 +588,7 @@
 													/* For webkit browsers */
 													print-color-adjust: exact;
 													/* For other browsers */
+													background-color: transparent;
 												}
 											}
 										</style>
@@ -1007,6 +1009,7 @@
 											background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat;
 											background-position-y: center;
 											backgorund-size:contain;
+											background-color: transparent;
 										}
 										@media print {
 												#paid_image {
@@ -1016,6 +1019,7 @@
 													/* For webkit browsers */
 													print-color-adjust: exact;
 													/* For other browsers */
+													background-color: transparent;
 												}
 											}
 									</style>
