@@ -12,6 +12,7 @@ use App\Http\Controllers\Report\ProductReportController;
 use App\Http\Controllers\Report\PurchaseReportController;
 use App\Http\Controllers\Report\StaffReportController;
 use App\Http\Controllers\Report\SupplierReportController;
+use App\Http\Controllers\Report\TransfersReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['auth']], function () {
