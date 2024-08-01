@@ -35,8 +35,9 @@ class Transfer extends Model
     {
         return $this->belongsTo(User::class, 'updated_by');
     }
+	
 	public function biller2(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'updated_by');
-    }
+		return $this->belongsTo(User::class, 'updated_by');
+	}
 }
