@@ -1258,6 +1258,10 @@
                                 </li>
                             </ul>
                         </li>
+						<li class="{{ request()->is('admin/report/transfers-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.transfers_report') }}"> <i class="fa fa-exchange"></i><span
+                                    class="text"> Transfers Report</span> </a>
+                        </li>
                         <li
                             class="{{ request()->is('admin/report/sales-report') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
                             <a class="dropmenu" href="#"> <i class="fa fa-heart"></i>
@@ -1453,6 +1457,10 @@
                                 </li>
                             </ul>
                         </li>
+						<li class="{{ request()->is('admin/report/transfers-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.transfers_report') }}"> <i class="fa fa-exchange"></i><span
+                                    class="text"> Transfers Report</span> </a>
+                        </li>
                         <li
                             class="{{ request()->is('admin/report/sales-report') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
                             <a class="dropmenu" href="#"> <i class="fa fa-heart"></i>

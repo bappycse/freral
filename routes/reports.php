@@ -139,6 +139,14 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
         ->name('report.adjustment_report_excel');
         Route::get('/adjustment-report_pdf', [AdjustmentReportController::class, 'getAdjustmentReportPdf'])
         ->name('report.adjustment_report_pdf');
+		
+	//transfers Reports
+    Route::get('/transfers-report', [TransfersReportController::class, 'getTransfersReport'])
+    ->name('report.transfers_report');
+    Route::get('/transfers-report_pdf', [TransfersReportController::class, 'getTransfersReportPdf'])
+        ->name('report.transfers_report_pdf');
+    Route::get('/transfers-report_excel', [TransfersReportController::class, 'getTransfersReportExcel'])
+        ->name('report.transfers_report_excel');
 
     //---Category--- Report Routes...
     Route::get('/category-report', [CategoryReportController::class, 'getCategoryReport'])
