@@ -41,8 +41,13 @@
                 </td>
                 <td class="text-right">
                     @php
-                        $item_order_amount = $item->grand_total;
-                        $total_order_amount += $item->grand_total;
+                        $order_return_amount = 0;
+							if ($item->product_return) {
+								$order_return_amount = $item->product_return->order_return_amount;
+								
+							}
+                            $item_order_amount = $item->grand_total + $order_return_amount;
+                            $total_order_amount += $item->grand_total + $order_return_amount;
                     @endphp
                     {{ number_format($item_order_amount, 2) }}
                 </td>
@@ -58,9 +63,9 @@
                 </td>
                 <td class="text-right">
                     @php
-                        $net_order_cost = intval($item_order_amount - $order_return_amount);
-                        $total_net_order_cost += $net_order_cost;
-                    @endphp
+						$net_order_cost = intval($item_order_amount - $order_return_amount);
+						$total_net_order_cost += $net_order_cost;
+					@endphp
                     {{ number_format($net_order_cost, 2) }}
                 </td>
                 <td class="text-right">

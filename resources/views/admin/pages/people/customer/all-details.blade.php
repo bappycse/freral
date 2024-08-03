@@ -23,7 +23,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="small-box padding1010 col-sm-4 bblue">
-                                <h3>{{ number_format(intval($data['total_amount']) - intval($data['total_return_amount']), 2) }}
+                                <h3>{{ number_format(intval($data['total_amount']), 2) }}
                                 </h3>
 
                                 <p>Net Sales Amount</p>
@@ -34,7 +34,7 @@
                                 <p>Total Payment</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>{{ number_format(intval($data['total_amount']) - intval($data['total_return_amount']) - intval($data['total_payment_amount']), 2) }}
+                                <h3>{{ number_format(intval($data['total_amount']) - intval($data['total_payment_amount']), 2) }}
                                 </h3>
 
                                 <p>Due Amount</p>
@@ -323,8 +323,9 @@
                                                     </th>
                                                     <th class="text-right">{{ number_format($total, 2) }}
                                                     </th>
-                                                    <th></th>
-                                                    <th></th>
+                                                    <th class="text-right">{{ number_format($total_paid, 2) }}
+													</th>
+                                                    <th class="text-right">{{ number_format($total_due, 2) }}</th>
                                                     <th></th>
                                                 </tr>
                                             </tfoot>
@@ -661,15 +662,19 @@
                                                             {{ $ordId }}
                                                         </td>
                                                         <td class="text-right">
-                                                            @php
-                                                                $item_order_amount = $item->grand_total;
-                                                                $total_order_amount += $item->grand_total;
+															@php
+                                                                $order_return_amount = 0;
+                                                                if ($item->product_return) {
+                                                                    $order_return_amount = $item->product_return->order_return_amount;
+                                                                    
+                                                                }
+                                                                $item_order_amount = $item->grand_total + $order_return_amount;
+                                                                $total_order_amount += $item->grand_total + $order_return_amount;
                                                             @endphp
                                                             {{ number_format($item_order_amount, 2) }}
                                                         </td>
                                                         <td class="text-right">
                                                             @php
-                                                                $order_return_amount = 0;
                                                                 if ($item->product_return) {
                                                                     $order_return_amount = $item->product_return->order_return_amount;
                                                                     $total_return_amount += $order_return_amount;
@@ -679,7 +684,7 @@
                                                         </td>
                                                         <td class="text-right">
                                                             @php
-                                                                $net_order_cost = intval($item_order_amount - $order_return_amount);
+                                                                $net_order_cost = intval($item_order_amount-$order_return_amount);
                                                                 $total_net_order_cost += $net_order_cost;
                                                             @endphp
                                                             {{ number_format($net_order_cost, 2) }}
