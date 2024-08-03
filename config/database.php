@@ -58,6 +58,7 @@ return [
             'prefix_indexes' => true,
             'strict' => false,
             'engine' => null,
+			'timezone' => '+06:00', // Add this line
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
@@ -78,6 +79,7 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
+			'timezone' => '+06:00', // Add this line
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
