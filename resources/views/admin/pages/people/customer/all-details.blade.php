@@ -230,6 +230,7 @@
 
                                             <tbody>
                                                 @forelse ($data['sales'] as $item)
+													@if($item->order_status!=0)
                                                     <tr>
                                                         <td class="text-center">{{ $loop->iteration }}</td>
                                                         <td class="text-center"
@@ -310,6 +311,7 @@
                                                             </div>
                                                         </td>
                                                     </tr>
+													@endif
                                                 @empty
                                                     <tr>
                                                         <td colspan="11" class="text-center">No Data Found</td>
@@ -645,68 +647,70 @@
                                             @endphp
                                             <tbody>
                                                 @forelse ($data['customer_payment'] as $item)
-                                                    <tr>
-                                                        <td class="text-center">{{ $loop->iteration }}</td>
-                                                        <td class="text-center">{{ $item->order_date }}</td>
-                                                        <td class="text-center">
-                                                            @php
-                                                                $ordId = '';
-                                                                if ($item->id) {
-                                                                    $extrastr = $item->id;
-                                                                    if (strlen($item->id) < 6) {
-                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-                                                                    }
-                                                                    $ordId = 'ORD-' . date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id;
-                                                                }
-                                                            @endphp
-                                                            {{ $ordId }}
-                                                        </td>
-                                                        <td class="text-right">
-															@php
-                                                                $order_return_amount = 0;
-                                                                if ($item->product_return) {
-                                                                    $order_return_amount = $item->product_return->order_return_amount;
-                                                                    
-                                                                }
-                                                                $item_order_amount = $item->grand_total + $order_return_amount;
-                                                                $total_order_amount += $item->grand_total + $order_return_amount;
-                                                            @endphp
-                                                            {{ number_format($item_order_amount, 2) }}
-                                                        </td>
-                                                        <td class="text-right">
-                                                            @php
-                                                                if ($item->product_return) {
-                                                                    $order_return_amount = $item->product_return->order_return_amount;
-                                                                    $total_return_amount += $order_return_amount;
-                                                                }
-                                                            @endphp
-                                                            {{ number_format($order_return_amount, 2) }}
-                                                        </td>
-                                                        <td class="text-right">
-                                                            @php
-                                                                $net_order_cost = intval($item_order_amount-$order_return_amount);
-                                                                $total_net_order_cost += $net_order_cost;
-                                                            @endphp
-                                                            {{ number_format($net_order_cost, 2) }}
-                                                        </td>
-                                                        <td class="text-right">
-                                                            @php
-                                                                $order_payment_amount = 0;
-                                                                if ($item->customer_payment) {
-                                                                    $order_payment_amount = $item->customer_payment->order_payment_amount;
-                                                                    $total_payment_amount += $order_payment_amount;
-                                                                }
-                                                            @endphp
-                                                            {{ number_format($order_payment_amount, 2) }}
-                                                        </td>
-                                                        <td class="text-right">
-                                                            @php
-                                                                $balance = intval($order_payment_amount - $net_order_cost);
-                                                                $total_blance += $balance;
-                                                            @endphp
-                                                            {{ number_format($balance, 2) }}
-                                                        </td>
-                                                    </tr>
+													@if($item->order_status!=0)
+														<tr>
+															<td class="text-center">{{ $loop->iteration }}</td>
+															<td class="text-center">{{ $item->order_date }}</td>
+															<td class="text-center">
+																@php
+																	$ordId = '';
+																	if ($item->id) {
+																		$extrastr = $item->id;
+																		if (strlen($item->id) < 6) {
+																			$extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+																		}
+																		$ordId = 'ORD-' . date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id;
+																	}
+																@endphp
+																{{ $ordId }}
+															</td>
+															<td class="text-right">
+																@php
+																	$order_return_amount = 0;
+																	if ($item->product_return) {
+																		$order_return_amount = $item->product_return->order_return_amount;
+																		
+																	}
+																	$item_order_amount = $item->grand_total + $order_return_amount;
+																	$total_order_amount += $item->grand_total + $order_return_amount;
+																@endphp
+																{{ number_format($item_order_amount, 2) }}
+															</td>
+															<td class="text-right">
+																@php
+																	if ($item->product_return) {
+																		$order_return_amount = $item->product_return->order_return_amount;
+																		$total_return_amount += $order_return_amount;
+																	}
+																@endphp
+																{{ number_format($order_return_amount, 2) }}
+															</td>
+															<td class="text-right">
+																@php
+																	$net_order_cost = intval($item_order_amount-$order_return_amount);
+																	$total_net_order_cost += $net_order_cost;
+																@endphp
+																{{ number_format($net_order_cost, 2) }}
+															</td>
+															<td class="text-right">
+																@php
+																	$order_payment_amount = 0;
+																	if ($item->customer_payment) {
+																		$order_payment_amount = $item->customer_payment->order_payment_amount;
+																		$total_payment_amount += $order_payment_amount;
+																	}
+																@endphp
+																{{ number_format($order_payment_amount, 2) }}
+															</td>
+															<td class="text-right">
+																@php
+																	$balance = intval($order_payment_amount - $net_order_cost);
+																	$total_blance += $balance;
+																@endphp
+																{{ number_format($balance, 2) }}
+															</td>
+														</tr>
+													@endif
                                                 @empty
                                                     <tr>
                                                         <td colspan="8" class="text-center">No Data Found</td>
