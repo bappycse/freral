@@ -1383,9 +1383,9 @@
                     </ul>
                 </li>
             @else
-                {{-- <li class="{{ request()->is('admin/report*') ? 'active' : '' }}">
+                <li class="{{ request()->is('admin/report*') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-bar-chart-o"></i>
-                        <span class="text">Reports </span> <span class="chevron closed"></span> </a>
+                    <span class="text">Reports </span> <span class="chevron closed"></span> </a>
                     <ul style="{{ request()->is('admin/report*') ? 'display: block' : 'display: none' }}">
                         <li class="">
                             <a class="dropmenu" href="#"> <i class="fa fa-arrows-alt"></i> <span
@@ -1484,12 +1484,11 @@
                                 <li class="{{ request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
                                     <a class="submenu" href="{{ route('admin.report.item_report') }}"> <i
                                             class="fa fa-asterisk fa-spin fa-3x fa-fw"></i> <span class="text">Report
-                                            By
-                                            Item</span>
+                                            By Item</span>
                                     </a>
                                 </li>
                             </ul>
-                        </li> --}}
+                        </li>
                 {{-- <li id="reports_index">
                             <a href="#"> <i class="fa fa-bars"></i><span class="text"> Overview Chart</span>
                             </a>
