@@ -170,9 +170,9 @@
                     </div>
 
                     <div class="">
-					@php 
+					{{--@php 
 						echo '<pre>';print_r($transfers);echo '</pre>';
-					@endphp
+					@endphp --}}
                         <div id="" class="" role="">
                             <table id="examplee" cellpadding="0" cellspacing="0" border="0"
                                 class="table table-bordered table-condensed table-hover table-striped dataTable"
