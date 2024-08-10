@@ -64,7 +64,7 @@
 								@php
 									$total_due_amount=number_format(intval($data['total_amount']) - intval($data['total_payment_amount'])-$total_payment_without_order_id-$total_return_without_order_id, 2);
 								@endphp
-								{{ $$total_due_amount }}
+								{{ $total_due_amount }}
                                 </h3>
 
                                 <p>Due Amount</p>
