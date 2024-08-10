@@ -2,6 +2,32 @@
 @section('title')
     Customer Details
 @endsection
+@php
+	$total_payment_without_order_id =0;
+@endphp
+@forelse ($data['payment_without_order_id'] as $item)
+	
+			@php
+				$total_payment_without_order_id += $item->amount;
+			@endphp
+			{{ number_format($item->amount, 2) }}
+		
+@empty
+	
+@endforelse
+@php
+	$total_return_without_order_id =0;
+@endphp	
+@forelse ($data['return_without_order_id'] as $item)
+	
+			@php
+				$total_return_without_order_id += $item->total_amount;
+			@endphp
+			{{ number_format($item->total_amount, 2) }}
+		
+@empty
+	
+@endforelse
 @section('content')
     <div class="row">
         <div class="col-sm-12 col-md-12">
@@ -34,7 +60,7 @@
                                 <p>Total Payment</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>{{ number_format(intval($data['total_amount']) - intval($data['total_payment_amount']), 2) }}
+                                <h3>{{ number_format(intval($data['total_amount']) - intval($data['total_payment_amount'])-$total_payment_without_order_id-$total_return_without_order_id, 2) }}
                                 </h3>
 
                                 <p>Due Amount</p>
@@ -539,7 +565,7 @@
                             });
                         });
                     </script>
-
+					
                     <div class="box payments-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-money nb"></i>Customer Payments Report
@@ -640,9 +666,7 @@
                                                 $total_order_amount = 0;
                                                 $total_return_amount = 0;
                                                 $total_net_order_cost = 0;
-                                                $total_return_without_order_id = 0;
                                                 $total_payment_amount = 0;
-                                                $total_payment_without_order_id = 0;
                                                 $total_blance = 0;
                                             @endphp
                                             <tbody>
