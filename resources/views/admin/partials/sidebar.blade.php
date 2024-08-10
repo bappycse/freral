@@ -466,7 +466,7 @@
                 <li
                     class="{{ request()->is('admin/returns*') || request()->is('admin/return-product') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-random"></i>
-                        <span class="text">Returns </span>
+                        <span class="text">Sales Returns </span>
                         <span class="chevron closed"></span> </a>
                     <ul
                         style="{{ request()->is('admin/returns*') || request()->is('admin/return-product') ? 'display: block' : 'display: none' }}">
@@ -488,7 +488,7 @@
                 <li
                     class="{{ request()->is('admin/returns*') || request()->is('admin/return-product') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-random"></i>
-                        <span class="text">Returns </span>
+                        <span class="text">Sales Returns </span>
                         <span class="chevron closed"></span> </a>
                     <ul
                         style="{{ request()->is('admin/returns*') || request()->is('admin/return-product') ? 'display: block' : 'display: none' }}">
