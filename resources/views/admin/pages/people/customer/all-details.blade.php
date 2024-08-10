@@ -60,10 +60,17 @@
                                 <p>Total Payment</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>{{ number_format(intval($data['total_amount']) - intval($data['total_payment_amount'])-$total_payment_without_order_id-$total_return_without_order_id, 2) }}
+                                <h3>
+								@php
+									$total_due_amount=number_format(intval($data['total_amount']) - intval($data['total_payment_amount'])-$total_payment_without_order_id-$total_return_without_order_id, 2);
+								@endphp
+								{{ $$total_due_amount }}
                                 </h3>
 
                                 <p>Due Amount</p>
+								@if($total_due_amount<0)
+										<small>Negative(-) balance will payable</small>
+								@endif
                             </div>
                         </div>
                         <div class="col-sm-6">
