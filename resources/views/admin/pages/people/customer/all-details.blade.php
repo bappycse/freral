@@ -773,9 +773,7 @@
                                                         <td></td>
                                                         <td></td>
                                                         <td class="text-right">
-                                                            @php
-                                                                $total_return_without_order_id += $item->total_amount;
-                                                            @endphp
+                                                            
                                                             {{ number_format($item->total_amount, 2) }}
                                                         </td>
                                                         <td></td>
@@ -801,9 +799,7 @@
                                                         <td></td>
                                                         <td></td>
                                                         <td class="text-right">
-                                                            @php
-                                                                $total_payment_without_order_id += $item->amount;
-                                                            @endphp
+                                                            
                                                             {{ number_format($item->amount, 2) }}
                                                         </td>
                                                         <td class="text-right">{{ number_format($item->amount, 2) }}
