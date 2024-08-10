@@ -67,9 +67,11 @@
 								{{ $total_due_amount }}
                                 </h3>
 
-                                <p>Due Amount</p>
+                                
 								@if($total_due_amount<0)
-										<small>Negative(-) balance will payable</small>
+										<p>Advance Paid</p>
+								@else
+										<p>Due Amount</p>
 								@endif
                             </div>
                         </div>
