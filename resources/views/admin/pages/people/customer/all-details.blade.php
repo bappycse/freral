@@ -798,7 +798,7 @@
                                                         {{ number_format($total_payment_amount + $total_payment_without_order_id, 2) }}
                                                     </th>
                                                     <th class="text-right">
-                                                        {{ number_format($total_return_amount + $total_return_without_order_id + $total_payment_amount + $total_payment_without_order_id - $total_order_amount, 2) }}
+                                                        {{ number_format($total_order_amount-$total_return_amount - $total_return_without_order_id - $total_payment_amount - $total_payment_without_order_id, 2) }}
                                                     </th>
                                                 </tr>
                                             </tfoot>
