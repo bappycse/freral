@@ -38,13 +38,13 @@ class CustomerController extends Controller
 
         $customers_query = Customer::query();
 
-        if($request->name){
-            $customers_query->where('name', 'LIKE', '%'.$request->name.'%');
+        if ($request->name) {
+            $customers_query->where('name', 'LIKE', '%' . $request->name . '%');
         }
-        if($request->email){
-            $customers_query->where('email',$request->email);
+        if ($request->email) {
+            $customers_query->where('email', $request->email);
         }
-        if($request->phone){
+        if ($request->phone) {
             $customers_query->where('phone', $request->phone);
         }
 
@@ -53,7 +53,7 @@ class CustomerController extends Controller
             ->withQueryString();
 
         $districts = District::orderBy('district_name', 'ASC')->get();
-        
+
         return view('admin.pages.people.customer.index', compact('customers', 'districts'));
     }
 
@@ -199,14 +199,14 @@ class CustomerController extends Controller
     {
         $customer = Customer::find($id);
 
-        $data['customer_payment'] = ProductOrder::where('customer_id', $id)
+      return  $data['sales'] = ProductOrder::where('customer_id', $id)
             ->with(['product_return' => function ($q) {
                 $q->groupBy('order_id')
                     ->selectRaw('*, sum(total_amount) as order_return_amount');
             }, 'customer_payment' => function ($q) {
                 $q->groupBy('sales_id')
                     ->selectRaw('*, sum(amount) as order_payment_amount');
-            }])->get();
+            }, 'warehouse', 'user'])->get();
 
         $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $id)
             ->where('order_id', NULL)->get();
@@ -214,17 +214,20 @@ class CustomerController extends Controller
         $data['payment_without_order_id'] = CustomerPayment::where('customer_id', $id)
             ->where('sales_id', NULL)->get();
 
-        $data['total_amount'] = ProductOrder::where('customer_id', $id)->sum('grand_total');
+        // $data['total_amount'] = ProductOrder::where('customer_id', $id)->sum('grand_total');
         $data['total_return_amount'] = ProductReturn::where('customer_id', $id)->sum('total_amount');
         $data['total_payment_amount'] = CustomerPayment::where('customer_id', $id)->sum('amount');
 
-        $data['total_sales'] = ProductOrder::where('customer_id', $id)->count('customer_id');
+        // $data['total_sales'] = ProductOrder::where('customer_id', $id)->count('customer_id');
         $data['total_quotations'] = Quotation::where('customer_id', $id)->count('customer_id');
         $data['total_return'] = ProductReturn::where('customer_id', $id)->count('customer_id');
         $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
 
-        $data['sales'] =  ProductOrder::where('customer_id', $id)
-            ->with('warehouse', 'user')->get();
+        // $data['sales'] =   $data['customer_payment'];
+        // $data['sales'] =  ProductOrder::where('customer_id', $id)
+        // ->with('warehouse', 'user')->get();
+        $data['total_amount'] =  $data['sales']->where('order_status', '!=', 0)->sum('grand_total');
+        $data['total_sales'] =  $data['sales']->where('order_status', '!=', 0)->count('customer_id');
 
         $data['return'] = ProductReturn::where('customer_id', $id)
             ->with('order', 'warehouse')->get();

@@ -23,8 +23,8 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="small-box padding1010 col-sm-4 bblue">
-                                <h3>{{ number_format(intval($data['total_amount']), 2) }}
-                                </h3>
+                                <h3>{{ number_format(intval($data['total_amount']), 2) }}</h3>
+                               
 
                                 <p>Net Sales Amount</p>
                             </div>
@@ -646,7 +646,7 @@
                                                 $total_blance = 0;
                                             @endphp
                                             <tbody>
-                                                @forelse ($data['customer_payment'] as $item)
+                                                @forelse ($data['sales'] as $item)
 													@if($item->order_status!=0)
 														<tr>
 															<td class="text-center">{{ $loop->iteration }}</td>
@@ -918,5 +918,10 @@
                     alert("server not responding....");
                 })
         }
+		
+		$(window).on('load', function() {
+			// Insert HTML content into a specific element
+			$('#yourElementId').html('<p>This is the new HTML content!</p>');
+		});
     </script>
 @endsection
