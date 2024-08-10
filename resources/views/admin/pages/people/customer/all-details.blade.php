@@ -633,7 +633,7 @@
                                                     <th>Return Amount</th>
                                                     <th>Net Sale Amount</th>
                                                     <th>Payment Amount</th>
-                                                    <th>Amount Blance</th>
+                                                    <th>Due Amount</th>
                                                 </tr>
                                             </thead>
                                             @php
@@ -704,7 +704,7 @@
 															</td>
 															<td class="text-right">
 																@php
-																	$balance = intval($order_payment_amount - $net_order_cost);
+																	$balance = intval($net_order_cost-$order_payment_amount);
 																	$total_blance += $balance;
 																@endphp
 																{{ number_format($balance, 2) }}
