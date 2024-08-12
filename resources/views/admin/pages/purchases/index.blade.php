@@ -123,15 +123,17 @@
 
                                 <th style="width: 20%">
                                     <input type="date" name="start_date" id="start_date" class="form-control validate"
-                                        value="{{ request()->start_date != null ? request()->start_date : '' }}" onchange="getProductsByFilter()">
+                                        value="{{ request()->start_date != null ? request()->start_date : '' }}"
+                                        onchange="getProductsByFilter()">
                                 </th>
-                                
-                                <th >
+
+                                <th>
                                     To
                                 </th>
                                 <th style="width: 20%">
                                     <input type="date" name="end_date" id="end_date" class="form-control"
-                                        value="{{ request()->end_date != null ? request()->end_date : date('Y-m-d') }}" onchange="getProductsByFilter()">
+                                        value="{{ request()->end_date != null ? request()->end_date : date('Y-m-d') }}"
+                                        onchange="getProductsByFilter()">
                                 </th>
                                 <th style="width: 20%">
                                     <input type="text" id="keyword" name="keyword" class="form-control"
@@ -151,6 +153,8 @@
                                     <th> Supplier </th>
                                     <th> Purchase Status </th>
                                     <th>Quantity</th>
+                                    <th> Sub Total </th>
+                                    <th> Discount </th>
                                     <th> Grand Total </th>
                                     <th> Paid </th>
                                     <th> Due </th>
@@ -165,6 +169,8 @@
                                 $total_quantity = 0;
                                 $total_purchase = 0;
                                 $total_paid = 0;
+                                $total_discount = 0;
+                                $total_grand_purchase = 0;
                             @endphp
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
 
@@ -230,7 +236,10 @@
                                             @php
                                                 $total_quantity += $purchase->total_qty;
                                                 $total_purchase += $purchase->total_amount;
-                                                $total_paid += $purchase->total_paid;
+                                                $total_paid += $purchase->paid;
+                                                $total_discount += $purchase->discount_amount;
+                                                $total_grand_purchase +=
+                                                    $purchase->total_amount - $purchase->discount_amount;
                                             @endphp
                                         </td>
                                         <td class="" onClick="purchaseDetails({{ $purchase->id }})"
@@ -241,13 +250,25 @@
                                         </td>
                                         <td class="" onClick="purchaseDetails({{ $purchase->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
+                                            <div class="text-right">
+                                                <strong>{{ $purchase->discount_amount }}</strong>
+                                            </div>
+                                        </td>
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            <div class="text-right">
+                                                <strong>{{ $purchase->total_amount - $purchase->discount_amount }}</strong>
+                                            </div>
+                                        </td>
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             <div class="text-right"> <strong>{{ $purchase->paid }}</strong>
                                             </div>
                                         </td>
                                         <td class="" onClick="purchaseDetails({{ $purchase->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             <div class="text-right">
-                                                <strong>{{ $purchase->total_amount - $purchase->paid }}</strong>
+                                                <strong>{{ $purchase->total_amount - $purchase->discount_amount - $purchase->paid }}</strong>
                                             </div>
                                         </td>
                                         <td class="" onClick="purchaseDetails({{ $purchase->id }})"
@@ -376,8 +397,10 @@
                                     <td colspan="7" class="text-right">Total=</td>
                                     <td class="text-right">{{ $total_quantity }}</td>
                                     <td class="text-right">{{ $total_purchase }}</td>
+                                    <td class="text-right">{{ $total_discount }}</td>
+                                    <td class="text-right">{{ $total_grand_purchase }}</td>
                                     <td class="text-right">{{ $total_paid }}</td>
-                                    <td class="text-right">{{ $total_purchase - $total_paid }}</td>
+                                    <td class="text-right">{{ $total_purchase - $total_discount - $total_paid }}</td>
                                     <td class="text-right"><br></td>
                                     <td class="text-right"><br></td>
                                 </tr>
@@ -392,6 +415,8 @@
                                         <tr>
                                             <th>#</th>
                                             <th class="text-center">Quantity</th>
+                                            <th class="text-center">Sub Total (TK)</th>
+                                            <th class="text-center">Discount Total (TK)</th>
                                             <th class="text-center">Grand Total (TK)</th>
                                             <th class="text-center">Paid (TK)</th>
                                             <th class="text-center">Due (TK)</th>
@@ -401,40 +426,23 @@
                                         $report_quantity = 0;
                                         $report_total_amount = 0;
                                         $report_total_paid = 0;
-                                        // $report_total_sale_cost = 0;
-                                        // $report_total_profit = 0;
+                                        $report_total_discount_amount = 0;
+                                        $report_total_net_amount = 0;
+                                        $report_total_due = 0;
                                     @endphp
                                     @foreach ($total_data as $report_data)
-                                        {{-- @php
-                                        $report_total_cost = 0;
-                                    @endphp
-                                    @foreach ($report_data->order_items as $report_sales_item)
-                                        @php
-                                            if ($sales_item->product_type != 3) {
-                                                if ($report_data->total_qty == 0) {
-                                                    $report_total_cost = 0;
-                                                } else {
-                                                    $report_total_cost +=
-                                                        $report_sales_item['sale_quantity'] *
-                                                        $report_sales_item->product->cost_price;
-                                                }
-                                            } else {
-                                                foreach ($report_sales_item?->product?->comboProducts as $item3) {
-                                                    $price2 = $item3->product->cost_price;
-                                                    $report_total_cost += $price2 * $report_sales_item['sale_quantity'];
-                                                }
-                                            }
-                                        @endphp
-                                    @endforeach --}}
                                         @php
                                             $report_quantity += $report_data->total_qty;
                                             $report_total_amount += $report_data->total_amount;
                                             $report_total_paid += $report_data->paid;
-                                            // $report_grand_total += $report_data->grand_total;
+                                            $report_total_discount_amount += $report_data->discount_amount;
+                                            $report_total_net_amount =
+                                                $report_total_amount - $report_total_discount_amount;
+                                            $report_total_due =
+                                                $report_total_amount -
+                                                $report_total_discount_amount -
+                                                $report_total_paid;
 
-                                            // $report_profit =
-                                            //     $report_data->grand_total - $report_data->shipping_charge - $report_total_cost;
-                                            // $report_total_profit += $report_profit;
                                         @endphp
                                     @endforeach
                                     <tbody>
@@ -442,10 +450,10 @@
                                             <th>TOTAL</th>
                                             <th class="text-center">{{ $report_quantity }}</th>
                                             <th class="text-center">{{ number_format($report_total_amount, 2) }}</th>
+                                            <th class="text-center">{{ number_format($report_total_discount_amount, 2) }}</th>
+                                            <th class="text-center">{{ number_format($report_total_net_amount, 2) }}</th>
                                             <th class="text-center">{{ number_format($report_total_paid, 2) }}</th>
-                                            <th class="text-center">
-                                                {{ number_format($report_total_amount - $report_total_paid, 2) }}</th>
-                                            {{--  </th> --}}
+                                            <th class="text-center"> {{ number_format($report_total_due, 2) }}</th>
                                         </tr>
                                     </tbody>
                                 </table>

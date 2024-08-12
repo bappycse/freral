@@ -152,8 +152,8 @@
                                         </label>
                                         <input type="text" name="keyword" value="{{ request()->keyword }}"
                                             onkeyup="getProductsByFilter()" id="keyword"
-                                            class="form-control ui-autocomplete-input" placeholder="Transfer ID or any Keword"
-                                            autocomplete="on">
+                                            class="form-control ui-autocomplete-input"
+                                            placeholder="Transfer ID or any Keword" autocomplete="on">
                                     </div>
                                 </div>
                                 <div class="col-sm-2">
@@ -170,9 +170,9 @@
                     </div>
 
                     <div class="">
-					{{--@php 
-						echo '<pre>';print_r($transfers);echo '</pre>';
-					@endphp --}}
+                        @php
+                            // echo '<pre>';print_r($transfers);echo '</pre>';
+                        @endphp
                         <div id="" class="" role="">
                             <table id="examplee" cellpadding="0" cellspacing="0" border="0"
                                 class="table table-bordered table-condensed table-hover table-striped dataTable"
@@ -181,16 +181,16 @@
                                     <tr class="active" role="row">
                                         <th>SL</th>
                                         <th>Date</th>
-										@if($product_id!='')
-											<th>Product Name</th>
-										@endif
+                                        @if ($product_id != '')
+                                            <th>Product Name</th>
+                                        @endif
                                         <th>Transfer ID</th>
                                         <th>Reference No</th>
                                         <th>Warehouse (From)</th>
                                         <th>Warehouse (To)</th>
-										@if($product_id!='')
-											<th>Product Quantity</th>
-										@endif
+                                        @if ($product_id != '')
+                                            <th>Product Quantity</th>
+                                        @endif
                                         <th>Total Quantity</th>
                                         <th>Status</th>
                                         {{-- <th>Actions</th> --}}
@@ -199,6 +199,7 @@
                                 </thead>
                                 @php
                                     $total_quantity = 0;
+                                    $total_product_quantity = 0;
                                 @endphp
                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                     @foreach ($transfers as $transfer)
@@ -214,42 +215,43 @@
                                             <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
                                                 data-toggle="modal" data-target="#modalDetails">{{ $transfer->date }}
                                             </td>
-											@if($product_id!='')
-												<td class="text-center" onClick="transferDetails({{ $transfer->id }})"
-                                                data-toggle="modal" data-target="#modalDetails">
-												@foreach($transfer->transfer_items as $item)
-													{{ $item->product_name }}
-												@endforeach
-                                            </td>
-											@endif
+                                            @if ($product_id != '')
+                                                <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
+                                                    @foreach ($transfer->transfer_items as $item)
+                                                        {{ $item->product_name }}
+                                                    @endforeach
+                                                </td>
+                                            @endif
                                             <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
                                                 data-toggle="modal" data-target="#modalDetails">
-												
+
                                                 @php
-													if($product_id!=''){
-														foreach($transfer->transfer_items as $item){
-															$total_quantity += $item->unit_quantity;
-														}
-														//$total_quantity += $transfer->quantity;
-														$extrastr = $transfer->id;
-														if (strlen($transfer->id) < 6) {
-															$extrastr = substr(
-																'000000',
-																0,
-																floor(6 - strlen($transfer->id)),
-															);
-														}
-													}else{
-														$total_quantity += $transfer->quantity;
-														$extrastr = $transfer->id;
-														if (strlen($transfer->id) < 6) {
-															$extrastr = substr(
-																'000000',
-																0,
-																floor(6 - strlen($transfer->id)),
-															);
-														}
-													}
+                                                    if ($product_id != '') {
+                                                        foreach ($transfer->transfer_items as $item) {
+                                                            $total_product_quantity += $item->unit_quantity;
+                                                        }
+                                                        //$total_quantity += $transfer->quantity;
+                                                        $extrastr = $transfer->id;
+                                                        if (strlen($transfer->id) < 6) {
+                                                            $extrastr = substr(
+                                                                '000000',
+                                                                0,
+                                                                floor(6 - strlen($transfer->id)),
+                                                            );
+                                                        }
+                                                        $total_quantity += $transfer->quantity;
+                                                    } else {
+                                                        $total_quantity += $transfer->quantity;
+                                                        $extrastr = $transfer->id;
+                                                        if (strlen($transfer->id) < 6) {
+                                                            $extrastr = substr(
+                                                                '000000',
+                                                                0,
+                                                                floor(6 - strlen($transfer->id)),
+                                                            );
+                                                        }
+                                                    }
                                                 @endphp
                                                 TRF-{{ date('Ymd', strtotime($transfer->date)) . '-' . $extrastr . $transfer->id }}
                                             </td>
@@ -262,17 +264,19 @@
                                             <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
                                                 data-toggle="modal" data-target="#modalDetails">
                                                 {{ ucfirst($transfer->toWarehouse->name) }}</td>
-											@if($product_id!='')
-												<td class="text-center" onClick="transferDetails({{ $transfer->id }})"
-                                                data-toggle="modal" data-target="#modalDetails">
-												@foreach($transfer->transfer_items as $item)
+                                            @if ($product_id != '')
+                                                <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
+                                                    {{ $transfer->transfer_items->first()->unit_quantity }}
+                                                    {{-- @foreach ($transfer->transfer_items as $item)
 													{{ $item->unit_quantity }}
-												@endforeach
-                                            </td>
-											@endif
+												@endforeach --}}
+                                                </td>
+                                            @endif
                                             <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
                                                 data-toggle="modal" data-target="#modalDetails">
                                                 <div class="text-right">
+
                                                     {{ $transfer->quantity }}</div>
                                             </td>
                                             <td>
@@ -356,49 +360,44 @@
                                 </tbody>
                                 <tfoot>
                                     <tr>
-									@if($product_id!='')
-                                        <td colspan="7" class="text-right">Total=</td>
-									@else
-										<td colspan="6" class="text-right">Total=</td>
-									@endif
-                                        <td class="text-center">{{ $total_quantity }}</td>
-                                        <td class="text-right"><br></td>
+                                        @if ($product_id != '')
+                                            <td colspan="7" class="text-right">Total=</td>
+                                            <td class="text-center">{{ $total_product_quantity }}</td>
+                                            <td class="text-right">{{ $total_quantity }}</td>
+                                        @else
+                                            <td colspan="6" class="text-right">Total=</td>
+                                            <td class="text-right">{{ $total_quantity }}</td>
+                                        @endif
+
                                     </tr>
                                 </tfoot>
                             </table>
                             <br>
                             @hasanyrole('SuperAdmin')
-                            
                                 <div class="mt-3">
                                     <table class="table table-bordered table-hover table-striped reports-table">
                                         <thead>
                                             <tr>
                                                 <th>#</th>
-                                                <th class="text-center">Quantity</th>
+                                                @if ($product_id != '')
+                                                    <th class="text-center">Product Quantity</th>
+                                                @endif
+                                                <th class="text-center">Total Quantity</th>
                                             </tr>
                                         </thead>
-                                        {{-- @php
-                                            $report_quantity = 0;
-                                        @endphp
-                                        @foreach ($transfers as $report_data)
-                                           
-                                            @php
-                                                $report_quantity += $report_data->quantity;
-                                         
-                                            @endphp
-                                        @endforeach --}}
+
                                         <tbody>
                                             <tr>
                                                 <th>TOTAL</th>
-												{--@if($product_id!='')
-													<th class="text-center">{{ $report_total_product_quantity }}</th>
-												@else
-													<th class="text-center">{{ $report_total_quantity }}</th>
-												@endif--}}
+                                                @if ($product_id != '')
+                                                    <th class="text-center">{{ $report_total_product_quantity }}</th>
+                                                @endif
+                                                <th class="text-center">{{ $report_total_quantity }}</th>
+
                                             </tr>
                                         </tbody>
                                     </table>
-                                </div> 
+                                </div>
                             @endhasanyrole
 
                             <div class="row">

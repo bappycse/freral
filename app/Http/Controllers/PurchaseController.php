@@ -148,6 +148,7 @@ class PurchaseController extends Controller
 
     public function store(Request $request)
     {
+        // return $request->all();
         $total = $request->sub_total_amount;
         $supplier_id = $request->supplier_id;
         $supplier_id = $request->warehouse_id;
@@ -224,6 +225,8 @@ class PurchaseController extends Controller
                 'payment_status' => $request->payment_status,
                 'total_qty' => $request->purchase_total_qty,
                 'total_amount' => $request->purchase_total_amount,
+                'discount_amount' => $request->discount_amount,
+                'net_total_amount' => $request->net_total_amount,
                 'paid' => $request->paid,
                 'due' => $request->due,
                 'due_date' => $request->due_date,
@@ -385,6 +388,8 @@ class PurchaseController extends Controller
 
     public function update(Request $request, $id)
     {
+        // return $request->all();
+
         $total = $request->sub_total_amount;
         $supplier_id = $request->supplier_id;
         $warehouse_id = $request->warehouse_id;
@@ -436,6 +441,8 @@ class PurchaseController extends Controller
             'payment_status' => $request->payment_status,
             'total_qty' => $request->purchase_total_qty,
             'total_amount' => $request->purchase_total_amount,
+            'discount_amount' => $request->discount_amount,
+            'net_total_amount' => $request->net_total_amount,
             'paid' => $request->paid,
             'due' => $request->due,
             'due_date' => $request->due_date,

@@ -95,7 +95,7 @@
                     <th>Description</th>
                     <th>Quantity</th>
                     <th>Purchase Cost</th>
-                    <th>Subtotal</th>
+                    <th>LineTotal</th>
                 </tr>
 
             </thead>
@@ -182,6 +182,26 @@
                         {{ number_format($grand_total, 2) }}
                     </td>
                 </tr>
+                @if ($result->discount_amount > 0)
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:bold;">Discount Amount
+                        (BDT)
+                    </td>
+                    <td style="text-align:right; padding-right:10px; font-weight:bold;">
+                        {{ number_format($result->discount_amount, 2) }}
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:bold;">Grand Total Amount
+                    </td>
+                    <td style="text-align:right; font-weight:bold;">
+                        @php
+                            $grandTotalAmount = $grand_total-$result->discount_amount;
+                        @endphp
+                        {{ number_format($grandTotalAmount, 2) }}
+                    </td>
+                </tr>
+                @endif
                 <tr>
                     <td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
                     </td>
@@ -197,7 +217,7 @@
                     </td>
                     <td style="text-align:right; font-weight:bold;">
                         @php
-                            $balance = $grand_total - $paid;
+                            $balance = $result->discount_amount ?  ($grand_total -$result->discount_amount) - $paid : $grand_total  - $paid;
                         @endphp
                         {{ number_format($balance, 2) }}
                     </td>

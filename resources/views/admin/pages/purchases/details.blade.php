@@ -136,7 +136,12 @@
                                 @endphp
                                 <div class="col-xs-4 border-left"></div>
                                 <div class="col-xs-4 border-left" style="display: flex; align-items: center;">
-                                    {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id, $generator::TYPE_CODE_128, 1, 50) !!}
+                                    {!! $generator->getBarcode(
+                                        'ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id,
+                                        $generator::TYPE_CODE_128,
+                                        1,
+                                        50,
+                                    ) !!}
                                 </div>
                                 <div class="col-xs-4 border-left" style="display: flex; align-items: center;">
                                     {!! QrCode::size(100)->generate(route('admin.purchase.show', $purchase_details->id)) !!}
@@ -154,7 +159,7 @@
                                             <th>Brand Name</th>
                                             <th>Quantity</th>
                                             <th>Purchase Cost</th>
-                                            <th>Subtotal</th>
+                                            <th>LineTotal</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -166,8 +171,9 @@
                                                 <tr>
                                                     <td style="text-align:center; width:40px; vertical-align:middle;">
                                                         {{ $loop->iteration }}</td>
-                                                    <td style="vertical-align:middle;" onClick="productDetails({{ $item->product_id }})"
-                                                    data-toggle="modal" data-target="#modalDetails">
+                                                    <td style="vertical-align:middle;"
+                                                        onClick="productDetails({{ $item->product_id }})"
+                                                        data-toggle="modal" data-target="#modalDetails">
                                                         {{ $item->product->name }}<br>
                                                         <small> SKU: {{ $item->product->sku }} </small>
 
@@ -246,6 +252,29 @@
                                                 {{ number_format($grand_total, 2) }}
                                             </td>
                                         </tr>
+
+                                        @if ($purchase_details->discount_amount > 0)
+                                            <tr>
+                                                <td colspan="5" style="text-align:right; font-weight:bold;">Discount
+                                                    Amount
+                                                    (BDT)
+                                                </td>
+                                                <td style="text-align:right; padding-right:10px; font-weight:bold;">
+                                                    {{ number_format($purchase_details->discount_amount, 2) }}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="5" style="text-align:right; font-weight:bold;">Grand Total
+                                                    Amount
+                                                </td>
+                                                <td style="text-align:right; font-weight:bold;">
+                                                    @php
+                                                        $grandTotalAmount = $grand_total - $purchase_details->discount_amount;
+                                                    @endphp
+                                                    {{ number_format($grandTotalAmount, 2) }}
+                                                </td>
+                                            </tr>
+                                        @endif
                                         <tr>
                                             <td colspan="5" style="text-align:right; font-weight:bold;">Paid (BDT)
                                             </td>
@@ -261,9 +290,9 @@
                                             </td>
                                             <td style="text-align:right; font-weight:bold;">
                                                 @php
-                                                    $balance = $grand_total - $paid;
-                                                @endphp
-                                                {{ number_format($balance, 2) }}
+                                                $balance = $purchase_details->discount_amount ?  ($grand_total -$purchase_details->discount_amount) - $paid : $grand_total  - $paid;
+                                            @endphp
+                                            {{ number_format($balance, 2) }}
                                             </td>
                                         </tr>
 
@@ -278,7 +307,8 @@
 
                                 <div class="col-xs-4 col-xs-offset-1">
                                     <div class="well well-sm">
-                                        <p>Created by : {{ $purchase_details->user ? $purchase_details->user->name : '' }} </p>
+                                        <p>Created by : {{ $purchase_details->user ? $purchase_details->user->name : '' }}
+                                        </p>
 
                                         <p>Date: {{ $purchase_details->created_at }} </p>
                                     </div>
@@ -312,8 +342,8 @@
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="{{ route('admin.purchase.generatePDF', $purchase_details->id) }}" class="tip btn btn-primary" title=""
-                                    data-original-title="Download as PDF">
+                                <a href="{{ route('admin.purchase.generatePDF', $purchase_details->id) }}"
+                                    class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                                     <i class="fa fa-download"></i> <span class="hidden-sm hidden-xs">PDF</span>
                                 </a>
                             </div>
@@ -326,7 +356,11 @@
                                     </a>
                                 </div>
                             @endif
-                            @if ($purchase_details->payment_status == 1 || $purchase_details->payment_status == 2 || $purchase_details->status == 0 || $purchase_details->status == 2)
+                            @if (
+                                $purchase_details->payment_status == 1 ||
+                                    $purchase_details->payment_status == 2 ||
+                                    $purchase_details->status == 0 ||
+                                    $purchase_details->status == 2)
                             @else
                                 <div class="btn-group">
                                     <a href="#" class="tip btn btn-danger bpo" title="Delete Purchase"

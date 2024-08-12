@@ -17,17 +17,18 @@ class TransfersReportController extends Controller
     public function getTransfersReport(Request $request)
     {
         $per_page = \Request::get('per_page') ?: 100;
-		$report_total_product_quantity=0;
+        $report_total_product_quantity = 0;
+        $report_total_quantity = 0;
         $transfers_query = Transfer::with('transfer_items');
-		$product_id=$request->product_id;
+        $product_id = $request->product_id;
         if ($request->product_id) {
             $transfers_query = $transfers_query->whereHas('transfer_items', function ($query) use ($request) {
-				$query->where('product_id', $request->product_id);
-			})->with(['transfer_items' => function ($query) use ($request) {
-				$query->where('product_id', $request->product_id)
-					  ->join('products', 'products.id', '=', 'transfer_items.product_id')
-					  ->select('transfer_items.*', 'products.name as product_name');
-			}]);
+                $query->where('product_id', $request->product_id);
+            })->with(['transfer_items' => function ($query) use ($request) {
+                $query->where('product_id', $request->product_id)
+                    ->join('products', 'products.id', '=', 'transfer_items.product_id')
+                    ->select('transfer_items.*', 'products.name as product_name');
+            }]);
         }
 
         if ($request->keyword) {
@@ -55,16 +56,12 @@ class TransfersReportController extends Controller
 
         if ($request->product_id) {
             $report_total_query->whereHas('transfer_items', function ($query) use ($request) {
-				$query->where('product_id', $request->product_id);
-			})->with(['transfer_items' => function ($query) use ($request) {
-				$query->where('product_id', $request->product_id)
-					  ->join('products', 'products.id', '=', 'transfer_items.product_id')
-					  ->select('transfer_items.*', 'products.name as product_name');
-			}]);
-			// foreach($report_total_query as $items){
-				// $report_total_product_quantity+ = $items->sum('unit_quantity');
-			// }
-			 
+                $query->where('product_id', $request->product_id);
+            })->with(['transfer_items' => function ($query) use ($request) {
+                $query->where('product_id', $request->product_id)
+                    ->join('products', 'products.id', '=', 'transfer_items.product_id')
+                    ->select('transfer_items.*', 'products.name as product_name');
+            }]);
         }
 
         if ($request->keyword) {
@@ -82,7 +79,15 @@ class TransfersReportController extends Controller
         if ($request->start_date) {
             $report_total_query->where('date', '<=', $request->end_date);
         }
+
+        if ($request->product_id) {
+
+            $report_total_query->get()->each(function ($transfer) use (&$report_total_product_quantity) {
+                $report_total_product_quantity += $transfer->transfer_items->sum('unit_quantity');
+            });
+        }
         $report_total_quantity = $report_total_query->sum('quantity');
+
 
         $warehouses = Warehouse::where('status', 1)->orderBy('id', 'ASC')->get();
 
@@ -100,7 +105,7 @@ class TransfersReportController extends Controller
         $request->session()->put('transfers_report_search',  $search_data);
 
 
-        return view('admin.pages.reports.transfers.transfersAll', compact('transfers', 'per_page', 'report_total_quantity', 'warehouses','product_id','report_total_product_quantity'));
+        return view('admin.pages.reports.transfers.transfersAll', compact('transfers', 'per_page', 'report_total_quantity', 'warehouses', 'product_id', 'report_total_product_quantity'));
     }
 
 

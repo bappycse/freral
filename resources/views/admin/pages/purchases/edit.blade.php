@@ -172,20 +172,30 @@
 
                                                         @foreach (Session::get('update_cart_purchase_list') as $key => $value)
                                                             @php
-                                                                
-                                                                $cart_purchase_list = Session::get('update_cart_purchase_list');
-                                                                $purchase_item_id = $cart_purchase_list[$key]['purchase_item_id'] ? $cart_purchase_list[$key]['purchase_item_id'] : 0;
+
+                                                                $cart_purchase_list = Session::get(
+                                                                    'update_cart_purchase_list',
+                                                                );
+                                                                $purchase_item_id = $cart_purchase_list[$key][
+                                                                    'purchase_item_id'
+                                                                ]
+                                                                    ? $cart_purchase_list[$key]['purchase_item_id']
+                                                                    : 0;
                                                                 $product_name = $cart_purchase_list[$key]['name'];
-                                                                $product_exp_date = $cart_purchase_list[$key]['product_exp_date'];
+                                                                $product_exp_date =
+                                                                    $cart_purchase_list[$key]['product_exp_date'];
                                                                 $product_sku = $cart_purchase_list[$key]['sku'];
-                                                                $product_price = $cart_purchase_list[$key]['ave_cost_price'];
+                                                                $product_price =
+                                                                    $cart_purchase_list[$key]['ave_cost_price'];
                                                                 $product_id = $cart_purchase_list[$key]['product_id'];
                                                                 $quantity = $cart_purchase_list[$key]['quantity'];
                                                                 $purchase_price = $cart_purchase_list[$key]['price'];
-                                                                $prchase_total_price = $cart_purchase_list[$key]['price'] * $cart_purchase_list[$key]['quantity'];
+                                                                $prchase_total_price =
+                                                                    $cart_purchase_list[$key]['price'] *
+                                                                    $cart_purchase_list[$key]['quantity'];
                                                                 $pr += $prchase_total_price;
                                                                 $qty += $cart_purchase_list[$key]['quantity'];
-                                                                
+
                                                             @endphp
                                                             @if ($quantity > 0)
                                                                 <tr>
@@ -239,14 +249,14 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th class="text-right">Total</th>
-                                                        <th class="text-center"><input type="hidden" name="total_price"
-                                                                value="{{ $pr }}"></th>
-                                                        <th></th>
+                                                        <th class="text-right" colspan="3">Sub Total</th>
+
                                                         <th>&nbsp;&nbsp;&nbsp;
                                                             <strong id="total_purchase_qty"> {{ $qty }} </strong>
                                                             <input type="hidden" id="purchase_total_qty"
                                                                 name="purchase_total_qty" value="{{ $qty }}">
+                                                            <input type="hidden" name="total_price"
+                                                                value="{{ $pr }}">
                                                         </th>
                                                         <th class="text-right">
                                                             <strong id="total_purchase_price"> {{ $pr }}
@@ -257,6 +267,44 @@
                                                         <th class="text-center">
                                                             <i class="fa fa-trash-o"
                                                                 style="opacity:0.5; filter:alpha(opacity=50);"></i>
+
+                                                        </th>
+                                                    </tr>
+
+                                                    <tr id="tfoot" class="tfoot active">
+                                                        <th class="text-right" colspan="3">Discount</th>
+
+
+                                                        <th colspan="2" class="text-right">
+
+                                                            <input class="form-control  text-right" id="discount_amount"
+                                                                onkeyup="calculateDiscount()" name="discount_amount"
+                                                                value="{{ old('discount_amount', $product_details->discount_amount) }}">
+                                                        </th>
+                                                        <th class="text-center">
+                                                            <br>
+                                                            {{-- <i class="fa fa-trash-o"
+                                                                style="opacity:0.5; filter:alpha(opacity=50);"></i> --}}
+
+                                                        </th>
+                                                    </tr>
+                                                    <tr id="tfoot" class="tfoot active">
+                                                        <th class="text-right" colspan="3">Grand Total</th>
+
+                                                        {{-- <th>&nbsp;&nbsp;&nbsp;
+                                                            <strong id="total_purchase_qty"> {{ $qty }} </strong>
+                                                            <input type="hidden" id="purchase_total_qty"
+                                                                name="purchase_total_qty" value="{{ $qty }}">
+                                                        </th> --}}
+                                                        <th colspan="2" class="text-right">
+                                                            <strong id="net_total_amount_show"> {{ $pr-$product_details->discount_amount }}
+                                                            </strong>
+                                                            <input type="hidden" id="net_total_amount"
+                                                                name="net_total_amount" value="{{ $pr - $product_details->discount_amount}}">
+                                                        </th>
+                                                        <th class="text-center">
+                                                            {{-- <i class="fa fa-trash-o"
+                                                                style="opacity:0.5; filter:alpha(opacity=50);"></i> --}}
 
                                                         </th>
                                                     </tr>
@@ -340,7 +388,7 @@
 
                                 <input type="hidden" name="total_items" value="" id="total_items"
                                     required="required" data-bv-field="total_items">
-                                
+
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="note">Payment Gateway</label>
@@ -734,7 +782,7 @@
             if ($('#paid').val().length === 0) {
                 paid = 0;
             }
-            var total_amount = parseInt($('#purchase_total_amount').val());
+            var total_amount = parseInt($('#net_total_amount').val());
             var total_due = parseInt(total_amount - paid);
 
             if (paid <= total_amount) {
@@ -775,13 +823,16 @@
                         $("#subTotal_" + id + "").html(total_product_price);
 
                         get_cart_total_amount_quantity();
+                        setTimeout(() => {
+                            calculateDiscount()
+                        }, 300);
 
                     },
                     dataType: 'json',
                     maxResults: 10,
                     delay: 100
                 });
-            }, 2000);
+            }, 1000);
         }
 
         function checkValue() {
@@ -837,6 +888,8 @@
                     $("#total_purchase_price").html(total_product_price);
 
                     get_cart_total_amount_quantity();
+                    calculateDiscount()
+
                 },
                 dataType: 'json',
                 maxResults: 10,
@@ -900,5 +953,22 @@
                 event.preventDefault();
             }
         });
+
+        function calculateDiscount() {
+
+            // console.log(tax_rate);
+            var purchase_total_amount = $("#purchase_total_amount").val();
+
+            var discount_amount = $("#discount_amount").val() ?? 0;
+            // console.log(order_discount);
+
+            var net_total_amount = purchase_total_amount - discount_amount;
+            $("#net_total_amount_show").html(net_total_amount);
+            $("#net_total_amount").val(net_total_amount);
+
+            // grandTotal();
+            paidAmount();
+
+        }
     </script>
 @endpush

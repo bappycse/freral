@@ -21,7 +21,7 @@ class PurchaseReportController extends Controller
         $per_page = \Request::get('per_page') ?? 100;
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
 
-        $data = Purchase::with('warehouse', 'supplier', 'user')
+        $data = Purchase::with('warehouse', 'supplier', 'user')->orderBy('id', 'DESC')
             ->withPurchaseFilters(
                 $request->start_date,
                 $request->end_date,
