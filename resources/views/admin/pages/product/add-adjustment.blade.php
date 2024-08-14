@@ -181,12 +181,13 @@
                                                                         id="action_type_{{ $product_id }}"
                                                                         class="form-control"
                                                                         onchange="count_adjustment_quantity({{ $product_id }},{{ $warehouse_id }})">
+																		<option value="">Select Type</option>
                                                                         <option value="addition"
                                                                             {{ $action_type == 'addition' ? 'selected' : '' }}>
-                                                                            Addition</option>
+                                                                            Addition(+)</option>
                                                                         <option value="subtraction"
                                                                             {{ $action_type == 'subtraction' ? 'selected' : '' }}>
-                                                                            Subtraction</option>
+                                                                            Subtraction(-)</option>
 
                                                                     </select>
                                                                 </th>
@@ -392,8 +393,9 @@
                                     <th>
                                         <select name="action_type" id="action_type_${response.product_id}" class="form-control" 
                                         onchange="count_adjustment_quantity(${response.product_id},${response.warehouse_id})">
-                                        <option value="addition">Addition</option>
-                                        <option value="subtraction">Subtraction</option>
+                                        <option value="">Select Type</option>
+                                        <option value="addition">Addition(+)</option>
+                                        <option value="subtraction">Subtraction(-)</option>
                                         </select>
                                     </th>
                                     <th><input type="number" name="changble_quantity" value="1" min="0"  
@@ -476,8 +478,9 @@
                         <th>
                             <select name="action_type" id="action_type_${value.product_id}" class="form-control" 
                             onchange="count_adjustment_quantity(${value.product_id},${value.warehouse_id})">
-                            <option value="addition">Addition</option>
-                            <option value="subtraction">Subtraction</option>
+                            <option value="">Select Type</option>
+                            <option value="addition">Addition(-)</option>
+                            <option value="subtraction">Subtraction(+)</option>
                             </select>
                         </th>
                         <th><input type="number" name="changble_quantity" value="${value.changble_quantity}" min="0"  
