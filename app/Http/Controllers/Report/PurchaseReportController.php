@@ -132,7 +132,7 @@ class PurchaseReportController extends Controller
 
     public function getPurchaseReportByProduct(Request $request)
     {
-        $per_page = \Request::get('per_page') ?? 100;
+        $per_page = \Request::get('per_page') ?? 20;
         $keyword = $request->keyword;
         $data = PurchaseItem::with(['purchase', 'user', 'supplier', 'warehouse', 'product' => function ($q) {
             $q->with('brand', 'productPrices', 'productColor');
