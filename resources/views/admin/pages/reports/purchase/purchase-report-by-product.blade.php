@@ -185,11 +185,11 @@
                                             {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
                                         </td>
                                         <td class="text-center">
-                                            @if ($item->purchase->payment_status == 2)
+                                            @if ($item->purchase?->payment_status == 2)
                                                 <span class="label label-warning">{{ 'Partial' }}</span>
-                                            @elseif($item->purchase->payment_status == 0)
+                                            @elseif($item->purchase?->payment_status == 0)
                                                 <span class="label label-danger">{{ 'Due' }}</span>
-                                            @elseif($item->purchase->payment_status == 1)
+                                            @elseif($item->purchase?->payment_status == 1)
                                                 <span class="label label-success">{{ 'Paid' }}</span>
                                             @endif
                                         </td>
