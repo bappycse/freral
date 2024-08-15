@@ -513,7 +513,8 @@ class PurchaseController extends Controller
             ProductPrice::where('product_id', $item->product_id)
                 ->where('warehouse_id', $item->warehouse_id)
                 ->decrement('quantity', $item->quantity);
-
+				
+			$item->delete();
             // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
             //     ->where('product_id', $item['product_id'])
             //     ->first();
