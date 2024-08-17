@@ -105,7 +105,8 @@ class SalesReportController extends Controller
                 $request->end_date,
                 $request->warehouse_id,
                 $request->order_status
-            )->paginate($per_page)
+            )->orderBy('id', 'DESC')
+			->paginate($per_page)
             ->withQueryString();
         // $request->session()->flush();
         // return $data;
@@ -125,7 +126,7 @@ class SalesReportController extends Controller
             $request->end_date,
             $request->warehouse_id,
             $request->order_status
-        )->take(5)->selectRaw(
+        )->selectRaw(
             'SUM(total_qty) as total_quantity,
          SUM(sub_total) as total_sub_total,
           SUM(order_discount) as total_order_discount,
