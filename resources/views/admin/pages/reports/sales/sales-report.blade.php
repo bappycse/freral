@@ -176,7 +176,7 @@
                                         <td>
 										@if($item->web_id)
 											{{ $item->web_id==1? 'Savers Hall': 'Eurasia Supplies'}}
-										@esle
+										@else
 											{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}
 										@endif
 										</td>
