@@ -2,200 +2,220 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\BrandforProductsResource;
-use App\Http\Resources\BrandResource;
-use App\Http\Resources\CategoriesForBrandResource;
-use App\Http\Resources\CategoryResource;
-use App\Http\Traits\ApiResponser;
 use App\Models\Brand;
-use App\Models\Category;
-use App\Models\ComboProduct;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use App\Helper\File;
+use App\Models\Product;
+
 class BrandController extends Controller
 {
-    use ApiResponser;
+    use File;
 
+    function __construct()
+    {
+        $this->middleware('permission:brands-list|brands-create|brands-edit|brands-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:brands-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:brands-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:brands-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
-        $brands = BrandResource::collection(Brand::with('categories')->withFilters(
-            request()->input('keyword')
-        )->where('status_2',1)->orderBy('brand_name', 'ASC')->get());
-
-        if(count($brands)==0){
-            $brands = BrandResource::collection(Brand::with('categories')
-            ->where('status_2',1)->orderBy('brand_name', 'ASC')->get());
-        }
-        return $this->success($brands, 'Brand fetch Successfully', 200);
+        $brands = Brand::orderBy('id', 'DESC')->get();
+        return view('admin.pages.settings.brands.index', compact('brands'));
     }
 
-    public function productByBrand($slug)
+
+    public function create()
     {
-        // $brand = new BrandforProductsResource(Brand::with('products', 'categories')->find($id));
-        // return $this->success($brand, 'Brand featech successfully', 200);
-
-        $per_page = \Request::get('per_page') ?: 20;
-        // $data = Brand::with([
-        //     'products' => function ($query) use ($per_page) {
-        //         $query->with(['productPrices' => function ($query) {
-        //             $query->where('warehouse_id', 1)
-        //                 ->withFilters(
-        //                     request()->input('min_price'),
-        //                     request()->input('max_price')
-        //                 );
-        //         }, 'wishlistProducts'])
-        //             ->where('group_display_type', 0)
-        //             ->where('status_2', 1)
-        //             ->withFilters(
-        //                 request()->input('name'),
-        //                 request()->input('brand'),
-        //                 request()->input('category')
-
-        //             )->orderBy('id', 'DESC')->paginate($per_page);
-        //     }, 'categories'
-        // ])->where('slug', $slug)->first();
-
-        $data = Brand::with([
-            'products' => function ($query) use ($per_page) {
-                $query->with(['productPrices' => function ($query) {
-                    $query->where('warehouse_id', 1);
-                }, 'productImages' => function ($query) {
-                    $query->where('web_id', 2);
-                }, 'wishlistProducts'])
-                    ->where('group_display_type', 0)
-                    ->where('status_2', 1)
-                    ->withFilters(
-                        request()->input('name'),
-                        request()->input('brand'),
-                        request()->input('category'),
-                        request()->input('min_price'),
-                        request()->input('max_price'),
-
-                    )
-                    ->withCount(['productPrices as quantity_sum' => function ($query) {
-                        $query->where('warehouse_id', 1)
-                            ->withFilters(
-                                request()->input('min_price'),
-                                request()->input('max_price'),
-
-                            )
-                            ->select(DB::raw('sum(quantity)'));
-                    }])
-                    ->orderByDesc('quantity_sum')
-                    ->paginate($per_page);
-            }, 'categories'
-        ])
-            ->where('slug', $slug)->first();
-		
-		
-		foreach ($data->products as $product) {
-
-            if ($product->product_type == 3) {
-                $comboProduct = ComboProduct::with(['product.productPrices' => function ($query) {
-                    $query->where('warehouse_id', 1);
-                }])->where('combo_product_id', $product->id)->get();
-
-                $quantity0Found = $comboProduct->pluck('product.productPrices')
-                    ->flatten()
-                    ->contains(function ($price) {
-                        return $price->quantity == 0;
-                    });
-
-                if ($quantity0Found) {
-                    $product->productPrices->first()['quantity'] = 0;
-                }
-            }
-        }
-		
-        // $result = Brand::with([
-        //     'products' => function ($query) {
-        //         $query->with(['productPrices' => function ($query) {
-        //             $query->where('warehouse_id', 1)
-        //                 ->withFilters(
-        //                     request()->input('min_price'),
-        //                     request()->input('max_price')
-        //                 );
-        //         }, 'wishlistProducts'])
-        //             ->where('group_display_type', 0)
-        //             ->where('status_2', 1)
-        //             ->withFilters(
-        //                 request()->input('name'),
-        //                 request()->input('brand'),
-        //                 request()->input('category')
-
-        //             )->get();
-        //     }
-        // ])
-        //     ->where('slug', $slug)->first();
-
-        $result = Brand::with([
-            'products' => function ($query) {
-                $query->with(['productPrices' => function ($query) {
-                    $query->where('warehouse_id', 1);
-                }, 'wishlistProducts'])
-                    ->where('group_display_type', 0)
-                    ->where('status_2', 1)
-                    ->withFilters(
-                        request()->input('name'),
-                        request()->input('brand'),
-                        request()->input('category'),
-                        request()->input('min_price'),
-                        request()->input('max_price'),
-
-                    )->get();
-            }
-        ])
-            ->where('slug', $slug)->first();
-        $data->setAttribute('total_product', $result->products->count());
-
-        if ($data->id === null) {
-
-            return $this->error('Page not found', 404);
-        } else {
-            $data =  new brandforProductsResource($data);
-            return $this->success($data, 'Brands fetch Succeessfully', 200);
-        }
+        // $brands = Brand::all();
+        // return view('admin.pages.settings.brands.create', compact('brands'));
     }
 
-    public function CategorySearchByName(Request $request, $brand_id)
+
+    public function store(Request $request)
     {
-        $keyword = $request->keyword;
-        $category_data = array();
-        if ($keyword == '' || $keyword == NULL) {
-            $brand = Brand::with('categories')->find($brand_id);
-            $category_ids = $brand->categories->pluck('id')->toArray();
-            $i = 0;
-            foreach ($category_ids as $category_id) {
-                $category = Category::where('id', $category_id)
-                    // ->where('status_2', 1)
-                    ->first();
-                if ($category) {
-                    $category_data[$i] = $category;
-                    $i++;
-                }
-            }
-        } else {
-            $brand = Brand::with('categories')->find($brand_id);
-            $category_ids = $brand->categories->pluck('id')->toArray();
-            $i = 0;
-            foreach ($category_ids as $category_id) {
-                $category = Category::where('name', 'LIKE', "%$keyword%")
-                    ->where('id', $category_id)
-                    // ->where('status_2', 1)
-                    ->first();
-                if ($category) {
-                    $category_data[$i] = $category;
-                    $i++;
-                }
-            }
-        }
-        // return $category_data;
-        $data = CategoriesForBrandResource::collection($category_data);
 
-        if ($data === null) {
-            return $this->error('Brand not found', 404);
+        // $this->validate($request, [
+        //     // 'code' => 'required',
+        //     'brand_name' => 'required',
+        //     'meta_title' => 'required',
+        //     'meta_keyword' => 'required',
+        //     'slug' => 'required',
+        //     'logo_description' => 'required',
+        //     'logo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        // ]);
+
+        if ($file = $request->file('logo')) {
+            $path = 'brand/b';
+            $fileName = $this->file($file, $path, 200, 95);
         } else {
-            return $this->success($data, 'Brand fetch Succeessfully', 200);
+            $fileName = '';
+        }
+
+        if ($file = $request->file('banner')) {
+            $path = 'brand/b';
+            $bannerName = $this->file($file, $path, 1550, 400);
+        } else {
+            $bannerName = '';
+        }
+
+        if ($request->meta_title != '') {
+            $meta_title = $request->meta_title;
+        } else {
+            $meta_title = $request->brand_name;
+        }
+
+        if ($request->meta_keyword != '') {
+            $meta_keyword = $request->meta_keyword;
+        } else {
+            $meta_keyword = $request->brand_name;
+        }
+
+        $brandData = [
+            'code' => $request->code,
+            'brand_name' => $request->brand_name,
+            'slug' => $request->slug,
+            'logo_description' => $request->logo_description,
+            'logo' => $fileName,
+            'banner' => $bannerName,
+            'meta_title' => $meta_title,
+            'meta_keyword' => $meta_keyword,
+            'meta_description' => $request->meta_description,
+
+            'status' => 1,
+            'status_2' => 0,
+        ];
+        // return $brandData;
+        Brand::create($brandData);
+
+        return redirect()->route('admin.brands.index')->with('success', 'Brand Created successfully!');
+
+        // return $brandData;
+        // return $request->all();
+    }
+
+
+    public function show($id)
+    {
+        //
+    }
+
+
+    public function edit(Request $request)
+    {
+
+        if ($request->ajax()) {
+            $id = $request->id;
+            $brand = Brand::findOrFail($id);
+            $view = view('admin.pages.settings.brands.updateform', compact('brand'))->render();
+            return response()->json(['html' => $view]);
         }
     }
+
+
+    public function update(Request $request, $id)
+    {
+        $this->validate($request, [
+            // 'code'=> 'required',
+            'meta_title' => 'required',
+            'meta_keyword' => 'required',
+            'brand_name' => 'required',
+            'slug' => 'required',
+            'logo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        $fileName = '';
+        $oldData = Brand::find($id);
+
+        if ($file = $request->file('logo')) {
+
+            if ($oldData->logo) {
+                Storage::delete('public' . $oldData->logo);
+            }
+
+            $path = 'brand/b';
+            $fileName = $this->file($file, $path, 200, 95);
+        } else {
+            $fileName = $oldData->logo;
+        }
+
+        if ($file = $request->file('banner')) {
+
+            if ($oldData->banner) {
+                Storage::delete('public' . $oldData->banner);
+            }
+
+            $path = 'brand/b';
+            $bannerName = $this->file($file, $path, 1550, 400);
+        } else {
+            $bannerName = $oldData->banner;
+        }
+
+
+
+        $brandData = [
+            'code' => $request->code,
+            'brand_name' => $request->brand_name,
+            'slug' => $request->slug,
+            'logo_description' => $request->logo_description,
+            'logo' => $fileName,
+            'banner' => $bannerName,
+            'meta_title' => $request->meta_title,
+            'meta_keyword' => $request->meta_keyword,
+            'meta_description' => $request->meta_description,
+        ];
+
+        // return $brandData;
+        Brand::where('id', $id)->update($brandData);
+
+        return redirect()->route('admin.brands.index')->with('info', 'Brand Updated successfully!');
+    }
+
+
+    public function destroy($id)
+    {
+        $product = Product::where('brand_id', $id)->first();
+        if ($product) {
+            return redirect()->back()->with('error', 'Brand can not be deleted as it has products attachment, please assign products to different brand then try again.');
+        } else {
+            Brand::destroy($id);
+            return redirect()->back()->with('error', 'Brand Deleted successfully!');
+        }
+    }
+
+    public function activeInactive(Request $request)
+    {
+        $this->validate($request, [
+            'status' => 'required'
+        ]);
+        Brand::findOrFail($request->brand_id)->update(array('status' => $request->status));
+        return redirect()->back()
+            ->with('info', 'Brand Status change successfully');
+    }
+
+
+    // brand publish & unpublish for two sites
+    public function Publish($id)
+    {
+        Brand::where('id', $id)->update(array('status' => 1));
+        return back();
+    }
+    public function UnPublish($id)
+    {
+        Brand::where('id', $id)->update(array('status' => 0));
+        return back();
+    }
+    public function PublishForEurasia($id)
+    {
+        Brand::where('id', $id)->update(array('status_2' => 1));
+        return back();
+    }
+    public function UnPublishForEurasia($id)
+    {
+        Brand::where('id', $id)->update(array('status_2' => 0));
+        return back();
+    }
+
 }
