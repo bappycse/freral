@@ -173,7 +173,11 @@
                                         </td>
                                         <td class="text-center" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">{{ $item->order_date }}</td>
-                                        <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                                        <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}
+										@if($item->web_id)
+											{{ $item->web_id==1? 'Savers Hall': 'Eurasia Supplies'}}
+										@endif
+										</td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
                                             {{ $item->user ? ucfirst($item->user->name) : '' }}
