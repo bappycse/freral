@@ -119,12 +119,22 @@ class SalesReportController extends Controller
         $request->session()->put('sale_search_data',  $search_data);
 
 
-        $reportData = ProductOrder::withFilters(
+
+           $reportData = ProductOrder::withFilters(
             $request->start_date,
             $request->end_date,
             $request->warehouse_id,
             $request->order_status
-        )->selectRaw('SUM(total_qty) as total_quantity, SUM(sub_total) as total_sub_total, SUM(order_discount) as total_order_discount, SUM(shipping_charge) as total_shipping_charge, SUM(grand_total) as total_grand_total')->first();
+        )->take(5)->selectRaw(
+            'SUM(total_qty) as total_quantity,
+         SUM(sub_total) as total_sub_total,
+          SUM(order_discount) as total_order_discount,
+           SUM(shipping_charge) as total_shipping_charge,
+            SUM(grand_total) as total_grand_total,
+             SUM(paid) as total_paid_total,
+              SUM(CASE WHEN grand_total >= paid THEN grand_total - paid ELSE 0 END) as total_due_total,
+     SUM(CASE WHEN grand_total < paid THEN paid - grand_total ELSE 0 END) as total_advance_total'
+        )->first();
 
 
         return view('admin.pages.reports.sales.sales-report', compact('warehouse', 'data', 'reportData'));

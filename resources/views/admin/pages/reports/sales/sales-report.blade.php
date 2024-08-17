@@ -142,6 +142,8 @@
                                     <th>Shipping Charge</th>
                                     <th>Tax</th>
                                     <th>Total</th>
+                                    <th>Paid</th>
+                                    <th>Due</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -152,6 +154,9 @@
                                     $shipping_charge = null;
                                     $tax = null;
                                     $grand_total = null;
+                                    $paid_total = null;
+                                    $due_total = null;
+                                    $advance_total = null;
                                 @endphp
                                 @forelse ($data as $item)
                                     <tr>
@@ -247,6 +252,27 @@
                                                 $grand_total += $item->grand_total;
                                             @endphp
                                         </td>
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ number_format($item->paid, 2) }}
+                                            @php
+                                                $paid_total += $item->paid;
+                                            @endphp
+                                        </td>
+                                        <td class="text-right {{ $item->grand_total - $item->paid < 0 ? 'text-danger' : '' }}" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ number_format($item->grand_total - $item->paid, 2) }}
+
+                                            @if ($item->grand_total >= $item->paid)
+                                                @php
+                                                    $due_total += $item->grand_total - $item->paid;
+                                                @endphp
+                                            @else
+                                                @php
+                                                    $advance_total += $item->grand_total - $item->paid;
+                                                @endphp
+                                            @endif
+                                        </td>
                                     </tr>
                                 @empty
                                     <tr>
@@ -263,6 +289,13 @@
                                     <th class="text-right">{{ $shipping_charge }}</th>
                                     <th class="text-right">{{ $tax }}</th>
                                     <th class="text-right">{{ number_format($grand_total, 2) }}</th>
+                                    <th class="text-right">{{ number_format($paid_total, 2) }}</th>
+                                    <th class="text-right">
+
+                                        Due: {{ number_format($due_total, 2) }} <br>
+                                        Advance: {{ number_format($advance_total, 2) }}
+
+                                    </th>
                                 </tr>
                             </tfoot>
                         </table>
@@ -276,17 +309,25 @@
                                     <th class="text-center">Discount</th>
                                     <th class="text-center">Shipping Charge</th>
                                     <th class="text-center">Total</th>
+                                    <th class="text-center">Paid</th>
+                                    <th class="text-center">Due</th>
+                                    <th class="text-center">Advance</th>
                                 </tr>
                             </thead>
-                            
+
                             <tbody>
                                 <tr>
                                     <th>TOTAL</th>
                                     <th class="text-center">{{ $reportData?->total_quantity ?? 0 }}</th>
-                                    <th class="text-center">{{ number_format($reportData?->total_sub_total,2) }}</th>
-                                    <th class="text-center">{{ number_format($reportData?->total_order_discount, 2) }}</th>
-                                    <th class="text-center">{{ number_format($reportData?->total_shipping_charge, 2) }}</th>
+                                    <th class="text-center">{{ number_format($reportData?->total_sub_total, 2) }}</th>
+                                    <th class="text-center">{{ number_format($reportData?->total_order_discount, 2) }}
+                                    </th>
+                                    <th class="text-center">{{ number_format($reportData?->total_shipping_charge, 2) }}
+                                    </th>
                                     <th class="text-center">{{ number_format($reportData?->total_grand_total, 2) }}</th>
+                                    <th class="text-center">{{ number_format($reportData?->total_paid_total, 2) }}</th>
+                                    <th class="text-center">{{ number_format($reportData?->total_due_total, 2) }}</th>
+                                    <th class="text-center">{{ number_format($reportData?->total_advance_total, 2) }}</th>
                                 </tr>
                             </tbody>
                         </table>
