@@ -22,7 +22,16 @@ class BrandController extends Controller
     }
     public function index()
     {
-        $brands = Brand::orderBy('id', 'DESC')->get();
+        $per_page = request()->per_page ?? 25;
+
+        $brands_query = Brand::orderBy('id', 'DESC');
+
+        if (request()->keyword) {
+            $brands_query->where('brand_name', 'LIKE', '%' . request()->keyword . '%')
+                ->orWhere('slug', 'LIKE', '%' . request()->keyword . '%');
+        }
+
+        $brands = $brands_query->paginate($per_page)->withQueryString();
         return view('admin.pages.settings.brands.index', compact('brands'));
     }
 
@@ -199,23 +208,48 @@ class BrandController extends Controller
     // brand publish & unpublish for two sites
     public function Publish($id)
     {
-        Brand::where('id', $id)->update(array('status' => 1));
+        $brand = Brand::with('products')->where('id', $id)->first();
+        $brand->update(['status' => 1]);
+        foreach ($brand->products as $product) {
+            $product->update(['status' => 1]);
+        }
+
         return back();
     }
     public function UnPublish($id)
     {
-        Brand::where('id', $id)->update(array('status' => 0));
+
+        $brand = Brand::with('products')->where('id', $id)->first();
+
+        $brand->update(['status' => 0]);
+        foreach ($brand->products as $product) {
+            $product->update(['status' => 0]);
+        }
+
+        // Brand::where('id', $id)->update(array('status' => 0));
         return back();
     }
     public function PublishForEurasia($id)
     {
-        Brand::where('id', $id)->update(array('status_2' => 1));
+
+        $brand = Brand::with('products')->where('id', $id)->first();
+        $brand->update(['status_2' => 1]);
+        foreach ($brand->products as $product) {
+            $product->update(['status_2' => 1]);
+        }
+
+        // Brand::where('id', $id)->update(array('status_2' => 1));
         return back();
     }
     public function UnPublishForEurasia($id)
     {
-        Brand::where('id', $id)->update(array('status_2' => 0));
+        $brand = Brand::with('products')->where('id', $id)->first();
+        $brand->update(['status_2' => 0]);
+        foreach ($brand->products as $product) {
+            $product->update(['status_2' => 0]);
+        }
+
+        // Brand::where('id', $id)->update(array('status_2' => 0));
         return back();
     }
-
 }

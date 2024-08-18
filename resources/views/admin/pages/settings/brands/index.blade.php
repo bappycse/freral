@@ -58,8 +58,45 @@
                         excel and pdf.
                     </p>
                     @include('admin.alert_message')
+                    <form id="filter-form" action="{{ route('admin.brands.index') }}" method="GET">
+
+                        <table class="table">
+                            <tr>
+                                <th style="width: 255px">
+                                    <div class="form-group">
+                                        <label data-error="wrong" data-success="right" for="start_date">Per Page </label>
+                                        <select class="form-control" name="per_page" onChange="getProductsByFilter()"
+                                            id="per_page">
+                                            <option value="">Per Page</option>
+                                            <option value="10" {{ request()->per_page == '10' ? 'selected' : '' }}>10
+                                            </option>
+                                            <option value="25" {{ request()->per_page == '25' ? 'selected' : '' }}>25
+                                            </option>
+                                            <option value="50" {{ request()->per_page == '50' ? 'selected' : '' }}>50
+                                            </option>
+                                            <option value="100" {{ request()->per_page == '100' ? 'selected' : '' }}>100
+                                            </option>
+                                        </select>
+                                    </div>
+                                </th>
+                              
+                                <th style="width: 300px"></th>
+                                <th style="width: 300px"></th>
+                                <th style="width: 300px">
+                                    <div class="form-group">
+                                        <label data-error="wrong" data-success="right" for="start_date">Search </label>
+                                        <input type="text" name="keyword" value="{{ request()->keyword }}"
+                                            onkeyup="getProductsByFilter()" id="keyword"
+                                            class="form-control ui-autocomplete-input" placeholder="Search By name or slug"
+                                            autocomplete="on">
+                                    </div>
+                                </th>
+                            </tr>
+                        </table>
+
+                    </form>
                     <div class="">
-                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
+                        <table id="examplee" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th style="min-width:30px; width: 30px; text-align: center;">
@@ -179,6 +216,10 @@
                         {{-- {{ $brands->links() }} --}}
                     </div>
                 </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 col-md-6"></div>
+                <div class="text-right col-sm-6 col-md-6"> {{ $brands->links() }}</div>
             </div>
         </div>
     </div>
@@ -520,5 +561,13 @@
 
 
         });
+
+        function getProductsByFilter() {
+                setTimeout(() => {
+                    $('#filter-form').submit();
+                }, 2000);
+            }
+
+         
     </script>
 @endpush
