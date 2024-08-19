@@ -121,6 +121,7 @@
     <thead>
         <tr>
             <th>SL</th>
+            <th>Date</th>
             <th>Order Id</th>
             <th>Name & SKU</th>
             <th>Customer Name</th>
@@ -141,6 +142,7 @@
             {{-- {{ $item->order . 'dgdfgdg' }} --}}
             <tr>
                 <td>{{ $loop->iteration }}</td>
+                <td>{{ $item->order->order_date }}</td>
                 <td>
                     @php
                         $extrastr = $item->order->id;
