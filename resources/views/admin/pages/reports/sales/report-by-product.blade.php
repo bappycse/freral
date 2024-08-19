@@ -2,7 +2,7 @@
     use App\Models\Coupon;
 @endphp
 <div class="box-header">
-    <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Single Product Sale Report
+    <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Single Product Sales Report
     </h2>
     <div class="box-icon">
         <ul class="btn-tasks">
