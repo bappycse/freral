@@ -1434,13 +1434,16 @@ class ProductController extends Controller
             ->where('product_id', $id)->get();
         $request->session()->put('sales',  $data['sales']);
 
-        $data['purchase'] = PurchaseItem::with('purchase', 'warehouse')->where('product_id', $id)->get();
+        $data['purchase'] = PurchaseItem::orderBy('id', 'DESC')
+            ->with('purchase', 'warehouse')->where('product_id', $id)->get();
         $request->session()->put('purchase',  $data['purchase']);
 
-        $data['purchase_return'] = PurchaseReturnItem::with('purchase_return', 'warehouse')->where('product_id', $id)->get();
+        $data['purchase_return'] = PurchaseReturnItem::orderBy('id', 'DESC')
+            ->with('purchase_return', 'warehouse')->where('product_id', $id)->get();
         $request->session()->put('purchase_return',  $data['purchase_return']);
 
-        $data['return'] = ProductReturnItem::with('product_return', 'customer', 'biller')->where('product_id', $id)->get();
+        $data['return'] = ProductReturnItem::orderBy('id', 'DESC')
+            ->with('product_return', 'customer', 'biller')->where('product_id', $id)->get();
         $request->session()->put('return',  $data['return']);
 
         $data['transfer'] = TransferItem::orderBy('id', 'DESC')
