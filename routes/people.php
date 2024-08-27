@@ -52,7 +52,7 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
 
     Route::resource('customers', CustomerController::class);
     Route::get('customer-points', [CustomerController::class, 'getAllCustomersPoints'])
-    ->name('customers.points');
+        ->name('customers.points');
     Route::post('/customer-status', [CustomerController::class, 'activeInactive'])
         ->name('customer.status');
 
@@ -93,8 +93,11 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
 
     Route::get('get-district', [CustomerController::class, 'getDistrict'])
         ->name('people.getDistrict');
-		Route::get('get-alldistrict', [CustomerController::class, 'getallDistrict'])
+    Route::get('get-alldistrict', [CustomerController::class, 'getallDistrict'])
         ->name('people.getallDistrict');
     Route::get('get-area', [CustomerController::class, 'getArea'])
         ->name('people.getArea');
+
+    Route::get('/customer/search-for-people', [CustomerController::class, 'search_people_for_customer'])
+        ->name('customer.search_product_for_people');
 });

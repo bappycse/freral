@@ -38,10 +38,7 @@ class CustomerController extends Controller
 
         $customers_query = Customer::query();
 
-        if ($request->customer_id) {
-            $customers_query->where('id',  $request->customer_id);
-        }
-        if ($request->name && $request->customer_id == null) {
+        if ($request->name) {
             $customers_query->where('name', 'LIKE', '%' . $request->name . '%');
         }
         if ($request->email) {
@@ -573,36 +570,5 @@ class CustomerController extends Controller
         //return $customerpoints;
         $districts = District::orderBy('district_name', 'ASC')->get();
         return view('admin.pages.people.customer.pointslist', compact('customerpoints', 'districts'));
-    }
-
-
-    public function search_people_for_customer(Request $request)
-    {
-        $peoples = [];
-        $search_result = $request->term;
-
-
-        $peoples = Customer::select("id", "name")
-            ->where('status', 1)
-            // ->where(function ($query) {
-            //     $query->where('product_type', 1)
-            //         ->orWhere('product_type', 3);
-            // })
-            ->where('name', 'LIKE', "%" . $search_result . "%")
-            ->take(20)
-            ->get();
-
-        // return ($peoples);
-        if (!$peoples->isEmpty()) {
-            $total_items = count($peoples);
-            foreach ($peoples as $product) {
-                $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => $total_items);
-            }
-            return  response()->json($results);
-        } else {
-            $msg = "People Not Found!";
-            $results[] = array('value' =>  $msg, 'data' => 0, 'total_item' => 0);
-            return response()->json($results);
-        }
     }
 }
