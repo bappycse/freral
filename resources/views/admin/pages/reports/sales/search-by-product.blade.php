@@ -158,7 +158,7 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="7" class="text-right">Total:</th>
+                                    <th colspan="8" class="text-right">Total:</th>
                                     <th class="text-right">{{ $total_quantity }}</th>
                                     <th class="text-right">{{ number_format($total_price, 2) }}</th>
                                 </tr>
