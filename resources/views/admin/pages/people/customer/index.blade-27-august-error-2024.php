@@ -76,16 +76,19 @@
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="name">Name</label>
-                                        <input type="text" class="form-control" name="name" value="{{ request()->name }}"
-                                            id="name" placeholder="Enter Customers Name "
-                                            autocomplete="on" >
-                                        
+                                        <label for="add_customer">Name</label>
+                                        <input type="text" class="form-control" name="name"
+                                            value="{{ request()->name }}"
+                                            id="add_customer"placeholder="Enter Customers Name " autocomplete="on">
+
+                                        <input type="hidden" id="customer_id" name="customer_id"
+                                            value="{{ request()->customer_id }}">
+
 
                                     </div>
                                 </div>
-                              
-                              
+
+
                                 <div class="col-sm-3">
                                     <div class="form-group">
                                         <label for="email">Email</label>
@@ -96,9 +99,8 @@
                                 <div class="col-sm-3">
                                     <div class="form-group">
                                         <label for="phone">Phone</label>
-                                        <input type="text" name="phone"
-                                            value="{{ request()->phone  }}" class="form-control"
-                                            id="phone">
+                                        <input type="text" name="phone" value="{{ request()->phone }}"
+                                            class="form-control" id="phone">
                                     </div>
                                 </div>
                                 <div class="col-sm-2">
@@ -179,7 +181,8 @@
                                                     </li>
 
                                                     <li>
-                                                        <a href="" onClick="editCustomerModal({{ $customer->id }})"
+                                                        <a href=""
+                                                            onClick="editCustomerModal({{ $customer->id }})"
                                                             data-toggle="modal" data-target="#modalCustomerEditForm">
                                                             <i class="fa fa-edit"></i>Edit Customer
                                                         </a>
@@ -250,7 +253,7 @@
                                 <div class="md-form mb-4">
                                     <label for="email">Email Address</label>
                                     <input type="email" name="email" id="email" class="form-control validate"
-                                        placeholder="Email" >
+                                        placeholder="Email">
                                     <span id="email_error"></span>
                                     @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -368,68 +371,68 @@
             </div>
         </div>
     </div>
-    
+
     </div>
     <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.customer.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="customer_id" id="deactive_customer_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to deactivate the customer?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="0"  checked> Yes
-                        </label>
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.customer.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="customer_id" id="deactive_customer_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to deactivate the customer?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Deactivate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
-<div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Active</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.customer.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="customer_id" id="active_customer_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to activate the customer?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="1"  checked> Yes
-                        </label>
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.customer.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="customer_id" id="active_customer_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the customer?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Activate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
     {{-- End Show Modal --}}
 @endsection
 @push('scripts')
@@ -687,6 +690,61 @@
                 $("#form").slideUp();
                 return false;
             });
+        });
+
+        $("#add_customer").autocomplete({
+
+            minLength: 2,
+            source: function(request, response) {
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.customer.search_product_for_people') }}',
+                    data: {
+                        term: request.term
+                    },
+                    success: response,
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+
+            },
+            open: function() {
+                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+            },
+            select: function(event, ui) {
+                var product_id = ui.item.data;
+                // console.log(product_id);
+                $("#customer_id").val(product_id);
+                // $.ajax({
+                //     type: "get",
+                //     url: '{{ URL::route('admin.report.report_by_product') }}',
+                //     data: {
+                //         product_id: product_id,
+                //     },
+                //     success: function(response) {
+                //         console.log(response.term);
+                //         // $("#add_item").val('');
+                //         $("#reportResult").html(response.html);
+
+                //     },
+                //     dataType: 'json',
+                //     maxResults: 10,
+                //     delay: 100
+                // });
+
+            }
         });
     </script>
 @endpush
