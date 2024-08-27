@@ -257,7 +257,7 @@ class SalesReportController extends Controller
                     $request->brand_id,
                     $request->order_status
                 )
-                ->where('product_id', $request->product_id)->get();
+                ->where('product_id', $request->product_id)->orderBy('id', 'DESC')->get();
 
             // return $data;
 
