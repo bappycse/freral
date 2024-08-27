@@ -1443,17 +1443,20 @@ class ProductController extends Controller
         $data['return'] = ProductReturnItem::with('product_return', 'customer', 'biller')->where('product_id', $id)->get();
         $request->session()->put('return',  $data['return']);
 
-        $data['transfer'] = TransferItem::with(['transfer' => function ($q) {
+        $data['transfer'] = TransferItem::orderBy('id', 'DESC')
+            ->with(['transfer' => function ($q) {
             $q->with(['warehouse', 'toWarehouse']);
         }])->where('product_id', $id)->get();
         $request->session()->put('transfer',  $data['transfer']);
 
-        $data['quotations'] = QuotationItem::with(['quotation' => function ($query) {
+        $data['quotations'] = QuotationItem::orderBy('id', 'DESC')
+            ->with(['quotation' => function ($query) {
             $query->with('biller', 'customer');
         }])->where('product_id', $id)->get();
         $request->session()->put('quotations',  $data['quotations']);
 
-        $data['quantity_adjustment'] = QuantityAdjustmentItem::with(['product', 'quantity_adjustment' => function ($query) {
+        $data['quantity_adjustment'] = QuantityAdjustmentItem::orderBy('id', 'DESC')
+            ->with(['product', 'quantity_adjustment' => function ($query) {
             $query->with('user', 'warehouse');
         }])->where('product_id', $id)->get();
         $request->session()->put('quantity_adjustment',  $data['quantity_adjustment']);
