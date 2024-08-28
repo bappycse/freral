@@ -208,11 +208,11 @@
                                         </td>
                                         <td class="text-center" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            @if ($item->payment_status == 2)
+                                            @if ($item->payment_status == 2 && $item->due!=0)
                                                 <span class="label label-warning">{{ 'Partial' }}</span>
                                             @elseif($item->payment_status == 0)
                                                 <span class="label label-danger">{{ 'Due' }}</span>
-                                            @elseif($item->payment_status == 1)
+                                            @elseif($item->payment_status == 1 || $item->due==0)
                                                 <span class="label label-success">{{ 'Paid' }}</span>
                                             @endif
                                         </td>
