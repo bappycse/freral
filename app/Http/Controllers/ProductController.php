@@ -1475,9 +1475,9 @@ class ProductController extends Controller
             }])
             ->whereIn('product_id', $comboProductId)->get();
        
-		return $data['ComboSales'];
+		
         $request->session()->put('combo_sales',  $data['sales']);
-
+		return $data['ComboSales'];
         return view('admin.pages.product.all-details', compact('data'));
     }
 
