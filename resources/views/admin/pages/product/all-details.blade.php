@@ -1643,17 +1643,17 @@
                                                         <tr>
                                                             <td class="text-center">{{ $loop->iteration }}</td>
                                                             <td class="text-center"
-                                                                onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"
+                                                                onClick="PurchaseReturnDetails({{ $item->purchase_return?->id }})"
                                                                 data-toggle="modal"
                                                                 data-target="#purchaseReturnModalDetails">
                                                                 {{ $item->purchase_date }}</td>
                                                             <td class="text-center">
-                                                                @if ($item->purchase_return->purchase_id)
+                                                                @if ($item->purchase_return?->purchase_id)
                                                                     @php
-                                                                        $extrastr = $item->purchase_return->purchase_id;
+                                                                        $extrastr = $item->purchase_return?->purchase_id;
                                                                         if (
                                                                             strlen(
-                                                                                $item->purchase_return->purchase_id,
+                                                                                $item->purchase_return?->purchase_id,
                                                                             ) < 6
                                                                         ) {
                                                                             $extrastr = substr(
@@ -1662,32 +1662,31 @@
                                                                                 floor(
                                                                                     6 -
                                                                                         strlen(
-                                                                                            $item->purchase_return
-                                                                                                ->purchase_id,
+                                                                                            $item->purchase_return?->purchase_id,
                                                                                         ),
                                                                                 ),
                                                                             );
                                                                         }
                                                                     @endphp
                                                                     <a
-                                                                        href="{{ route('admin.purchase.show', $item->purchase_return->purchase_id) }}">
-                                                                        PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase_return->purchase_id }}
+                                                                        href="{{ route('admin.purchase.show', $item->purchase_return?->purchase_id) }}">
+                                                                        PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase_return?->purchase_id }}
                                                                     </a>
                                                                 @endif
                                                             </td>
                                                             <td class="text-center"
-                                                                onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"
+                                                                onClick="PurchaseReturnDetails({{ $item->purchase_return?->id }})"
                                                                 data-toggle="modal"
                                                                 data-target="#purchaseReturnModalDetails">
                                                                 {{ $item->quantity }}</td>
                                                             <td class="text-center"
-                                                                onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"
+                                                                onClick="PurchaseReturnDetails({{ $item->purchase_return?->id }})"
                                                                 data-toggle="modal"
                                                                 data-target="#purchaseReturnModalDetails">
                                                                 {{ $item->purchase_cost }}</td>
                                                             <td>
                                                                 <div class="text-right"
-                                                                    onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"
+                                                                    onClick="PurchaseReturnDetails({{ $item->purchase_return?->id }})"
                                                                     data-toggle="modal"
                                                                     data-target="#purchaseReturnModalDetails">
                                                                     {{ $item->total_cost }}
