@@ -1413,13 +1413,13 @@ class ProductController extends Controller
     /* for product all details with tabing */
     public function all_details(Request $request, $id)
     {
-		return '$id';
+		
         $data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
             $query->with('parent');
         }, 'productPrices' => function ($query) {
             $query->with('warehouse');
         }, 'purchase_item'])->find($id);
-
+		
         if ($data['product']->purchase_item->sum('quantity') > 0) {
             $data['product']->avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));
         } else {
@@ -1433,7 +1433,7 @@ class ProductController extends Controller
             }])
             ->where('product_id', $id)->get();
         $request->session()->put('sales',  $data['sales']);
-
+		return $data['sales'];
         $data['purchase'] = PurchaseItem::orderBy('id', 'DESC')
             ->with('purchase', 'warehouse')->where('product_id', $id)->get();
         $request->session()->put('purchase',  $data['purchase']);
