@@ -1433,7 +1433,7 @@ class ProductController extends Controller
             }])
             ->where('product_id', $id)->get();
         $request->session()->put('sales',  $data['sales']);
-		return $data['sales'];
+		
         $data['purchase'] = PurchaseItem::orderBy('id', 'DESC')
             ->with('purchase', 'warehouse')->where('product_id', $id)->get();
         $request->session()->put('purchase',  $data['purchase']);
@@ -1463,7 +1463,7 @@ class ProductController extends Controller
             $query->with('user', 'warehouse');
         }])->where('product_id', $id)->get();
         $request->session()->put('quantity_adjustment',  $data['quantity_adjustment']);
-
+		return $data['quantity_adjustment'];
    
         //$comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('id');
 		$comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('combo_product_id');
