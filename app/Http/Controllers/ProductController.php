@@ -1413,7 +1413,7 @@ class ProductController extends Controller
     /* for product all details with tabing */
     public function all_details(Request $request, $id)
     {
-
+		return '$id';
         $data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
             $query->with('parent');
         }, 'productPrices' => function ($query) {
