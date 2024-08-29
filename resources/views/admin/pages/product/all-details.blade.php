@@ -1707,7 +1707,6 @@
                         </div>
                     </div>
                 </div>
-				@if(5>6)
                 <div id="transfers" class="tab-pane">
                     <div class="box transfer-table">
                         <div class="box-header">
@@ -2021,7 +2020,6 @@
                         </div>
                     </div>
                 </div>
-				@endif
             </div>
 
         </div>
