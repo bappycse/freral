@@ -1075,7 +1075,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="sales" class="tab-pane active">
+                {{--<div id="sales" class="tab-pane active">
                     <div class="box sales-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>
@@ -1207,7 +1207,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div>--}}
                 @if (count($data['ComboSales']) > 0)
                     <div id="combo-sales" class="tab-pane active">
                         <div class="box sales-table">
@@ -1473,7 +1473,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="purchases" class="tab-pane">
+                {{--<div id="purchases" class="tab-pane">
                     <div class="box purchase-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-star nb"></i> {{ $data['product']->name }}
@@ -1584,7 +1584,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div>--}}
                 <div id="purchaseReturn" class="tab-pane">
                     <div class="box purchase-return-table">
                         <div class="box-header">
