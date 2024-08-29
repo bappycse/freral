@@ -1477,7 +1477,7 @@ class ProductController extends Controller
        
 		
         $request->session()->put('combo_sales',  $data['sales']);
-		return $data['ComboSales'];
+		return $data;
         return view('admin.pages.product.all-details', compact('data'));
     }
 
