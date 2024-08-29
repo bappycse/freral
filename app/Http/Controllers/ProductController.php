@@ -1476,7 +1476,7 @@ class ProductController extends Controller
             ->whereIn('product_id', $comboProductId)->get();
        
 		
-        $request->session()->put('combo_sales',  $data['sales']);
+        //$request->session()->put('combo_sales',  $data['sales']);
 		//return $data;
         return view('admin.pages.product.all-details', compact('data'));
     }
