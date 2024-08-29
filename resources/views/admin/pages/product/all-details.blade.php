@@ -3,8 +3,7 @@
     Product Details
 @endsection
 @section('content')
-   @if(5>6)
-	   <div class="row">
+    <div class="row">
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="">Home</a></li>
@@ -1586,6 +1585,7 @@
                         </div>
                     </div>
                 </div>
+			@if(5>6)
                 <div id="purchaseReturn" class="tab-pane">
                     <div class="box purchase-return-table">
                         <div class="box-header">
@@ -2021,6 +2021,7 @@
                         </div>
                     </div>
                 </div>
+				@endif
             </div>
 
         </div>
@@ -2285,7 +2286,6 @@
         </div>
     </div>
     {{-- End Insert Modal --}}
-	@endif
 @endsection
 
 @push('scripts')
