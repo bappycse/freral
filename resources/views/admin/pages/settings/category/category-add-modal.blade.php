@@ -97,6 +97,13 @@
                                         <option value="1">Yes</option>
                                     </select>
                                 </div>
+								 <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="top_menu_2">Top Menu (EurasiaSupplies)</label>
+                                    <select id="top_menu_2" name="top_menu_2" class="form-control">
+                                        <option value="0" selected>No</option>
+                                        <option value="1">Yes</option>
+                                    </select>
+                                </div>
 
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="home_view_category">Home View
