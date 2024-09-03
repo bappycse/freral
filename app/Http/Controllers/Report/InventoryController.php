@@ -70,7 +70,7 @@ class InventoryController extends Controller
         $request->session()->put('products_search',  $products_search);
         // return $products;
 
-
+		return $all_products;
         return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products', 'brands', 'all_products'));
     }
 
