@@ -21,7 +21,7 @@ class InventoryController extends Controller
 {
     public function index(Request $request)
     {
-        $per_page = $request->par_page ?? 100;
+        $per_page = $request->par_page ?? 50;
         $warehouse = Warehouse::all();
         $brands = Brand::select('id', 'brand_name')->get();
         // return $brands;
