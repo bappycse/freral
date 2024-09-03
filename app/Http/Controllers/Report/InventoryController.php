@@ -21,12 +21,12 @@ class InventoryController extends Controller
 {
     public function index(Request $request)
     {
-        $per_page = $request->par_page ?? 50;
+        $per_page = $request->par_page ?? 100;
         $warehouse = Warehouse::all();
         $brands = Brand::select('id', 'brand_name')->get();
         // return $brands;
         $products = DB::table('products')
-            ->select('products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
+            ->select('products.id','products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
             ->join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->join('warehouses', 'warehouses.id', '=', 'product_prices.warehouse_id')
             ->join('brands', 'brands.id', '=', 'products.brand_id')
@@ -70,7 +70,7 @@ class InventoryController extends Controller
         $request->session()->put('products_search',  $products_search);
         // return $products;
 
-		return $all_products;
+
         return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products', 'brands', 'all_products'));
     }
 
@@ -213,7 +213,7 @@ class InventoryController extends Controller
         $warehouse = Warehouse::orderBy('name', 'DESC')->get();
         $brands = Brand::get();
         $products = DB::table('products')
-            ->select('products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
+            ->select('products.id','products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
             ->join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->join('warehouses', 'warehouses.id', '=', 'product_prices.warehouse_id')
             ->join('brands', 'brands.id', '=', 'products.brand_id')
