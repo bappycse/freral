@@ -324,7 +324,7 @@
                             @endphp
                             @foreach ($report_data->order_items as $report_sales_item)
                                 @php
-                                    if ($sales_item->product_type != 3) {
+                                    if ($report_sales_item->product_type != 3) {
                                         if ($report_data->total_qty == 0) {
                                             $report_total_cost = 0;
                                         } else {
