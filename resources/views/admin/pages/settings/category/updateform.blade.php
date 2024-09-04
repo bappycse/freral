@@ -84,15 +84,15 @@
                     </select>
                 </div>
                 <div class="md-form mb-4">
-                    <label data-error="wrong" data-success="right" for="parent_id">Top Menu</label>
+                    <label data-error="wrong" data-success="right" for="top_menu">Top Menu</label>
                     <select id="top_menu" name="top_menu" class="form-control" required>
 						<option value="0" {{ $cat->top_menu == 0 ? 'selected' : '' }}>No</option>
                         <option value="1" {{ $cat->top_menu == 1 ? 'selected' : '' }}>Yes</option>
                     </select>
                 </div>
 				<div class="md-form mb-4">
-                    <label data-error="wrong" data-success="right" for="parent_id">Top Menu(EurasiaSupplies)</label>
-                    <select id="top_menu" name="top_menu" class="form-control" required>
+                    <label data-error="wrong" data-success="right" for="top_menu_2">Top Menu(EurasiaSupplies)</label>
+                    <select id="top_menu_2" name="top_menu_2" class="form-control" required>
 						<option value="0" {{ $cat->top_menu_2 == 0 ? 'selected' : '' }}>No</option>
                         <option value="1" {{ $cat->top_menu_2 == 1 ? 'selected' : '' }}>Yes</option>
                     </select>
