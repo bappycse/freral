@@ -32,7 +32,11 @@ class SupplierController extends Controller
 
         $suppliers_query = Supplier::query();
 
-        if($request->name){
+        if ($request->supplier_id) {
+            $suppliers_query->where('id',  $request->supplier_id);
+        }
+
+        if($request->name && $request->supplier_id == null){
             $suppliers_query->where('name', 'LIKE', '%'.$request->name.'%');
         }
         if($request->email){
@@ -405,5 +409,36 @@ class SupplierController extends Controller
         $exl = Excel::download(new SupplierBalanceReportExport($data), 'Supplier-Balance-Report.xlsx');
         ob_end_clean();
         return $exl;
+    }
+
+
+    public function search_people_for_supplier(Request $request)
+    {
+        $peoples = [];
+        $search_result = $request->term;
+
+
+        $peoples = Supplier::select("id", "name")
+            ->where('status', 1)
+            // ->where(function ($query) {
+            //     $query->where('product_type', 1)
+            //         ->orWhere('product_type', 3);
+            // })
+            ->where('name', 'LIKE', "%" . $search_result . "%")
+            ->take(20)
+            ->get();
+
+        // return ($peoples);
+        if (!$peoples->isEmpty()) {
+            $total_items = count($peoples);
+            foreach ($peoples as $product) {
+                $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => $total_items);
+            }
+            return  response()->json($results);
+        } else {
+            $msg = "People Not Found!";
+            $results[] = array('value' =>  $msg, 'data' => 0, 'total_item' => 0);
+            return response()->json($results);
+        }
     }
 }

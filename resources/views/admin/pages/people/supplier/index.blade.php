@@ -75,16 +75,19 @@
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="name">Name</label>
-                                        <input type="text" class="form-control" name="name" value="{{ request()->name }}"
-                                            id="name" placeholder="Enter Supplier Name "
-                                            autocomplete="on" >
-                                        
+                                        <label for="add_customer">Name</label>
+                                        <input type="text" class="form-control" name="name"
+                                            value="{{ request()->name }}" id="add_customer"
+                                            placeholder="Enter Supplier Name " autocomplete="on">
+
+                                        <input type="hidden" id="customer_id" name="supplier_id"
+                                            value="{{ request()->supplier_id }}">
+
 
                                     </div>
                                 </div>
-                              
-                              
+
+
                                 <div class="col-sm-3">
                                     <div class="form-group">
                                         <label for="email">Email</label>
@@ -95,9 +98,8 @@
                                 <div class="col-sm-3">
                                     <div class="form-group">
                                         <label for="phone">Phone</label>
-                                        <input type="text" name="phone"
-                                            value="{{ request()->phone  }}" class="form-control"
-                                            id="phone">
+                                        <input type="text" name="phone" value="{{ request()->phone }}"
+                                            class="form-control" id="phone">
                                     </div>
                                 </div>
                                 <div class="col-sm-2">
@@ -230,9 +232,9 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <!--div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="company">Company</label>
-                                    <input type="text" id="company" name="company" class="form-control">
-                                </div-->
+                                            <label data-error="wrong" data-success="right" for="company">Company</label>
+                                            <input type="text" id="company" name="company" class="form-control">
+                                        </div-->
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="name">Name/Company</label>
                                     <input type="text" name="name" id="name" class="form-control validate"
@@ -538,7 +540,7 @@
             $('#active_supplier_id').val(supplierID);
         }
     </script>
-       <script type="text/javascript">
+    <script type="text/javascript">
         $(document).ready(function() {
             // $('#form').hide();
             $('.toggle_down').click(function() {
@@ -549,6 +551,62 @@
                 $("#form").slideUp();
                 return false;
             });
+        });
+
+
+        $("#add_customer").autocomplete({
+
+            minLength: 2,
+            source: function(request, response) {
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.supplier.search_people_for_supplier') }}',
+                    data: {
+                        term: request.term
+                    },
+                    success: response,
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+
+            },
+            open: function() {
+                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+            },
+            select: function(event, ui) {
+                var product_id = ui.item.data;
+                // console.log(product_id);
+                $("#customer_id").val(product_id);
+                // $.ajax({
+                //     type: "get",
+                //     url: '{{ URL::route('admin.report.report_by_product') }}',
+                //     data: {
+                //         product_id: product_id,
+                //     },
+                //     success: function(response) {
+                //         console.log(response.term);
+                //         // $("#add_item").val('');
+                //         $("#reportResult").html(response.html);
+
+                //     },
+                //     dataType: 'json',
+                //     maxResults: 10,
+                //     delay: 100
+                // });
+
+            }
         });
     </script>
 @endpush

@@ -100,4 +100,7 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
 
     Route::get('/customer/search-for-people', [CustomerController::class, 'search_people_for_customer'])
         ->name('customer.search_product_for_people');
+
+    Route::get('/supplier/search-for-people', [SupplierController::class, 'search_people_for_supplier'])
+        ->name('supplier.search_people_for_supplier');
 });
