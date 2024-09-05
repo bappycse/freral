@@ -106,6 +106,14 @@
                     </select>
                 </div>
                 <div class="md-form mb-4">
+                    <label data-error="wrong" data-success="right" for="home_view_category_2">Home View (EurasiaSupplies)
+                        Category</label>
+                    <select id="home_view_category_2" name="home_view_category_2" class="form-control" required>
+                        <option value="0" {{ $cat->home_view == 0 ? 'selected' : '' }}>No</option>
+                        <option value="1" {{ $cat->home_view == 1 ? 'selected' : '' }}>Yes</option>
+                    </select>
+                </div>
+                <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="special_category">Special Category</label>
                     <select id="special_category" name="special_category" class="form-control" required>
                         <option value="0" {{ $cat->special == 0 ? 'selected' : '' }}>No</option>

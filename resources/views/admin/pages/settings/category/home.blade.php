@@ -54,6 +54,8 @@
                         excel and pdf.</p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
+
+                        <h2>Category list for <span class="text-primary">Savershall </span></h2>
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -61,11 +63,12 @@
                                     {{-- <th>Image </th> --}}
                                     <th>Name</th>
                                     <th>Status</th>
+                                    <th>Order</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                @foreach ($home as $item)
+                                @foreach ($home as $key =>$item)
                                     <tr>
                                         <div class="odd">
                                             <td class="text-center">
@@ -97,6 +100,109 @@
                                             </td>
 
 
+                                            <td class="text-center">
+
+                                                <span class="me-2"
+                                                    style="cursor: pointer; {{ $key == count($home2) - 1 ? 'display:none' : '' }}"
+                                                    onclick="moveCategoryDown({{ $item->id }},'home')" title="Down">
+                                                    <i class="fa fa-long-arrow-down"></i>
+                                                </span>
+                                                <span>&nbsp;</span>
+                                                <span style="cursor: pointer; {{ $key == 0 ? 'display:none' : '' }}"
+                                                    onclick="moveCategoryUp({{ $item->id }}, 'home')" title="Up">
+                                                    <i class="fa fa-long-arrow-up"></i>
+                                                </span>
+                                            </td>
+
+                                            <td class="">
+                                                <div class="text-center">
+                                                    <a href="" onclick="editSpCatModal({{ $item->id }})"
+                                                        data-toggle="modal" data-target="#modalEditForm" class="tip"
+                                                        data-original-title="Edit Special Category"><i
+                                                            class="fa fa-edit"></i></a>
+
+
+                                                </div>
+                                            </td>
+                                        </div>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                    <br>
+                    <br>
+                    <br>
+
+
+
+
+
+
+
+
+
+
+
+                    <div class="table-responsive">
+                        <h2>Category list for <span class="text-primary">Eurasia Supplies</span> </h2>
+
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
+                            <thead>
+                                <tr>
+                                    <th>SL</th>
+                                    {{-- <th>Image </th> --}}
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th>Order</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                                @foreach ($home2 as $key => $item)
+                                    <tr>
+                                        <div class="odd">
+                                            <td class="text-center">
+                                                {{ $loop->iteration }}
+                                            </td>
+                                            {{-- <td class="">
+                                                <div class="text-center">
+                                                    <a href="{{ @App::make('url')->to('/') . $item->special_category_image }}"
+                                                        data-toggle="lightbox"><img
+                                                            src="{{ @App::make('url')->to('/') . $item->special_category_image }}"
+                                                            alt="" style="width:30px; height:30px;"></a>
+                                                </div>
+                                            </td> --}}
+                                            <td class="">
+                                                {{ $item->name }}
+                                            </td>
+                                            <td>
+                                                @if ($item->status == 0)
+                                                    <span onclick="getHomeID({{ $item->id }})" data-toggle="modal"
+                                                        data-target="#activeModal" class="row_status label label-danger">
+                                                        <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
+                                                    </span>
+                                                @elseif ($item->status == 1)
+                                                    <span onclick="getHomeID({{ $item->id }})" data-toggle="modal"
+                                                        data-target="#deactiveModal" class="row_status label label-success">
+                                                        <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
+                                                    </span>
+                                                @endif
+                                            </td>
+
+                                            <td class="text-center">
+
+                                                <span class="me-2"
+                                                    style="cursor: pointer; {{ $key == count($home2) - 1 ? 'display:none' : '' }}"
+                                                    onclick="moveCategoryDown({{ $item->id }},'home2')" title="Down">
+                                                    <i class="fa fa-long-arrow-down"></i>
+                                                </span>
+                                                <span>&nbsp;</span>
+                                                <span style="cursor: pointer; {{ $key == 0 ? 'display:none' : '' }}"
+                                                    onclick="moveCategoryUp({{ $item->id }}, 'home2')" title="Up">
+                                                    <i class="fa fa-long-arrow-up"></i>
+                                                </span>
+                                            </td>
                                             <td class="">
                                                 <div class="text-center">
                                                     <a href="" onclick="editSpCatModal({{ $item->id }})"
@@ -144,65 +250,65 @@
     </div>
     {{-- End Edit Modal --}}
     <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.category.home.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="home_id" id="deactive_home_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to deactivate the home Category?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="0"  checked> No
-                        </label>
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.category.home.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="home_id" id="deactive_home_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to deactivate the home Category?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0" checked> No
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Deactivate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
-<div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Active</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.category.home.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="home_id" id="active_home_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to activate the home Category?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="1"  checked> Yes
-                        </label>
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.category.home.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="home_id" id="active_home_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the home Category?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Activate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
     {{-- Add Category Modal --}}
     @include('admin.pages.settings.category.category-add-modal');
 @endsection
@@ -233,6 +339,7 @@
                     alert("server not responding....");
                 })
         }
+
         function getHomeID(homeID) {
             // console.log(homeID);
             $('#deactive_home_id').val(homeID);
@@ -244,5 +351,47 @@
             });
 
         });
+    </script>
+
+    <script type="text/javascript">
+        function moveCategoryUp(id,from) {
+            console.log(from);
+            
+            $.post('{{ route('admin.category.topMenuOrderUpdate') }}', {
+                _token: '{{ csrf_token() }}',
+                id: id,
+                from: from,
+                type: 'up'
+            }, function(data) {
+                console.log(data);
+
+                if (data.success) {
+                    location.reload();
+                    console.log(data);
+
+                } else {
+                    alert("Something went wrong");
+
+                }
+            });
+        }
+
+        function moveCategoryDown(id,from) {
+            // console.log(id);
+            $.post('{{ route('admin.category.topMenuOrderUpdate') }}', {
+                _token: '{{ csrf_token() }}',
+                id: id,
+                from: from,
+                type: 'down'
+            }, function(data) {
+                console.log(data);
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert("Something went wrong");
+
+                }
+            });
+        }
     </script>
 @endpush

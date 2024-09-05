@@ -148,6 +148,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('/category-publish-eurasia/{id}', [CategoryController::class, 'PublishForEurasia'])->name('category.publish.eurasia');
         Route::get('/category-un-publish-eurasia/{id}', [CategoryController::class, 'UnPublishForEurasia'])->name('category.unpublish.eurasia');
 
+
+        Route::post('/category-home-menu-order-update', [CategoryController::class, 'topMenuOrderUpdate'])->name('category.topMenuOrderUpdate');
+        
         Route::resource('warehouses', WarehouseController::class);
         Route::post('/warehouses-status', [WarehouseController::class, 'activeInactive'])
             ->name('warehouse.status');

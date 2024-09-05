@@ -28,9 +28,7 @@ class CategoryController extends Controller
     }
 
 
-    public function create()
-    {
-    }
+    public function create() {}
 
 
     public function store(Request $request)
@@ -78,6 +76,18 @@ class CategoryController extends Controller
         } else {
             $meta_keyword = $request->slug;
         }
+
+        $showing_order=0;
+        $showing_order_2=0;
+
+        if ($request->home_view != "0" ) {
+            $count_showing_order = Category::where('home_view', 1)->count();
+            $showing_order = $count_showing_order+1;
+        }
+        if ($request->home_view_2 != "0" ) {
+            $count_showing_order_2 = Category::where('home_view_2', 1)->count();
+            $showing_order_2 = $count_showing_order_2+1;
+        }
         $catData = [
             'code' => $request->code,
             'name' => $request->name,
@@ -94,6 +104,10 @@ class CategoryController extends Controller
             'special_category_image' => $specialPhoto,
             'special' => $request->special_category,
             'home_view' => $request->home_view_category,
+            'home_view_2' => $request->home_view_category_2,
+
+            'showing_order' => $showing_order,
+            'showing_order_2' => $showing_order_2,
 
             'meta_title' => $meta_title,
             'meta_keyword' => $meta_keyword,
@@ -182,6 +196,17 @@ class CategoryController extends Controller
             $specialPhoto = $oldData->special_category_image;
         }
 
+        $showing_order=$oldData->showing_order;
+        $showing_order_2=$oldData->showing_order_2;
+
+        if ($request->home_view != "0" && $oldData->showing_order == '0') {
+            $count_showing_order = Category::where('home_view', 1)->count();
+            $showing_order = $count_showing_order+1;
+        }
+        if ($request->home_view_2 != "0" && $oldData->showing_order_2 == '0') {
+            $count_showing_order_2 = Category::where('home_view_2', 1)->count();
+            $showing_order_2 = $count_showing_order_2+1;
+        }
 
         $catData = [
             'code' => $request->code,
@@ -199,6 +224,10 @@ class CategoryController extends Controller
             'special_category_image' => $specialPhoto,
             'special' => $request->special_category,
             'home_view' => $request->home_view_category,
+            'home_view_2' => $request->home_view_category_2,
+
+            'showing_order' => $showing_order,
+            'showing_order_2' => $showing_order_2,
 
             'meta_title' => $request->meta_title,
             'meta_keyword' => $request->meta_keyword,
@@ -293,9 +322,10 @@ class CategoryController extends Controller
     }
     public function home()
     {
-        $home = Category::where('home_view', 1)->get();
+        $home = Category::where('home_view', 1)->orderBy('showing_order', 'ASC')->get();
+        $home2 = Category::where('home_view_2', 1)->orderBy('showing_order_2', 'ASC')->get();
         $parent_categories = Category::whereNull('parent_id')->get();
-        return view('admin.pages.settings.category.home', compact('home', 'parent_categories'));
+        return view('admin.pages.settings.category.home', compact('home', 'home2', 'parent_categories'));
     }
 
     public function home_edit(Request $request)
@@ -366,5 +396,88 @@ class CategoryController extends Controller
     {
         Category::where('id', $id)->update(array('status_2' => 0));
         return back();
+    }
+
+    public function topMenuOrderUpdate(Request $request)
+    {
+        // return $request->all();
+        $category = Category::find($request->id);
+
+        // $home2 = Category::where('home_view_2', 1)->orderBy('showing_order_2', 'ASC')->get();
+
+
+        if ($request->from == 'home') {
+            if ($request->type == 'up') {
+                $prevCategory = Category::where('home_view', 1)->where('showing_order', '<', $category->showing_order)->orderBy('showing_order', 'desc')->first();
+
+                if ($prevCategory) {
+                    $currentOrder = $category->showing_order;
+                    $category->showing_order = $prevCategory->showing_order;
+                    $prevCategory->showing_order = $currentOrder;
+
+                    $category->save();
+                    $prevCategory->save();
+                }
+                // else{
+                //     $category->showing_order = 1;
+
+                //     $category->save();
+                //     $prevCategory->save();
+                // }
+                return response()->json(['success' => true]);
+            }
+            if ($request->type == 'down') {
+                $nextCategory = Category::where('home_view', 1)->where('showing_order', '>', $category->showing_order)->orderBy('showing_order', 'asc')->first();
+
+                if ($nextCategory) {
+                    $currentOrder = $category->showing_order;
+                    $category->showing_order = $nextCategory->showing_order;
+                    $nextCategory->showing_order = $currentOrder;
+
+                    $category->save();
+                    $nextCategory->save();
+                }
+                return response()->json(['success' => true]);
+            }
+            return response()->json(['success' => false]);
+        }
+
+
+        // for home view 2
+        if ($request->from == 'home2') {
+            if ($request->type == 'up') {
+                $prevCategory = Category::where('home_view_2', 1)->where('showing_order_2', '<', $category->showing_order_2)->orderBy('showing_order_2', 'desc')->first();
+
+                if ($prevCategory) {
+                    $currentOrder = $category->showing_order_2;
+                    $category->showing_order_2 = $prevCategory->showing_order_2;
+                    $prevCategory->showing_order_2 = $currentOrder;
+
+                    $category->save();
+                    $prevCategory->save();
+                }
+                // else{
+                //     $category->showing_order_2 = 1;
+
+                //     $category->save();
+                //     $prevCategory->save();
+                // }
+                return response()->json(['success' => true]);
+            }
+            if ($request->type == 'down') {
+                $nextCategory = Category::where('home_view_2', 1)->where('showing_order_2', '>', $category->showing_order_2)->orderBy('showing_order_2', 'asc')->first();
+
+                if ($nextCategory) {
+                    $currentOrder = $category->showing_order_2;
+                    $category->showing_order_2 = $nextCategory->showing_order_2;
+                    $nextCategory->showing_order_2 = $currentOrder;
+
+                    $category->save();
+                    $nextCategory->save();
+                }
+                return response()->json(['success' => true]);
+            }
+            return response()->json(['success' => false]);
+        }
     }
 }
