@@ -30,26 +30,27 @@ class SupplierController extends Controller
         // $suppliers = Supplier::orderBy('id', 'DESC')->get();
         $per_page = \Request::get('per_page') ?: 100;
 
+
         $suppliers_query = Supplier::query();
 
         if ($request->supplier_id) {
             $suppliers_query->where('id',  $request->supplier_id);
         }
 
-        if($request->name && $request->supplier_id == null){
-            $suppliers_query->where('name', 'LIKE', '%'.$request->name.'%');
+        if ($request->name && $request->supplier_id == null) {
+            $suppliers_query->where('name', 'LIKE', '%' . $request->name . '%');
         }
-        if($request->email){
-            $suppliers_query->where('email',$request->email);
+        if ($request->email) {
+            $suppliers_query->where('email', $request->email);
         }
-        if($request->phone){
+        if ($request->phone) {
             $suppliers_query->where('phone', $request->phone);
         }
 
         $suppliers = $suppliers_query->orderBy('id', 'DESC')
             ->paginate($per_page)
             ->withQueryString();
-            
+
         return view('admin.pages.people.supplier.index', compact('suppliers'));
     }
 
@@ -136,7 +137,6 @@ class SupplierController extends Controller
             Supplier::destroy($id);
             return redirect()->back()->with('error', 'Delete Successfully');
         }
-        
     }
     public function activeInactive(Request $request)
     {
@@ -333,7 +333,7 @@ class SupplierController extends Controller
         Supplier::where('id', $request->id)->update($supplierData);
         $suppliers = Supplier::where('status', 1)->get();
         $supplier_id = $request->id;
-        $view = view('admin.pages.people.supplier.updatelist', compact('suppliers','supplier_id'))->render();
+        $view = view('admin.pages.people.supplier.updatelist', compact('suppliers', 'supplier_id'))->render();
         return response()->json(['html' => $view]);
     }
     public function purchasePDF($id)
