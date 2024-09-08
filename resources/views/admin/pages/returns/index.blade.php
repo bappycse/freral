@@ -17,7 +17,7 @@
 
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-random"></i>Returns (All Warehouses) </h2>
+            <h2 class="blue"><i class="fa-fw fa fa-random"></i>Returns (All Warehouses)</h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
@@ -98,7 +98,9 @@
                                             class="form-control">
                                             <option value="">All</option>
                                             @foreach ($warehouses as $item)
-                                                <option value="{{ $item->id }}" {{ $item->id == request()->warehouse_id ? 'selected' : '' }}>{{ ucfirst($item->name) }}</option>
+                                                <option value="{{ $item->id }}"
+                                                    {{ $item->id == request()->warehouse_id ? 'selected' : '' }}>
+                                                    {{ ucfirst($item->name) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -152,6 +154,7 @@
                                             <th>Warehouse</th>
                                             <th>Return note</th>
                                             <th>Resion for return</th>
+                                            <th>Quantity</th>
                                             <th>Total</th>
                                             <th style="width: 62px; text-align: center;" class="sorting_disabled">Actions
                                             </th>
@@ -159,6 +162,10 @@
                                     </thead>
                                     <tfoot>
                                         <tbody>
+                                            @php
+                                                $total_amount = 0;
+                                                $total_qty = 0;
+                                            @endphp
 
                                             @foreach ($returns as $return)
                                                 <tr>
@@ -213,6 +220,15 @@
                                                     <td class="text-right"
                                                         onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
+                                                        <strong>{{ $return->total_qty }}</strong>
+                                                    </td>
+                                                    @php
+                                                        $total_amount += $return->total_amount;
+                                                        $total_qty += $return->total_qty;
+                                                    @endphp
+                                                    <td class="text-right"
+                                                        onClick="returnProductDetails({{ $return->id }})"
+                                                        data-toggle="modal" data-target="#modalDetails">
                                                         <strong>{{ $return->total_amount }}</strong>
                                                     </td>
                                                     <td class="">
@@ -239,6 +255,13 @@
                                                 </tr>
                                             @endforeach
                                         </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="8" class="text-right">Total =</td>
+                                                <td class="text-right">{{ $total_qty }}</td>
+                                                <td class="text-right">{{ number_format($total_amount, 2) }}</td>
+                                            </tr>
+                                        </tfoot>
                                 </table>
                                 {{-- {{ $returns->links() }} --}}
                             </div>

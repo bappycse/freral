@@ -85,7 +85,7 @@ class PurchaseReportController extends Controller
                 $request->warehouse_id
             )->orderBy('purchase_id', 'DESC')->paginate($per_page)
             ->withQueryString();
-            
+
         $purchase_item_data = [];
         $purchase_item_data['warehouse_id'] = $request->warehouse_id ?? '';
         $purchase_item_data['start_date'] = $request->start_date ?? '';
@@ -169,13 +169,24 @@ class PurchaseReportController extends Controller
 
     public function getReportBySearchProduct(Request $request)
     {
+        // return $request->all();
         if ($request->ajax()) {
             $product_id = $request->product_id;
             $data = PurchaseItem::with(['purchase', 'user', 'supplier', 'product' => function ($q) {
                 $q->with('brand', 'productPrices', 'productColor');
-            }])->where('product_id', $request->product_id)->get();
+            }])
+                ->withFilters(
+                    $request->start_date,
+                    $request->end_date,
+                    $request->warehouse_id,
+                    $request->brand_id,
+                    $request->order_status
+                )
+                ->where('product_id', $request->product_id)->get();
+            $warehouse = Warehouse::get();
+
             $request->session()->put('purchase_data_by_single_product',  $data);
-            $view = view('admin.pages.reports.purchase.purchase-report-by-search-product', compact('data', 'product_id'))->render();
+            $view = view('admin.pages.reports.purchase.purchase-report-by-search-product', compact('data', 'product_id', 'warehouse'))->render();
             return response()->json(['html' => $view]);
         }
     }

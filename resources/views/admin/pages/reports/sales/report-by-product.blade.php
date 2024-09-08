@@ -174,15 +174,14 @@
                     @php
                         $lineTotal = 0;
                         if ($item->order->coupon_code && $item->order->coupon_type == 'percentage') {
-
                             $coupon = Coupon::where('coupon_code', $item->order->coupon_code)->first();
-                           
+
                             if ($coupon) {
                                 $value = $coupon->value;
                                 $preLineTotal = $item->price * $item->quantity;
                                 $discount = ($preLineTotal * $value) / 100;
                                 $lineTotal = $preLineTotal - $discount;
-                            } 
+                            }
                         } else {
                             // Calculate line total without coupon
                             $lineTotal = $item->price * $item->quantity;

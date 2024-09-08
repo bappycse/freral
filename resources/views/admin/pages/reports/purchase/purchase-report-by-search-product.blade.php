@@ -36,8 +36,90 @@
             </li>
         </ul>
     </div>
+    <div class="box-icon">
+        <ul class="btn-tasks">
+            <li class="dropdown">
+                <a href="#" class="toggle_up tip" title="" data-original-title="Hide Form">
+                    <i class="icon fa fa-toggle-up"></i>
+                </a>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="toggle_down tip" title="" data-original-title="Show Form">
+                    <i class="icon fa fa-toggle-down"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
 </div>
+
+<div id="form" style="display: {{ request()->search == '1' ? 'block' : 'none' }};">
+
+    <form action="#" method="GET">
+        <input type="hidden" name="search" value="1">
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse </label>
+                    <select name="warehouse_id" id="warehouse_id" class="form-control">
+                        <option value="">All</option>
+                        @foreach ($warehouse as $item)
+                            <option value="{{ $item->id }}"
+                                {{ $item->id == request()->warehouse_id ? 'selected' : '' }}>
+                                {{ ucfirst($item->name) }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label data-error="wrong" data-success="right" for="start_date">Start Date </label>
+                    <input type="date" name="start_date" id="start_date" class="form-control validate"
+                        value="{{ request()->start_date }}">
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label data-error="wrong" data-success="right" for="end_date">End Date </label>
+                    <input type="date" name="end_date" id="end_date" class="form-control"
+                        value="{{ request()->end_date ?? date('Y-m-d') }}">
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label data-error="wrong" data-success="right" for="order_status">Sale Type </label>
+                    <select name="order_status" id="order_status" class="form-control">
+                        <option value="">All</option>
+                        <option value="0" {{ request()->order_status == '0' ? 'selected' : '' }}>
+                            Cancel</option>
+                        <option value="1" {{ request()->order_status == '1' ? 'selected' : '' }}>
+                            Pending</option>
+                        <option value="2" {{ request()->order_status == '2' ? 'selected' : '' }}>
+                            Confirm</option>
+                        <option value="3" {{ request()->order_status == '3' ? 'selected' : '' }}>
+                            Hold</option>
+                        <option value="4" {{ request()->order_status == '4' ? 'selected' : '' }}>
+                            Shipped</option>
+                        <option value="5" {{ request()->order_status == '5' ? 'selected' : '' }}>
+                            Delivered</option>
+                        <option value="6" {{ request()->order_status == '6' ? 'selected' : '' }}>
+                            Partial Delivered</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="sub">&nbsp;</label>
+                    <input type="button" id="Filter" value="Filter"
+                        class="form-control btn btn-primary input-xs">
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
 <table class="table table-bordered table-hover table-striped reports-table">
+    <input type="hidden" name="product_id" id="product_id" value="{{ $product_id }}">
+
     <thead>
         <tr>
             <th>SL</th>
@@ -152,3 +234,48 @@
         </tr>
     </tfoot>
 </table>
+
+<script>
+    $(document).ready(function() {
+        // $('#form').hide();
+        $('.toggle_down').click(function() {
+            $("#form").slideDown();
+            return false;
+        });
+        $('.toggle_up').click(function() {
+            $("#form").slideUp();
+            return false;
+        });
+        $('#Filter').click(function() {
+            var product_id = $('#product_id').val();
+            var start_date = $('#start_date').val();
+            var end_date = $('#end_date').val();
+            var warehouse_id = $('#warehouse_id').find(":selected").val();
+            var order_status = $('#order_status').find(":selected").val();
+
+            // console.log(warehouse_id);
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.report.report_by_search_product') }}',
+                data: {
+                    product_id: product_id,
+                    start_date: start_date,
+                    end_date: end_date,
+                    warehouse_id: warehouse_id,
+                    order_status: order_status,
+                },
+                success: function(response) {
+                    console.log(response);
+                    $("#add_item").val('');
+                    $("#reportResult").html(response.html);
+
+
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+
+        });
+    });
+</script>
