@@ -54,7 +54,7 @@
 
                     <form id="filter-form" action="{{ route('admin.transfer.index') }}" method="GET">
 
-                        <table class="table" >
+                        <table class="table">
                             <tr>
                                 <th style="width: 255px">
                                     <div class="form-group">
@@ -73,10 +73,13 @@
                                     <div class="form-group">
                                         <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse
                                             (From)</label>
-                                        <select name="warehouse_id" onchange="getProductsByFilter()" id="warehouse_id" class="form-control">
+                                        <select name="warehouse_id" onchange="getProductsByFilter()" id="warehouse_id"
+                                            class="form-control">
                                             <option value="">All</option>
                                             @foreach ($warehouses as $item)
-                                                <option value="{{ $item->id }}" {{ $item->id == request()->warehouse_id ? 'selected' : '' }}>{{ ucfirst($item->name) }}</option>
+                                                <option value="{{ $item->id }}"
+                                                    {{ $item->id == request()->warehouse_id ? 'selected' : '' }}>
+                                                    {{ ucfirst($item->name) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -85,7 +88,8 @@
                                     <div class="form-group">
                                         <label data-error="wrong" data-success="right" for="to_warehouse_id">Warehouse
                                             (To)</label>
-                                        <select name="to_warehouse_id" onchange="getProductsByFilter()" id="to_warehouse_id" class="form-control">
+                                        <select name="to_warehouse_id" onchange="getProductsByFilter()" id="to_warehouse_id"
+                                            class="form-control">
                                             <option value="">All</option>
                                             @foreach ($warehouses as $item)
                                                 <option value="{{ $item->id }}"
@@ -100,13 +104,16 @@
                                     <div class="form-group">
                                         <label data-error="wrong" data-success="right" for="start_date">Start Date </label>
                                         <input type="date" name="start_date" id="start_date"
-                                            class="form-control validate" value="{{ request()->start_date ? request()->start_date : '' }}" onchange="getProductsByFilter()">
+                                            class="form-control validate"
+                                            value="{{ request()->start_date ? request()->start_date : '' }}"
+                                            onchange="getProductsByFilter()">
                                     </div>
                                 </th>
                                 <th style="width: 255px">
                                     <div class="form-group">
                                         <label data-error="wrong" data-success="right" for="end_date">End Date </label>
-                                        <input type="date" name="end_date" onchange="getProductsByFilter()" id="end_date" class="form-control"
+                                        <input type="date" name="end_date" onchange="getProductsByFilter()"
+                                            id="end_date" class="form-control"
                                             value="{{ request()->end_date ? request()->end_date : date('Y-m-d') }}">
                                     </div>
                                 </th>
@@ -163,7 +170,8 @@
                                             <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
                                                 data-toggle="modal" data-target="#modalDetails">
                                                 @php
-                                                    $total_quantity += $transfer->quantity;
+                                                    // $total_quantity += $transfer->quantity;
+                                                    $total_quantity += $transfer->transfer_items? $transfer->transfer_items->sum('unit_quantity') : 0;
                                                     $extrastr = $transfer->id;
                                                     if (strlen($transfer->id) < 6) {
                                                         $extrastr = substr(
@@ -186,8 +194,8 @@
                                                 {{ ucfirst($transfer->toWarehouse->name) }}</td>
                                             <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
                                                 data-toggle="modal" data-target="#modalDetails">
-                                                <div class="text-right">
-                                                    {{ $transfer->quantity }}</div>
+                                                {{-- <div class="text-right"> {{ $transfer->quantity }}</div> --}}
+                                                <div class="text-right">  {{ $transfer->transfer_items? $transfer->transfer_items->sum('unit_quantity') : 0 }}</div>
                                             </td>
                                             <td>
                                                 <div class="text-center">

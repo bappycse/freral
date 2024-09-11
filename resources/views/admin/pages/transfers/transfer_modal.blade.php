@@ -58,6 +58,9 @@
             </thead>
 
             <tbody>
+                @php
+                    $total_quantity = 0;
+                @endphp
                 @forelse ($result->transfer_items as $item)
                     <tr>
                         <td style="text-align:center;">{{ $loop->iteration }}</td>
@@ -67,6 +70,10 @@
                         <!-- td style="text-align:center; width:80px; ">12.00 1</td -->
                         <td class="text-right">{{ $item->unit_quantity }}</td>
                     </tr>
+
+                    @php
+                        $total_quantity += $item->unit_quantity;
+                    @endphp
                 @empty
                     <tr>
                         <td>No Data!!!</td>
@@ -77,7 +84,7 @@
                 <tr>
                     <td colspan="2" class="text-right"> <strong>Total Quantity</strong>
                     </td>
-                    <td class="text-right"><strong>{{ $result->quantity }}</strong></td>
+                    <td class="text-right"><strong>{{ $total_quantity }}</strong></td>
                 </tr>
             </tfoot>
         </table>

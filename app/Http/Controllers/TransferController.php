@@ -47,23 +47,47 @@ class TransferController extends Controller
             ->withQueryString();
 
         //report_total_query
-        $report_total_query = Transfer::query();
+        // $report_total_query = Transfer::with('transfer_items');
+        // if ($request->keyword) {
+        //     $report_total_query->where('id', 'LIKE', "%" . $request->keyword . '%');
+        // }
+        // if ($request->warehouse_id) {
+        //     $report_total_query->where('warehouse_id',  $request->warehouse_id);
+        // }
+        // if ($request->to_warehouse_id) {
+        //     $report_total_query->where('to_warehouse_id',  $request->to_warehouse_id);
+        // }
+        // if ($request->start_date) {
+        //     $report_total_query->where('date', '>=', $request->start_date);
+        // }
+        // if ($request->start_date) {
+        //     $report_total_query->where('date', '<=', $request->end_date);
+        // }
+        // // $report_total_quantity = $report_total_query->sum('quantity');
+        // $report_total_quantity = $report_total_query->transfer_items? $report_total_query->transfer_items->sum('unit_quantity') : 0;
+
+        $report_total_query = Transfer::query()
+            ->join('transfer_items', 'transfers.id', '=', 'transfer_items.transfer_id')
+            ->selectRaw('SUM(transfer_items.unit_quantity) as total_quantity')
+            ->with('transfer_items'); // Optional, if you need to use the relation elsewhere
+
         if ($request->keyword) {
-            $report_total_query->where('id', 'LIKE', "%" . $request->keyword . '%');
+            $report_total_query->where('transfers.id', 'LIKE', "%" . $request->keyword . '%');
         }
         if ($request->warehouse_id) {
-            $report_total_query->where('warehouse_id',  $request->warehouse_id);
+            $report_total_query->where('transfers.warehouse_id', $request->warehouse_id);
         }
         if ($request->to_warehouse_id) {
-            $report_total_query->where('to_warehouse_id',  $request->to_warehouse_id);
+            $report_total_query->where('transfers.to_warehouse_id', $request->to_warehouse_id);
         }
         if ($request->start_date) {
-            $report_total_query->where('date', '>=', $request->start_date);
+            $report_total_query->where('transfers.date', '>=', $request->start_date);
         }
-        if ($request->start_date) {
-            $report_total_query->where('date', '<=', $request->end_date);
+        if ($request->end_date) {
+            $report_total_query->where('transfers.date', '<=', $request->end_date);
         }
-        $report_total_quantity = $report_total_query->sum('quantity');
+
+        $report_total_quantity = $report_total_query->value('total_quantity') ?? 0;
 
         $warehouses = Warehouse::where('status', 1)->orderBy('id', 'ASC')->get();
 
