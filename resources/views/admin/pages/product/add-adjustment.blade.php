@@ -465,8 +465,9 @@
                         if (response != '0') {
                             $('.ui-sortable').html('');
                             $.each(response, function(key, value) {
-                                // console.log(value);
+                                console.log(value);
                                 var quantity = value.quantity;
+                                var action_type =value.action_type;
                                 $('.ui-sortable').prepend(` <tr>
                         <th  onClick="productDetails(${response.product_id })"
                                                                 data-toggle="modal" data-target="#modalDetails">${value.sku}-${value.name}
@@ -479,8 +480,8 @@
                             <select name="action_type" id="action_type_${value.product_id}" class="form-control" 
                             onchange="count_adjustment_quantity(${value.product_id},${value.warehouse_id})">
                             <option value="">Select Type</option>
-                            <option value="addition">Addition(+)</option>
-                            <option value="subtraction">Subtraction(-)</option>
+                            <option value="addition" ${action_type == 'addition' ? 'selected' : ''}>Addition(+)</option>
+                            <option value="subtraction" ${action_type == 'subtraction' ? 'selected' : ''}>Subtraction(-)</option>
                             </select>
                         </th>
                         <th><input type="number" name="changble_quantity" value="${value.changble_quantity}" min="0"  
