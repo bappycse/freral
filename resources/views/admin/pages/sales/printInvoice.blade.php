@@ -360,9 +360,7 @@
                                                         @php $return_total += $item->total_amount;  @endphp
                                                     @endforeach
                                                 @endforeach
-                                            </tbody>
-
-                                            <tfoot>
+                                            
                                                 @if ($sales_return->isNotEmpty())
                                                     <tr>
                                                         <td colspan="5" class="borderLt borderRb "
@@ -458,7 +456,7 @@
                                                         </div>
                                                     </td>
                                                 </tr>
-                                            </tfoot>
+                                            </tbody>
                                         </table>
                                     </td>
                                 </tr>
@@ -757,8 +755,7 @@
                                     @endforeach
                                 @endforeach
 
-                            </tbody>
-                            <tfoot>
+                            
                                 @if ($sales_return->isNotEmpty())
                                     <tr>
                                         <td colspan="5" style="text-align:right; padding-right:10px;">Total Return
@@ -889,7 +886,7 @@
 
 
 
-                            </tfoot>
+                            </tbody>
 
                         </table>
 
@@ -1188,8 +1185,7 @@
                                 @endforeach
                             @endforeach
 
-                        </tbody>
-                        <tfoot>
+                      
                             @if ($sales_return->isNotEmpty())
                                 <tr>
                                     <td colspan="5" style="text-align:right; padding-right:10px;">Total Return
@@ -1290,7 +1286,7 @@
                             @endif
 
 
-                        </tfoot>
+                        </tbody>
 
                     </table>
 
