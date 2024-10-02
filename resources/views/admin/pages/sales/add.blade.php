@@ -94,6 +94,7 @@
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
                                                         <span id="replace_customer_section"></span>
+                                                        @if (Session::has('order_warehouse_customer'))
                                                         <span id="customer_section">
                                                             <select name="customer_id" id="customer_id"
                                                                 onchange="getCustomer();" class="form-control select"
@@ -116,15 +117,28 @@
                                                                 @else
                                                                     <option value="">Select Customer
                                                                     </option>
-                                                                    @foreach ($customers as $item)
+                                                                    {{-- @foreach ($customers as $item)
                                                                         <option value="{{ $item->id }}">
                                                                             {{ ucfirst($item->name) }} -
                                                                             {{ $item->phone }}
                                                                         </option>
-                                                                    @endforeach
+                                                                    @endforeach --}}
                                                                 @endif
                                                             </select>
                                                         </span>
+                                                        @else
+                                                        <span>
+                                                           
+                                                                <input type="text" class="form-control" name="name"
+                                                                    value="{{ request()->name }}"
+                                                                    id="add_customer"placeholder="Enter Customers Name " autocomplete="on">
+                        
+                                                                <input type="hidden" id="customer_id" name="customer_id"
+                                                                    value="{{ request()->customer_id }}">
+                        
+                        
+                                                        </span>
+                                                        @endif
                                                         <input type="hidden" id="getCustomerId" value="">
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
@@ -769,7 +783,7 @@
     <script>
         $("#add_item").autocomplete({
 
-            minLength: 2,
+            minLength: 5,
             source: function(request, response) {
                 var warehouse_id = $('#warehouse_id').val();
                 var customer_id = $('#customer_id').val();
@@ -1792,5 +1806,61 @@
          }
 
      }
+
+
+     $("#add_customer").autocomplete({
+
+minLength: 2,
+source: function(request, response) {
+    $.ajax({
+        type: "get",
+        url: '{{ URL::route('admin.customer.search_product_for_people') }}',
+        data: {
+            term: request.term
+        },
+        success: response,
+        dataType: 'json',
+        maxResults: 10,
+        delay: 100
+    });
+
+},
+
+// response: function(event, ui){
+// ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+// },
+//minLength: 2,
+autoFocus: true,
+open: function(event) {},
+close: function() {},
+focus: function(event, ui) {
+
+},
+open: function() {
+    //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+},
+select: function(event, ui) {
+    var product_id = ui.item.data;
+    // console.log(product_id);
+    $("#customer_id").val(product_id);
+    // $.ajax({
+    //     type: "get",
+    //     url: '{{ URL::route('admin.report.report_by_product') }}',
+    //     data: {
+    //         product_id: product_id,
+    //     },
+    //     success: function(response) {
+    //         console.log(response.term);
+    //         // $("#add_item").val('');
+    //         $("#reportResult").html(response.html);
+
+    //     },
+    //     dataType: 'json',
+    //     maxResults: 10,
+    //     delay: 100
+    // });
+
+}
+});
  </script>
 @endpush

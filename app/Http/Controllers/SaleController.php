@@ -74,11 +74,11 @@ class SaleController extends Controller
     {
         $billers = Auth::user();
         $warehouses = Warehouse::where('status', 1)->orderBy('id', 'ASC')->get();
-        $customers = Customer::orderBy('name', 'ASC')->get();
+        // $customers = Customer::orderBy('name', 'ASC')->get();
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
         $districts = District::orderBy('district_name', 'ASC')->get();
-        return view('admin.pages.sales.add', compact('billers', 'warehouses', 'customers', 'products', 'taxes', 'districts'));
+        return view('admin.pages.sales.add', compact('billers', 'warehouses', 'products', 'taxes', 'districts'));
     }
     // add sale by quotation  and quotation item table
     public function add_sale_by_quotation(Request $request, $id)
