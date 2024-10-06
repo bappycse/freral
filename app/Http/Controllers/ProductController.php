@@ -466,7 +466,8 @@ class ProductController extends Controller
         }
 
         $product = Product::with([
-            'categories', 'productPrices',
+            'categories',
+            'productPrices',
             'productImages' => function ($query) {
                 $query->where('web_id', 1);
             },
@@ -727,6 +728,17 @@ class ProductController extends Controller
             ->where('product_type', 1)
             ->where('sku', $search_result)
             ->first();
+
+        if ($product == '' && strlen($search_result) >= 5) {
+            $product = Product::select("id", "name")
+                ->where('status', 1)
+                ->where('product_type', 1)
+                // ->where('sku', $search_result)
+                ->where('sku', 'like', '%' . $search_result)
+                ->first();
+        }
+
+
 
         if ($product == '') {
             $product = Product::select("id", "name")
@@ -1413,13 +1425,13 @@ class ProductController extends Controller
     /* for product all details with tabing */
     public function all_details(Request $request, $id)
     {
-		
+
         $data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
             $query->with('parent');
         }, 'productPrices' => function ($query) {
             $query->with('warehouse');
         }, 'purchase_item'])->find($id);
-		
+
         if ($data['product']->purchase_item->sum('quantity') > 0) {
             $data['product']->avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));
         } else {
@@ -1433,7 +1445,7 @@ class ProductController extends Controller
             }])
             ->where('product_id', $id)->get();
         $request->session()->put('sales',  $data['sales']);
-		
+
         $data['purchase'] = PurchaseItem::orderBy('id', 'DESC')
             ->with('purchase', 'warehouse')->where('product_id', $id)->get();
         $request->session()->put('purchase',  $data['purchase']);
@@ -1448,36 +1460,36 @@ class ProductController extends Controller
 
         $data['transfer'] = TransferItem::orderBy('id', 'DESC')
             ->with(['transfer' => function ($q) {
-            $q->with(['warehouse', 'toWarehouse']);
-        }])->where('product_id', $id)->get();
+                $q->with(['warehouse', 'toWarehouse']);
+            }])->where('product_id', $id)->get();
         $request->session()->put('transfer',  $data['transfer']);
 
         $data['quotations'] = QuotationItem::orderBy('id', 'DESC')
             ->with(['quotation' => function ($query) {
-            $query->with('biller', 'customer');
-        }])->where('product_id', $id)->get();
+                $query->with('biller', 'customer');
+            }])->where('product_id', $id)->get();
         $request->session()->put('quotations',  $data['quotations']);
 
         $data['quantity_adjustment'] = QuantityAdjustmentItem::orderBy('id', 'DESC')
             ->with(['product', 'quantity_adjustment' => function ($query) {
-            $query->with('user', 'warehouse');
-        }])->where('product_id', $id)->get();
+                $query->with('user', 'warehouse');
+            }])->where('product_id', $id)->get();
         $request->session()->put('quantity_adjustment',  $data['quantity_adjustment']);
-		
-   
+
+
         //$comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('id');
-		$comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('combo_product_id');
+        $comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('combo_product_id');
 
 
-         $data['ComboSales'] = ProductOrderItem::orderBy('id', 'DESC')
+        $data['ComboSales'] = ProductOrderItem::orderBy('id', 'DESC')
             ->with(['order' => function ($query) {
                 $query->with(['warehouse', 'customer', 'user']);
             }])
             ->whereIn('product_id', $comboProductId)->get();
-       
-		
+
+
         $request->session()->put('combo_sales',  $data['sales']);
-		//return $data;
+        //return $data;
         return view('admin.pages.product.all-details', compact('data'));
     }
 
