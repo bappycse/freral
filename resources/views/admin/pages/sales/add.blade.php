@@ -104,15 +104,19 @@
                                                                     @php
                                                                         $customer = Session::get('order_warehouse_customer');
                                                                         $customer_id = $customer['customer_id'];
+
+                                                                        $customer_find = App\Models\Customer::where('id',  $customer_id)->first();
+                                                                        
                                                                     @endphp
-                                                                    @foreach ($customers as $item)
-                                                                        @if ($customer_id == $item->id)
-                                                                            <option value="{{ $customer_id }}">
-                                                                                {{ ucfirst($item->name) }} -
-                                                                                {{ $item->phone }}
+                                                                    
+                                                                    {{-- @foreach ($customers as $item) --}}
+                                                                        @if ($customer_find)
+                                                                            <option value="{{ $customer_find->id }}">
+                                                                                {{ ucfirst($customer_find->name) }} --
+                                                                                {{ $customer_find->phone }}
                                                                             </option>
                                                                         @endif
-                                                                    @endforeach
+                                                                    {{-- @endforeach --}}
                                                                     {{-- @endforeach --}}
                                                                 @else
                                                                     <option value="">Select Customer
@@ -125,13 +129,14 @@
                                                                     @endforeach --}}
                                                                 @endif
                                                             </select>
+                                                            
                                                         </span>
                                                         @else
                                                         <span>
                                                            
                                                                 <input type="text" class="form-control" name="name"
                                                                     value="{{ request()->name }}"
-                                                                    id="add_customer"placeholder="Enter Customers Name " autocomplete="on">
+                                                                    id="add_customer" placeholder="Enter Customers Name/Phone " autocomplete="on">
                         
                                                                 <input type="hidden" id="customer_id" name="customer_id"
                                                                     value="{{ request()->customer_id }}">

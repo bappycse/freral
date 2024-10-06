@@ -582,13 +582,14 @@ class CustomerController extends Controller
         $search_result = $request->term;
 
 
-        $peoples = Customer::select("id", "name")
+        $peoples = Customer::select("id", "name", 'phone')
             ->where('status', 1)
             // ->where(function ($query) {
             //     $query->where('product_type', 1)
             //         ->orWhere('product_type', 3);
             // })
             ->where('name', 'LIKE', "%" . $search_result . "%")
+            ->orWhere('phone', 'LIKE', "%" . $search_result . "%")
             ->take(20)
             ->get();
 
@@ -596,7 +597,7 @@ class CustomerController extends Controller
         if (!$peoples->isEmpty()) {
             $total_items = count($peoples);
             foreach ($peoples as $product) {
-                $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => $total_items);
+                $results[] = array('value' => $product->name .'--'.$product->phone, 'data' => $product->id, 'total_item' => $total_items);
             }
             return  response()->json($results);
         } else {

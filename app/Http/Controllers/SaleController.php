@@ -80,6 +80,8 @@ class SaleController extends Controller
         $districts = District::orderBy('district_name', 'ASC')->get();
         return view('admin.pages.sales.add', compact('billers', 'warehouses', 'products', 'taxes', 'districts'));
     }
+
+
     // add sale by quotation  and quotation item table
     public function add_sale_by_quotation(Request $request, $id)
     {
