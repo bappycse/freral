@@ -730,12 +730,22 @@ class ProductController extends Controller
             ->first();
 
         if ($product == '' && strlen($search_result) >= 5) {
-            $product = Product::select("id", "name")
+
+            $products = Product::select("id", "name", 'sku')
                 ->where('status', 1)
                 ->where('product_type', 1)
                 // ->where('sku', $search_result)
-                ->where('sku', 'like', '%' . $search_result)
-                ->first();
+                ->where('sku', 'like', '%' . $search_result.'-'.'%')
+                ->get();
+
+            if ($products == []) {
+                $product = Product::select("id", "name")
+                    ->where('status', 1)
+                    ->where('product_type', 1)
+                    // ->where('sku', $search_result)
+                    ->where('sku', 'like', '%' . $search_result)
+                    ->first();
+            } 
         }
 
 
@@ -756,14 +766,14 @@ class ProductController extends Controller
         }
 
         if ($product == '' || $product == null) {
-            $products = Product::select("id", "name")
+            $products = Product::select("id", "name" , 'sku')
                 ->where('status', 1)
                 ->where('product_type', 1)
                 ->where('name', 'LIKE', "%$search_result%")
                 ->get();
 
             if ($products->isEmpty()) {
-                $products = Product::select("id", "name")
+                $products = Product::select("id", "name", 'sku')
                     ->where('status', 1)
                     ->where('product_type', 1)
                     ->where('sku', 'LIKE', "%$search_result%")
@@ -777,7 +787,7 @@ class ProductController extends Controller
         } elseif (!$products->isEmpty()) {
             $total_items = count($products);
             foreach ($products as $product) {
-                $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => $total_items);
+                $results[] = array('value' => $product->sku.'-'.$product->name, 'data' => $product->id, 'total_item' => $total_items);
             }
             return  response()->json($results);
         } else {
