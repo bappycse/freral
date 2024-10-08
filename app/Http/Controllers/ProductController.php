@@ -765,7 +765,7 @@ class ProductController extends Controller
             }
         }
 
-        if ($product == '' || $product == null && strlen($search_result) >= 5) {
+        if ($product == '' || $product == null && strlen($search_result) >= 6) {
             $products = Product::select("id", "name" , 'sku')
                 ->where('status', 1)
                 ->where('product_type', 1)
