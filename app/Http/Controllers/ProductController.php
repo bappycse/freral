@@ -765,18 +765,18 @@ class ProductController extends Controller
             }
         }
 
-        if ($product == '' || $product == null) {
+        if ($product == '' || $product == null && strlen($search_result) >= 5) {
             $products = Product::select("id", "name" , 'sku')
                 ->where('status', 1)
                 ->where('product_type', 1)
-                ->where('name', 'LIKE', "%$search_result%")
+                ->where('name', 'LIKE', "%$search_result")
                 ->get();
 
             if ($products->isEmpty()) {
                 $products = Product::select("id", "name", 'sku')
                     ->where('status', 1)
                     ->where('product_type', 1)
-                    ->where('sku', 'LIKE', "%$search_result%")
+                    ->where('sku', 'LIKE', "%$search_result")
                     ->get();
             }
         }
