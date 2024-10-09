@@ -760,7 +760,8 @@ class ProductController extends Controller
                 ->where('sku', 'like', '%' . $search_result.'-'.'%')
                 ->get();
 				
-				$products=array_merge($products_single,$products_multi);
+				//$products=array_merge($products_single,$products_multi);
+				$products=array_values(array_merge($products_single, $products_multi));
 			}
         }
 
