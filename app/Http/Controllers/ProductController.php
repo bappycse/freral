@@ -731,26 +731,20 @@ class ProductController extends Controller
 
         if ($product == '' && strlen($search_result) >= 5) {
 
-            
-			$product = Product::select("id", "name")
-                    ->where('status', 1)
-                    ->where('product_type', 1)
-                    // ->where('sku', $search_result)
-                    ->where('sku', 'like', '%' . $search_result)
-                    ->first();
-			
-            if ($product != '' || $product != null) {
-                $products_list = Product::select("id", "name", 'sku')
+            $products = Product::select("id", "name", 'sku')
                 ->where('status', 1)
                 ->where('product_type', 1)
                 // ->where('sku', $search_result)
                 ->where('sku', 'like', '%' . $search_result.'-'.'%')
                 ->get();
-				
-				if($products_list!=[]){
-					$products=array_merge($product,$products_list);
-				}
-				
+
+            if ($products == []) {
+                $product = Product::select("id", "name")
+                    ->where('status', 1)
+                    ->where('product_type', 1)
+                    // ->where('sku', $search_result)
+                    ->where('sku', 'like', '%' . $search_result)
+                    ->first();
             } 
         }
 
