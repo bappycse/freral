@@ -731,24 +731,40 @@ class ProductController extends Controller
 
         if ($product == '' && strlen($search_result) >= 5) {
 
-            $products = Product::select("id", "name", 'sku')
+            $get_multi = Product::select("id", "name", 'sku')
                 ->where('status', 1)
                 ->where('product_type', 1)
                 // ->where('sku', $search_result)
                 ->where('sku', 'like', '%' . $search_result.'-'.'%')
                 ->get();
 
-            if ($products == []) {
+            if ($get_multi == [] $get_multi == '' || $get_multi == null) {
                 $product = Product::select("id", "name")
                     ->where('status', 1)
                     ->where('product_type', 1)
                     // ->where('sku', $search_result)
                     ->where('sku', 'like', '%' . $search_result)
                     ->first();
-            } 
+            }else{
+				$products_single = Product::select("id", "name", 'sku')
+                ->where('status', 1)
+                ->where('product_type', 1)
+                // ->where('sku', $search_result)
+                ->where('sku', 'like', $search_result)
+                ->get();
+				
+				$products_multi = Product::select("id", "name", 'sku')
+                ->where('status', 1)
+                ->where('product_type', 1)
+                // ->where('sku', $search_result)
+                ->where('sku', 'like', '%' . $search_result.'-'.'%')
+                ->get();
+				
+				$products=array_merge($products_single,$products_multi);
+			}
         }
 
-
+		return $products;
 
         if ($product == '') {
             $product = Product::select("id", "name")
