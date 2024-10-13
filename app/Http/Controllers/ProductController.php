@@ -719,83 +719,58 @@ class ProductController extends Controller
 
     /* product search result by product sku or name for sale or like that.. */
     public function search_product(Request $request)
-    {
-        $products = [];
-        $search_result = $request->term;
+	{
+		$search_result = $request->term;
+		$products = collect(); // Start with an empty collection
+		$results = [];
 
-        $product = Product::select("id", "name")
-            ->where('status', 1)
-            ->where('product_type', 1)
-            ->where('sku', $search_result)
-            ->first();
+		// First, check if there's a full match for the SKU
+		$product = Product::select("id", "name", "sku")
+			->where('status', 1)
+			->where('product_type', 1)
+			->where('sku', $search_result)
+			->first();
 
-        if ($product == '' && strlen($search_result) >= 5) {
+		// If no full match, check for other conditions
+		if (!$product && strlen($search_result) >= 5) {
+			// Check if SKU contains the last 5 characters of the search result
+			$products = Product::select("id", "name", "sku")
+				->where('status', 1)
+				->where('product_type', 1)
+				->where(function ($query) use ($search_result) {
+					$query->where('sku', 'like', '%' . substr($search_result, -5)) // Last 5 characters
+						  ->orWhere('sku', 'like', '%' . $search_result . '-%'); // SKU with -1,-2, etc.
+				})
+				->get();
+		}
 
-            $products = Product::select("id", "name", 'sku')
-                ->where('status', 1)
-                ->where('product_type', 1)
-                // ->where('sku', $search_result)
-                ->where('sku', 'like', '%' . $search_result.'-'.'%')
-                ->get();
+		// If no product yet, check if it's a name match
+		if (!$product && $products->isEmpty()) {
+			$products = Product::select("id", "name", "sku")
+				->where('status', 1)
+				->where('product_type', 1)
+				->where('name', 'LIKE', "%$search_result%")
+				->orWhere('sku', 'LIKE', "%$search_result%")
+				->get();
+		}
 
-            if ($products == []) {
-                $product = Product::select("id", "name")
-                    ->where('status', 1)
-                    ->where('product_type', 1)
-                    // ->where('sku', $search_result)
-                    ->where('sku', 'like', '%' . $search_result)
-                    ->first();
-            } 
-        }
+		// If we have a single product (from full match), return it
+		if ($product) {
+			$results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => 1);
+		} elseif (!$products->isEmpty()) {
+			// If multiple products, return the list
+			$total_items = $products->count();
+			foreach ($products as $product) {
+				$results[] = array('value' => $product->sku . ' - ' . $product->name, 'data' => $product->id, 'total_item' => $total_items);
+			}
+		} else {
+			// No products found
+			$results[] = array('value' => "Product Not Found!", 'data' => 0, 'total_item' => 0);
+		}
 
+		return response()->json($results);
+	}
 
-
-        if ($product == '') {
-            $product = Product::select("id", "name")
-                ->where('status', 1)
-                ->where('product_type', 3)
-                ->where('sku', $search_result)
-                ->first();
-            if ($product == '') {
-                $product = Product::select("id", "name")
-                    ->where('status_2', 1)
-                    ->where('product_type', 3)
-                    ->where('sku', $search_result)
-                    ->first();
-            }
-        }
-
-        if ($product == '' || $product == null) {
-            $products = Product::select("id", "name" , 'sku')
-                ->where('status', 1)
-                ->where('product_type', 1)
-                ->where('name', 'LIKE', "%$search_result%")
-                ->get();
-
-            if ($products->isEmpty()) {
-                $products = Product::select("id", "name", 'sku')
-                    ->where('status', 1)
-                    ->where('product_type', 1)
-                    ->where('sku', 'LIKE', "%$search_result%")
-                    ->get();
-            }
-        }
-        // return ($products);
-        if ($product) {
-            $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => 1);
-            return  response()->json($results);
-        } elseif (!$products->isEmpty()) {
-            $total_items = count($products);
-            foreach ($products as $product) {
-                $results[] = array('value' => $product->sku.'-'.$product->name, 'data' => $product->id, 'total_item' => $total_items);
-            }
-            return  response()->json($results);
-        } else {
-            $msg = "Product Not Found!";
-            $results[] = array('value' =>  $msg, 'data' => 0, 'total_item' => 0);
-            return response()->json($results);
-        }
-    }
 	
 	/* product search result by product sku or name for sale or like that.. */
     public function search_product_list(Request $request)
