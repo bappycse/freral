@@ -282,7 +282,7 @@
 
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.product.search_product') }}',
+                url: '{{ URL::route('admin.product.search_product_list') }}',
                 data: {
                     term: request.term
                 },
