@@ -328,6 +328,28 @@
                 });
             }, 2000);
         }
+        function add_is_checked(id) {
+
+            // console.log(55);
+            
+            setTimeout(() => {
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.total_return_update_add_is_checked') }}',
+                    data: {
+                        product_id: id,
+                    },
+                    success: function(response) {
+                        $('#tbody').html(response.html);
+                        // console.log(response.html);
+                        // get_return_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            }, 1000);
+        }
 
 
         function deleteRow(id) {

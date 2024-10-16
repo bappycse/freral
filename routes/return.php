@@ -28,6 +28,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('return-total-amount-update', [ReturnController::class, 'return_order_details_updated'])
         ->name('product.total_return_update');
 
+    Route::get('total_return_update_add_is_checked', [ReturnController::class, 'total_return_update_add_is_checked'])
+        ->name('product.total_return_update_add_is_checked');
+
     Route::get('return-total-amount-delete', [ReturnController::class, 'return_order_details_deleted'])
         ->name('product.total_return_delete');
 

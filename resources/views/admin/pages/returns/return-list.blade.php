@@ -37,7 +37,7 @@
             <th style="width: 30px !important; text-align: center;">
                 <!--i onClick="deleteRow({{ $item['product_id'] }})" class="fa fa-trash-o"
                     style="opacity:0.5; filter:alpha(opacity=50);"></!--i-->
-                <input type="checkbox" name="delete_check[{{ $item['product_id'] }}]" id="delete_check_{{ $item['product_id'] }}" value="1" />
+                <input type="checkbox" {{ $item['is_checked'] ? 'checked' : '' }} name="delete_check[{{ $item['product_id'] }}]" onchange="add_is_checked({{ $item['product_id'] }})" id="delete_check_{{ $item['product_id'] }}" value="1" />
             </th>
         </tr>
     @endif

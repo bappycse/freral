@@ -303,11 +303,27 @@ class SaleController extends Controller
                     CustomerPayment::create($customer_payment);
                 }
 
+                // foreach ($product_items as $item) {
+                //     // return  $item['product_id'];
+                //     ProductPrice::where('product_id', $item['product_id'])
+                //         ->where('warehouse_id', $item['warehouse_id'])
+                //         ->decrement('quantity', $item['quantity']);
+                // }
+
                 foreach ($product_items as $item) {
-                    // return  $item['product_id'];
-                    ProductPrice::where('product_id', $item['product_id'])
+                    if($item['product_type']==3){
+                        $combo_products=ComboProduct::where('combo_product_id',$item['product_id'])->get();
+                        foreach($combo_products as $combo_item_data){
+                            ProductPrice::where('product_id', $combo_item_data['product_id'])
+                            ->where('warehouse_id', $item['warehouse_id'])
+                            ->decrement('quantity', $item['quantity']);
+                        }
+                    }else{
+                        ProductPrice::where('product_id', $item['product_id'])
                         ->where('warehouse_id', $item['warehouse_id'])
                         ->decrement('quantity', $item['quantity']);
+                    }
+                    
                 }
 
                 $request->session()->forget('cart_product_list');
@@ -1147,10 +1163,25 @@ class SaleController extends Controller
         $order = ProductOrder::with('order_items')->findOrFail($id);
         ProductOrder::destroy($id);
 
-        foreach ($order->order_items  as $item) {
-            ProductPrice::where('product_id', $item->product_id)
-                ->where('warehouse_id', $item->warehouse_id)
-                ->increment('quantity', $item->quantity);
+        // foreach ($order->order_items  as $item) {
+        //     ProductPrice::where('product_id', $item->product_id)
+        //         ->where('warehouse_id', $item->warehouse_id)
+        //         ->increment('quantity', $item->quantity);
+        // }
+        foreach ($order->order_items as $item) {
+            if($item['product_type']==3){
+                $combo_products=ComboProduct::where('combo_product_id',$item['product_id'])->get();
+                foreach($combo_products as $combo_item_data){
+                    ProductPrice::where('product_id', $combo_item_data['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->increment('quantity', $item['quantity']);
+                }
+            }else{
+                ProductPrice::where('product_id', $item['product_id'])
+                ->where('warehouse_id', $item['warehouse_id'])
+                ->increment('quantity', $item['quantity']);
+            }
+            
         }
         return redirect()->back()->with('error', 'Purchase Deleted successfully!');
     }
@@ -1169,11 +1200,11 @@ class SaleController extends Controller
             $data['offer_price'] +=  $value['offer_price'];
             $data['discount'] += $value['offer_price'] > 0 ? ($value['price'] - $value['offer_price']) * $value['sale_quantity'] : 0;
             $data['sale_quantity'] +=  $value['sale_quantity'];
-            // if($value['offer_price']>0){
-            //     $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
-            // }else{
-            $data['sale_amount'] +=  $value['sale_quantity'] * $value['sale_price'];
-            // }
+            if($value['offer_price']>0){
+                $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
+            }else{
+            $data['sale_amount'] +=  $value['sale_quantity'] * $value['price'] ;
+            }
 
         }
         return response()->json($data);

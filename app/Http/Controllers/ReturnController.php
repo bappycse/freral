@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
 use App\Models\ProductReturn;
 use App\Models\TaxRate;
 use App\Models\Warehouse;
+use App\Models\ComboProduct;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -40,7 +41,7 @@ class ReturnController extends Controller
         if ($request->warehouse_id) {
             $returns_query->where('warehouse_id',  $request->warehouse_id);
         }
-       
+
         if ($request->start_date) {
             $returns_query->where('return_date', '>=', $request->start_date);
         }
@@ -179,9 +180,25 @@ class ReturnController extends Controller
                 ->where('product_order_id', $product_return['order_id'])
                 ->where('warehouse_id', $item['warehouse_id'])->first();
 
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
-                ->increment('quantity', $item['quantity']);
+            // ProductPrice::where('product_id', $item['product_id'])
+            //     ->where('warehouse_id', $item['warehouse_id'])
+            //     ->increment('quantity', $item['quantity']);
+
+
+            if ($item['product_type'] == 3) {
+                $combo_products = ComboProduct::where('combo_product_id', $item['product_id'])->get();
+                foreach ($combo_products as $combo_item_data) {
+                    ProductPrice::where('product_id', $combo_item_data['product_id'])
+                        ->where('warehouse_id', $item['warehouse_id'])
+                        ->increment('quantity', $item['quantity']);
+                }
+            } else {
+                ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->increment('quantity', $item['quantity']);
+            }
+
+
 
             ProductOrderItem::where('product_id', $item['product_id'])
                 ->where('product_order_id', $product_return['order_id'])
@@ -437,6 +454,7 @@ class ReturnController extends Controller
                     "old_quantity" => $item->quantity,
                     "total_discount" => $item->total_discount,
                     "total_amount" => $item->total_amount,
+                    "is_checked" => 0,
                 );
             }
 
@@ -496,6 +514,7 @@ class ReturnController extends Controller
                     "old_quantity" => $oldPrOrdItem->quantity,
                     "total_discount" => $returnItem['unit_discount'] * $quantity,
                     "total_amount" => $return_total_amount,
+                    "is_checked" => $returnItem['is_checked'],
                 );
             } else {
                 $cart_return_list = array(
@@ -520,6 +539,7 @@ class ReturnController extends Controller
                     "old_quantity" => $oldPrOrdItem->quantity,
                     "total_discount" => $returnItem['total_discount'],
                     "total_amount" => $returnItem['total_amount'],
+                    "is_checked" => $returnItem['is_checked'],
                 );
             }
             array_push($cart_return_lists, $cart_return_list);
@@ -568,6 +588,81 @@ class ReturnController extends Controller
                     "old_quantity" => $returnItem['old_quantity'],
                     "total_discount" => $returnItem['total_discount'],
                     "total_amount" => $returnItem['total_amount'],
+                    "is_checked" => $returnItem['is_checked'],
+                );
+                $cart_return_lists[] = $cart_return_list;
+            }
+        }
+        $request->session()->forget('product_order_data');
+        $request->session()->put('product_order_data', $cart_return_lists);
+        $order_details = $request->session()->get('product_order_data');
+
+        if ($order_details) {
+
+            $view = view('admin.pages.returns.return-list', compact('order_details'))->render();
+            return response()->json(['html' => $view]);
+        } else {
+            return 'Order Not Found!!!';
+        }
+    }
+
+    function total_return_update_add_is_checked(Request $request)
+    {
+        $product_id = $request->product_id;
+
+        $order_details =  $request->session()->get('product_order_data');
+
+        foreach ($order_details as $key => $returnItem) {
+            if ($returnItem['product_id'] == $product_id) {
+                $cart_return_list = array(
+                    "product_order_id" => $returnItem['product_order_id'],
+                    "warehouse_id" => $returnItem['warehouse_id'],
+                    "customer_id" => $returnItem['customer_id'],
+                    "product_id" => $returnItem['product_id'],
+
+                    "product_name" => $returnItem['product_name'],
+                    "product_sku" => $returnItem['product_sku'],
+                    "product_type" => $returnItem['product_type'],
+
+                    "brand_id" => $returnItem['brand_id'],
+                    "product_size_id" => $returnItem['product_size_id'],
+                    "product_color_id" => $returnItem['product_color_id'],
+
+                    "cost_price" => $returnItem['cost_price'],
+                    "unit_price" => $returnItem['unit_price'],
+                    "unit_discount" => $returnItem['unit_discount'],
+                    "price" => $returnItem['price'],
+                    "quantity" => $returnItem['quantity'],
+                    "old_quantity" => $returnItem['old_quantity'],
+                    "total_discount" => $returnItem['total_discount'],
+                    "total_amount" => $returnItem['total_amount'],
+                    "is_checked" => 1,
+                );
+                $cart_return_lists[] = $cart_return_list;
+            } else {
+                $cart_return_list = array(
+                    "product_order_id" => $returnItem['product_order_id'],
+                    "warehouse_id" => $returnItem['warehouse_id'],
+                    "customer_id" => $returnItem['customer_id'],
+                    "product_id" => $returnItem['product_id'],
+
+                    "product_name" => $returnItem['product_name'],
+                    "product_sku" => $returnItem['product_sku'],
+                    "product_type" => $returnItem['product_type'],
+
+                    "brand_id" => $returnItem['brand_id'],
+                    "product_size_id" => $returnItem['product_size_id'],
+                    "product_color_id" => $returnItem['product_color_id'],
+
+                    "cost_price" => $returnItem['cost_price'],
+                    "unit_price" => $returnItem['unit_price'],
+                    "unit_discount" => $returnItem['unit_discount'],
+                    "price" => $returnItem['price'],
+                    "quantity" => $returnItem['quantity'],
+                    "old_quantity" => $returnItem['old_quantity'],
+                    "total_discount" => $returnItem['total_discount'],
+                    "total_amount" => $returnItem['total_amount'],
+                    "is_checked" => $returnItem['is_checked'],
                 );
                 $cart_return_lists[] = $cart_return_list;
             }
