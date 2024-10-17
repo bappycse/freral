@@ -48,8 +48,24 @@
 
                     <div class="table-responsive">
                         <div id="CusData_wrapper" class="dataTables_wrapper form-inline" role="grid">
+							<div id="">
+								<form action="{{ route('admin.report.customer_report_search') }}" id="customer-search" method="GET" accept-charset="utf-8">
+									<table class="table">
+										<tr>
+											<th style="width: 50%">
+												<input type="hidden" name="search" value="1">
+											</th>
+											<th class="text-right" style="width: 50%">
+												<input type="text" class="form-control" name="name" value="{{ request()->name }}" id="add_customer"placeholder="Enter Customers Name " autocomplete="on">
+												<input type="hidden" id="customer_id" name="customer_id" value="{{ request()->customer_id }}">
+											</th>
+										</tr>
+									</table>
+									
+								</form>
+							</div>	
                             <table id="example"
-                                class="table table-bordered table-condensed table-hover table-striped reports-table dataTable"
+                                class="table table-bordered table-condensed table-hover table-striped"
                                 aria-describedby="CusData_info">
                                 <thead>
                                     <tr class="primary" role="row">
@@ -165,12 +181,71 @@
                 }
             });
         });
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
+        // $(document).ready(function() {
+            // var table = $('#example').DataTable({
+                // responsive: true
+            // });
 
 
-        });
+        // });
+	$("#add_customer").autocomplete({
+
+		minLength: 3,
+		source: function(request, response) {
+			$.ajax({
+				type: "get",
+				url: '{{ URL::route('admin.customer.search_product_for_people') }}',
+				data: {
+					term: request.term
+				},
+				success: response,
+				dataType: 'json',
+				maxResults: 10,
+				delay: 100
+			});
+
+		},
+
+		// response: function(event, ui){
+		// ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+		// },
+		//minLength: 2,
+		autoFocus: true,
+		open: function(event) {},
+		close: function() {},
+		focus: function(event, ui) {
+
+		},
+		open: function() {
+			//$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+		},
+		select: function(event, ui) {
+			var customer_id = ui.item.data;
+			// console.log(product_id);
+			$("#customer_id").val(customer_id);
+			
+			setTimeout(() => {
+                $('#customer-search').submit();
+            }, 2000);
+			// $.ajax({
+			//     type: "get",
+			//     url: '{{ URL::route('admin.report.report_by_product') }}',
+			//     data: {
+			//         product_id: product_id,
+			//     },
+			//     success: function(response) {
+			//         console.log(response.term);
+			//         // $("#add_item").val('');
+			//         $("#reportResult").html(response.html);
+
+			//     },
+			//     dataType: 'json',
+			//     maxResults: 10,
+			//     delay: 100
+			// });
+
+		}
+		});
+		
     </script>
 @endpush
