@@ -169,13 +169,7 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
 
     //---Customer--- Report Routes...
     Route::get('/customer-report', [CustomerReportController::class, 'getCustomerReport'])
-        ->name('report.customer_report'); 
-		
-		 Route::get('/product/warehouse/{id}', [ProductController::class, 'getDataByWarehouse'])
-        ->name('product.by_warehouse');
-		
-	Route::get('/customer-report-search', [CustomerReportController::class, 'getCustomerReportbysearch'])
-        ->name('report.customer_report_search');
+        ->name('report.customer_report');
 
     Route::get('/all-customer-report-excel', [CustomerReportController::class, 'allCustomerReportExcel'])
         ->name('report.all_customer_report_excel');

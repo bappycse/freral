@@ -22,18 +22,6 @@ class CustomerReportController extends Controller
         ->withQueryString();
         return view('admin.pages.reports.customer.customer-report', compact('data'));
     }
-	 public function getCustomerReportbysearch(Request $request)
-    {
-        $per_page = 100;
-		$customer_id=$request->customer_id;
-        $data['customer_report'] = Customer::with(['product_order' => function ($query){
-            $query->groupBy('customer_id')
-            ->selectRaw('grand_total,paid,total_qty,customer_id, sum(grand_total) as grand_total_amount, sum(paid) as paid_total_amount, sum(total_qty) as total_sales');
-            
-        }])->where('id', $customer_id)->paginate($per_page)
-        ->withQueryString();
-        return view('admin.pages.reports.customer.customer-report', compact('data'));
-    }
     public function allCustomerReportPdf()
     {
         $data['customer_report'] = Customer::with(['product_order' => function ($query){
