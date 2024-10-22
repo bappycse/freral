@@ -79,7 +79,6 @@ class ProductController extends Controller
         // $query->with('warehouse');
         // }
     }
-
     // for get filtered result by warehouse
     public function getDataByWarehouse($warehouse_id)
     {
