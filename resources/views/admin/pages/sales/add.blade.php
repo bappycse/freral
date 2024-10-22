@@ -300,15 +300,13 @@
                                                         // $total_tax = 0;
                                                         $totalItem = 0;
                                                         $s_total = 0;
-                                                        $cart_product_list=  App\Models\AddToCart::where('user_id',  Auth::user()->id)->where('from', 'sale')->orderBy('id','DESC')->get();
                                                     @endphp
-                                                    @if (count($cart_product_list)>0)
+                                                    @if (Session::has('cart_product_list'))
                                                         @php
                                                             $cart_quantity = 1;
                                                             $s_total = 0;
                                                             $totalItem = 0;
-                                                                // $cart_product_list = Session::get('cart_product_list');
-                                                                
+                                                                $cart_product_list = Session::get('cart_product_list');
 
                                                         @endphp
 
