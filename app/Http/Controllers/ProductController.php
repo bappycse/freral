@@ -80,7 +80,7 @@ class ProductController extends Controller
         // $query->with('warehouse');
         // }
     }
-	
+
     // for get filtered result by warehouse
     public function getDataByWarehouse($warehouse_id)
     {
@@ -972,7 +972,7 @@ class ProductController extends Controller
     }
 
     /* this method is retured product details for sale or return sale or like that */
-    /*public function search_product_details(Request $request)
+    public function search_product_details(Request $request)
     {
 
         $product_id = $request->id;
@@ -1362,141 +1362,7 @@ class ProductController extends Controller
             $msg = ['msg' => "Quantity not found!", 'data' => 0];
             return response()->json($msg);
         }
-    }*/
-	public function search_product_details(Request $request)
-{
-    $product_id = $request->id;
-    $warehouse_id = $request->warehouse_id;
-    $web_id = $request->web_id;
-    $sale_quantity = $request->sale_quantity;
-    $customer_id = $request->customer_id;
-
-    $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-        ->where('products.id', $product_id)
-        ->where('product_prices.warehouse_id', $warehouse_id)
-        ->where('product_prices.quantity', '>', 0)
-        ->where('product_prices.deleted_at', NULL)
-        ->first();
-
-    if ($product_details) {
-        $cart_product_list_data = Session::get('cart_product_list');
-
-        $product_details['last_sl'] = $cart_product_list_data ? count($cart_product_list_data) : 0;
-        $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
-        if (!$order_warehouse_customer) {
-            $order_warehouse_customers = [
-                "warehouse_id" => $warehouse_id,
-                "customer_id" => $customer_id,
-                "web_id" => $web_id ?? '',
-            ];
-            $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
-        }
-
-        $cart_list = AddToCart::where('user_id', Auth::user()->id)->where('from', 'sale')->get();
-
-        if ($cart_list->isEmpty()) {
-            // New addition to cart
-            $offer_price = $this->calculateOfferPrice($product_details, $web_id);
-            $cart_product_list_ar = [
-                "product_id" => $product_details->product_id,
-                "warehouse_id" => $product_details->warehouse_id,
-                "brand_id" => $product_details->brand_id,
-                "product_size_id" => $product_details->product_size_id,
-                "product_color_id" => $product_details->product_color_id,
-                "name" => $product_details->name,
-                "sku" => $product_details->sku,
-                "product_type" => $product_details->product_type,
-                "cost_price" => $product_details->cost_price,
-                "price" => $product_details->price_2,
-                "sale_price" => $offer_price['sale_price'],
-                "offer_price" => $offer_price['offer_price'],
-                "quantity" => $product_details->quantity,
-                "sale_quantity" => $sale_quantity, // Set directly from request
-                "tax_rate" => $product_details->tax_rate,
-                "offer_start_date" => $product_details->offer_start_date_2,
-                "offer_end_date" => $product_details->offer_end_date_2,
-                "customer_id" => $customer_id,
-                "user_id" => Auth::user()->id,
-                "from" => 'sale',
-                "web_id" => $web_id ?? '',
-            ];
-            AddToCart::create($cart_product_list_ar);
-        } else {
-            $product_found = false;
-            foreach ($cart_list as $cart_item) {
-                if ($cart_item->product_id == $product_id && $cart_item->warehouse_id == $warehouse_id) {
-                    // Product already in cart, update sale_quantity directly
-                    $cart_item->update(['sale_quantity' => $sale_quantity]); // Update directly with the new quantity
-                    $product_found = true;
-                    break; // Exit loop after updating
-                }
-            }
-
-            // If the product was not found in the cart, add it as a new entry
-            if (!$product_found) {
-                $offer_price = $this->calculateOfferPrice($product_details, $web_id);
-                $cart_product_list_ar = [
-                    "product_id" => $product_details->product_id,
-                    "warehouse_id" => $product_details->warehouse_id,
-                    "brand_id" => $product_details->brand_id,
-                    "product_size_id" => $product_details->product_size_id,
-                    "product_color_id" => $product_details->product_color_id,
-                    "name" => $product_details->name,
-                    "sku" => $product_details->sku,
-                    "product_type" => $product_details->product_type,
-                    "cost_price" => $product_details->cost_price,
-                    "price" => $product_details->price_2,
-                    "sale_price" => $offer_price['sale_price'],
-                    "offer_price" => $offer_price['offer_price'],
-                    "quantity" => $product_details->quantity,
-                    "sale_quantity" => $sale_quantity, // Set directly from request
-                    "tax_rate" => $product_details->tax_rate,
-                    "offer_start_date" => $product_details->offer_start_date_2,
-                    "offer_end_date" => $product_details->offer_end_date_2,
-                    "customer_id" => $customer_id,
-                    "user_id" => Auth::user()->id,
-                    "from" => 'sale',
-                ];
-                AddToCart::create($cart_product_list_ar);
-            }
-        }
-
-        return response()->json($product_details);
-    } else {
-        $msg = ['msg' => "Quantity not found!", 'data' => 0];
-        return response()->json($msg);
     }
-}
-
-private function calculateOfferPrice($product_details, $web_id)
-{
-    // This function calculates the sale and offer price based on the web_id
-    $current_date = strtotime(date('Y-m-d'));
-    if ($web_id == 2) {
-        if (strtotime($product_details->offer_start_date_2) <= $current_date && strtotime($product_details->offer_end_date_2) >= $current_date) {
-            return [
-                'sale_price' => $product_details->offer_price_2,
-                'offer_price' => $product_details->offer_price_2,
-            ];
-        }
-        return [
-            'sale_price' => $product_details->price_2,
-            'offer_price' => 0,
-        ];
-    } else {
-        if (strtotime($product_details->offer_start_date) <= $current_date && strtotime($product_details->offer_end_date) >= $current_date) {
-            return [
-                'sale_price' => $product_details->offer_price,
-                'offer_price' => $product_details->offer_price,
-            ];
-        }
-        return [
-            'sale_price' => $product_details->price,
-            'offer_price' => 0,
-        ];
-    }
-}
-
 
     /* this method is retured product details for purchase or purchase return or like that */
     public function search_purchase_product_details(Request $request)
