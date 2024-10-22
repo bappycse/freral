@@ -1012,7 +1012,7 @@ class ProductController extends Controller
 
             if ($web_id == 2) {
 
-                if (count($cart_list)<=0) {
+                if (count($cart_list) <= 0) {
                     // return strtotime($product_details->offer_end_date);
                     if (strtotime($product_details->offer_start_date_2)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date_2) >= strtotime(date('Y-m-d'))) {
                         $offer_price = $product_details->offer_price_2;
@@ -1060,7 +1060,7 @@ class ProductController extends Controller
 
                             $value->update(['sale_quantity' => $value['sale_quantity'] + $sale_quantity]);
 
-                            
+
                             if ($type == 1) {
                                 $sale_quantity = $value['sale_quantity'] + $sale_quantity;
                             } else {
@@ -1117,7 +1117,7 @@ class ProductController extends Controller
 
                             $product_has = 1;
                         }
-                        
+
                         // else {
 
                         //     $cart_product_list_ar = array(
@@ -1146,7 +1146,7 @@ class ProductController extends Controller
                         // }
 
 
-                        $cart_product_list[] = $cart_product_list_ar;
+                        // $cart_product_list[] = $cart_product_list_ar;
                     }
 
                     $request->session()->forget('cart_product_list');
@@ -1182,7 +1182,7 @@ class ProductController extends Controller
                     }
                 }
             } else {
-                if (count($cart_list)<=0) {
+                if (count($cart_list) <= 0) {
                     // return strtotime($product_details->offer_end_date);
                     if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
                         $offer_price = $product_details->offer_price;
@@ -1229,7 +1229,8 @@ class ProductController extends Controller
 
                         if ($value['product_id'] == $product_id && $value['warehouse_id'] == $warehouse_id) {
 
-                           $value->update(['sale_quantity' => $value['sale_quantity'] + $sale_quantity]);
+                            //    $value->update(['sale_quantity' => $value['sale_quantity'] + $sale_quantity]);
+                            
 
                             if ($type == 1) {
                                 $sale_quantity = $value['sale_quantity'] + $sale_quantity;
@@ -1260,6 +1261,11 @@ class ProductController extends Controller
                                 }
                             }
 
+                            $value->update([
+                                'sale_quantity' =>  $sale_quantity,
+                                'sale_price' =>  $sale_price,
+                            ]);
+
                             $cart_product_list_ar = array(
                                 "product_id" => $product_details->product_id,
                                 "warehouse_id" => $product_details->warehouse_id,
@@ -1284,9 +1290,8 @@ class ProductController extends Controller
                             );
 
                             $product_has = 1;
-                        $cart_product_list[] = $cart_product_list_ar;
-
-                        } 
+                            $cart_product_list[] = $cart_product_list_ar;
+                        }
                         // else {
 
                         //     $cart_product_list_ar = array(

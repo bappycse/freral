@@ -185,8 +185,11 @@
                                                         $s_total = 0;
                                                         $total_tax = 0;
 
+                                                        $cart_lists = App\Models\AddToCart::where('user_id',  Auth::user()->id)->where('from', 'sale_update')->get();
+
                                                     @endphp
-                                                    @if (Session::has('update_cart_product_list'))
+                                                    {{-- @if (Session::has('update_cart_product_list')) --}}
+                                                    @if (count($cart_lists)>0)
                                                         @php
                                                             $cart_quantity = 1;
                                                             // $update_cart_product_list = Session::get('update_cart_product_list');
@@ -194,7 +197,7 @@
                                                             $totalItem = 0;
                                                         @endphp
 
-                                                        @foreach (Session::get('update_cart_product_list') as $key => $value)
+                                                        @foreach ($cart_lists as $key => $value)
                                                             @php
                                                                 $totalItem += 1;
                                                                 // $update_cart_product_list = Session::get('update_cart_product_list');
