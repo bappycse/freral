@@ -93,7 +93,7 @@
                                                 <div class="form-group">
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
-                                                        <span id="replace_customer_section"></span>
+                                                        <span id="replace_customer_section">
                                                         @if (Session::has('order_warehouse_customer'))
                                                         <span id="customer_section">
                                                             <select name="customer_id" id="customer_id"
@@ -144,6 +144,7 @@
                         
                                                         </span>
                                                         @endif
+                                                    </span>
                                                         <input type="hidden" id="getCustomerId" value="">
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
@@ -154,6 +155,7 @@
                                                                 </i>
                                                             </a>
                                                         </div>
+
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
                                                             <a href="#" onClick="" class="external"
@@ -161,12 +163,14 @@
                                                                 tabindex="-1"> <i class="fa fa-eye" id="addIcon"
                                                                     style="font-size: 1.2em;"></i> </a>
                                                         </div>
+
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
                                                                 data-toggle="modal" data-target="#modalCustomerADD"
                                                                 tabindex="-1"> <i class="fa fa-plus-circle"
                                                                     id="addIcon" style="font-size: 1.2em;"></i> </a>
                                                         </div>
+
                                                     </div>
 
                                                     @error('customer_id')
@@ -632,6 +636,8 @@
 
                 </form>
             </div>
+
+
             {{-- Start Insert Modal --}}
             <div class="modal fade" id="modalCustomerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
                 aria-hidden="true">
@@ -727,6 +733,7 @@
                 </div>
             </div>
             {{-- End Insert Modal --}}
+            \
 
             {{-- Start Edit Modal --}}
             <div class="modal fade" id="modalCustomerEdit">
