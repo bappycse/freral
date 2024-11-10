@@ -91,20 +91,20 @@
                                 <option value="1">Single</option>
                             </select>
                             <label for="name">Product Name </label>
-                            <input class="form-control" type="text" name="name" id="name"
+                            <input type="checkbox" name="nameeditcheck" id="nameeditcheck" value="1"/> <b style="color:red;"><small>click this box to change the name</small></b><input class="form-control" type="text" name="name" id="name"
                                 value="{{ $product->name }}" autocomplete="off" required>
                             <div id="name_error"></div>
 
                             <label for="sku">SKU </label>
-                            <input class="form-control" type="text" name="sku" id="sku"
+                            <input type="checkbox" name="skueditcheck" id="skueditcheck" value="1"/> <b style="color:red;"><small>click this box to change the sku</small></b><input class="form-control" type="text" name="sku" id="sku"
                                 value="{{ $product->sku }}" required>
                             <div id="sku_error"></div>
 
                             <label for="slug">Slug </label>
+							<!--input type="checkbox" name="slugeditcheck" id="slugeditcheck" value="1"/> <b style="color:red;"><small>click this box to change the slug</small></b-->
                             <input class="form-control" type="text" name="slug" id="slug"
                                 value="{{ $product->slug }}" required>
                             <div id="slug_error"></div>
-
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size">
                                 <option value=""> -----Select One----- </option>
@@ -115,7 +115,6 @@
                                 @empty
                                 @endforelse
                             </select>
-
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color">
                                 <option value=""> -----Select One----- </option>
@@ -1050,6 +1049,7 @@
                 $("#oldImage_" + Id).remove();
             }
         }
-
+		
     </script>
+	
 @endpush

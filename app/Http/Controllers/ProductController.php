@@ -166,9 +166,12 @@ class ProductController extends Controller
             case ('step_1'):
                 $data = $sdata;
                 $data['product_type'] = $request->product_type;
+                $data['nameeditcheck'] = $request->nameeditcheck;
                 $data['name'] = $request->name;
+                $data['skueditcheck'] = $request->skueditcheck;
                 $data['sku'] = $request->sku;
                 $data['slug'] = $request->slug;
+                $data['slugeditcheck'] = $request->slugeditcheck;
                 $data['brand_id'] = $request->brand_id;
                 $data['product_size_id'] = $request->product_size_id;
                 $data['product_color_id'] = $request->product_color_id;
@@ -514,6 +517,25 @@ class ProductController extends Controller
         // $data['name'] = $product_model->name;
 
         //$data['sku'] = $sdata->sku;
+		
+		if($sdata['nameeditcheck']==1 && $sdata['nameeditcheck']!=''){
+			$data['name'] = $sdata['name'];
+		}else{
+			$data['name'] = $product_model->name;
+		}
+		
+		if($sdata['skueditcheck']==1 && $sdata['skueditcheck']!=''){
+			$data['sku'] = $sdata['sku'];
+		}else{
+			$data['sku'] = $product_model->sku;
+		}
+		
+		// if($sdata['slugeditcheck']==1 && $sdata['slugeditcheck']!=''){
+			// $data['slug'] = $sdata['slug'];
+		// }else{
+			// $data['slug'] = $product_model->slug;
+		// }
+		
         $data['visibility'] = $request->visibility;
         $data['group_display_type'] = $request->group_display_type;
         $data['product_created_date'] = $request->product_created_date;
