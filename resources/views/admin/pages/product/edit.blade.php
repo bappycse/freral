@@ -105,7 +105,6 @@
                             <input class="form-control" type="text" name="slug" id="slug"
                                 value="{{ $product->slug }}" required>
                             <div id="slug_error"></div>
-
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size">
                                 <option value=""> -----Select One----- </option>
