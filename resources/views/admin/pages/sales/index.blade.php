@@ -511,6 +511,7 @@
                             <label for="note">Note</label>
                             <div class="">
                                 <textarea name="note" cols="40" rows="10" class="form-control" id="note" dir="ltr"></textarea>
+								<input type="hidden" id="customerlist" name="customerlist" value="no">
                             </div>
                         </div>
                     </div>
