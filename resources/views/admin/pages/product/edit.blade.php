@@ -115,7 +115,6 @@
                                 @empty
                                 @endforelse
                             </select>
-
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color">
                                 <option value=""> -----Select One----- </option>
