@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Exports\SalesDetailsExport;
 use App\Exports\SaleSearchReportExport;
+use App\Models\AddToCart;
 use App\Models\Area;
 use App\Models\ComboProduct;
 use App\Models\Customer;
@@ -171,8 +172,12 @@ class SaleController extends Controller
         $customer = Customer::findOrFail($customer_id);
         $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
 
-        if (Session::has('cart_product_list')) {
-            $products = Session::get('cart_product_list');
+        $products = AddToCart::where('user_id',  Auth::user()->id)->where('from', 'sale')->get();
+
+        if (count($products) > 0) {
+            // $products = Session::get('cart_product_list');
+
+
             // return $products;
             $product_items = [];
             foreach ($products as $product) {
@@ -311,23 +316,28 @@ class SaleController extends Controller
                 // }
 
                 foreach ($product_items as $item) {
-                    if($item['product_type']==3){
-                        $combo_products=ComboProduct::where('combo_product_id',$item['product_id'])->get();
-                        foreach($combo_products as $combo_item_data){
+                    if ($item['product_type'] == 3) {
+                        $combo_products = ComboProduct::where('combo_product_id', $item['product_id'])->get();
+                        foreach ($combo_products as $combo_item_data) {
                             ProductPrice::where('product_id', $combo_item_data['product_id'])
+                                ->where('warehouse_id', $item['warehouse_id'])
+                                ->decrement('quantity', $item['quantity']);
+                        }
+                    } else {
+                        ProductPrice::where('product_id', $item['product_id'])
                             ->where('warehouse_id', $item['warehouse_id'])
                             ->decrement('quantity', $item['quantity']);
-                        }
-                    }else{
-                        ProductPrice::where('product_id', $item['product_id'])
-                        ->where('warehouse_id', $item['warehouse_id'])
-                        ->decrement('quantity', $item['quantity']);
                     }
-
                 }
 
                 $request->session()->forget('cart_product_list');
                 $request->session()->forget('order_warehouse_customer');
+
+
+                foreach ($products as $key => $value) {
+                    $value->delete();
+                }
+
                 return redirect()->route('admin.sales.index')
                     ->with('success', 'Product Sale Successfully!!!');
             } else {
@@ -1201,26 +1211,27 @@ class SaleController extends Controller
         //         ->increment('quantity', $item->quantity);
         // }
         foreach ($order->order_items as $item) {
-            if($item['product_type']==3){
-                $combo_products=ComboProduct::where('combo_product_id',$item['product_id'])->get();
-                foreach($combo_products as $combo_item_data){
+            if ($item['product_type'] == 3) {
+                $combo_products = ComboProduct::where('combo_product_id', $item['product_id'])->get();
+                foreach ($combo_products as $combo_item_data) {
                     ProductPrice::where('product_id', $combo_item_data['product_id'])
+                        ->where('warehouse_id', $item['warehouse_id'])
+                        ->increment('quantity', $item['quantity']);
+                }
+            } else {
+                ProductPrice::where('product_id', $item['product_id'])
                     ->where('warehouse_id', $item['warehouse_id'])
                     ->increment('quantity', $item['quantity']);
-                }
-            }else{
-                ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
-                ->increment('quantity', $item['quantity']);
             }
-
         }
         return redirect()->back()->with('error', 'Purchase Deleted successfully!');
     }
 
     public function sales_get_total_amount_quantity(Request $request)
     {
-        $cart_list = $request->session()->get('cart_product_list');
+        // $cart_list = $request->session()->get('cart_product_list');
+        $cart_list = AddToCart::where('user_id',  Auth::user()->id)->where('from', 'sale')->get();
+
         $data['sale_quantity'] = 0;
         $data['sale_amount'] = 0;
         $data['unit_price'] = 0;
@@ -1247,45 +1258,52 @@ class SaleController extends Controller
     {
         $product_id = $request->product_id;
         $customer_id = $request->customer_id;
-        $cart_list = $request->session()->get('cart_product_list');
-        if (!$cart_list) {
+        // $cart_list = $request->session()->get('cart_product_list');
+        $cart_list = AddToCart::where('user_id',  Auth::user()->id)->where('from', 'sale')->get();
+
+        if (count($cart_list) <= 0) {
             $request->session()->forget('cart_product_list');
             return 0;
         } else {
-            $cart_product_list_pp = Session::get('cart_product_list');
+            $cart_product_list_pp = $cart_list;
             foreach ($cart_list as $key => $value) {
 
                 if ($cart_product_list_pp[$key]['product_id'] == $product_id) {
-                } else {
-
-                    $cart_product_list_ar = array(
-                        "product_id" => $cart_product_list_pp[$key]['product_id'],
-                        "warehouse_id" => $cart_product_list_pp[$key]['warehouse_id'],
-                        "brand_id" => $cart_product_list_pp[$key]['brand_id'],
-                        "sku" => $cart_product_list_pp[$key]['sku'],
-                        "product_type" => $cart_product_list_pp[$key]['product_type'],
-                        "product_size_id" => $cart_product_list_pp[$key]['product_size_id'],
-                        "product_color_id" => $cart_product_list_pp[$key]['product_color_id'],
-                        "cost_price" => $cart_product_list_pp[$key]['cost_price'],
-                        "name" => $cart_product_list_pp[$key]['name'],
-                        "price" => $cart_product_list_pp[$key]['price'],
-                        "sale_price" => $cart_product_list_pp[$key]['sale_price'],
-                        "offer_price" => $cart_product_list_pp[$key]['offer_price'],
-                        "quantity" => $cart_product_list_pp[$key]['quantity'],
-                        "sale_quantity" => $cart_product_list_pp[$key]['sale_quantity'],
-                        "tax_rate" => $cart_product_list_pp[$key]['tax_rate'],
-                        "offer_start_date" => $cart_product_list_pp[$key]['offer_start_date'],
-                        "offer_end_date" => $cart_product_list_pp[$key]['offer_end_date'],
-
-                        "customer_id" => $customer_id,
-                    );
-                    $cart_product_list[] = $cart_product_list_ar;
+                    $value->delete();
                 }
-            }
-            $request->session()->forget('cart_product_list');
 
-            $request->session()->put('cart_product_list', $cart_product_list);
-            return response()->json($cart_product_list);
+                // else {
+
+                //     $cart_product_list_ar = array(
+                //         "product_id" => $cart_product_list_pp[$key]['product_id'],
+                //         "warehouse_id" => $cart_product_list_pp[$key]['warehouse_id'],
+                //         "brand_id" => $cart_product_list_pp[$key]['brand_id'],
+                //         "sku" => $cart_product_list_pp[$key]['sku'],
+                //         "product_type" => $cart_product_list_pp[$key]['product_type'],
+                //         "product_size_id" => $cart_product_list_pp[$key]['product_size_id'],
+                //         "product_color_id" => $cart_product_list_pp[$key]['product_color_id'],
+                //         "cost_price" => $cart_product_list_pp[$key]['cost_price'],
+                //         "name" => $cart_product_list_pp[$key]['name'],
+                //         "price" => $cart_product_list_pp[$key]['price'],
+                //         "sale_price" => $cart_product_list_pp[$key]['sale_price'],
+                //         "offer_price" => $cart_product_list_pp[$key]['offer_price'],
+                //         "quantity" => $cart_product_list_pp[$key]['quantity'],
+                //         "sale_quantity" => $cart_product_list_pp[$key]['sale_quantity'],
+                //         "tax_rate" => $cart_product_list_pp[$key]['tax_rate'],
+                //         "offer_start_date" => $cart_product_list_pp[$key]['offer_start_date'],
+                //         "offer_end_date" => $cart_product_list_pp[$key]['offer_end_date'],
+
+                //         "customer_id" => $customer_id,
+                //     );
+                //     $cart_product_list[] = $cart_product_list_ar;
+                // }
+            }
+            // $request->session()->forget('cart_product_list');
+
+            // $request->session()->put('cart_product_list', $cart_product_list);
+            $update_cart_list = AddToCart::where('user_id',  Auth::user()->id)->where('from', 'sale')->get();
+
+            return response()->json($update_cart_list);
         }
     }
 
@@ -1555,6 +1573,10 @@ class SaleController extends Controller
     {
         $request->session()->forget('order_warehouse_customer');
         $request->session()->forget('cart_product_list');
+        $cart_product_lists = AddToCart::where('user_id',  Auth::user()->id)->where('from', 'sale')->orderBy('id', 'DESC')->get();
+        foreach ($cart_product_lists as $key => $value) {
+            $value->delete();
+        }
         return back()->with('info', 'Session Clear Successfully!');
     }
     public function update_sale_session_destroy(Request $request)
@@ -1572,30 +1594,29 @@ class SaleController extends Controller
         //return $order_items;
 
         // if ($request->order_status == 0) {
-            // foreach ($order_items  as $item) {
-                // ProductPrice::where('product_id', $item->product_id)
-                    // ->where('warehouse_id', $item->warehouse_id)
-                    // ->increment('quantity', $item->quantity);
-            // }
+        // foreach ($order_items  as $item) {
+        // ProductPrice::where('product_id', $item->product_id)
+        // ->where('warehouse_id', $item->warehouse_id)
+        // ->increment('quantity', $item->quantity);
+        // }
         // }
 
-		if ($request->order_status == 0) {
+        if ($request->order_status == 0) {
             foreach ($order_items  as $item) {
                 if ($item->product_type == '3') {
                     $comboProducts = ComboProduct::where('combo_product_id', $item->product_id)->get();
-                   foreach ($comboProducts as $comboProduct) {
-                    ProductPrice::where('product_id', $comboProduct->product_id)
-                        ->where('warehouse_id', $item->warehouse_id)
-                        ->increment('quantity', $item->quantity);
-                   }
+                    foreach ($comboProducts as $comboProduct) {
+                        ProductPrice::where('product_id', $comboProduct->product_id)
+                            ->where('warehouse_id', $item->warehouse_id)
+                            ->increment('quantity', $item->quantity);
+                    }
                 } else {
                     ProductPrice::where('product_id', $item->product_id)
                         ->where('warehouse_id', $item->warehouse_id)
                         ->increment('quantity', $item->quantity);
                 }
-
-			}
-	   }
+            }
+        }
 
         $productOrder->update(array('order_status' => $request->order_status));
 
@@ -1658,7 +1679,7 @@ class SaleController extends Controller
         $productOrder = ProductOrder::findOrFail($id);
         $productOrder->update($product_order);
         //if($productOrder){
-        //
+        // 
         // } else {
 
         return redirect('admin/sales/list')->with('success', 'Order Info & Address Updated Successfully!!!');
