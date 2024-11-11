@@ -94,10 +94,10 @@ class Purchase extends Model
                 $query->where("purchase_date", '<=', $end_date);
             })
             ->when($warehouse_id, function ($query) use ($warehouse_id) {
-                $query->where("warehouse_id", 'LIKE', "$warehouse_id");
+                $query->where("warehouse_id", 'LIKE', "%$warehouse_id%");
             })
             ->when($supplier_id, function ($query) use ($supplier_id) {
-                $query->where("supplier_id", 'LIKE', "$supplier_id");
+                $query->where("supplier_id", 'LIKE', "%$supplier_id%");
             });
         }
     }
