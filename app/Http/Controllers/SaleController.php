@@ -1194,6 +1194,7 @@ class SaleController extends Controller
         $data['unit_price'] = 0;
         $data['offer_price'] = 0;
         $data['discount'] = 0;
+		
         foreach ($cart_list as $key => $value) {
 
             $data['unit_price'] +=  $value['price'];
