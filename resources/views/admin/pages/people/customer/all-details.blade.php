@@ -254,7 +254,6 @@
                                                     <th>Paid</th>
                                                     <th>Due</th>
                                                     <th>Payment Status</th>
-                                                    <th>Actions</th>
                                                 </tr>
                                             </thead>
                                             @php
@@ -346,64 +345,6 @@
 
                                                             </div>
                                                         </td>
-														<td>
-															<div class="text-center">
-																<div class="btn-group text-left">
-																	<button type="button"
-																		class="btn btn-default btn-xs btn-primary dropdown-toggle"
-																		data-toggle="dropdown">Actions <span
-																			class="caret"></span></button>
-																	<ul class="dropdown-menu pull-right" role="menu">
-																		<li>
-																			<a href="{{ route('admin.sales.view', $item->id) }}"><i
-																					class="fa fa-file-text-o"></i> Sale Details</a>
-																		</li>
-																		@if ($item->order_status == 0 || $item->order_status == 4 || $item->order_status == 5 || $item->order_status == 6)
-																		@else
-																			<li><a href="{{ route('admin.sales.edit', $item->id) }}"
-																					class="sledit"> <i class="fa fa-edit"></i>Edit
-																					Sale</a>
-																			</li>
-																			<li><a href="#" onClick="addressEdit({{ $item->id }})" data-toggle="modal" data-target="#modaladdressform"
-																					class="sledit"> <i class="fa fa-edit"></i>Edit
-																					Order Address</a>
-																			</li>
-																		@endif
-																		{{-- <li>
-																			<a href=""><i class="fa fa-plus-circle"></i> Duplicate
-																				Sale</a>
-																		</li> --}}
-																		<li><a href=""
-																				onClick="paymentDetails({{ $item->id }})"
-																				data-toggle="modal" data-target="#payment"><i
-																					class="fa fa-money"></i> View Payments</a></li>
-																		@if ($item->payment_status == 1 || $item->order_status == 0)
-																		@else
-																			<li><a href="" data-toggle="modal"
-																					data-target="#addPaymentForm"
-																					onClick="addPayment({{ $item->id }})"><i
-																						class="fa fa-money"></i> Add Payment</a>
-																			</li>
-																		@endif
-																		<li><a href="{{ route('admin.sales.printInvoice', $item->id) }}"
-																				target="_blank"><i class="fa fa-print"></i> Print
-																				invoice</a>
-																		</li>
-																		<li><a href="" data-toggle="modal"
-																				data-target="#myModal"><i class="fa fa-envelope"></i>
-																				Email Sale </a>
-																		</li>
-																		@if ($item->order_status == 4 || $item->order_status == 5 || $item->order_status == 0 || $item->total_qty <= 0)
-																		@else
-																			<li><a href="{{ route('admin.sales.return', $item->id) }}">
-																					<i class="fa fa-angle-double-left"></i> Return Sale</a>
-																			</li>
-																		@endif
-																		
-																	</ul>
-																</div>
-															</div>
-														</td>
                                                     </tr>
 													@endif
                                                 @empty
@@ -422,7 +363,6 @@
                                                     <th class="text-right">{{ number_format($total_paid, 2) }}
 													</th>
                                                     <th class="text-right">{{ number_format($total_due, 2) }}</th>
-                                                    <th></th>
                                                     <th></th>
                                                 </tr>
                                             </tfoot>
@@ -985,151 +925,6 @@
             </div>
         </div>
     </div>
-{{-- Start Insert Modal --}}
-
-    <div class="modal fade" id="addPaymentForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Payment</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                {{-- Start Add Payment --}}
-                <form action="{{ route('admin.sales.payment') }}" method="post" enctype="multipart/form-data">
-                    @csrf
-                    <div class="modal-body">
-                        <p>Please fill in the information below. The field labels marked with * are required input fields.
-                        </p>
-
-                        <div class="row">
-                            <div class="col-sm-6">
-                                <div class="form-group has-feedback">
-                                    <label for="date">Date *</label>
-                                    <input type="date" name="date" value="{{ date('Y-m-d') }}"
-                                        class="form-control" id="date">
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="form-group">
-                                    <label for="reference_no">Reference No</label>
-                                    <input type="text" name="reference_no" value="" class="form-control"
-                                        id="reference_no">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="clearfix"></div>
-                        <div id="payments">
-
-                            <div class="well well-sm well_1">
-                                <div class="col-md-12">
-                                    <div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="payment">
-                                                <div class="form-group has-feedback">
-                                                    <label for="amount">Amount *</label>
-                                                    <input name="amount" type="number" id="amount" value=""
-                                                        class="form-control" onClick="amount_null()"
-                                                        onkeyup="maxValue()">
-                                                    <input type="hidden" id="old_due_amount" name="old_due_amount"
-                                                        value="">
-                                                    <input type="hidden" id="paid_amount" name="paid_amount"
-                                                        value="">
-                                                    <input type="hidden" id="total_amount" name="total_amount"
-                                                        value="">
-                                                    <input type="hidden" id="customerId" name="customer_id"
-                                                        value="">
-                                                    <input type="hidden" id="sId" name="sales_id" value="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group has-feedback">
-                                                <label for="paid_by">Paying by *</label>
-                                                <select name="paid_by" id="paid_by" class="form-control"
-                                                    onchange="payingBy()">
-                                                    <option value="cash">Cash</option>
-                                                    <option value="Bkash">Bkash</option>
-                                                    <option value="Nagad">Nagad</option>
-                                                    <option value="Rocket">Rocket</option>
-                                                    <option value="Bank Transfer">Bank Transfer</option>
-                                                    <option value="gift_card">Gift Card</option>
-                                                    <option value="CC">Credit Card</option>
-                                                    <option value="Cheque">Cheque</option>
-                                                    <option value="other">Other</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <span id="credit_card"></span>
-
-                                    </div>
-                                    <div class="clearfix"></div>
-                                </div>
-                                <div class="clearfix"></div>
-                            </div>
-
-                        </div>
-                        <div class="form-group">
-                            <label for="attachment">Attachment</label>
-                            <span class="file-input file-input-new">
-                                <div class="input-group ">
-                                    <div class="input-group-btn">
-                                        <input id="attachment" type="file" data-browse-label="Browse ..."
-                                            name="userfile" data-show-upload="false" data-show-preview="false"
-                                            class="form-control file">
-                                    </div>
-                                </div>
-                            </span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="note">Note</label>
-                            <div class="">
-                                <textarea name="note" cols="40" rows="10" class="form-control" id="note" dir="ltr"></textarea>
-								<input type="hidden" id="customerlist" name="customerlist"
-                                                        value="yes">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <input type="submit" value="Add Payment" class="btn btn-primary">
-                    </div>
-                </form>
-                {{-- End Add Payment --}}
-            </div>
-        </div>
-    </div>
-    {{-- End Insert Modal --}}
-
-    {{-- Start Payment Details --}}
-    <div class="modal fade" id="payment" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                    <h4 class="modal-title" id="myModalLabel">Payment Details</h4>
-                </div>
-                <div class="modal-body">
-
-                    <span id="payment_content"></span>
-
-
-                    <script type="text/javascript">
-                        $(document).ready(function() {
-                            $('.tip').tooltip();
-                        });
-                    </script>
-                </div>
-            </div>
-        </div>
-    </div>
-    {{-- End Payment Details --}}
-@push('scripts')
     <script>
         function saleDetails(saletId) {
             // console.log(saletId);
@@ -1153,58 +948,9 @@
                 })
         }
 		
-		function addPayment(paymentId) {
-            // console.log(paymentId);
-            var paid_by = document.getElementById('paid_by').value;
-            $.ajax({
-                    url: '{{ URL::route('admin.sales.get', 'paymentId') }}',
-                    type: 'GET',
-                    data: {
-                        id: paymentId
-                    },
-
-                })
-
-                .done(function(data) {
-                    $("#amount").val(data.due);
-                    $("#old_due_amount").val(data.due);
-                    $("#paid_amount").val(data.paid);
-                    $("#total_amount").val(data.total_amount);
-                    $("#customerId").val(data.customer_id);
-                    $("#sId").val(data.id);
-                    // console.log(data.id);
-
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
-		function paymentDetails(salesId) {
-            // console.log(salesId);
-            $.ajax({
-                    url: '{{ URL::route('admin.sales.histroy', 'salesId') }}',
-                    type: 'GET',
-                    data: {
-                        id: salesId
-                    },
-
-                })
-
-                .done(function(data) {
-
-                    $("#payment_content").html(data.html);
-                    // console.log(data);
-
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
-		
 		$(window).on('load', function() {
 			// Insert HTML content into a specific element
 			$('#yourElementId').html('<p>This is the new HTML content!</p>');
 		});
     </script>
-@endpush
 @endsection
