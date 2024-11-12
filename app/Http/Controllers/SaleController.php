@@ -115,6 +115,7 @@ class SaleController extends Controller
                 $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
             }
         }
+		
         foreach ($quotation_details->quotation_items as  $item) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $item->product_id)
