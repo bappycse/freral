@@ -134,4 +134,5 @@ class Purchase extends Model
                 }
             });
     }
+	
 }
