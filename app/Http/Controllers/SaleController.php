@@ -53,7 +53,6 @@ class SaleController extends Controller
             ->withQueryString();
         return view('admin.pages.sales.index', compact('orders', 'warehouses', 'per_page', 'keyword'));
     }
-
     public function getDataByWarehouse(Request $request, $warehouse_id)
     {
         $warehouses = Warehouse::all();
@@ -115,7 +114,6 @@ class SaleController extends Controller
                 $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
             }
         }
-		
         foreach ($quotation_details->quotation_items as  $item) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $item->product_id)
