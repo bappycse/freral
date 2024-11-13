@@ -1189,14 +1189,12 @@ class SaleController extends Controller
 
     public function sales_get_total_amount_quantity(Request $request)
     {
-        //return $request;
-		$cart_list = $request->session()->get('cart_product_list');
+        $cart_list = $request->session()->get('cart_product_list');
         $data['sale_quantity'] = 0;
         $data['sale_amount'] = 0;
         $data['unit_price'] = 0;
         $data['offer_price'] = 0;
         $data['discount'] = 0;
-		
         foreach ($cart_list as $key => $value) {
 
             $data['unit_price'] +=  $value['price'];
