@@ -53,6 +53,7 @@ class SaleController extends Controller
             ->withQueryString();
         return view('admin.pages.sales.index', compact('orders', 'warehouses', 'per_page', 'keyword'));
     }
+
     public function getDataByWarehouse(Request $request, $warehouse_id)
     {
         $warehouses = Warehouse::all();
