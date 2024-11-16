@@ -1038,6 +1038,7 @@ class ProductController extends Controller
                         "cost_price" => $product_details->cost_price,
                         "price" => $product_details->price_2,
                         "sale_price" => $sale_price,
+                        "adminsaleing_price" => 0,
                         "offer_price" => $offer_price,
                         "quantity" => $product_details->quantity,
                         "sale_quantity" => $sale_quantity,
@@ -1081,7 +1082,9 @@ class ProductController extends Controller
                                 } else {
                                     $sale_price = $product_details->price_2;
                                 }
-                            }
+                            }else{
+								$sale_price = $sale_price;
+							}
 
                             $cart_product_list_ar = array(
                                 "product_id" => $product_details->product_id,
@@ -1095,6 +1098,7 @@ class ProductController extends Controller
                                 "name" => $product_details->name,
                                 "price" => $product_details->price_2,
                                 "sale_price" => $sale_price,
+                                "adminsaleing_price" => $sale_price,
                                 "offer_price" => $sale_price,
                                 "quantity" => $product_details->quantity,
                                 "sale_quantity" => $sale_quantity,
@@ -1119,6 +1123,7 @@ class ProductController extends Controller
                                 "name" => $value['name'],
                                 "price" => $value['price'],
                                 "sale_price" => $value['sale_price'],
+								"adminsaleing_price" => $value['adminsaleing_price'],
                                 "offer_price" => $value['offer_price'],
                                 "quantity" => $value['quantity'],
                                 "sale_quantity" => $value['sale_quantity'],
@@ -1147,6 +1152,7 @@ class ProductController extends Controller
                             "product_color_id" => $product_details->product_color_id,
                             "cost_price" => $product_details->cost_price,
                             "price" => $product_details->price_2,
+							"adminsaleing_price" => 0,
                             "sale_price" => $product_details->price_2,
                             "offer_price" => $product_details->offer_price_2,
                             "quantity" => $product_details->quantity,
@@ -1181,6 +1187,7 @@ class ProductController extends Controller
                         "cost_price" => $product_details->cost_price,
                         "price" => $product_details->price,
                         "sale_price" => $sale_price,
+                        "adminsaleing_price" => $sale_price,
                         "offer_price" => $offer_price,
                         "quantity" => $product_details->quantity,
                         "sale_quantity" => $sale_quantity,
@@ -1238,6 +1245,7 @@ class ProductController extends Controller
                                 "name" => $product_details->name,
                                 "price" => $product_details->price,
                                 "sale_price" => $sale_price,
+                                "adminsaleing_price" => $sale_price,
                                 "offer_price" => $sale_price,
                                 "quantity" => $product_details->quantity,
                                 "sale_quantity" => $sale_quantity,
@@ -1262,6 +1270,7 @@ class ProductController extends Controller
                                 "name" => $value['name'],
                                 "price" => $value['price'],
                                 "sale_price" => $value['sale_price'],
+                                "adminsaleing_price" => $value['sale_price'],
                                 "offer_price" => $value['offer_price'],
                                 "quantity" => $value['quantity'],
                                 "sale_quantity" => $value['sale_quantity'],
@@ -1291,6 +1300,7 @@ class ProductController extends Controller
                             "cost_price" => $product_details->cost_price,
                             "price" => $product_details->price,
                             "sale_price" => $product_details->price,
+                            "adminsaleing_price" => 0,
                             "offer_price" => $product_details->offer_price,
                             "quantity" => $product_details->quantity,
                             "sale_quantity" => $sale_quantity,

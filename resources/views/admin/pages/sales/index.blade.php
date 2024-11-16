@@ -180,10 +180,21 @@
 												EurasiaSupplies
 												</td>
 											@else
+												@if ($item->reseller_id != null)
+													@php
+														$reseller = App\Models\Reseller::where('id', $item->reseller_id)->first();
+
+													@endphp
+													<td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+												{{ $reseller->name }}
+												</td>
+												@else
 												<td class="text-center" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
 												{{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}
 												</td>
+												@endif
 											@endif
                                            
                                         <td class="text-center">

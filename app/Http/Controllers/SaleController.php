@@ -888,6 +888,7 @@ class SaleController extends Controller
     public function update_sales_get_total_amount_quantity(Request $request)
     {
         $cart_list = $request->session()->get('update_cart_product_list');
+		//return response()->json($cart_list);
         $data['sale_quantity'] = 0;
         $data['sale_amount'] = 0;
         $data['unit_price'] = 0;
@@ -899,7 +900,7 @@ class SaleController extends Controller
             $data['sale_quantity'] +=  $value['quantity'];
             $data['sale_amount'] +=  $value['quantity'] * $value['sale_price'];
         }
-        return response()->json($data);
+        //return response()->json($data);
         // return $amount;
     }
     public function update_sales_cart_product_delete(Request $request)
@@ -1193,6 +1194,7 @@ class SaleController extends Controller
         $data['sale_amount'] = 0;
         $data['unit_price'] = 0;
         $data['offer_price'] = 0;
+        $data['adminsaleing_price'] = 0;
         $data['discount'] = 0;
         foreach ($cart_list as $key => $value) {
 
@@ -1200,10 +1202,15 @@ class SaleController extends Controller
             $data['offer_price'] +=  $value['offer_price'];
             $data['discount'] += $value['offer_price'] > 0 ? ($value['price'] - $value['offer_price']) * $value['sale_quantity'] : 0;
             $data['sale_quantity'] +=  $value['sale_quantity'];
-            if($value['offer_price']>0){
+            if($value['offer_price']>0 && $value['adminsaleing_price']==0){
                 $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
             }else{
-            $data['sale_amount'] +=  $value['sale_quantity'] * $value['price'] ;
+				if($value['adminsaleing_price']==0){
+					$data['sale_amount'] +=  $value['sale_quantity'] * $value['price'] ;
+				}else{
+					$data['sale_amount'] +=  $value['sale_quantity'] * $value['adminsaleing_price'] ;
+				}
+				
             }
 
         }
