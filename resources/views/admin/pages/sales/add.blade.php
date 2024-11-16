@@ -326,16 +326,9 @@
                                                                 if ($value['offer_price'] > 0) {
                                                                     // $discount = ($value['price'] - $value['offer_price']) * $value['sale_quantity'];
                                                                     // $tax_value = ceil(($value['offer_price'] / 100) * $value['tax_rate'] * $value['sale_quantity']);
-                                                                    if($value['adminsaleing_price']>0){
-																		$total_sale = $value['adminsaleing_price'] * $value['sale_quantity'];
-																		$sub_total = $total_sale;
-																	
-																		$sale_price = $value['adminsaleing_price'];
-																	}else{
-																		$total_sale = $value['offer_price'] * $value['sale_quantity'];
-																		$sub_total = $total_sale;
-																		$sale_price = $value['offer_price'];
-																	}
+                                                                    $total_sale = $value['offer_price'] * $value['sale_quantity'];
+                                                                    $sub_total = $total_sale;
+                                                                    $sale_price = $value['offer_price'];
                                                                     $cost_price = $value['cost_price'];
                                                                     $pr += $value['price'];
                                                                     $offer_pr += $value['offer_price'];
