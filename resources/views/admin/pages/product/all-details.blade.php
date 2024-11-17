@@ -1201,6 +1201,13 @@
                                                     @endforelse
                                                 </tbody>
                                             </table>
+											 <!-- Pagination Links -->
+											<!--div>
+												{{ $data['sales']->links() }}
+											</div-->
+											<div>
+												{{ $data['sales']->withQueryString()->fragment('sales')->links() }}
+											</div>
                                         </div>
                                     </div>
                                 </div>
@@ -1338,6 +1345,9 @@
                                                         @endforelse
                                                     </tbody>
                                                 </table>
+												<div>
+													{{ $data['ComboSales']->withQueryString()->fragment('combo-sales')->links() }}
+												</div>
                                             </div>
                                         </div>
                                     </div>
@@ -1466,6 +1476,9 @@
                                                     @endforelse
                                                 </tbody>
                                             </table>
+											<div>
+												{{ $data['return']->withQueryString()->fragment('return')->links() }}
+											</div>
                                         </div>
                                     </div>
                                 </div>
@@ -1578,6 +1591,9 @@
                                                     @endforelse
                                                 </tbody>
                                             </table>
+											<div>
+												{{ $data['purchase']->withQueryString()->fragment('purchases')->links() }}
+											</div>
                                         </div>
                                     </div>
                                 </div>
@@ -1700,6 +1716,9 @@
                                                     @endforelse
                                                 </tbody>
                                             </table>
+											<div>
+												{{ $data['purchase_return']->withQueryString()->fragment('purchaseReturn')->links() }}
+											</div>
                                         </div>
                                     </div>
                                 </div>
@@ -1707,6 +1726,7 @@
                         </div>
                     </div>
                 </div>
+				
                 <div id="transfers" class="tab-pane">
                     <div class="box transfer-table">
                         <div class="box-header">
@@ -1802,12 +1822,16 @@
                                                
                                             </tbody>
                                         </table>
+										<div>
+											{{ $data['transfer']->withQueryString()->fragment('transfers')->links() }}
+										</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+				
                 <div id="quotes" class="tab-pane">
                     <div class="box quotion-table">
                         <div class="box-header">
@@ -1915,6 +1939,9 @@
                                                     @endforelse
                                                 </tbody>
                                             </table>
+											<div>
+												{{ $data['quotations']->withQueryString()->fragment('quotes')->links() }}
+											</div>
                                         </div>
                                     </div>
                                 </div>
@@ -1922,6 +1949,7 @@
                         </div>
                     </div>
                 </div>
+				
                 <div id="damages" class="tab-pane">
                     <div class="box quantity-adjsutment-table">
                         <div class="box-header">
@@ -2013,6 +2041,9 @@
                                                     @endforelse
                                                 </tbody>
                                             </table>
+											<div>
+												{{ $data['quantity_adjustment']->withQueryString()->fragment('damages')->links() }}
+											</div>
                                         </div>
                                     </div>
                                 </div>

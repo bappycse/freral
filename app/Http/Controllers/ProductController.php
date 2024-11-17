@@ -1487,74 +1487,75 @@ class ProductController extends Controller
 
     /* for product all details with tabing */
     public function all_details(Request $request, $id)
-    {
+	{
+		$data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
+			$query->with('parent');
+		}, 'productPrices' => function ($query) {
+			$query->with('warehouse');
+		}, 'purchase_item'])->find($id);
 
-        $data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
-            $query->with('parent');
-        }, 'productPrices' => function ($query) {
-            $query->with('warehouse');
-        }, 'purchase_item'])->find($id);
+		if ($data['product']->purchase_item->sum('quantity') > 0) {
+			$data['product']->avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));
+		} else {
+			$data['product']->avg_cost = $data['product']->cost_price;
+		}
+		$request->session()->put('sales', $data['product']);
 
-        if ($data['product']->purchase_item->sum('quantity') > 0) {
-            $data['product']->avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));
-        } else {
-            $data['product']->avg_cost = $data['product']->cost_price;
-        }
-        $request->session()->put('sales',  $data['product']);
+		$data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
+			->with(['order' => function ($query) {
+				$query->with(['warehouse', 'customer', 'user']);
+			}])
+			->where('product_id', $id)
+			->paginate(10, ['*'], 'sales');
 
-        $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
-            ->with(['order' => function ($query) {
-                $query->with(['warehouse', 'customer', 'user']);
-            }])
-            ->where('product_id', $id)->get();
-        $request->session()->put('sales',  $data['sales']);
+		$data['purchase'] = PurchaseItem::orderBy('id', 'DESC')
+			->with('purchase', 'warehouse')
+			->where('product_id', $id)
+			->paginate(10, ['*'], 'purchase');
 
-        $data['purchase'] = PurchaseItem::orderBy('id', 'DESC')
-            ->with('purchase', 'warehouse')->where('product_id', $id)->get();
-        $request->session()->put('purchase',  $data['purchase']);
+		$data['purchase_return'] = PurchaseReturnItem::orderBy('id', 'DESC')
+			->with('purchase_return', 'warehouse')
+			->where('product_id', $id)
+			->paginate(10, ['*'], 'purchase_return');
 
-        $data['purchase_return'] = PurchaseReturnItem::orderBy('id', 'DESC')
-            ->with('purchase_return', 'warehouse')->where('product_id', $id)->get();
-        $request->session()->put('purchase_return',  $data['purchase_return']);
+		$data['return'] = ProductReturnItem::orderBy('id', 'DESC')
+			->with('product_return', 'customer', 'biller')
+			->where('product_id', $id)
+			->paginate(10, ['*'], 'return');
 
-        $data['return'] = ProductReturnItem::orderBy('id', 'DESC')
-            ->with('product_return', 'customer', 'biller')->where('product_id', $id)->get();
-        $request->session()->put('return',  $data['return']);
+		$data['transfer'] = TransferItem::orderBy('id', 'DESC')
+			->with(['transfer' => function ($q) {
+				$q->with(['warehouse', 'toWarehouse']);
+			}])
+			->where('product_id', $id)
+			->paginate(10, ['*'], 'transfer');
 
-        $data['transfer'] = TransferItem::orderBy('id', 'DESC')
-            ->with(['transfer' => function ($q) {
-                $q->with(['warehouse', 'toWarehouse']);
-            }])->where('product_id', $id)->get();
-        $request->session()->put('transfer',  $data['transfer']);
+		$data['quotations'] = QuotationItem::orderBy('id', 'DESC')
+			->with(['quotation' => function ($query) {
+				$query->with('biller', 'customer');
+			}])
+			->where('product_id', $id)
+			->paginate(10, ['*'], 'quotations');
 
-        $data['quotations'] = QuotationItem::orderBy('id', 'DESC')
-            ->with(['quotation' => function ($query) {
-                $query->with('biller', 'customer');
-            }])->where('product_id', $id)->get();
-        $request->session()->put('quotations',  $data['quotations']);
+		$data['quantity_adjustment'] = QuantityAdjustmentItem::orderBy('id', 'DESC')
+			->with(['product', 'quantity_adjustment' => function ($query) {
+				$query->with('user', 'warehouse');
+			}])
+			->where('product_id', $id)
+			->paginate(10, ['*'], 'quantity_adjustment');
 
-        $data['quantity_adjustment'] = QuantityAdjustmentItem::orderBy('id', 'DESC')
-            ->with(['product', 'quantity_adjustment' => function ($query) {
-                $query->with('user', 'warehouse');
-            }])->where('product_id', $id)->get();
-        $request->session()->put('quantity_adjustment',  $data['quantity_adjustment']);
+		$comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('combo_product_id');
 
+		$data['ComboSales'] = ProductOrderItem::orderBy('id', 'DESC')
+			->with(['order' => function ($query) {
+				$query->with(['warehouse', 'customer', 'user']);
+			}])
+			->whereIn('product_id', $comboProductId)
+			->paginate(10, ['*'], 'combosales');
 
-        //$comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('id');
-        $comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('combo_product_id');
+		return view('admin.pages.product.all-details', compact('data'));
+	}
 
-
-        $data['ComboSales'] = ProductOrderItem::orderBy('id', 'DESC')
-            ->with(['order' => function ($query) {
-                $query->with(['warehouse', 'customer', 'user']);
-            }])
-            ->whereIn('product_id', $comboProductId)->get();
-
-
-        $request->session()->put('combo_sales',  $data['sales']);
-        //return $data;
-        return view('admin.pages.product.all-details', compact('data'));
-    }
 
     public function product_details_pdf($id)
     {
