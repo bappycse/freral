@@ -1511,38 +1511,38 @@ class ProductController extends Controller
 		$data['purchase'] = PurchaseItem::orderBy('id', 'DESC')
 			->with('purchase', 'warehouse')
 			->where('product_id', $id)
-			->paginate(100, ['*'], 'purchase');
+			->paginate(50, ['*'], 'purchase');
 
 		$data['purchase_return'] = PurchaseReturnItem::orderBy('id', 'DESC')
 			->with('purchase_return', 'warehouse')
 			->where('product_id', $id)
-			->paginate(100, ['*'], 'purchase_return');
+			->paginate(50, ['*'], 'purchase_return');
 
 		$data['return'] = ProductReturnItem::orderBy('id', 'DESC')
 			->with('product_return', 'customer', 'biller')
 			->where('product_id', $id)
-			->paginate(100, ['*'], 'return');
+			->paginate(50, ['*'], 'return');
 
 		$data['transfer'] = TransferItem::orderBy('id', 'DESC')
 			->with(['transfer' => function ($q) {
 				$q->with(['warehouse', 'toWarehouse']);
 			}])
 			->where('product_id', $id)
-			->paginate(100, ['*'], 'transfer');
+			->paginate(50, ['*'], 'transfer');
 
 		$data['quotations'] = QuotationItem::orderBy('id', 'DESC')
 			->with(['quotation' => function ($query) {
 				$query->with('biller', 'customer');
 			}])
 			->where('product_id', $id)
-			->paginate(100, ['*'], 'quotations');
+			->paginate(50, ['*'], 'quotations');
 
 		$data['quantity_adjustment'] = QuantityAdjustmentItem::orderBy('id', 'DESC')
 			->with(['product', 'quantity_adjustment' => function ($query) {
 				$query->with('user', 'warehouse');
 			}])
 			->where('product_id', $id)
-			->paginate(100, ['*'], 'quantity_adjustment');
+			->paginate(50, ['*'], 'quantity_adjustment');
 
 		$comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('combo_product_id');
 
@@ -1551,7 +1551,7 @@ class ProductController extends Controller
 				$query->with(['warehouse', 'customer', 'user']);
 			}])
 			->whereIn('product_id', $comboProductId)
-			->paginate(100, ['*'], 'combosales');
+			->paginate(50, ['*'], 'combosales');
 
 		return view('admin.pages.product.all-details', compact('data'));
 	}
