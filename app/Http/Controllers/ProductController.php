@@ -1511,7 +1511,7 @@ class ProductController extends Controller
 		$data['purchase'] = PurchaseItem::orderBy('id', 'DESC')
 			->with('purchase', 'warehouse')
 			->where('product_id', $id)
-			->paginate(50, ['*'], 'purchase');
+			->paginate(10, ['*'], 'purchase');
 
 		$data['purchase_return'] = PurchaseReturnItem::orderBy('id', 'DESC')
 			->with('purchase_return', 'warehouse')
