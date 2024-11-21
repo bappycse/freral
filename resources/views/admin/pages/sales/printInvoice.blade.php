@@ -520,8 +520,7 @@
                 </table>
             @else
                 <link href="{{ asset('admin') }}/styles/style.css" rel="stylesheet" type="text/css" />
-                <link href="{{ asset('admin') }}/styles/helpers/bootstrap.min.css" rel="stylesheet"
-                    type="text/css" />
+                <link href="{{ asset('admin') }}/styles/pdf/savershall-invoice.css" rel="stylesheet" type="text/css" />
                 <link href="{{ asset('admin') }}/styles/pdf/invoice.css" rel="stylesheet" type="text/css" />
                 <div class="modal-body" style="width:950px;margin:0 auto">
                     <div class="text-center" style="margin-bottom:20px;">
