@@ -1507,7 +1507,7 @@ class ProductController extends Controller
 
 		// Sales - Lazy load relations
 		$data['sales'] = ProductOrderItem::where('product_id', $id)
-			->simplePaginate(50)
+			->simplePaginate(10)
 			->through(function ($sale) {
 				// Lazy load related data for each item
 				$sale->load(['order.warehouse', 'order.customer', 'order.user']);
