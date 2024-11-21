@@ -1486,96 +1486,9 @@ class ProductController extends Controller
     }
 
     /* for product all details with tabing */
-	public function all_details(Request $request, $id)
-	{
-		// Fetch the product with minimal fields upfront
-		$data['product'] = Product::select('id', 'name', 'cost_price')
-			->find($id);
+	
 
-		if (!$data['product']) {
-			abort(404, 'Product not found');
-		}
-
-		// Calculate average cost lazily
-		$avgCost = PurchaseItem::where('product_id', $id)
-			->selectRaw('SUM(total_cost) / SUM(quantity) as avg_cost')
-			->value('avg_cost');
-		$data['product']->avg_cost = ceil($avgCost ?: $data['product']->cost_price);
-
-		// Save product in session
-		$request->session()->put('sales', $data['product']);
-
-		// Sales - Lazy load relations
-		$data['sales'] = ProductOrderItem::where('product_id', $id)
-			->simplePaginate(10)
-			->through(function ($sale) {
-				// Lazy load related data for each item
-				$sale->load(['order.warehouse', 'order.customer', 'order.user']);
-				return $sale;
-			});
-
-		// Purchase - Lazy load relations
-		$data['purchase'] = PurchaseItem::where('product_id', $id)
-			->simplePaginate(10)
-			->through(function ($purchase) {
-				$purchase->load(['purchase', 'warehouse']);
-				return $purchase;
-			});
-
-		// Purchase Return - Lazy load relations
-		$data['purchase_return'] = PurchaseReturnItem::where('product_id', $id)
-			->simplePaginate(10)
-			->through(function ($purchaseReturn) {
-				$purchaseReturn->load(['purchase_return', 'warehouse']);
-				return $purchaseReturn;
-			});
-
-		// Product Return - Lazy load relations
-		$data['return'] = ProductReturnItem::where('product_id', $id)
-			->simplePaginate(10)
-			->through(function ($return) {
-				$return->load(['product_return', 'customer', 'biller']);
-				return $return;
-			});
-
-		// Transfer - Lazy load relations
-		$data['transfer'] = TransferItem::where('product_id', $id)
-			->simplePaginate(10)
-			->through(function ($transfer) {
-				$transfer->load(['transfer.warehouse', 'transfer.toWarehouse']);
-				return $transfer;
-			});
-
-		// Quotations - Lazy load relations
-		$data['quotations'] = QuotationItem::where('product_id', $id)
-			->simplePaginate(10)
-			->through(function ($quotation) {
-				$quotation->load(['quotation.biller', 'quotation.customer']);
-				return $quotation;
-			});
-
-		// Quantity Adjustments - Lazy load relations
-		$data['quantity_adjustment'] = QuantityAdjustmentItem::where('product_id', $id)
-			->simplePaginate(10)
-			->through(function ($adjustment) {
-				$adjustment->load(['product', 'quantity_adjustment.user', 'quantity_adjustment.warehouse']);
-				return $adjustment;
-			});
-
-		// Combo Sales - Lazy load relations
-		$comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('combo_product_id');
-		$data['ComboSales'] = ProductOrderItem::whereIn('product_id', $comboProductId)
-			->simplePaginate(10)
-			->through(function ($comboSale) {
-				$comboSale->load(['order.warehouse', 'order.customer', 'order.user']);
-				return $comboSale;
-			});
-
-		// Return view with all data
-		return view('admin.pages.product.all-details', compact('data'));
-	}
-
-    public function all_details_2(Request $request, $id)
+    public function all_details(Request $request, $id)
 	{
 		$data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
 			$query->with('parent');
