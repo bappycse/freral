@@ -52,8 +52,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('combo-product.receive');
 	Route::get('/product/searchfromcomboproduct', [ProductController::class, 'search_combo_product'])
         ->name('product.search_combo_product');
-		Route::get('/product/search-combo-product-details', [ComboProductController::class, 'search_product_details'])
+	Route::get('/product/search-combo-product-details', [ComboProductController::class, 'search_product_details'])
         ->name('product.search_combo_product_details');
+	Route::get('/product/product-excel-by-combo', [ComboProductController::class, 'comboExcel'])
+        ->name('product.product_excel_by_combo');
 		
 
     Route::get('/product/all-details/{id}', [ProductController::class, 'all_details'])

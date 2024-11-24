@@ -25,6 +25,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use PDF;
 
 class ComboProductController extends Controller
 {
@@ -52,6 +54,21 @@ class ComboProductController extends Controller
             ->paginate($per_page)
             ->withQueryString();
         return view('admin.pages.product.combo.combo-products', compact('products', 'per_page', 'keyword'));
+    }
+	public function comboExcel(Request $request)
+    {
+        $keyword = $request->keyword;
+
+        $data = Product::with(['brand', 'categories', 'unit', 'productPrices' => function ($query) {
+            $query->with('warehouse');
+        }])
+            ->orderBy('id', 'DESC')
+            ->where('product_type', 3)
+            ->get();
+
+        $exl = Excel::download(new ComboExport($data), 'Combo list.xlsx');
+        ob_end_clean();
+        return $exl;
     }
 
 
