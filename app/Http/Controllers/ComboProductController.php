@@ -9,6 +9,7 @@ use App\Models\ComboProduct;
 use App\Models\ComboProductsList;
 use App\Models\ManufactureCountry;
 use App\Models\Product;
+use App\Exports\ComboExport;
 use App\Models\ProductAvailability;
 use App\Models\ProductColor;
 use App\Models\ProductOrderItem;
@@ -65,7 +66,7 @@ class ComboProductController extends Controller
             ->orderBy('id', 'DESC')
             ->where('product_type', 3)
             ->get();
-
+		//return $data;
         $exl = Excel::download(new ComboExport($data), 'Combo list.xlsx');
         ob_end_clean();
         return $exl;
