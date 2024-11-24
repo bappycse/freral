@@ -6,7 +6,7 @@
             <th>Product Name</th>
             <th>Sku</th>
             <th>Brand</th>
-            <th>Price</th>
+            <th>Category</th>
         </tr>
     </thead>
    

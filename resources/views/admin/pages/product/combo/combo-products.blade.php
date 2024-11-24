@@ -31,7 +31,7 @@
                                     <i class="fa fa-plus"></i> Add Combo Products </a>
                             </li>
                             <li>
-                                <a href="{{ route('admin.product.product_excel_by_combo') }}" id="excel" target="_blank">
+                                <a href="{{ route('admin.product.product_excel_by_combo') }}" target="_blank">
                                     <i class="fa fa-file-excel-o"></i> Export to
                                     Excel file </a>
                             </li>
