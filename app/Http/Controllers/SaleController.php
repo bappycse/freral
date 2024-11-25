@@ -900,7 +900,7 @@ class SaleController extends Controller
             $data['sale_quantity'] +=  $value['quantity'];
             $data['sale_amount'] +=  $value['quantity'] * $value['sale_price'];
         }
-        //return response()->json($data);
+        return response()->json($data);
         // return $amount;
     }
     public function update_sales_cart_product_delete(Request $request)
