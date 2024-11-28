@@ -23,19 +23,40 @@
     <div class="text-center" style="margin-bottom:20px;">
         @if ($result->warehouse)
             @if ($result->warehouse_id == 1)
-                @if ($result->web_id == 2)
-                    <img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/w-jZ2eMeR0sjweaf0i284h4jYpn5Jcte.png' }}"
-                        style="width:200px;height:95px" alt="Eurasia Supplies">
-                @else
-                    <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
-                        style="width:200px;height:95px" alt="{{ $result->warehouse->name }}">
-                @endif
+				@if ($result->reseller_id != null)
+                    @php
+                        $reseller = App\Models\Reseller::where('id', $result->reseller_id)->first();
+
+                    @endphp
+					<img src="{{ @App::make('url')->to('/') . $reseller->logo }}"
+                        style="width:200px;height:95px" alt="{{ $reseller->name }}">
+                    
+				@else
+					@if ($result->web_id == 2)
+						<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/w-jZ2eMeR0sjweaf0i284h4jYpn5Jcte.png' }}"
+							style="width:200px;height:95px" alt="Eurasia Supplies">
+					@else
+						<img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
+							style="width:200px;height:95px" alt="{{ $result->warehouse->name }}">
+					@endif
+				@endif
             @else
                 <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
                     alt="{{ $result->warehouse->name }}">
             @endif
         @else
-            <p>Out of warehouse sale</p>
+			@if ($result->reseller_id != null)
+                    @php
+                        $reseller = App\Models\Reseller::where('id', $result->reseller_id)->first();
+
+                    @endphp
+					<img src="{{ @App::make('url')->to('/') . $reseller->name }}"
+                        style="width:200px;height:95px" alt="{{ $reseller->name }}">
+                    <h2  style="margin-top:10px;text-transform: capitalize;">{{ $reseller->name }}</h2>
+                    
+            @else
+				<p>Out of warehouse sale</p>
+			@endif
         @endif
     </div>
     <div class="well well-sm">
@@ -124,29 +145,59 @@
             From:
             @if ($result->warehouse)
                 @if ($result->warehouse_id == 1)
-                    @if ($result->web_id == 2)
-                        <h2 style="margin-top:10px;">Eurasia Supplies</h2>
-                    @else
-                        <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
-                    @endif
+					 @if ($result->reseller_id != null)
+						@php
+							$reseller = App\Models\Reseller::where('id', $result->reseller_id)->first();
+
+						@endphp
+
+						<h2  style="margin-top:10px;text-transform: capitalize;">{{ $reseller->name }}</h2>
+						Email: {{ $reseller->email }}
+						<br>
+						Tel: {{ $reseller->phone }}
+						<br>
+						Address: {{ $reseller->address }}
+					@else
+						@if ($result->web_id == 2)
+							<h2 style="margin-top:10px;">Eurasia Supplies</h2>
+						@else
+							<h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
+						@endif
+						Email: {{ $result->warehouse->email }}
+						<br>
+						Tel: @if ($result->warehouse)
+							@if ($result->warehouse_id == 1)
+								@if ($result->web_id == 2)
+									01889841414
+								@else
+									01300535353
+								@endif
+							@else
+								{{ $result->warehouse->phone }}
+							@endif
+						@endif
+						<br>
+						Address: {{ $result->warehouse->address }}
+					@endif
                 @else
                     <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
-                @endif
-                Email: {{ $result->warehouse->email }}
-                <br>
-                Tel: @if ($result->warehouse)
-                    @if ($result->warehouse_id == 1)
-                        @if ($result->web_id == 2)
-                            01889841414
-                        @else
-                            01300535353
-                        @endif
-                    @else
-                        {{ $result->warehouse->phone }}
-                    @endif
-                @endif
-                <br>
-                Address: {{ $result->warehouse->address }}
+                
+					Email: {{ $result->warehouse->email }}
+					<br>
+					Tel: @if ($result->warehouse)
+						@if ($result->warehouse_id == 1)
+							@if ($result->web_id == 2)
+								01889841414
+							@else
+								01300535353
+							@endif
+						@else
+							{{ $result->warehouse->phone }}
+						@endif
+					@endif
+					<br>
+					Address: {{ $result->warehouse->address }}
+				@endif
             @else
                 @if ($result->reseller_id != null)
                     @php

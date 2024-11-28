@@ -28,8 +28,8 @@
             </th>
             <th class="text-center">
                 <input type="number"  name="quantity[]" id="quantity_{{ $item['product_id'] }}" class="form-control"
-                    min="0" max="{{ $item['max_qty'] }}" onKeyup="count_return_total({{ $item['product_id'] }})"
-                    onChange="count_return_total({{ $item['product_id'] }})" value="{{ $item['quantity'] }}">
+                    min="0"  onKeyup="count_return_total({{ $item['product_id'] }},{{ $item['max_qty'] }})"
+                    onChange="count_return_total({{ $item['product_id'] }},{{ $item['max_qty'] }})" value="{{ $item['quantity'] }}">
                     <small class="{{ $item['max_qty'] >= 1 ? '' : "text-danger"   }}">Now stock {{ $item['max_qty'] }}</small>
             </th>
             <th class="text-right" id="subTotal_{{ $item['product_id'] }}">
@@ -40,7 +40,8 @@
             <th style="width: 30px !important; text-align: center;">
                 {{-- <i onClick="deleteRow({{ $item['product_id'] }})" class="fa fa-trash-o"
                     style="opacity:0.5; filter:alpha(opacity=50);"></i> --}}
-                <input type="checkbox" {{ $item['max_qty'] >= 1 ? '' : 'disabled' }} name="delete_check[{{ $item['product_id'] }}]" id="delete_check_{{ $item['product_id'] }}" value="1" />
+                <input type="checkbox" onclick="checkmax({{ $item['product_id'] }},{{ $item['max_qty'] }},{{ $item['quantity'] }});"data-id="{{ $item['product_id'] }}" 
+                        name="delete_check[]" id="delete_check_{{ $item['product_id'] }}" value="{{ $item['product_id'] }}" {{ $item['max_qty'] >= 1 ? '' : 'disabled' }}/>
 
             </th>
         </tr>
@@ -49,30 +50,46 @@
 @endforelse
 
 <script>
-    function count_return_total(id) {
-            setTimeout(() => {
-                var quantity = $("#quantity_" + id + "").val();
-                // console.log(quantity);
-                $.ajax({
-                    type: "get",
-                    url: '{{ URL::route('admin.purchase.total_return_update') }}',
-                    data: {
-                        product_id: id,
-                        return_quantity: quantity,
-                    },
-                    success: function(response) {
-                    console.log('gg',response);
+    function count_return_total(product_id,max_qty) {
+		const checkboxesState = {};
 
-                        $('#tbody').html(response.html);
-                        // console.log(response.html);
-                        get_return_total_amount_quantity();
-                    },
-                    dataType: 'json',
-                    maxResults: 10,
-                    delay: 1000
-                });
-            }, 1000);
-        }
+		// Store checkbox states before AJAX call
+		$("input[name='delete_check[]']").each(function () {
+			checkboxesState[$(this).val()] = $(this).is(":checked");
+		});
+
+		setTimeout(() => {
+			const quantity = $(`#quantity_${product_id}`).val();
+			const quantityInput = document.getElementById(`quantity_${productId}`);
+			if (quantity > 0) {
+				$(`#delete_check_${product_id}`).prop("checked", true);
+			} else {
+				$(`#delete_check_${product_id}`).prop("checked", false);
+				quantityInput.max = '';
+			}
+
+			$.ajax({
+				type: "GET",
+				url: '{{ URL::route('admin.purchase.total_return_update') }}',
+				data: { product_id: product_id, return_quantity: quantity },
+				success: function (response) {
+					$('#tbody').html(response.html);
+
+					// Reapply the checkbox states after the AJAX call
+					for (const id in checkboxesState) {
+						if (checkboxesState[id]) {
+							$(`#delete_check_${id}`).prop("checked", true);
+							quantityInput.max = maxQuantity;
+						}
+					}
+
+					get_return_total_amount_quantity();
+				},
+				dataType: 'json',
+				delay: 1000
+			});
+		}, 1000);
+	}
         function get_return_total_amount_quantity() {
             $.ajax({
                 type: "get",
@@ -99,4 +116,26 @@
                 delay: 100
             });
         }
+		function checkmax(product_id,max_qty,order_qty) {
+			//alert(product_id);
+			const checkboxes = document.querySelectorAll("#delete_check_"+product_id);
+
+			checkboxes.forEach((checkbox) => {
+				checkbox.addEventListener("change", function () {
+					const productId = product_id;
+					const maxQuantity = max_qty;
+					const quantityInput = document.getElementById(`quantity_${productId}`);
+
+					if (this.checked) {
+						quantityInput.disabled = false; // Enable the input
+						quantityInput.max = maxQuantity; // Update the max value
+						//quantityInput.value = maxQuantity; // Optionally set it to max
+					} else {
+						quantityInput.disabled = false; // Disable the input
+						quantityInput.max = '';
+						//quantityInput.value = order_qty; // Clear the input
+					}
+				});
+			});
+		}
 </script>
