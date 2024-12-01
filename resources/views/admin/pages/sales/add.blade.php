@@ -322,8 +322,18 @@
                                                                 $warehouse_id = $value['warehouse_id'];
                                                                 $quantity = $value['quantity'];
                                                                 $sale_quantity = $value['sale_quantity'];
-
-                                                                if ($value['offer_price'] > 0) {
+                                                                
+                                                                if($value['adminsaleing_price'] > 0) {
+                                                                    $total_sale = $value['adminsaleing_price'] * $value['sale_quantity'];
+                                                                    $sub_total = $total_sale;
+                                                                    $sale_price = $value['adminsaleing_price'];
+                                                                    $cost_price = $value['cost_price'];
+                                                                    $pr += $value['price'];
+                                                                    $offer_pr += $value['adminsaleing_price'];
+                                                                    $qty += $value['sale_quantity'];
+                                                                    // $disc += $discount;
+                                                                    $s_total += $sub_total;
+                                                                }elseif ($value['offer_price'] > 0) {
                                                                     // $discount = ($value['price'] - $value['offer_price']) * $value['sale_quantity'];
                                                                     // $tax_value = ceil(($value['offer_price'] / 100) * $value['tax_rate'] * $value['sale_quantity']);
                                                                     $total_sale = $value['offer_price'] * $value['sale_quantity'];

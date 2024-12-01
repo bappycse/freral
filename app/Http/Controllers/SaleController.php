@@ -176,7 +176,11 @@ class SaleController extends Controller
             // return $products;
             $product_items = [];
             foreach ($products as $product) {
-
+                if($product['adminsaleing_price'] > 0){
+                    $sales_price=$product['adminsaleing_price'];
+                }else{
+                    $sales_price=$product['sale_price'];
+                }
                 $product_item = [
                     'product_id' => $product['product_id'],
                     'warehouse_id' => intval($product['warehouse_id']),
@@ -189,13 +193,13 @@ class SaleController extends Controller
                     'product_color_id' => $product['product_color_id'],
                     'unit_price' => $product['price'],
                     // 'unit_discount' => $product['price'] - $product['offer_price'],
-                    'price' => $product['sale_price'],
+                    'price' => $sales_price,
                     'quantity' => $product['sale_quantity'],
                     'sale_quantity' => $product['sale_quantity'],
                     // 'total_discount' => $request->discounts,
                     // 'tax_rate_id' => $request->tax_rate_id,
                     // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
-                    'total_amount' => $product['sale_price'] * $product['sale_quantity'],
+                    'total_amount' => $sales_price * $product['sale_quantity'],
                     'product_type' => $product['product_type'],
                 ];
                 array_push($product_items, $product_item);
