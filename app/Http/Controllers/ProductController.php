@@ -516,7 +516,7 @@ class ProductController extends Controller
 		}else{
 			$data['name'] = $product_model->name;
 		}
-		
+
 		if($sdata['skueditcheck']==1 && $sdata['skueditcheck']!=''){
 			$data['sku'] = $sdata['sku'];
 		}else{
@@ -780,7 +780,7 @@ class ProductController extends Controller
 		return response()->json($results);
 	}
 
-	
+
 	/* product search result by product sku or name for sale or like that.. */
     public function search_product_list(Request $request)
     {
@@ -980,7 +980,7 @@ class ProductController extends Controller
     }
 
     /* this method is retured product details for sale or return sale or like that */
-    public function search_product_details(Request $request)
+    /*public function search_product_details(Request $request)
     {
 
         $product_id = $request->id;
@@ -1326,9 +1326,95 @@ class ProductController extends Controller
             $msg = ['msg' => "Quantity not found!", 'data' => 0];
             return response()->json($msg);
         }
-    }
+    }*/
 
     /* this method is retured product details for purchase or purchase return or like that */
+
+    public function search_product_details(Request $request)
+    {
+        $product_id = $request->id;
+        $warehouse_id = $request->warehouse_id;
+        $web_id = $request->web_id;
+        $sale_quantity = $request->sale_quantity;
+        $customer_id = $request->customer_id;
+        $sale_price = $request->sale_price;
+        $type = $request->type;
+
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+            ->where('products.id', $product_id)
+            ->where('product_prices.warehouse_id', $warehouse_id)
+            ->where('product_prices.quantity', '>', 0)
+            ->whereNull('product_prices.deleted_at')
+            ->first();
+
+        if ($product_details) {
+            $cart_product_list = $request->session()->get('cart_product_list', []);
+            $product_found = false;
+
+            foreach ($cart_product_list as &$item) {
+                if ($item['product_id'] == $product_id && $item['warehouse_id'] == $warehouse_id) {
+                    $product_found = true;
+
+                    // Adjust quantity or price based on type
+                    if ($type == 1) {
+                        $item['sale_quantity'] += $sale_quantity;
+                    } elseif ($type == 2) {
+                        $item['sale_quantity'] = $sale_quantity;
+                    } elseif ($type == 3) {
+                        $item['sale_price'] = $sale_price;
+                        $item['adminsaleing_price'] = $sale_price;
+                        $item['offer_price'] = 0; // Disable offer price after manual price change
+                    }
+
+                    // Update sale price for type 1 or 2
+                    if ($type != 3) {
+                        if ($product_details->tier_quantity_three <= $item['sale_quantity'] && $product_details->tier_quantity_three != 0) {
+                            $item['sale_price'] = $product_details->tier_price_three;
+                        } elseif ($product_details->tier_quantity_two <= $item['sale_quantity'] && $product_details->tier_quantity_two != 0) {
+                            $item['sale_price'] = $product_details->tier_price_two;
+                        } elseif ($product_details->tier_quantity_one <= $item['sale_quantity'] && $product_details->tier_quantity_one != 0) {
+                            $item['sale_price'] = $product_details->tier_price_one;
+                        } else {
+                            $item['sale_price'] = $product_details->price_2;
+                        }
+                    }
+                }
+            }
+
+            // Add product if not found in the cart
+            if (!$product_found) {
+                $new_product = [
+                    "product_id" => $product_details->product_id,
+                    "warehouse_id" => $product_details->warehouse_id,
+                    "name" => $product_details->name,
+                    "brand_id" => $product_details->brand_id,
+                    "sku" => $product_details->sku,
+                    "product_type" => $product_details->product_type,
+                    "product_size_id" => $product_details->product_size_id,
+                    "product_color_id" => $product_details->product_color_id,
+                    "cost_price" => $product_details->cost_price,
+                    "price" => $product_details->price_2,
+                    "sale_price" => $sale_price ?? $product_details->price_2,
+                    "adminsaleing_price" => $type == 3 ? $sale_price : 0,
+                    "offer_price" => $type == 3 ? 0 : $product_details->offer_price_2,
+                    "quantity" => $product_details->quantity,
+                    "sale_quantity" => $sale_quantity,
+                    "tax_rate" => $product_details->tax_rate,
+                    "offer_start_date" => $product_details->offer_start_date_2,
+                    "offer_end_date" => $product_details->offer_end_date_2,
+                    "customer_id" => $customer_id,
+                ];
+                $cart_product_list[] = $new_product;
+            }
+
+            $request->session()->put('cart_product_list', $cart_product_list);
+            return response()->json($product_details);
+        } else {
+            return response()->json(['msg' => "Quantity not found!", 'data' => 0]);
+        }
+    }
+
+
     public function search_purchase_product_details(Request $request)
     {
         $product_id = $request->id;
@@ -1486,7 +1572,7 @@ class ProductController extends Controller
     }
 
     /* for product all details with tabing */
-	
+
 
     public function all_details(Request $request, $id)
 	{

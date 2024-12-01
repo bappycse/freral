@@ -323,7 +323,7 @@ class SaleController extends Controller
                         ->where('warehouse_id', $item['warehouse_id'])
                         ->decrement('quantity', $item['quantity']);
                     }
-                    
+
                 }
 
                 $request->session()->forget('cart_product_list');
@@ -1182,12 +1182,12 @@ class SaleController extends Controller
                 ->where('warehouse_id', $item['warehouse_id'])
                 ->increment('quantity', $item['quantity']);
             }
-            
+
         }
         return redirect()->back()->with('error', 'Purchase Deleted successfully!');
     }
 
-    public function sales_get_total_amount_quantity(Request $request)
+  /*  public function sales_get_total_amount_quantity(Request $request)
     {
         $cart_list = $request->session()->get('cart_product_list');
         $data['sale_quantity'] = 0;
@@ -1210,13 +1210,46 @@ class SaleController extends Controller
 				}else{
 					$data['sale_amount'] +=  $value['sale_quantity'] * $value['adminsaleing_price'] ;
 				}
-				
+
             }
 
         }
         return response()->json($data);
         // return $amount;
+    }*/
+
+    public function sales_get_total_amount_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('cart_product_list', []);
+        $data = [
+            'sale_quantity' => 0,
+            'sale_amount' => 0,
+            'unit_price' => 0,
+            'offer_price' => 0,
+            'adminsaleing_price' => 0,
+            'discount' => 0,
+        ];
+
+        foreach ($cart_list as $item) {
+            $data['unit_price'] += $item['price'];
+            $data['offer_price'] += $item['offer_price'];
+            $data['sale_quantity'] += $item['sale_quantity'];
+            $data['discount'] += $item['offer_price'] > 0 && $item['adminsaleing_price'] == 0 
+                ? ($item['price'] - $item['offer_price']) * $item['sale_quantity'] 
+                : 0;
+
+            if ($item['adminsaleing_price'] > 0) {
+                $data['sale_amount'] += $item['sale_quantity'] * $item['adminsaleing_price'];
+            } elseif ($item['offer_price'] > 0) {
+                $data['sale_amount'] += $item['sale_quantity'] * $item['offer_price'];
+            } else {
+                $data['sale_amount'] += $item['sale_quantity'] * $item['price'];
+            }
+        }
+
+        return response()->json($data);
     }
+
 
 
     public function sales_cart_product_delete(Request $request)
@@ -1554,7 +1587,7 @@ class SaleController extends Controller
                     // ->increment('quantity', $item->quantity);
             // }
         // }
-		
+
 		if ($request->order_status == 0) {
             foreach ($order_items  as $item) {
                 if ($item->product_type == '3') {
@@ -1569,7 +1602,7 @@ class SaleController extends Controller
                         ->where('warehouse_id', $item->warehouse_id)
                         ->increment('quantity', $item->quantity);
                 }
-				
+
 			}
 	   }
 
@@ -1634,7 +1667,7 @@ class SaleController extends Controller
         $productOrder = ProductOrder::findOrFail($id);
         $productOrder->update($product_order);
         //if($productOrder){
-        // 
+        //
         // } else {
 
         return redirect('admin/sales/list')->with('success', 'Order Info & Address Updated Successfully!!!');
