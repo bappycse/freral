@@ -653,13 +653,23 @@
                                     class="text">Add Customer</span> </a>
                         </li>
 
-
-
-                        <li id="" class="{{ request()->is('admin/people/customer-points') ? 'active' : '' }}">
+                         <li id="" class="{{ request()->is('admin/people/customer-points') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.customers.points') }}"> <i
                                     class="fa fa-plus-circle"></i><span class="text">Customer Points</span> </a>
                         </li>
 
+
+                        <li id="" class="{{ request()->is('admin/people/resellers') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.resellers.index') }}"> <i
+                                    class="fa fa-users"></i><span class="text">List resellers</span> </a>
+                        </li>
+
+
+                        <li id="" class="{{ request()->is('admin/resellers/add') ? 'active' : '' }}">
+                            <a class="submenu" href="admin/resellers/add" data-toggle="modal"
+                                data-target="#modalmenuResellerADD"> <i class="fa fa-plus-circle"></i><span
+                                    class="text">Add resellers</span> </a>
+                        </li>
 
 
                         <li id="" class="{{ request()->is('admin/people/suppliers') ? 'active' : '' }}">
@@ -739,6 +749,21 @@
                             <li id="" class="{{ request()->is('admin/people/customer-points') ? 'active' : '' }}">
                                 <a class="submenu" href="{{ route('admin.customers.points') }}"> <i
                                         class="fa fa-plus-circle"></i><span class="text">Customer Points</span> </a>
+                            </li>
+                        @endcan
+
+                        @can('reseller-list')
+                            <li id="" class="{{ request()->is('admin/people/resellers') ? 'active' : '' }}">
+                                <a class="submenu" href="{{ route('admin.resellers.index') }}"> <i
+                                        class="fa fa-users"></i><span class="text">List Resellers</span> </a>
+                            </li>
+                        @endcan
+
+                        @can('reseller-create')
+                            <li id="" class="{{ request()->is('admin/resellers/add') ? 'active' : '' }}">
+                                <a class="submenu" href="admin/resellers/add" data-toggle="modal"
+                                    data-target="#modalmenuResellerADD"> <i class="fa fa-plus-circle"></i><span
+                                        class="text">Add Reseller</span> </a>
                             </li>
                         @endcan
 

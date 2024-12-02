@@ -106,9 +106,9 @@
                                                                         $customer_id = $customer['customer_id'];
 
                                                                         $customer_find = App\Models\Customer::where('id',  $customer_id)->first();
-                                                                        
+
                                                                     @endphp
-                                                                    
+
                                                                     {{-- @foreach ($customers as $item) --}}
                                                                         @if ($customer_find)
                                                                             <option value="{{ $customer_find->id }}">
@@ -129,19 +129,19 @@
                                                                     @endforeach --}}
                                                                 @endif
                                                             </select>
-                                                            
+
                                                         </span>
                                                         @else
                                                         <span>
-                                                           
+
                                                                 <input type="text" class="form-control" name="name"
                                                                     value="{{ request()->name }}"
                                                                     id="add_customer" placeholder="Enter Customers Name/Phone " autocomplete="on">
-                        
+
                                                                 <input type="hidden" id="customer_id" name="customer_id"
                                                                     value="{{ request()->customer_id }}">
-                        
-                        
+
+
                                                         </span>
                                                         @endif
                                                         <input type="hidden" id="getCustomerId" value="">
@@ -322,7 +322,7 @@
                                                                 $warehouse_id = $value['warehouse_id'];
                                                                 $quantity = $value['quantity'];
                                                                 $sale_quantity = $value['sale_quantity'];
-                                                                
+
                                                                 if($value['adminsaleing_price'] > 0) {
                                                                     $total_sale = $value['adminsaleing_price'] * $value['sale_quantity'];
                                                                     $sub_total = $total_sale;
@@ -395,12 +395,12 @@
                                                                         id="quantity_{{ $product_id }}"
                                                                         class="form-control">
                                                                 </td>
-                                                                {{-- <td class=" text-right"
+                                                                {{-- <td class="text-right "
                                                                     id="discount_{{ $product_id }}">{{ $discount }}
                                                                     <input type="hidden" name="discount"
                                                                         value="{{ $discount }}">
                                                                 </td>
-                                                                <td class=" text-right" id="tax_{{ $product_id }}">
+                                                                <td class="text-right " id="tax_{{ $product_id }}">
                                                                     {{ $tax_value }}({{ $product_tax_rate }})
                                                                     <input type="hidden" name="tax_value"
                                                                         value=" {{ $tax_value }}">
@@ -432,7 +432,7 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                       
+
                                                         <th class="text-right" colspan="3">Total</th>
 
                                                         <th class="text-right">
@@ -651,15 +651,15 @@
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
-                        <div class="modal-body mx-6">
+                        <div class="mx-6 modal-body">
                             <p>Please update the information below. The field labels marked with * are required input
                                 fields.</p>
                         </div>
                         {{-- <form action="" method="get" enctype="multipart/form-data" id="saleCuatomerForm"> --}}
                         {{-- @csrf --}}
 
-                        <div class="modal-body mx-3 ">
-                            <div class="md-form mb-4">
+                        <div class="mx-3 modal-body ">
+                            <div class="mb-4 md-form">
                                 <label data-error="wrong" data-success="right" for="name">Name</label>
                                 <input type="text" name="name" id="name" class="form-control validate"
                                     required>
@@ -667,7 +667,7 @@
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
                             </div>
-                            <div class="md-form mb-4">
+                            <div class="mb-4 md-form">
                                 <label data-error="wrong" data-success="right" for="email">Email Address</label>
                                 <input type="email" name="email" id="email" class="form-control validate">
                                 <span id="email_error"></span>
@@ -675,7 +675,7 @@
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
                             </div>
-                            <div class="md-form mb-4">
+                            <div class="mb-4 md-form">
                                 <label data-error="wrong" data-success="right" for="phone">Phone</label>
                                 <input type="text" name="phone" id="phone" class="form-control validate"
                                     required>
@@ -684,12 +684,12 @@
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
                             </div>
-                            <div class="md-form mb-4">
+                            <div class="mb-4 md-form">
                                 <label data-error="wrong" data-success="right" for="password">Password</label>
                                 <input type="password" name="password" id="password" class="form-control validate"
                                     value="">
                             </div>
-                            <div class="md-form mb-4">
+                            <div class="mb-4 md-form">
                                 <label data-error="wrong" data-success="right" for="address">Address</label>
                                 <input type="text" name="address" id="address" Class="form-control validate"
                                     required>
@@ -697,7 +697,7 @@
                                     <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
                             </div>
-                            <div class="md-form mb-4">
+                            <div class="mb-4 md-form">
                                 <label data-error="wrong" data-success="right" for="district">District *</label>
                                 <select class="form-control validate" name="district" id="district_id"
                                     onChange="getArea()" required>
@@ -711,7 +711,7 @@
                                 @enderror
                             </div>
 
-                            <div class="md-form mb-4">
+                            <div class="mb-4 md-form">
                                 <label for="state">Area *</label>
                                 <span id="ar">
                                     <select class="form-control" name="area_id">
@@ -720,7 +720,7 @@
                                 </span>
                                 <span id="area"></span>
                             </div>
-                            <div class="md-form mb-4">
+                            <div class="mb-4 md-form">
                                 <label data-error="wrong" data-success="right" for="">Postal Code</label>
                                 <input type="text" name="postal" id="postal" class="form-control validate">
                             </div>
@@ -746,7 +746,7 @@
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
-                        <div class="modal-body mx-6">
+                        <div class="mx-6 modal-body">
                             <p>Please update the information below. The field labels marked with * are required input
                                 fields.</p>
                         </div>
@@ -900,7 +900,7 @@
                                         </td>
                                         <td class="text-center">${unit_price}</td>
                                         <td>
-                                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
+                                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"
                                             onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})" onblur="checkPrice(${ response.product_id },${ response.cost_price },${sale_price},${response.warehouse_id})">
                                         </td>
                                         <td>
@@ -962,7 +962,7 @@
                                         </td>
                                         <td class="text-center">${unit_price}</td>
                                         <td>
-                                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
+                                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"
                                             onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})" onblur="checkPrice(${ response.product_id },${ response.cost_price },${sale_price},${response.warehouse_id})">
                                         </td>
                                         <td>
@@ -1014,7 +1014,7 @@
                         type: 1
                     },
                     success: function(response) {
-                        console.log('response',response.last_sl);
+                        //console.log('response',response.last_sl);
                         $("#add_item").val('');
                         if (response.data == 0) {
                             alert(response.msg);
@@ -1061,7 +1061,7 @@
                                     </td>
                                     <td class="text-center">${unit_price}</td>
                                     <td>
-                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
+                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"
                                         onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})" onblur="checkPrice(${ response.product_id },${ response.cost_price }, ${sale_price},${response.warehouse_id})">
                                     </td>
                                     <td>
@@ -1122,7 +1122,7 @@
                                     </td>
                                     <td class="text-center">${unit_price}</td>
                                     <td>
-                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
+                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"
                                         onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})" onblur="checkPrice(${ response.product_id },${ response.cost_price },${sale_price},${response.warehouse_id})">
                                     </td>
                                     <td>
@@ -1206,7 +1206,7 @@
                                     <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
                                 </td>
                                 <td>
-                                    <input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.sale_quantity}" min="1" max="${value.quantity}" class="form-control" 
+                                    <input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.sale_quantity}" min="1" max="${value.quantity}" class="form-control"
                                     onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})">
                                 </td>
                                 <td class="text-right" id="subTotal_${value.product_id}">${sub_total}</td>
@@ -1527,7 +1527,7 @@
 
         // function getDistrict() {
         //     var division_id = $('#divison_id').val();
-        //     // console.log(division_id); 
+        //     // console.log(division_id);
         //     $.ajax({
         //         type: "get",
         //         url: "{{ route('admin.people.getDistrict') }}",

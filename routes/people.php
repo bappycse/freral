@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerPaymentController;
+use App\Http\Controllers\ResellerController;
+use App\Http\Controllers\ResellerPaymentController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\SupplierPaymentController;
@@ -103,4 +105,56 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
 
     Route::get('/supplier/search-for-people', [SupplierController::class, 'search_people_for_supplier'])
         ->name('supplier.search_people_for_supplier');
+
+
+    Route::resource('resellers', ResellerController::class);
+    Route::get('resellers-points', [ResellerController::class, 'getAllCustomersPoints'])
+        ->name('reseller.points');
+    Route::post('/resellers-status', [ResellerController::class, 'activeInactive'])
+        ->name('resellers.status');
+
+    Route::get('store-from-sale', [ResellerController::class, 'storeFromSale'])
+        ->name('reseller.store_from_sale');
+    Route::get('edit-store-from-sale/{id}', [ResellerController::class, 'editStoreFromSale'])
+        ->name('reseller.edit_store_from_sale');
+    Route::post('update-store-from-sale', [ResellerController::class, 'updateStoreFromSale'])
+        ->name('reseller.update_store_from_sale');
+
+    Route::get('store-from-pos', [ResellerController::class, 'storeFromPos'])
+        ->name('reseller.store_from_pos');
+    Route::get('edit-store-from-pos/{id}', [ResellerController::class, 'editStoreFromPos'])
+        ->name('reseller.edit_store_from_pos');
+
+    Route::resource('resellers-payment', ResellerPaymentController::class);
+    Route::get('resellers/all-details/{id}', [ResellerController::class, 'getAllDetails'])
+        ->name('reseller.details');
+    Route::post('resellers/sales_report', [ResellerController::class, 'salesReport'])
+        ->name('reseller.sales_report');
+    Route::post('resellers/return_report', [ResellerController::class, 'returnReport'])
+        ->name('reseller.return_report');
+
+    Route::get('resellers/sales_report_pdf/{id}', [ResellerController::class, 'salesPDF'])
+        ->name('resellers_sales_report_pdf.salesPDF');
+    Route::get('resellers/sales_report_xlxs/{id}', [ResellerController::class, 'salesXLXS'])
+        ->name('reseller_sales_report_xlxs.salesXLXS');
+
+    Route::get('resellers/return_report_pdf/{id}', [ResellerController::class, 'returnPDF'])
+        ->name('reseller_return_report_pdf.returnPDF');
+    Route::get('resellers/return_report_xlxs/{id}', [ResellerController::class, 'returnXLXS'])
+        ->name('reseller_return_report_xlxs.returnXLXS');
+
+    Route::get('resellers/balance_report_pdf/{id}', [ResellerController::class, 'balancePDF'])
+        ->name('reseller_balance_report_pdf.balancePDF');
+    Route::get('resellers/balance_report_xlxs/{id}', [ResellerController::class, 'balanceXLXS'])
+        ->name('reseller_balance_report_xlxs.balanceXLXS');
+
+    /*Route::get('get-district', [ResellerController::class, 'getDistrict'])
+        ->name('people.getDistrict');
+    Route::get('get-alldistrict', [ResellerController::class, 'getallDistrict'])
+        ->name('people.getallDistrict');
+    Route::get('get-area', [ResellerController::class, 'getArea'])
+        ->name('people.getArea');*/
+
+    Route::get('/resellers/search-for-people', [ResellerController::class, 'search_people_for_customer'])
+        ->name('reseller.search_product_for_people');
 });

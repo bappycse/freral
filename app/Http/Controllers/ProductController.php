@@ -1349,6 +1349,19 @@ class ProductController extends Controller
 
         if ($product_details) {
             $cart_product_list = $request->session()->get('cart_product_list', []);
+            $product_details['last_sl'] = $cart_product_list ? count($cart_product_list) : 0;
+            $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
+            if (!$order_warehouse_customer) {
+                $order_warehouse_customers = array(
+
+                    "warehouse_id" => $warehouse_id,
+                    "customer_id" => $customer_id,
+                    "web_id" =>  $web_id ?? '',
+
+
+                );
+                $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
+            }
             $product_found = false;
 
             foreach ($cart_product_list as &$item) {

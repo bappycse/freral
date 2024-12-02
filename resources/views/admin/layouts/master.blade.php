@@ -78,15 +78,15 @@
 						<span aria-hidden="true">&times;</span>
 					</button>
 				</div>
-				<div class="modal-body mx-6">
+				<div class="mx-6 modal-body">
 					<p>Please update the information below. The field labels marked with * are required input
 						fields.</p>
 				</div>
 				<form action="{{ route('admin.customers.store') }}" method="POST" enctype="multipart/form-data" id="saleCuatomerForm">
 				@csrf
 
-				<div class="modal-body mx-3 ">
-					<div class="md-form mb-4">
+				<div class="mx-3 modal-body ">
+					<div class="mb-4 md-form">
 						<label data-error="wrong" data-success="right" for="name">Name</label>
 						<input type="text" name="name" id="name" class="form-control validate"
 							required>
@@ -94,7 +94,7 @@
 							<div class="alert alert-danger">{{ $message }}</div>
 						@enderror
 					</div>
-					<div class="md-form mb-4">
+					<div class="mb-4 md-form">
 						<label data-error="wrong" data-success="right" for="email">Email Address</label>
 						<input type="email" name="email" id="email" class="form-control validate">
 						<span id="email_error"></span>
@@ -102,7 +102,7 @@
 							<div class="alert alert-danger">{{ $message }}</div>
 						@enderror
 					</div>
-					<div class="md-form mb-4">
+					<div class="mb-4 md-form">
 						<label data-error="wrong" data-success="right" for="phone_menu">Phone *</label>
 						<input type="text" name="phone" id="phone_menu" class="form-control validate"
 							required>
@@ -111,12 +111,12 @@
 							<div class="alert alert-danger">{{ $message }}</div>
 						@enderror
 					</div>
-					<div class="md-form mb-4">
+					<div class="mb-4 md-form">
 						<label data-error="wrong" data-success="right" for="password">Password</label>
 						<input type="password" name="password" id="password" class="form-control validate"
 							value="">
 					</div>
-					<div class="md-form mb-4">
+					<div class="mb-4 md-form">
 						<label data-error="wrong" data-success="right" for="address">Address</label>
 						<input type="text" name="address" id="address" Class="form-control validate"
 							required>
@@ -124,7 +124,7 @@
 							<div class="alert alert-danger">{{ $message }}</div>
 						@enderror
 					</div>
-					<div class="md-form mb-4">
+					<div class="mb-4 md-form">
 						<label data-error="wrong" data-success="right" for="district_id_memu">District *</label>
 						<select class="form-control validate" name="district_id" id="district_id_memu"
 							onChange="getAreamenu()" required>
@@ -135,7 +135,7 @@
 						@enderror
 					</div>
 
-					<div class="md-form mb-4">
+					<div class="mb-4 md-form">
 						<label for="state">Area *</label>
 						<span id="ar">
 							<select class="form-control" id="area_menu" name="area_id">
@@ -144,7 +144,7 @@
 						</span>
 						<span id="area"></span>
 					</div>
-					<div class="md-form mb-4">
+					<div class="mb-4 md-form">
 						<label data-error="wrong" data-success="right" for="">Postal Code</label>
 						<input type="text" name="postal" id="postal" class="form-control validate">
 					</div>
@@ -159,7 +159,98 @@
 		</div>
 	</div>
 	{{-- End Insert Modal --}}
-	
+	{{-- Start Reseller Insert Modal --}}
+	<div class="modal fade" id="modalmenuResellerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+		aria-hidden="true">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title w-100 font-weight-bold">Add Reseller</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="mx-6 modal-body">
+					<p>Please update the information below. The field labels marked with * are required input
+						fields.</p>
+				</div>
+				<form action="{{ route('admin.resellers.store') }}" method="POST" enctype="multipart/form-data" id="saleResellerForm">
+				@csrf
+
+				<div class="mx-3 modal-body ">
+					<div class="mb-4 md-form">
+						<label data-error="wrong" data-success="right" for="name">Name</label>
+						<input type="text" name="name" id="name" class="form-control validate"
+							required>
+						@error('name')
+							<div class="alert alert-danger">{{ $message }}</div>
+						@enderror
+					</div>
+					<div class="mb-4 md-form">
+						<label data-error="wrong" data-success="right" for="email">Email Address</label>
+						<input type="email" name="email" id="email" class="form-control validate">
+						<span id="email_error"></span>
+						@error('email')
+							<div class="alert alert-danger">{{ $message }}</div>
+						@enderror
+					</div>
+					<div class="mb-4 md-form">
+						<label data-error="wrong" data-success="right" for="phone_menu">Phone *</label>
+						<input type="text" name="phone" id="phone_menu" class="form-control validate"
+							required>
+						<span id="phone_error"></span>
+						@error('phone')
+							<div class="alert alert-danger">{{ $message }}</div>
+						@enderror
+					</div>
+					<div class="mb-4 md-form">
+						<label data-error="wrong" data-success="right" for="password">Password</label>
+						<input type="password" name="password" id="password" class="form-control validate"
+							value="">
+					</div>
+					<div class="mb-4 md-form">
+						<label data-error="wrong" data-success="right" for="address">Address</label>
+						<input type="text" name="address" id="address" Class="form-control validate"
+							required>
+						@error('address')
+							<div class="alert alert-danger">{{ $message }}</div>
+						@enderror
+					</div>
+					<div class="mb-4 md-form">
+						<label data-error="wrong" data-success="right" for="district_id_memu">District *</label>
+						<select class="form-control validate" name="district_id" id="district_id_memu"
+							onChange="getAreamenu()" required>
+							<option value="">Select District</option>
+						</select>
+						@error('district')
+							<div class="alert alert-danger">{{ $message }}</div>
+						@enderror
+					</div>
+
+					<div class="mb-4 md-form">
+						<label for="state">Area *</label>
+						<span id="ar">
+							<select class="form-control" id="area_menu" name="area_id">
+								<option value="">Select Area</option>
+							</select>
+						</span>
+						<span id="area"></span>
+					</div>
+					<div class="mb-4 md-form">
+						<label data-error="wrong" data-success="right" for="">Postal Code</label>
+						<input type="text" name="postal" id="postal" class="form-control validate">
+					</div>
+				</div>
+				<div class="modal-footer">
+					<div class="modal-footer d-flex justify-content-center">
+						<button class="btn btn-primary" >Add Customer</button>
+					</div>
+				</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	{{-- End Reseller Insert Modal --}}
 	{{-- Start Insert Modal --}}
     <div class="modal fade" id="addSuplliermenuModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
@@ -171,7 +262,7 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <div class="modal-body mx-6">
+                <div class="mx-6 modal-body">
                     <p>Please update the information below. The field labels marked with * are required input fields.</p>
                 </div>
                 <form action="{{ route('admin.suppliers.store') }}" method="POST" enctype="multipart/form-data">
@@ -179,11 +270,11 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6">
-                                <!--div class="md-form mb-4">
+                                <!--div class="mb-4 md-form">
                                     <label data-error="wrong" data-success="right" for="company">Company</label>
                                     <input type="text" id="company" name="company" class="form-control">
                                 </div-->
-                                <div class="md-form mb-4">
+                                <div class="mb-4 md-form">
                                     <label data-error="wrong" data-success="right" for="name">Name/Company</label>
                                     <input type="text" name="name" id="name" class="form-control validate"
                                         required>
@@ -191,7 +282,7 @@
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
-                                <div class="md-form mb-4">
+                                <div class="mb-4 md-form">
                                     <label data-error="wrong" data-success="right" for="email">Email</label>
                                     <input type="email" name="email" id="email" class="form-control validate"
                                         >
@@ -200,7 +291,7 @@
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
-                                <div class="md-form mb-4">
+                                <div class="mb-4 md-form">
                                     <label data-error="wrong" data-success="right" for="phone">Phone</label>
                                     <input type="text" name="phone" id="phone" class="form-control validate"
                                         required>
@@ -209,37 +300,37 @@
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
-                                <div class="md-form mb-4">
+                                <div class="mb-4 md-form">
                                     <label data-error="wrong" data-success="right" for="vat">VAT Number</label>
                                     <input type="text" name="vat" id="vat" class="form-control">
                                 </div>
-                                <div class="md-form mb-4">
+                                <div class="mb-4 md-form">
                                     <label data-error="wrong" data-success="right" for="gst">GST Number</label>
                                     <input type="text" name="gst" id="gst" class="form-control">
                                 </div>
 
                             </div>
                             <div class="col-md-6">
-                                <div class="md-form mb-4">
+                                <div class="mb-4 md-form">
                                     <label data-error="wrong" data-success="right" for="address">Addres</label>
                                     <input type="text" name="address" id="address" class="form-control" required>
                                     @error('address')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
-                                <div class="md-form mb-4">
+                                <div class="mb-4 md-form">
                                     <label data-error="wrong" data-success="right" for="city">City</label>
                                     <input type="text" name="city" id="city" class="form-control">
                                 </div>
-                                <div class="md-form mb-4">
+                                <div class="mb-4 md-form">
                                     <label data-error="wrong" data-success="right" for="state">State</label>
                                     <input type="text" name="state" id="state" class="form-control">
                                 </div>
-                                <div class="md-form mb-4">
+                                <div class="mb-4 md-form">
                                     <label data-error="wrong" data-success="right" for="postal">Postal Code</label>
                                     <input type="text" name="postal" id="postal" class="form-control">
                                 </div>
-                                <div class="md-form mb-4">
+                                <div class="mb-4 md-form">
                                     <label data-error="wrong" data-success="right" for="country">Country</label>
                                     <input type="text" name="country" id="country" class="form-control">
                                 </div>
