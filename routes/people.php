@@ -113,17 +113,17 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::post('/resellers-status', [ResellerController::class, 'activeInactive'])
         ->name('resellers.status');
 
-    Route::get('store-from-sale', [ResellerController::class, 'storeFromSale'])
-        ->name('reseller.store_from_sale');
-    Route::get('edit-store-from-sale/{id}', [ResellerController::class, 'editStoreFromSale'])
-        ->name('reseller.edit_store_from_sale');
-    Route::post('update-store-from-sale', [ResellerController::class, 'updateStoreFromSale'])
-        ->name('reseller.update_store_from_sale');
+    //Route::get('store-from-sale', [ResellerController::class, 'storeFromSale'])
+       // ->name('reseller.store_from_sale');
+    //Route::get('edit-store-from-sale/{id}', [ResellerController::class, 'editStoreFromSale'])
+     //   ->name('reseller.edit_store_from_sale');
+    //Route::post('update-store-from-sale', [ResellerController::class, 'updateStoreFromSale'])
+     //   ->name('reseller.update_store_from_sale');
 
-    Route::get('store-from-pos', [ResellerController::class, 'storeFromPos'])
-        ->name('reseller.store_from_pos');
-    Route::get('edit-store-from-pos/{id}', [ResellerController::class, 'editStoreFromPos'])
-        ->name('reseller.edit_store_from_pos');
+    //Route::get('store-from-pos', [ResellerController::class, 'storeFromPos'])
+      //  ->name('reseller.store_from_pos');
+   // Route::get('edit-store-from-pos/{id}', [ResellerController::class, 'editStoreFromPos'])
+      //  ->name('reseller.edit_store_from_pos');
 
     Route::resource('resellers-payment', ResellerPaymentController::class);
     Route::get('resellers/all-details/{id}', [ResellerController::class, 'getAllDetails'])
