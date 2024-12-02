@@ -1222,41 +1222,105 @@ class SaleController extends Controller
         // return $amount;
     }*/
 
-    public function sales_get_total_amount_quantity(Request $request)
-    {
-        $cart_list = $request->session()->get('cart_product_list', []);
-        $data = [
-            'sale_quantity' => 0,
-            'sale_amount' => 0,
-            'unit_price' => 0,
-            'offer_price' => 0,
-            'adminsaleing_price' => 0,
-            'discount' => 0,
-        ];
+ public function sales_get_total_amount_quantity(Request $request)
+{
+    $cart_list = $request->session()->get('cart_product_list', []);
+	//return response()->json(['cart_list' => $cart_list]);
+    // Initialize data
+    $data = [
+        'sale_quantity' => 0,
+        'sale_amount' => 0,
+        'unit_price' => 0,
+        'offer_price' => 0,
+        'adminsaleing_price' => 0,
+        'discount' => 0,
+    ];
 
-        foreach ($cart_list as $item) {
-            $data['unit_price'] += $item['price'];
-            $data['offer_price'] += $item['offer_price'];
-            $data['sale_quantity'] += $item['sale_quantity'];
-            $data['discount'] += $item['offer_price'] > 0 && $item['adminsaleing_price'] == 0 
-                ? ($item['price'] - $item['offer_price']) * $item['sale_quantity'] 
-                : 0;
+    // Process each item in the cart
+    foreach ($cart_list as $item) {
+        $item_price = $item['price'] ?? 0;
+        $item_offer_price = $item['offer_price'] ?? 0;
+        $item_sale_quantity = $item['sale_quantity'] ?? 0;
+        $item_admin_price = $item['adminsaleing_price'] ?? 0;
 
-            if ($item['adminsaleing_price'] > 0) {
-                $data['sale_amount'] += $item['sale_quantity'] * $item['adminsaleing_price'];
-            } elseif ($item['offer_price'] > 0) {
-                $data['sale_amount'] += $item['sale_quantity'] * $item['offer_price'];
-            } else {
-                $data['sale_amount'] += $item['sale_quantity'] * $item['price'];
-            }
+        $data['unit_price'] += $item_price;
+        $data['offer_price'] += $item_offer_price;
+        $data['sale_quantity'] += $item_sale_quantity;
+
+        // Calculate discount
+        if ($item_offer_price > 0 && $item_admin_price == 0) {
+            $data['discount'] += ($item_price - $item_offer_price) * $item_sale_quantity;
         }
 
-        return response()->json($data);
+        // Calculate sale amount
+        if ($item_admin_price > 0) {
+            $data['sale_amount'] += $item_sale_quantity * $item_admin_price;
+        } elseif ($item_offer_price > 0) {
+            $data['sale_amount'] += $item_sale_quantity * $item_offer_price;
+        } else {
+            $data['sale_amount'] += $item_sale_quantity * $item_price;
+        }
     }
 
+    // Return calculated data
+    return response()->json($data);
+}
 
 
-    public function sales_cart_product_delete(Request $request)
+	public function sales_cart_product_delete(Request $request)
+	{
+		$product_id = $request->product_id;
+		$customer_id = $request->customer_id;
+		$cart_list = $request->session()->get('cart_product_list', []);
+
+		if (empty($cart_list)) {
+			$request->session()->forget('cart_product_list');
+			return response()->json(['status' => 0, 'message' => 'Cart is empty']);
+		}
+
+		$updated_cart_list = [];
+
+		foreach ($cart_list as $key => $value) {
+			// Check if the current product is not the one to be deleted
+			//return $value['product_id'];
+			if ($value['product_id'] != $product_id) {
+				//return $product_id.'here';
+				$updated_cart_list[] = [
+					"product_id" => $value['product_id'],
+					"warehouse_id" => $value['warehouse_id'],
+					"brand_id" => $value['brand_id'],
+					"sku" => $value['sku'],
+					"product_type" => $value['product_type'],
+					"product_size_id" => $value['product_size_id'],
+					"product_color_id" => $value['product_color_id'],
+					"cost_price" => $value['cost_price'],
+					"name" => $value['name'],
+					"price" => $value['price'], // Correctly assigned
+					"adminsaleing_price" => $value['adminsaleing_price'], // Fixed key conflict
+					"sale_price" => $value['sale_price'],
+					"offer_price" => $value['offer_price'],
+					"quantity" => $value['quantity'],
+					"sale_quantity" => $value['sale_quantity'],
+					"tax_rate" => $value['tax_rate'],
+					"offer_start_date" => $value['offer_start_date'],
+					"offer_end_date" => $value['offer_end_date'],
+					"customer_id" => $customer_id,
+				];
+			}
+		}
+
+		// Update the session with the new cart list or clear it if empty
+		if (empty($updated_cart_list)) {
+			$request->session()->forget('cart_product_list');
+		} else {
+			$request->session()->put('cart_product_list', $updated_cart_list);
+		}
+
+		return response()->json($updated_cart_list);
+	}
+
+
+    /*public function sales_cart_product_delete(Request $request)
     {
         $product_id = $request->product_id;
         $customer_id = $request->customer_id;
@@ -1282,6 +1346,7 @@ class SaleController extends Controller
                         "cost_price" => $cart_product_list_pp[$key]['cost_price'],
                         "name" => $cart_product_list_pp[$key]['name'],
                         "price" => $cart_product_list_pp[$key]['price'],
+                        "price" => $cart_product_list_pp[$key]['adminsaleing_price'],
                         "sale_price" => $cart_product_list_pp[$key]['sale_price'],
                         "offer_price" => $cart_product_list_pp[$key]['offer_price'],
                         "quantity" => $cart_product_list_pp[$key]['quantity'],
@@ -1300,7 +1365,45 @@ class SaleController extends Controller
             $request->session()->put('cart_product_list', $cart_product_list);
             return response()->json($cart_product_list);
         }
-    }
+    }*/
+/*	public function sales_get_total_amount_quantity(Request $request)
+	{
+		$cart_list = $request->session()->get('cart_product_list', []);
+		$data = [
+			'sale_quantity' => 0,
+			'sale_amount' => 0,
+			'unit_price' => 0,
+			'offer_price' => 0,
+			'adminsaleing_price' => 0,
+			'discount' => 0,
+		];
+
+		foreach ($cart_list as $item) {
+			$sale_quantity = $item['sale_quantity'] ?? 0;
+			$price = $item['price'] ?? 0;
+			$offer_price = $item['offer_price'] ?? 0;
+			$admin_price = $item['adminsaleing_price'] ?? 0;
+
+			$data['unit_price'] += $price;
+			$data['offer_price'] += $offer_price;
+			$data['sale_quantity'] += $sale_quantity;
+
+			if ($offer_price > 0 && $admin_price == 0) {
+				$data['discount'] += ($price - $offer_price) * $sale_quantity;
+			}
+
+			if ($admin_price > 0) {
+				$data['sale_amount'] += $sale_quantity * $admin_price;
+			} elseif ($offer_price > 0) {
+				$data['sale_amount'] += $sale_quantity * $offer_price;
+			} else {
+				$data['sale_amount'] += $sale_quantity * $price;
+			}
+		}
+
+		return response()->json($data);
+	}*/
+
 
     public function deliveries()
     {

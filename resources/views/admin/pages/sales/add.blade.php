@@ -1176,16 +1176,19 @@
                         $.each(response, function(key, value) {
                             $('#cart_quantity').val(1);
                             var unit_price = value.price;
+                            var adminsaleing_price = value.adminsaleing_price;
                             var offer_price = value.offer_price;
                             var quantity = value.quantity;
                             var tax_rate = value.tax_rate;
 
                             var offer_start_date = Date.parse(value.offer_start_date);
                             var offer_end_date = Date.parse(value.offer_end_date);
-
-                            if (offer_price > 0 && offer_start_date <= Date.now() &&
-                                offer_end_date >=
-                                Date.now()) {
+							if(adminsaleing_price	>0){
+								var sale_price = adminsaleing_price;
+                                var discount = 0;
+                                var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                var sub_total = sale_price;
+							}else if (offer_price > 0 && offer_start_date <= Date.now() && offer_end_date >= Date.now()) {
                                 var discount = unit_price - offer_price;
                                 var sale_price = offer_price;
                                 var tax_value = Math.ceil((sale_price / 100) * tax_rate);
