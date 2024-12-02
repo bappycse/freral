@@ -30,7 +30,7 @@
                 <input type="number"  name="quantity[]" id="quantity_{{ $item['product_id'] }}" class="form-control"
                     min="0"  onKeyup="count_return_total({{ $item['product_id'] }},{{ $item['max_qty'] }})"
                     onChange="count_return_total({{ $item['product_id'] }},{{ $item['max_qty'] }})" value="{{ $item['quantity'] }}">
-                    <small class="{{ $item['max_qty'] >= 1 ? '' : "text-danger"   }}">Now stock {{ $item['max_qty'] }}</small>
+                    <small class="{{ $item['max_qty'] >= 1 ? '' : 'text-danger'   }}">Now stock {{ $item['max_qty'] }}</small>
             </th>
             <th class="text-right" id="subTotal_{{ $item['product_id'] }}">
                 {{ $item['total_cost'] }}
@@ -60,7 +60,7 @@
 
 		setTimeout(() => {
 			const quantity = $(`#quantity_${product_id}`).val();
-			const quantityInput = document.getElementById(`quantity_${productId}`);
+			const quantityInput = document.getElementById(`quantity_${product_id}`);
 			if (quantity > 0) {
 				$(`#delete_check_${product_id}`).prop("checked", true);
 			} else {
@@ -79,7 +79,7 @@
 					for (const id in checkboxesState) {
 						if (checkboxesState[id]) {
 							$(`#delete_check_${id}`).prop("checked", true);
-							quantityInput.max = maxQuantity;
+							quantityInput.max = max_qty;
 						}
 					}
 
