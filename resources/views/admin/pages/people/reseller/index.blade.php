@@ -1,14 +1,14 @@
 @extends('admin.layouts.master')
 @section('title')
-    Customer List
+    Reseller List
 @endsection
 @section('content')
     <div class="row">
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li><a href="#">Customers</a></li>
-                <li class="active">List Customers</li>
+                <li><a href="#">Resellers</a></li>
+                <li class="active">List Resellers</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -16,7 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Customers
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Resellers
             </h2>
 
             <div class="box-icon">
@@ -42,7 +42,7 @@
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#modalCustomerADD">
-                                    <i class="fa fa-plus"></i>Add Customers </a>
+                                    <i class="fa fa-plus"></i>Add Resellers </a>
                             </li>
                             <li>
                                 <a href="#">
@@ -70,7 +70,7 @@
                     </p>
                     <div id="form" style="display: {{ request()->search == '1' ? 'block' : 'none' }};">
 
-                        <form action="{{ route('admin.customers.index') }}" method="GET" accept-charset="utf-8">
+                        <form action="{{ route('admin.resellers.index') }}" method="GET" accept-charset="utf-8">
                             <input type="hidden" name="search" value="1">
 
                             <div class="row">
@@ -79,7 +79,7 @@
                                         <label for="add_customer">Name</label>
                                         <input type="text" class="form-control" name="name"
                                             value="{{ request()->name }}"
-                                            id="add_customer"placeholder="Enter Customers Name " autocomplete="on">
+                                            id="add_customer"placeholder="Enter Resellers Name " autocomplete="on">
 
                                         <input type="hidden" id="customer_id" name="customer_id"
                                             value="{{ request()->customer_id }}">
@@ -127,7 +127,7 @@
                                     <th>Email Address</th>
                                     <th>Phone</th>
                                     {{-- <th>Price Group</th>
-                                    <th>Customer Group</th>
+                                    <th>Reseller Group</th>
                                     <th>Vat Number</th>
                                     <th>GST Number</th>
                                     <th>Deposit</th>
@@ -137,18 +137,18 @@
                                 </tr>
                             </thead>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                @foreach ($customers as $customer)
+                                @foreach ($resellers as $reseller)
                                     <tr>
                                         <td class="">
                                             {{ $loop->iteration }}
                                         </td>
-                                        <td onClick="showCustomerModal({{ $customer->id }})" data-toggle="modal"
+                                        <td onClick="showCustomerModal({{ $reseller->id }})" data-toggle="modal"
                                             data-target="#customerModalView" tabindex="-1">
-                                            {{ $customer->name }}</td>
-                                        <td onClick="showCustomerModal({{ $customer->id }})" data-toggle="modal"
-                                            data-target="#customerModalView" tabindex="-1">{{ $customer->email }}</td>
-                                        <td onClick="showCustomerModal({{ $customer->id }})" data-toggle="modal"
-                                            data-target="#customerModalView" tabindex="-1">{{ $customer->phone }}</td>
+                                            {{ $reseller->name }}</td>
+                                        <td onClick="showCustomerModal({{ $reseller->id }})" data-toggle="modal"
+                                            data-target="#customerModalView" tabindex="-1">{{ $reseller->email }}</td>
+                                        <td onClick="showCustomerModal({{ $reseller->id }})" data-toggle="modal"
+                                            data-target="#customerModalView" tabindex="-1">{{ $reseller->phone }}</td>
                                         {{-- <td class="">Retailer</td>
                                         <td class="">Gold</td>
                                         <td class="">12345</td>
@@ -156,13 +156,13 @@
                                         <td class="">1 Cr</td>
                                         <td class="">500 points</td> --}}
                                         <td class="text-center">
-                                            @if ($customer->status == 0)
-                                                <span onclick="getCustomerID({{ $customer->id }})" data-toggle="modal"
+                                            @if ($reseller->status == 0)
+                                                <span onclick="getCustomerID({{ $reseller->id }})" data-toggle="modal"
                                                     data-target="#activeModal" class="row_status label label-danger">
                                                     <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
                                                 </span>
-                                            @elseif ($customer->status == 1)
-                                                <span onclick="getCustomerID({{ $customer->id }})" data-toggle="modal"
+                                            @elseif ($reseller->status == 1)
+                                                <span onclick="getCustomerID({{ $reseller->id }})" data-toggle="modal"
                                                     data-target="#deactiveModal" class="row_status label label-success">
                                                     <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
                                                 </span>
@@ -175,16 +175,16 @@
                                                     data-toggle="dropdown">Actions <span class="caret"></span></button>
                                                 <ul class="dropdown-menu pull-right" role="menu">
                                                     <li>
-                                                        <a href="{{ route('admin.customer.details', $customer->id) }}">
-                                                            <i class="fa fa-file-text-o"></i> Customer Details
+                                                        <a href="{{ route('admin.reseller.details', $reseller->id) }}">
+                                                            <i class="fa fa-file-text-o"></i> Reseller Details
                                                         </a>
                                                     </li>
 
                                                     <li>
                                                         <a href=""
-                                                            onClick="editCustomerModal({{ $customer->id }})"
+                                                            onClick="editCustomerModal({{ $reseller->id }})"
                                                             data-toggle="modal" data-target="#modalCustomerEditForm">
-                                                            <i class="fa fa-edit"></i>Edit Customer
+                                                            <i class="fa fa-edit"></i>Edit Reseller
                                                         </a>
                                                     </li>
                                                     <li>
@@ -193,12 +193,12 @@
                                                                 var result = confirm('Are you sure you want to delete this record?');
                                                                 if(result){
                                                                 event.preventDefault();
-                                                                document.getElementById('delete-form-{{ $customer->id }}').submit();
+                                                                document.getElementById('delete-form-{{ $reseller->id }}').submit();
                                                                 }">
-                                                            <i class="fa fa-trash-o"></i> Delete Customer
+                                                            <i class="fa fa-trash-o"></i> Delete Reseller
                                                         </a>
-                                                        <form method="POST" id="delete-form-{{ $customer->id }}"
-                                                            action="{{ route('admin.customers.destroy', [$customer->id]) }}">
+                                                        <form method="POST" id="delete-form-{{ $reseller->id }}"
+                                                            action="{{ route('admin.resellers.destroy', [$reseller->id]) }}">
                                                             {{ csrf_field() }}
                                                             <input type="hidden" name="_method" value="DELETE">
                                                         </form>
@@ -213,7 +213,7 @@
                         </table>
                         <div class="row">
                             <div class="col-sm-6 col-md-6"></div>
-                            <div class="text-right col-sm-6 col-md-6"> {{ $customers->links() }}</div>
+                            <div class="text-right col-sm-6 col-md-6"> {{ $resellers->links() }}</div>
                         </div>
                     </div>
                 </div>
@@ -227,7 +227,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Customer</h4>
+                    <h4 class="modal-title w-100 font-weight-bold">Add Reseller</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -235,7 +235,7 @@
                 <div class="modal-body mx-6">
                     <p>Please update the information below. The field labels marked with * are required input fields.</p>
                 </div>
-                <form action="{{ route('admin.customers.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.resellers.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
                     <div class="modal-body">
@@ -324,7 +324,7 @@
                     </div>
 
                     <div class="modal-footer">
-                        <button class="btn btn-primary">Add Customer</button>
+                        <button class="btn btn-primary">Add Reseller</button>
                     </div>
                 </form>
             </div>
@@ -339,7 +339,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Update Customer Information</h4>
+                    <h4 class="modal-title w-100 font-weight-bold">Update Reseller Information</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -384,11 +384,11 @@
                     </button>
                 </div>
                 {{-- Start  Deactive --}}
-                <form action="{{ route('admin.customer.status') }}" method="post">
+                <form action="{{ route('admin.reseller.status') }}" method="post">
                     @csrf
                     <input type="hidden" name="customer_id" id="deactive_customer_id" value="">
                     <div class="modal-body">
-                        <p>Are you sure to deactivate the customer?</p>
+                        <p>Are you sure to deactivate the reseller?</p>
                         <div class="form-group">
                             <label class="checkbox" for="status">
                                 <input type="checkbox" name="status" value="0" checked> Yes
@@ -414,11 +414,11 @@
                     </button>
                 </div>
                 {{-- Start  Deactive --}}
-                <form action="{{ route('admin.customer.status') }}" method="post">
+                <form action="{{ route('admin.reseller.status') }}" method="post">
                     @csrf
                     <input type="hidden" name="customer_id" id="active_customer_id" value="">
                     <div class="modal-body">
-                        <p>Are you sure to activate the customer?</p>
+                        <p>Are you sure to activate the reseller?</p>
                         <div class="form-group">
                             <label class="checkbox" for="status">
                                 <input type="checkbox" name="status" value="1" checked> Yes
@@ -440,7 +440,7 @@
         function editCustomerModal(customerId) {
             // console.log(customerId);
             $.ajax({
-                    url: '{{ URL::route('admin.customers.edit', 'customerId') }}',
+                    url: '{{ URL::route('admin.resellers.edit', 'customerId') }}',
                     type: 'GET',
                     data: {
                         id: customerId
@@ -462,7 +462,7 @@
 
         function showCustomerModal(customerId) {
             $.ajax({
-                    url: '{{ URL::route('admin.customers.show', 'customerId') }}',
+                    url: '{{ URL::route('admin.resellers.show', 'customerId') }}',
                     type: 'GET',
                     data: {
                         id: customerId,
@@ -599,7 +599,7 @@
                 type: "POST",
                 url: "{{ route('admin.check.customer_email') }}",
                 data: {
-                    table_name: 'customers',
+                    table_name: 'resellers',
                     colum_name: 'email',
                     colum_value: email
                 },
@@ -626,7 +626,7 @@
                 type: "POST",
                 url: "{{ route('admin.check.customer_email') }}",
                 data: {
-                    table_name: 'customers',
+                    table_name: 'resellers',
                     colum_name: 'phone',
                     colum_value: phone
                 },
@@ -653,7 +653,7 @@
         //         type: "POST",
         //         url: "{{ route('admin.check.customer_email') }}",
         //         data: {
-        //             table_name: 'customers',
+        //             table_name: 'resellers',
         //             colum_name: 'email',
         //             colum_value: email
         //         },
@@ -698,7 +698,7 @@
             source: function(request, response) {
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.customer.search_product_for_people') }}',
+                    url: '{{ URL::route('admin.reseller.search_product_for_people') }}',
                     data: {
                         term: request.term
                     },

@@ -1481,6 +1481,7 @@ class ProductController extends Controller
 
 		if ($product_details) {
 			$cart_product_list = $request->session()->get('cart_product_list', []);
+			
 			$product_found = false;
 
 			foreach ($cart_product_list as &$item) {
@@ -1512,6 +1513,19 @@ class ProductController extends Controller
 
 			// Add product to cart if not found
 			if (!$product_found) {
+				$product_details['last_sl'] = $cart_product_list ? count($cart_product_list) : 0;
+				$order_warehouse_customer = $request->session()->get('order_warehouse_customer');
+				if (!$order_warehouse_customer) {
+					$order_warehouse_customers = array(
+
+						"warehouse_id" => $warehouse_id,
+						"customer_id" => $customer_id,
+						"web_id" =>  $web_id ?? '',
+
+
+					);
+					$request->session()->put('order_warehouse_customer', $order_warehouse_customers);
+				}
 				$new_product = $this->prepareProductData($product_details, $sale_quantity, $sale_price, $web_id, $type, $customer_id);
 				$cart_product_list[] = $new_product;
 			}

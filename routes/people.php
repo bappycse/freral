@@ -108,10 +108,10 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
 
 
     Route::resource('resellers', ResellerController::class);
-    Route::get('resellers-points', [ResellerController::class, 'getAllCustomersPoints'])
-        ->name('reseller.points');
-    Route::post('/resellers-status', [ResellerController::class, 'activeInactive'])
-        ->name('resellers.status');
+    Route::get('reseller-points', [ResellerController::class, 'getAllCustomersPoints'])
+        ->name('resellers.points');
+    Route::post('/reseller-status', [ResellerController::class, 'activeInactive'])
+        ->name('reseller.status');
 
     //Route::get('store-from-sale', [ResellerController::class, 'storeFromSale'])
        // ->name('reseller.store_from_sale');

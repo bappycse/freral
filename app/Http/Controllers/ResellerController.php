@@ -27,37 +27,37 @@ class ResellerController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:customers-list|customers-create|customers-edit|customers-delete', ['only' => ['index', 'show']]);
-        $this->middleware('permission:customers-create', ['only' => ['create', 'store']]);
-        $this->middleware('permission:customers-edit', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:customers-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:resellers-list|resellers-create|resellers-edit|resellers-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:resellers-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:resellers-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:resellers-delete', ['only' => ['destroy']]);
     }
     public function index(Request $request)
     {
         $per_page = \Request::get('per_page') ?: 100;
 
-        $customers_query = Reseller::query();
+        $resellers_query = Reseller::query();
 
-        if ($request->customer_id) {
-            $customers_query->where('id',  $request->customer_id);
+        if ($request->reseller_id) {
+            $resellers_query->where('id',  $request->reseller_id);
         }
-        if ($request->name && $request->customer_id == null) {
-            $customers_query->where('name', 'LIKE', '%' . $request->name . '%');
+        if ($request->name && $request->reseller_id == null) {
+            $resellers_query->where('name', 'LIKE', '%' . $request->name . '%');
         }
         if ($request->email) {
-            $customers_query->where('email', $request->email);
+            $resellers_query->where('email', $request->email);
         }
         if ($request->phone) {
-            $customers_query->where('phone', $request->phone);
+            $resellers_query->where('phone', $request->phone);
         }
 
-        $customers = $customers_query->orderBy('id', 'DESC')
+        $resellers = $resellers_query->orderBy('id', 'DESC')
             ->paginate($per_page)
             ->withQueryString();
 
         $districts = District::orderBy('district_name', 'ASC')->get();
 
-        return view('admin.pages.people.customer.index', compact('customers', 'districts'));
+        return view('admin.pages.people.reseller.index', compact('resellers', 'districts'));
     }
 
     // public function getDistrictsByDivision(Request $request){
