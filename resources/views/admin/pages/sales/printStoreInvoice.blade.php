@@ -1734,13 +1734,13 @@
 
 
                             @if ($save_amout > 0)
-                                <tr>
+                                <!--tr>
                                     <td colspan="2" style="text-align:right; font-weight:bold;color:red"> You saved
                                         (BDT)
                                     </td>
                                     <td colspan="3" style="text-align:right; font-weight:bold;color:red">
                                         {{ $save_amout }} with this order!</td>
-                                </tr>
+                                </tr-->
                             @endif
 
 
