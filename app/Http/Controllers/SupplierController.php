@@ -176,10 +176,14 @@ class SupplierController extends Controller
         $data['total_return'] = PurchaseReturn::where('supplier_id', $id)->count('supplier_id');
 
         $data['purchase'] = Purchase::where('supplier_id', $id)
-            ->with('warehouse', 'user')->get();
+            ->with('warehouse', 'user')
+			->orderBy('id', 'desc') // Order by `id` in descending order
+			->get();
 
         $data['purchase_return'] = PurchaseReturn::where('supplier_id', $id)
-            ->with('purchase', 'warehouse')->get();
+            ->with('purchase', 'warehouse')
+			->orderBy('id', 'desc') // Order by `id` in descending order
+			->get();
 
         return view('admin.pages.people.supplier.all-details', compact('data', 'supplier'));
     }
