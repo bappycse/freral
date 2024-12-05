@@ -5,19 +5,19 @@
     </div>
     <div class="well well-sm">
         <div class="row bold">
-            <div class="col-xs-4">Date: {{ $result->date }} <br>Reference: {{ $result->reference_no }} </div>
-            <div class="col-xs-8 pull-right text-right order_barcodes">
-
-                @php
+				@php
                     $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
-                @endphp
-                @php
+                
                     $extrastr = $result->id;
                     if (strlen($result->id) < 6) {
                         $extrastr = substr('000000', 0, floor(6 - strlen($result->id)));
                     }
                     $tId = 'TRF-' . date('Ymd', strtotime($result->date)) . '-' . $extrastr . $result->id;
                 @endphp
+            <div class="col-xs-4">Date: {{ $result->date }} <br>Reference: {{ $result->reference_no }}<br/>Transfer Id: {{ $tId }} </div>
+            <div class="col-xs-8 pull-right text-right order_barcodes">
+
+                
                 <div class="row" style="display: flex; align-items: center;">
 
                     <div class="col-xs-5">{!! $generator->getBarcode($tId, $generator::TYPE_CODE_128, 1, 50) !!}</div>
@@ -51,6 +51,7 @@
         <table class="table table-bordered table-hover table-striped order-table">
             <thead>
                 <tr>
+                    <th style="text-align:center; vertical-align:middle;"></th>
                     <th style="text-align:center; vertical-align:middle;">No.</th>
                     <th style="vertical-align:middle;">Description</th>
                     <th style="text-align:center; vertical-align:middle;">Quantity(PCS)</th>
@@ -63,11 +64,11 @@
                 @endphp
                 @forelse ($result->transfer_items as $item)
                     <tr>
+                        <td style="text-align:center;"></td>
                         <td style="text-align:center;">{{ $loop->iteration }}</td>
                         <td style="text-align:left;">
                             {{ $item->product->sku }} - {{ $item->product->name }}
                         </td>
-                        <!-- td style="text-align:center; width:80px; ">12.00 1</td -->
                         <td class="text-right">{{ $item->unit_quantity }}</td>
                     </tr>
 
@@ -76,15 +77,30 @@
                     @endphp
                 @empty
                     <tr>
-                        <td>No Data!!!</td>
+                        <td colspan="4">No Data!!!</td>
                     </tr>
                 @endforelse
-            </tbody>
-            <tfoot>
-                <tr>
-                    <td colspan="2" class="text-right"> <strong>Total Quantity</strong>
+				<tr>
+					<td></td>
+					<td></td>
+                    <td class="text-right"> <strong>Total Quantity</strong>
                     </td>
                     <td class="text-right"><strong>{{ $total_quantity }}</strong></td>
+                </tr>
+            </tbody>
+            <tfoot>
+				<tr>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+				</tr>
+                <tr>
+					<td></td>
+					<td></td>
+                    <td class="text-left"> <strong>Transfer Id: {{ $tId }}</strong>
+                    </td>
+                    <td class="text-right"><strong>Date: {{ $result->date }}</strong></td>
                 </tr>
             </tfoot>
         </table>
