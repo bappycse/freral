@@ -372,6 +372,10 @@
                                                                 target="_blank"><i class="fa fa-print"></i> Print
                                                                 invoice</a>
                                                         </li>
+														<li><a href="{{ route('admin.sales.printStoreInvoice', $item->id) }}"
+                                                                target="_blank"><i class="fa fa-print"></i> Print Store
+                                                                invoice</a>
+                                                        </li>
                                                         <li><a href="" data-toggle="modal"
                                                                 data-target="#myModal"><i class="fa fa-envelope"></i>
                                                                 Email Sale </a>

@@ -9,6 +9,7 @@ use App\Models\Area;
 use App\Models\Reseller;
 use App\Models\CustomerAddress;
 use App\Models\ResellerPayment;
+use App\Models\ResellerStores;
 use App\Models\CustomerPoint;
 use App\Models\District;
 use App\Models\Division;
@@ -76,51 +77,62 @@ class ResellerController extends Controller
     }
 
 
-    public function store(Request $request, Customer $customer)
+    public function store(Request $request)
     {
+		
         $this->validate($request, [
             'name' => 'required',
-            'phone' => 'required|unique:customers',
-            'address' => 'required',
+            'phone' => 'required|unique:resellers',
+            'nid_no' => 'required',
+            'store_name' => 'required',
+            'store_phone' => 'required',
+            'store_type' => 'required',
+            'store_url' => 'required',
+            'store_address' => 'required',
             'district_id' => 'required',
             'area_id' => 'required',
         ]);
 
-        $customer_details = [
+        $reseller_details = [
             'name' => $request->name,
             'phone' => $request->phone,
             'email' => $request->email,
-            'address' => $request->address,
-            'district_id' => $request->district_id,
+            'nid_no' => $request->address,
+            
+        ];
+		
+		$created_reseller = Reseller::create($reseller_details);
+		$reseller_id=$created_reseller->d;
+		
+		$reseller_store_details =[
+			'store_name' => $request->store_name,
+			'store_address' => $request->store_address,
+			'store_phone' => $request->store_phone,
+			'store_type' => $request->store_type,
+			'store_url ' => $request->store_url ,
+			'district_id' => $request->district_id,
             'area_id' => $request->area_id,
             'zip' => $request->zip,
-        ];
+            'reseller_id' => $reseller_id
+		];
 
-        $customerData = [
-            'name' => $request->name,
-            'phone' => $request->phone,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            // 'customer_details' => $customer_details
-        ];
-
-        // $customer->save();
-
-        $created_customer = Reseller::create($customerData);
-        $created_customer->customer_address()->create($customer_details);
-        return redirect()->route('admin.customers.index')->with('success', 'Customer Added Successfully');
+        
+		
+		$created_reseller = ResellerStores::create($reseller_store_details);
+		
+        return redirect()->route('admin.resellers.index')->with('success', 'Customer Added Successfully');
     }
 
 
     public function show(Request $request, $id)
     {
-        $result = Reseller::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')
+        $result = Reseller::with('reseller_store', 'reseller_store.division', 'reseller_store.district')
             ->findOrFail($request->id);
-        $customer_point_earn = CustomerPoint::where('customer_id', $request->id)->sum('earned_point');
-        $customer_point_use = CustomerPoint::where('customer_id', $request->id)->sum('used_point');
+        //$customer_point_earn = CustomerPoint::where('customer_id', $request->id)->sum('earned_point');
+        //$customer_point_use = CustomerPoint::where('customer_id', $request->id)->sum('used_point');
         //return $customer_point;
 
-        $view = view('admin.pages.people.customer.customer-details', compact('result', 'customer_point_earn', 'customer_point_use'))->render();
+        $view = view('admin.pages.people.reseller.reseller-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
 
@@ -128,11 +140,11 @@ class ResellerController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $customer = Reseller::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')
+            $reseller = Reseller::with('reseller_store', 'reseller_store.division', 'reseller_store.district')
                 ->findOrFail($id);
             $districts = District::orderBy('district_name', 'ASC')->get();
 
-            $view = view('admin.pages.people.customer.updateform', compact('customer', 'districts'))->render();
+            $view = view('admin.pages.people.reseller.updateform', compact('reseller', 'districts'))->render();
             return response()->json(['html' => $view]);
         }
     }

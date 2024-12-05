@@ -104,6 +104,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::post('/check-data', [CheckDataController::class, 'checkData'])->name('check.data');
     Route::post('/check-brand-name', [CheckDataController::class, 'checkBrandName'])->name('check.brand_name');
     Route::post('/check-customer-email', [CheckDataController::class, 'checkCustomerEmail'])->name('check.customer_email');
+    Route::post('/check-reseller-email', [CheckDataController::class, 'checkResellerEmail'])->name('check.reseller_email');
 
     // check data for any table and colum
     Route::post('/check-supplier-email', [CheckDataController::class, 'checkSupplierEmail'])->name('check.supplier_email');

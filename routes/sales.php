@@ -19,6 +19,9 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 
     Route::get('print-invoice/{id}', [SaleController::class, 'printInvoice'])
         ->name('sales.printInvoice');
+		
+	Route::get('print-store-invoice/{id}', [SaleController::class, 'printStoreInvoice'])
+        ->name('sales.printStoreInvoice');
 
     Route::get('add', [SaleController::class, 'create'])
         ->name('sales.add');

@@ -41,7 +41,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="#" data-toggle="modal" data-target="#modalCustomerADD">
+                                <a href="#" data-toggle="modal" data-target="#modalResellerADD">
                                     <i class="fa fa-plus"></i>Add Resellers </a>
                             </li>
                             <li>
@@ -76,13 +76,13 @@
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="add_customer">Name</label>
+                                        <label for="add_reseller">Name</label>
                                         <input type="text" class="form-control" name="name"
                                             value="{{ request()->name }}"
-                                            id="add_customer"placeholder="Enter Resellers Name " autocomplete="on">
+                                            id="add_reseller"placeholder="Enter Resellers Name " autocomplete="on">
 
-                                        <input type="hidden" id="customer_id" name="customer_id"
-                                            value="{{ request()->customer_id }}">
+                                        <input type="hidden" id="reseller_id" name="reseller_id"
+                                            value="{{ request()->reseller_id }}">
 
 
                                     </div>
@@ -142,13 +142,13 @@
                                         <td class="">
                                             {{ $loop->iteration }}
                                         </td>
-                                        <td onClick="showCustomerModal({{ $reseller->id }})" data-toggle="modal"
-                                            data-target="#customerModalView" tabindex="-1">
+                                        <td onClick="showResellerModal({{ $reseller->id }})" data-toggle="modal"
+                                            data-target="#resellerModalView" tabindex="-1">
                                             {{ $reseller->name }}</td>
-                                        <td onClick="showCustomerModal({{ $reseller->id }})" data-toggle="modal"
-                                            data-target="#customerModalView" tabindex="-1">{{ $reseller->email }}</td>
-                                        <td onClick="showCustomerModal({{ $reseller->id }})" data-toggle="modal"
-                                            data-target="#customerModalView" tabindex="-1">{{ $reseller->phone }}</td>
+                                        <td onClick="showResellerModal({{ $reseller->id }})" data-toggle="modal"
+                                            data-target="#resellerModalView" tabindex="-1">{{ $reseller->email }}</td>
+                                        <td onClick="showResellerModal({{ $reseller->id }})" data-toggle="modal"
+                                            data-target="#resellerModalView" tabindex="-1">{{ $reseller->phone }}</td>
                                         {{-- <td class="">Retailer</td>
                                         <td class="">Gold</td>
                                         <td class="">12345</td>
@@ -157,12 +157,12 @@
                                         <td class="">500 points</td> --}}
                                         <td class="text-center">
                                             @if ($reseller->status == 0)
-                                                <span onclick="getCustomerID({{ $reseller->id }})" data-toggle="modal"
+                                                <span onclick="getResellerID({{ $reseller->id }})" data-toggle="modal"
                                                     data-target="#activeModal" class="row_status label label-danger">
                                                     <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
                                                 </span>
                                             @elseif ($reseller->status == 1)
-                                                <span onclick="getCustomerID({{ $reseller->id }})" data-toggle="modal"
+                                                <span onclick="getResellerID({{ $reseller->id }})" data-toggle="modal"
                                                     data-target="#deactiveModal" class="row_status label label-success">
                                                     <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
                                                 </span>
@@ -182,8 +182,8 @@
 
                                                     <li>
                                                         <a href=""
-                                                            onClick="editCustomerModal({{ $reseller->id }})"
-                                                            data-toggle="modal" data-target="#modalCustomerEditForm">
+                                                            onClick="editResellerModal({{ $reseller->id }})"
+                                                            data-toggle="modal" data-target="#modalResellerEditForm">
                                                             <i class="fa fa-edit"></i>Edit Reseller
                                                         </a>
                                                     </li>
@@ -222,7 +222,7 @@
     </div>
 
     {{-- Start Insert Modal --}}
-    <div class="modal fade" id="modalCustomerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="modalResellerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -241,7 +241,7 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="md-form mb-4">
+                                <div class="md-form mb-6">
                                     <label for="name">Name</label>
                                     <input type="text" name="name" id="name" class="form-control validate"
                                         placeholder="Name" required>
@@ -250,7 +250,7 @@
                                     @enderror
                                 </div>
 
-                                <div class="md-form mb-4">
+                                <div class="md-form mb-6">
                                     <label for="email">Email Address</label>
                                     <input type="email" name="email" id="email" class="form-control validate"
                                         placeholder="Email">
@@ -259,18 +259,32 @@
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
-                                <div class="md-form mb-4">
+                                <div class="md-form mb-6">
                                     <label for="phone">Phone</label>
                                     <input type="text" name="phone" id="phone" class="form-control validate"
-                                        placeholder="Phone" required>
+                                        value="" placeholder="Phone" required>
                                     <span id="phone_error"></span>
                                     @error('phone')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
-                                <div class="md-form mb-4">
+								<div class="md-form mb-6">
+                                    <label for="nid_no">NID No</label>
+                                    <input type="text" name="nid_no" id="nid_no" class="form-control validate"
+                                        value="" placeholder="NID no" required>
+									<span id="nid_no_error"></span>
+                                    @error('nid_no')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+								<div class="md-form mb-4">
+                                    <label for="reseller_percentage">Reseller Percentage</label>
+                                    <input type="number" name="reseller_percentage" id="reseller_percentage" class="form-control validate"
+                                        placeholder="Reseller Percentage" required>
+                                </div>
+                                <div class="md-form mb-6">
                                     <label for="password">Password</label>
-                                    <input type="password" name="password" id="password" class="form-control validate"
+                                    <input type="text" name="password" id="password" class="form-control validate"
                                         value="" placeholder="Password">
                                 </div>
 
@@ -278,10 +292,48 @@
                             <div class="col-md-6">
 
                                 <div class="md-form mb-4">
-                                    <label for="address">Address</label>
-                                    <input type="text" name="address" id="address" Class="form-control validate"
-                                        placeholder="Address" required>
-                                    @error('address')
+                                    <label for="address">Store Name</label>
+                                    <input type="text" name="store_name" id="store_name" Class="form-control validate"
+                                        placeholder="Store Name" required>
+                                    @error('store_name')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+								<div class="md-form mb-4">
+                                    <label for="district_id">Store Phone</label>
+                                    <input type="text" name="store_phone" id="store_phone" Class="form-control validate"
+                                        placeholder="Store Phone" required>
+                                    @error('store_phone')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+								<div class="md-form mb-4">
+                                    <label for="district_id">Store Type</label>
+                                    <select class="form-control" name="store_type" id="store_type" required>
+                                        <option value="">Select Type</option>
+                                            <option value="1">Facebook</option>
+                                            <option value="2">Youtube</option>
+                                            <option value="3">Instagram</option>
+                                            <option value="4">Website</option>
+                                            <option value="5">Other</option>
+                                    </select>
+                                    @error('district_id')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+								<div class="md-form mb-4">
+                                    <label for="district_id">Store Url</label>
+                                    <input type="text" name="store_url" id="store_url" Class="form-control validate"
+                                        placeholder="Store Url" required>
+                                    @error('store_phone')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+								<div class="md-form mb-4">
+                                    <label for="store_address">Store Address</label>
+                                    <input type="text" name="store_address" id="store_address" Class="form-control validate"
+                                        placeholder="Store Address" required>
+                                    @error('store_address')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
@@ -300,14 +352,14 @@
                                 </div>
 
                                 <div class="md-form mb-4">
-                                    <label for="state">Area</label>
+                                    <label for="area_id">Area</label>
                                     <span id="ar">
-                                        <select class="form-control" id="area_id" name="area_name">
+                                        <select class="form-control" id="area_id" name="area_id" required>
                                             <option value="">Select Area</option>
                                         </select>
                                     </span>
                                     <span id="area"></span>
-                                    @error('area_name')
+                                    @error('area_id')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
@@ -334,7 +386,7 @@
 
 
     {{-- Start Edit Modal --}}
-    <div class="modal fade" id="modalCustomerEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="modalResellerEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -349,7 +401,7 @@
                 </div>
 
                 {{-- Start Update Modal --}}
-                <div id="UpdateCustomerFormModal">
+                <div id="UpdateResellerFormModal">
                 </div>
 
                 {{-- End Update Modal --}}
@@ -358,11 +410,11 @@
     </div>
     {{-- End Edit Modal --}}
     {{-- Start Show Modal --}}
-    <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="resellerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <span id="customer_details_content"></span>
+                <span id="reseller_details_content"></span>
                 <script type="text/javascript">
                     $(document).ready(function() {
                         $('.tip').tooltip();
@@ -386,7 +438,7 @@
                 {{-- Start  Deactive --}}
                 <form action="{{ route('admin.reseller.status') }}" method="post">
                     @csrf
-                    <input type="hidden" name="customer_id" id="deactive_customer_id" value="">
+                    <input type="hidden" name="reseller_id" id="deactive_reseller_id" value="">
                     <div class="modal-body">
                         <p>Are you sure to deactivate the reseller?</p>
                         <div class="form-group">
@@ -416,7 +468,7 @@
                 {{-- Start  Deactive --}}
                 <form action="{{ route('admin.reseller.status') }}" method="post">
                     @csrf
-                    <input type="hidden" name="customer_id" id="active_customer_id" value="">
+                    <input type="hidden" name="reseller_id" id="active_reseller_id" value="">
                     <div class="modal-body">
                         <p>Are you sure to activate the reseller?</p>
                         <div class="form-group">
@@ -437,20 +489,20 @@
 @endsection
 @push('scripts')
     <script>
-        function editCustomerModal(customerId) {
+        function editResellerModal(resellerId) {
             // console.log(customerId);
             $.ajax({
-                    url: '{{ URL::route('admin.resellers.edit', 'customerId') }}',
+                    url: '{{ URL::route('admin.resellers.edit', 'resellerId') }}',
                     type: 'GET',
                     data: {
-                        id: customerId
+                        id: resellerId
                     },
 
                 })
 
                 .done(function(data) {
 
-                    $("#UpdateCustomerFormModal").html(data.html);
+                    $("#UpdateResellerFormModal").html(data.html);
                     // console.log(data);
 
                 })
@@ -460,12 +512,12 @@
 
         }
 
-        function showCustomerModal(customerId) {
+        function showResellerModal(resellerId) {
             $.ajax({
-                    url: '{{ URL::route('admin.resellers.show', 'customerId') }}',
+                    url: '{{ URL::route('admin.resellers.show', 'resellerId') }}',
                     type: 'GET',
                     data: {
-                        id: customerId,
+                        id: resellerId,
 
                     },
 
@@ -473,7 +525,7 @@
 
                 .done(function(data) {
 
-                    $("#customer_details_content").html(data.html);
+                    $("#reseller_details_content").html(data.html);
                     // console.log(data);
 
                 })
@@ -481,7 +533,7 @@
                     alert("server not responding....");
                 })
         }
-
+		
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true
@@ -489,32 +541,7 @@
 
         });
 
-        // function getDistrict() {
-        //     var division_id = $('#divison_id').val();
-        //     // console.log(division_id); 
-        //     $.ajax({
-        //         type: "get",
-        //         url: "{{ route('admin.people.getDistrict') }}",
-        //         data: {
-        //             division_id
-        //         },
-        //         dataType: "json",
-        //         success: function(response) {
-        //             console.log(response.districts);
-        //             var ht = `<select class="form-control" id="district_id" name="district_id" onChange="getArea()">
-    //                 <option value="">Selecet District</option>`;
-        //             $.each(response.districts, function(key, value) {
-        //                 ht += `<option value="${value.id}">${value.district_name}</option>`;
-        //                 // console.log(value);
-        //             });
-        //             ht += `</select>`;
-        //             $('#dist').hide();
-        //             $('#district').html(ht);
-
-        //         }
-        //     });
-        // }
-
+    
         function getArea() {
             var district_id = $('#district_id').val();
             // console.log(district_id);
@@ -530,42 +557,15 @@
                     var ht = `<select class="form-control" name="area_id" required>`;
                     $.each(response.area, function(key, value) {
                         ht += `<option value="${value.id}">${value.name}</option>`;
-                        console.log(value);
+                        //console.log(value);
                     });
-                    ht += `</select>`;
+                    ht += '</select>';
                     $('#ar').hide();
                     $('#area').html(ht);
 
                 }
             });
         }
-
-        // function getDistrictEdit() {
-        //     var division_id = $('#divison_id_modal').val();
-        //     // console.log(division_id_modal); 
-        //     $.ajax({
-        //         type: "get",
-        //         url: "{{ route('admin.people.getDistrict') }}",
-        //         data: {
-        //             division_id
-        //         },
-        //         dataType: "json",
-        //         success: function(response) {
-        //             console.log(response.districts);
-        //             var ht = `<select class="form-control" id="edit_district_id" name="district_id" onChange="getAreaEdit()">
-    //                 <option value="">Selecet District</option>`;
-        //             $.each(response.districts, function(key, value) {
-        //                 ht += `<option value="${value.id}">${value.district_name}</option>`;
-        //                 // console.log(value);
-        //             });
-        //             ht += `</select>`;
-        //             $('#dist_modal').hide();
-        //             $('#district_modal').html(ht);
-
-        //         }
-        //     });
-        // }
-
 
         function getAreaEdit() {
             var district_id = $('#edit_district_id').val();
@@ -579,25 +579,26 @@
                 dataType: "json",
                 success: function(response) {
                     // console.log(response.area);
-                    var ht = `<select class="form-control" name="area_id" id="edit_area_id" required>
-                    <option value="">Selecet Area</option>`;
+                    var ht = '<select class="form-control" name="area_id" id="edit_area_id" required>'
+                    +'<option value="">Selecet Area</option>';
                     $.each(response.area, function(key, value) {
                         ht += `<option value="${value.id}">${value.name}</option>`;
                         // console.log(value);
                     });
-                    ht += `</select>`;
+                    ht += '</select>';
                     $('#ar_modal').hide();
                     $('#area_modal').html(ht);
 
                 }
             });
         }
+		
         $("#email").keyup(function() {
             var email = $(this).val();
 
             $.ajax({
                 type: "POST",
-                url: "{{ route('admin.check.customer_email') }}",
+                url: "{{ route('admin.check.reseller_email') }}",
                 data: {
                     table_name: 'resellers',
                     colum_name: 'email',
@@ -619,12 +620,13 @@
             });
 
         });
+		
         $("#phone").keyup(function() {
             var phone = $(this).val();
 
             $.ajax({
                 type: "POST",
-                url: "{{ route('admin.check.customer_email') }}",
+                url: "{{ route('admin.check.reseller_email') }}",
                 data: {
                     table_name: 'resellers',
                     colum_name: 'phone',
@@ -646,37 +648,11 @@
             });
 
         });
-        // $("#edit_email_").keyup(function() {
-        //     var email = $(this).val();
 
-        //     $.ajax({
-        //         type: "POST",
-        //         url: "{{ route('admin.check.customer_email') }}",
-        //         data: {
-        //             table_name: 'resellers',
-        //             colum_name: 'email',
-        //             colum_value: email
-        //         },
-        //         headers: {
-        //             'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-        //         },
-        //         success: function(res) {
-        //             // console.log(res);
-        //             if (res == 0) {
-        //                 $("#email_error_").html(' ');
-        //             } else {
-        //                 $("#email_error_").html('<b style="color:red;">' + 'It has already been used!' +
-        //                     '</b><br/>');
-        //             }
-
-        //         }
-        //     });
-
-        // });
-        function getCustomerID(customerID) {
-            // console.log(customerID);
-            $('#deactive_customer_id').val(customerID);
-            $('#active_customer_id').val(customerID);
+        function getResellerID(resellerID) {
+            // console.log(resellerID);
+            $('#deactive_reseller_id').val(resellerID);
+            $('#active_reseller_id').val(resellerID);
         }
     </script>
     <script type="text/javascript">
@@ -692,7 +668,7 @@
             });
         });
 
-        $("#add_customer").autocomplete({
+        $("#add_reseller").autocomplete({
 
             minLength: 2,
             source: function(request, response) {
@@ -726,7 +702,7 @@
             select: function(event, ui) {
                 var product_id = ui.item.data;
                 // console.log(product_id);
-                $("#customer_id").val(product_id);
+                $("#reseller_id").val(product_id);
                 // $.ajax({
                 //     type: "get",
                 //     url: '{{ URL::route('admin.report.report_by_product') }}',

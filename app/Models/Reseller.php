@@ -6,20 +6,14 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Activitylog\Traits\LogsActivity;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Reseller extends Authenticatable
 {
-    use SoftDeletes;
-    use HasApiTokens, HasFactory, Notifiable;
-
-    protected static $logName = 'Reseller';
-    protected static $logOnlyDirty = true;
+    use SoftDeletes, HasApiTokens, HasFactory, Notifiable, LogsActivity;
 
     /**
      * The attributes that are mass assignable.
@@ -28,12 +22,14 @@ class Reseller extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'email',
         'phone',
+        'email',
         'nid',
         'password',
         'status',
-        'logo',
+        'admin_status',
+        'reseller_percentage',
+        'avatar',
     ];
 
     /**
@@ -47,54 +43,42 @@ class Reseller extends Authenticatable
     ];
 
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * Define the relationship with the ResellerStore model (one-to-many).
      */
-    // protected $casts = [
-        // 'email_verified_at' => 'datetime',
-    // ];
-
-    public function getAuthPassword()
+    public function resellerStores(): HasMany
     {
-     return $this->reseller_password;
+        return $this->hasMany(ResellerStore::class, 'reseller_id', 'id');
     }
 
-    // public function customer_address(): HasOne
-    // {
-        // return $this->hasOne(CustomerAddress::class);
-    // }
+    /**
+     * Custom password accessor for authentication.
+     */
+    public function getAuthPassword()
+    {
+        return $this->password; // Ensure this matches your `password` column
+    }
 
-    // public function wishlists(): HasMany
-    // {
-      // return $this->hasMany(ProductWishlist::class);
-    // }
-    
-    public function product_orders(): HasMany
+    /**
+     * Relationship with ProductOrder (one-to-many).
+     */
+    public function productOrders(): HasMany
     {
         return $this->hasMany(ProductOrder::class);
     }
-    public function product_order(): HasOne
-    {
-        return $this->hasOne(ProductOrder::class);
-    }
-    public function product_returns(): HasMany
+
+    /**
+     * Relationship with ProductReturn (one-to-many).
+     */
+    public function productReturns(): HasMany
     {
         return $this->hasMany(ProductReturn::class);
     }
 
-    public function coupon(): HasMany
+    /**
+     * Relationship with Coupon (one-to-many).
+     */
+    public function coupons(): HasMany
     {
         return $this->hasMany(Coupon::class);
     }
-    // public function customer_payment(): HasMany
-    // {
-        // return $this->hasMany(CustomerPayment::class);
-    // }
-	// public function customer_point(): HasMany
-    // {
-        // return $this->hasMany(CustomerPoint::class);
-    // }
-
-    
 }
