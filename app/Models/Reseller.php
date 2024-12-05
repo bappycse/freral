@@ -55,30 +55,6 @@ class Reseller extends Authenticatable
      */
     public function getAuthPassword()
     {
-        return $this->password; // Ensure this matches your `password` column
-    }
-
-    /**
-     * Relationship with ProductOrder (one-to-many).
-     */
-    public function productOrders(): HasMany
-    {
-        return $this->hasMany(ProductOrder::class);
-    }
-
-    /**
-     * Relationship with ProductReturn (one-to-many).
-     */
-    public function productReturns(): HasMany
-    {
-        return $this->hasMany(ProductReturn::class);
-    }
-
-    /**
-     * Relationship with Coupon (one-to-many).
-     */
-    public function coupons(): HasMany
-    {
-        return $this->hasMany(Coupon::class);
+        return $this->password; // Ensure this matches your password column
     }
 }

@@ -358,7 +358,7 @@
                                             <option value="">Select Area</option>
                                         </select>
                                     </span>
-                                    <span id="area"></span>
+                                    <!--span id="area"></span-->
                                     @error('area_id')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -560,8 +560,9 @@
                         //console.log(value);
                     });
                     ht += '</select>';
-                    $('#ar').hide();
-                    $('#area').html(ht);
+                    //$('#ar').hide();
+                    //$('#area').html(ht);
+                    $('#ar').html(ht);
 
                 }
             });

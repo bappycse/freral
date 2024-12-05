@@ -39,7 +39,7 @@ class ResellerStore extends Model
      */
     public function reseller(): BelongsTo
     {
-        return $this->belongsTo(Reseller::class, 'id', 'reseller_id');
+        return $this->belongsTo(Reseller::class, 'reseller_id', 'id');
     }
 
     /**
@@ -47,7 +47,7 @@ class ResellerStore extends Model
      */
     public function division(): BelongsTo
     {
-        return $this->belongsTo(Division::class, 'division_id');
+        return $this->belongsTo(Division::class, 'store_division_id', 'id');
     }
 
     /**
@@ -55,7 +55,7 @@ class ResellerStore extends Model
      */
     public function district(): BelongsTo
     {
-        return $this->belongsTo(District::class, 'district_id');
+        return $this->belongsTo(District::class, 'store_district_id', 'id');
     }
 
     /**
@@ -63,6 +63,6 @@ class ResellerStore extends Model
      */
     public function area(): BelongsTo
     {
-        return $this->belongsTo(Area::class, 'area_id');
+        return $this->belongsTo(Area::class, 'area_id', 'id');
     }
 }
