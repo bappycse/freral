@@ -1773,7 +1773,7 @@ class ProductController extends Controller
 				$query->with(['warehouse', 'customer', 'user']);
 			}])
 			->where('product_id', $id)
-			->paginate(50, ['*'], 'sales');
+			->paginate(10, ['*'], 'sales');
 
 		$data['purchase'] = PurchaseItem::orderBy('id', 'DESC')
 			->with('purchase', 'warehouse')

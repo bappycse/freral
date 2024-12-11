@@ -156,7 +156,8 @@ class SaleController extends Controller
     public function store(Request $request)
     {
         // return $request->all();
-        $total_qty = $request->quantity1;
+        //$total_qty = $request->quantity1;
+        $total_qty = 0;
         $taxes_value =  $request->taxes_value ? $request->taxes_value : 0;
         $shipping = $request->shipping_charge ? $request->shipping_charge : 0;
         $total = $request->sub_total_amount + $taxes_value + $shipping;
@@ -181,6 +182,12 @@ class SaleController extends Controller
                 }else{
                     $sales_price=$product['sale_price'];
                 }
+				
+				if($product['sale_quantity']==''){
+					$quantity=1;
+				}else{
+					$quantity=$product['sale_quantity'];
+				}
                 $product_item = [
                     'product_id' => $product['product_id'],
                     'warehouse_id' => intval($product['warehouse_id']),
@@ -194,8 +201,8 @@ class SaleController extends Controller
                     'unit_price' => $product['price'],
                     // 'unit_discount' => $product['price'] - $product['offer_price'],
                     'price' => $sales_price,
-                    'quantity' => $product['sale_quantity'],
-                    'sale_quantity' => $product['sale_quantity'],
+                    'quantity' => $quantity,
+                    'sale_quantity' => $quantity,
                     // 'total_discount' => $request->discounts,
                     // 'tax_rate_id' => $request->tax_rate_id,
                     // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
@@ -203,6 +210,7 @@ class SaleController extends Controller
                     'product_type' => $product['product_type'],
                 ];
                 array_push($product_items, $product_item);
+				$total_qty=+$quantity;
             }
 
             // if ($request->hasfile('attachment')) {
