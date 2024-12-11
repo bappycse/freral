@@ -1132,68 +1132,69 @@
 
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                                     @forelse ($data['sales'] as $item)
-                                                        <tr class="" id="">
-                                                            <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center"
-                                                                onClick="saleDetails({{ $item->order->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->order->order_date }}</td>
-                                                            <td onClick="saleDetails({{ $item->order->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->order->reference_no }}</td>
-                                                            <td onClick="saleDetails({{ $item->order->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->order->user ? ucfirst($item->order->user->name) : '' }}
-                                                            </td>
-                                                            <td onClick="saleDetails({{ $item->order->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->order->customer ? ucfirst($item->order->customer->name) : '' }}
-                                                            </td>
-                                                            <td class="text-center">
-                                                                @php
-                                                                    $extrastr = $item->order->id;
-                                                                    if (strlen($item->order->id) < 6) {
-                                                                        $extrastr = substr(
-                                                                            '000000',
-                                                                            0,
-                                                                            floor(6 - strlen($item->order->id)),
-                                                                        );
-                                                                } @endphp
-                                                                <a
-                                                                    href="{{ route('admin.sales.view', $item->order->id) }}">
-                                                                    ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
-                                                                </a>
-                                                            </td>
-                                                            <td class="text-center"
-                                                                onClick="saleDetails({{ $item->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ (float) $item->quantity, 5, '.', '' }}</td>
-                                                            <td class="text-center"
-                                                                onClick="saleDetails({{ $item->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->price }}</td>
-                                                            <td class="" onClick="saleDetails({{ $item->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                <div class="text-right">
-                                                                    {{ $item->order->grand_total }}</div>
-                                                            </td>
-                                                            <td>
-                                                                @if ($item->status == 0)
-                                                                    <div class="text-center"><span
-                                                                            class=" label label-danger">Returned</span>
-                                                                    </div>
-                                                                @elseif($item->status == 2)
-                                                                    <div class="text-center"><span
-                                                                            class=" label label-warning">Partial-Returned</span>
-                                                                    </div>
-                                                                @else
-                                                                    <div class="text-center"><span
-                                                                            class=" label label-success">In Order</span>
-                                                                    </div>
-                                                                @endif
-                                                            </td>
-                                                        </tr>
-
+														@if(isset($item->order->id))
+															<tr class="" id="">
+																<td class="text-center">{{ $loop->iteration }}</td>
+																<td class="text-center"
+																	onClick="saleDetails({{ $item->order->id }})"
+																	data-toggle="modal" data-target="#modalDetails">
+																	{{ $item->order->order_date }}</td>
+																<td onClick="saleDetails({{ $item->order->id }})"
+																	data-toggle="modal" data-target="#modalDetails">
+																	{{ $item->order->reference_no }}</td>
+																<td onClick="saleDetails({{ $item->order->id }})"
+																	data-toggle="modal" data-target="#modalDetails">
+																	{{ $item->order->user ? ucfirst($item->order->user->name) : '' }}
+																</td>
+																<td onClick="saleDetails({{ $item->order->id }})"
+																	data-toggle="modal" data-target="#modalDetails">
+																	{{ $item->order->customer ? ucfirst($item->order->customer->name) : '' }}
+																</td>
+																<td class="text-center">
+																	@php
+																		$extrastr = $item->order->id;
+																		if (strlen($item->order->id) < 6) {
+																			$extrastr = substr(
+																				'000000',
+																				0,
+																				floor(6 - strlen($item->order->id)),
+																			);
+																	} @endphp
+																	<a
+																		href="{{ route('admin.sales.view', $item->order->id) }}">
+																		ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
+																	</a>
+																</td>
+																<td class="text-center"
+																	onClick="saleDetails({{ $item->id }})"
+																	data-toggle="modal" data-target="#modalDetails">
+																	{{ (float) $item->quantity, 5, '.', '' }}</td>
+																<td class="text-center"
+																	onClick="saleDetails({{ $item->id }})"
+																	data-toggle="modal" data-target="#modalDetails">
+																	{{ $item->price }}</td>
+																<td class="" onClick="saleDetails({{ $item->id }})"
+																	data-toggle="modal" data-target="#modalDetails">
+																	<div class="text-right">
+																		{{ $item->order->grand_total }}</div>
+																</td>
+																<td>
+																	@if ($item->status == 0)
+																		<div class="text-center"><span
+																				class=" label label-danger">Returned</span>
+																		</div>
+																	@elseif($item->status == 2)
+																		<div class="text-center"><span
+																				class=" label label-warning">Partial-Returned</span>
+																		</div>
+																	@else
+																		<div class="text-center"><span
+																				class=" label label-success">In Order</span>
+																		</div>
+																	@endif
+																</td>
+															</tr>
+														@endif
                                                     @empty
                                                         <tr>
                                                             <td>No Date found</td>
@@ -1274,70 +1275,71 @@
 
                                                     <tbody role="alert" aria-live="polite" aria-relevant="all">
                                                         @forelse ($data['ComboSales'] as $item)
-                                                            <tr class="" id="">
-                                                                <td class="text-center">{{ $loop->iteration }}</td>
-                                                                <td class="text-center"
-                                                                    onClick="saleDetails({{ $item->order->id }})"
-                                                                    data-toggle="modal" data-target="#modalDetails">
-                                                                    {{ $item->order->order_date }}</td>
-                                                                <td onClick="saleDetails({{ $item->order->id }})"
-                                                                    data-toggle="modal" data-target="#modalDetails">
-                                                                    {{ $item->order->reference_no }}</td>
-                                                                <td onClick="saleDetails({{ $item->order->id }})"
-                                                                    data-toggle="modal" data-target="#modalDetails">
-                                                                    {{ $item->order->user ? ucfirst($item->order->user->name) : '' }}
-                                                                </td>
-                                                                <td onClick="saleDetails({{ $item->order->id }})"
-                                                                    data-toggle="modal" data-target="#modalDetails">
-                                                                    {{ $item->order->customer ? ucfirst($item->order->customer->name) : '' }}
-                                                                </td>
-                                                                <td class="text-center">
-                                                                    @php
-                                                                        $extrastr = $item->order->id;
-                                                                        if (strlen($item->order->id) < 6) {
-                                                                            $extrastr = substr(
-                                                                                '000000',
-                                                                                0,
-                                                                                floor(6 - strlen($item->order->id)),
-                                                                            );
-                                                                    } @endphp
-                                                                    <a
-                                                                        href="{{ route('admin.sales.view', $item->order->id) }}">
-                                                                        ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
-                                                                    </a>
-                                                                </td>
-                                                                <td class="text-center"
-                                                                    onClick="saleDetails({{ $item->id }})"
-                                                                    data-toggle="modal" data-target="#modalDetails">
-                                                                    {{ (float) $item->quantity, 5, '.', '' }}</td>
-                                                                <td class="text-center"
-                                                                    onClick="saleDetails({{ $item->id }})"
-                                                                    data-toggle="modal" data-target="#modalDetails">
-                                                                    {{ $item->price }}</td>
-                                                                <td class=""
-                                                                    onClick="saleDetails({{ $item->id }})"
-                                                                    data-toggle="modal" data-target="#modalDetails">
-                                                                    <div class="text-right">
-                                                                        {{ $item->order->grand_total }}</div>
-                                                                </td>
-                                                                <td>
-                                                                    @if ($item->status == 0)
-                                                                        <div class="text-center"><span
-                                                                                class=" label label-danger">Returned</span>
-                                                                        </div>
-                                                                    @elseif($item->status == 2)
-                                                                        <div class="text-center"><span
-                                                                                class=" label label-warning">Partial-Returned</span>
-                                                                        </div>
-                                                                    @else
-                                                                        <div class="text-center"><span
-                                                                                class=" label label-success">In
-                                                                                Order</span>
-                                                                        </div>
-                                                                    @endif
-                                                                </td>
-                                                            </tr>
-
+															@if(isset($item->order->id))
+																<tr class="" id="">
+																	<td class="text-center">{{ $loop->iteration }}</td>
+																	<td class="text-center"
+																		onClick="saleDetails({{ $item->order->id }})"
+																		data-toggle="modal" data-target="#modalDetails">
+																		{{ $item->order->order_date }}</td>
+																	<td onClick="saleDetails({{ $item->order->id }})"
+																		data-toggle="modal" data-target="#modalDetails">
+																		{{ $item->order->reference_no }}</td>
+																	<td onClick="saleDetails({{ $item->order->id }})"
+																		data-toggle="modal" data-target="#modalDetails">
+																		{{ $item->order->user ? ucfirst($item->order->user->name) : '' }}
+																	</td>
+																	<td onClick="saleDetails({{ $item->order->id }})"
+																		data-toggle="modal" data-target="#modalDetails">
+																		{{ $item->order->customer ? ucfirst($item->order->customer->name) : '' }}
+																	</td>
+																	<td class="text-center">
+																		@php
+																			$extrastr = $item->order->id;
+																			if (strlen($item->order->id) < 6) {
+																				$extrastr = substr(
+																					'000000',
+																					0,
+																					floor(6 - strlen($item->order->id)),
+																				);
+																		} @endphp
+																		<a
+																			href="{{ route('admin.sales.view', $item->order->id) }}">
+																			ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
+																		</a>
+																	</td>
+																	<td class="text-center"
+																		onClick="saleDetails({{ $item->id }})"
+																		data-toggle="modal" data-target="#modalDetails">
+																		{{ (float) $item->quantity, 5, '.', '' }}</td>
+																	<td class="text-center"
+																		onClick="saleDetails({{ $item->id }})"
+																		data-toggle="modal" data-target="#modalDetails">
+																		{{ $item->price }}</td>
+																	<td class=""
+																		onClick="saleDetails({{ $item->id }})"
+																		data-toggle="modal" data-target="#modalDetails">
+																		<div class="text-right">
+																			{{ $item->order->grand_total }}</div>
+																	</td>
+																	<td>
+																		@if ($item->status == 0)
+																			<div class="text-center"><span
+																					class=" label label-danger">Returned</span>
+																			</div>
+																		@elseif($item->status == 2)
+																			<div class="text-center"><span
+																					class=" label label-warning">Partial-Returned</span>
+																			</div>
+																		@else
+																			<div class="text-center"><span
+																					class=" label label-success">In
+																					Order</span>
+																			</div>
+																		@endif
+																	</td>
+																</tr>
+															@endif
                                                         @empty
                                                             <tr>
                                                                 <td>No Date found</td>
@@ -1413,62 +1415,64 @@
 
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                                     @forelse ($data['return'] as $item)
-                                                        <tr class="">
-                                                            <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center"
-                                                                onClick="returnProductDetails({{ $item->product_return->id }})"
-                                                                data-toggle="modal" data-target="#returnModalDetails">
-                                                                {{ $item->product_return->return_date }}</td>
-                                                            <td class="text-center">
+														@if($item->product_return->id))
+															<tr class="">
+																<td class="text-center">{{ $loop->iteration }}</td>
+																<td class="text-center"
+																	onClick="returnProductDetails({{ $item->product_return->id }})"
+																	data-toggle="modal" data-target="#returnModalDetails">
+																	{{ $item->product_return->return_date }}</td>
+																<td class="text-center">
 
-                                                                @php
-                                                                    $extrastr = $item->product_return;
-                                                                    if (strlen($item->product_return->order_id) < 6) {
-                                                                        $extrastr = substr(
-                                                                            '000000',
-                                                                            0,
-                                                                            floor(
-                                                                                6 -
-                                                                                    strlen(
-                                                                                        $item->product_return->order_id,
-                                                                                    ),
-                                                                            ),
-                                                                        );
-                                                                } @endphp
+																	@php
+																		$extrastr = $item->product_return;
+																		if (strlen($item->product_return->order_id) < 6) {
+																			$extrastr = substr(
+																				'000000',
+																				0,
+																				floor(
+																					6 -
+																						strlen(
+																							$item->product_return->order_id,
+																						),
+																				),
+																			);
+																	} @endphp
 
-                                                                @if ($item->product_return->order_id)
-                                                                    <a
-                                                                        href="{{ route('admin.returns.show', $item->product_return->id) }}">
-                                                                        ORD-{{ date('Ymd', strtotime($item->product_return->return_date)) . '-' . $extrastr . $item->product_return->order_id }}
-                                                                    </a>
-                                                                @endif
-                                                            </td>
-                                                            <td class="text-center"
-                                                                onClick="returnProductDetails({{ $item->product_return->id }})"
-                                                                data-toggle="modal" data-target="#returnModalDetails">
-                                                                {{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}
-                                                            </td>
-                                                            <td class="text-center"
-                                                                onClick="customerView({{ $item->customer_id }})"
-                                                                class="external" data-toggle="modal"
-                                                                data-target="#customerModalView" tabindex="-1">
-                                                                {{ $item->customer ? ucfirst($item->customer->name) : '' }}
-                                                            </td>
-                                                            <td class="text-center"
-                                                                onClick="returnProductDetails({{ $item->product_return->id }})"
-                                                                data-toggle="modal" data-target="#returnModalDetails">
-                                                                {{ $item->quantity }}</td>
-                                                            <td class="text-center">
-                                                                <div class="text-right"
-                                                                    onClick="returnProductDetails({{ $item->product_return->id }})"
-                                                                    data-toggle="modal" data-target="#returnModalDetails">
-                                                                    {{ $item->price }}</div>
-                                                            </td>
-                                                            <td class="">
-                                                                <div class="text-right">{{ $item->total_amount }}
-                                                                </div>
-                                                            </td>
-                                                        </tr>
+																	@if ($item->product_return->order_id)
+																		<a
+																			href="{{ route('admin.returns.show', $item->product_return->id) }}">
+																			ORD-{{ date('Ymd', strtotime($item->product_return->return_date)) . '-' . $extrastr . $item->product_return->order_id }}
+																		</a>
+																	@endif
+																</td>
+																<td class="text-center"
+																	onClick="returnProductDetails({{ $item->product_return->id }})"
+																	data-toggle="modal" data-target="#returnModalDetails">
+																	{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}
+																</td>
+																<td class="text-center"
+																	onClick="customerView({{ $item->customer_id }})"
+																	class="external" data-toggle="modal"
+																	data-target="#customerModalView" tabindex="-1">
+																	{{ $item->customer ? ucfirst($item->customer->name) : '' }}
+																</td>
+																<td class="text-center"
+																	onClick="returnProductDetails({{ $item->product_return->id }})"
+																	data-toggle="modal" data-target="#returnModalDetails">
+																	{{ $item->quantity }}</td>
+																<td class="text-center">
+																	<div class="text-right"
+																		onClick="returnProductDetails({{ $item->product_return->id }})"
+																		data-toggle="modal" data-target="#returnModalDetails">
+																		{{ $item->price }}</div>
+																</td>
+																<td class="">
+																	<div class="text-right">{{ $item->total_amount }}
+																	</div>
+																</td>
+															</tr>
+														@endif
                                                     @empty
                                                         <tr>
                                                             <td>No Date Found</td>
