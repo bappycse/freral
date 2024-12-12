@@ -29,7 +29,7 @@
                                             class="fa fa-barcode addIcon fa-2x"></i> </div>
                                     <input type="text" name="add_item" value="" onclick="set_null();"
                                         id="add_item" class="form-control ui-autocomplete-input input-lg"
-                                        placeholder="Please add products to order list" autocomplete="on">
+                                        placeholder="Please add products to order list" style="display: table-cell!important;" autocomplete="on">
                                     <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
                                         <a href="#" id="addManually" class="tip" title=""
                                             data-original-title="Add Product Manually" tabindex="-1"> <i
@@ -512,7 +512,7 @@
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
                                         <input type="text" name="paid" id="paid" value="0"
-                                            onclick="paid_null();" class="form-control" onKeyup="paidAmount()">
+                                            style="display:block!important;" onclick="paid_null();" class="form-control" onKeyup="paidAmount()">
 
                                     </div>
                                 </div>
