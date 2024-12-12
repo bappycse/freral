@@ -1664,7 +1664,7 @@ class SaleController extends Controller
         ];
 
         $order_details=ProductOrder::where('id', $request->sales_id)->update($purchase_payment);
-		$result = ProductOrder::findOrFail($request->sales_id);
+		//$result = ProductOrder::findOrFail($request->sales_id);
 		
 		// if($result->reseller_id!=''){
 			
@@ -1689,7 +1689,7 @@ class SaleController extends Controller
             'status' => 1,
         ];
 		
-        CustomerPayment::create($purchase_payment);
+        CustomerPayment::create($customer_payment);
 		
         return redirect()->back()->with('success', 'Payment  successfully!');
     }
