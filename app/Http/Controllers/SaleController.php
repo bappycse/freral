@@ -156,8 +156,8 @@ class SaleController extends Controller
     public function store(Request $request)
     {
         // return $request->all();
-        //$total_qty = $request->quantity1;
-        $total_qty = 0;
+        $total_qty = $request->quantity1;
+        //$total_qty = 0;
         $taxes_value =  $request->taxes_value ? $request->taxes_value : 0;
         $shipping = $request->shipping_charge ? $request->shipping_charge : 0;
         $total = $request->sub_total_amount + $taxes_value + $shipping;
@@ -210,7 +210,7 @@ class SaleController extends Controller
                     'product_type' => $product['product_type'],
                 ];
                 array_push($product_items, $product_item);
-				$total_qty=+$quantity;
+				//$total_qty=+$quantity;
             }
 
             // if ($request->hasfile('attachment')) {
@@ -1635,11 +1635,11 @@ class SaleController extends Controller
     }
     public function sales_payment(Request $request)
     {
-        // return $request->all();
+         //return $request->all();
         $old_due_amount = $request->old_due_amount;
         $amount = $request->amount;
         $paid_amount = $request->paid_amount;
-        // $total_amount = $request->total_amount;
+        $total_amount = $request->total_amount;
         $present_due = $old_due_amount - $amount;
         $present_paid = $paid_amount + $amount;
         $payment_status = '';
@@ -1654,7 +1654,7 @@ class SaleController extends Controller
             // Partial
             $payment_status = 2;
         }
-
+		///return $payment_status;
 
         $purchase_payment = [
             'due' => $present_due,
@@ -1663,9 +1663,16 @@ class SaleController extends Controller
             // 'id' =>$request->customer_id,
         ];
 
-        ProductOrder::where('id', $request->sales_id)->update($purchase_payment);
-
-        $purchase_payment = [
+        $order_details=ProductOrder::where('id', $request->sales_id)->update($purchase_payment);
+		$result = ProductOrder::findOrFail($request->sales_id);
+		
+		// if($result->reseller_id!=''){
+			
+		// }else{
+			
+		// }
+		
+        $customer_payment = [
             'customer_id' => $request->customer_id,
             'sales_id' => $request->sales_id,
             'amount' => $request->amount,
@@ -1681,7 +1688,9 @@ class SaleController extends Controller
             'note' => $request->note,
             'status' => 1,
         ];
+		
         CustomerPayment::create($purchase_payment);
+		
         return redirect()->back()->with('success', 'Payment  successfully!');
     }
 
