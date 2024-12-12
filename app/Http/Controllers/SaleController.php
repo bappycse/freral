@@ -206,7 +206,7 @@ class SaleController extends Controller
                     // 'total_discount' => $request->discounts,
                     // 'tax_rate_id' => $request->tax_rate_id,
                     // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
-                    'total_amount' => $sales_price * $product['sale_quantity'],
+                    'total_amount' => $sales_price * $quantity,
                     'product_type' => $product['product_type'],
                 ];
                 array_push($product_items, $product_item);
