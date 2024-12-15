@@ -1528,31 +1528,7 @@
             }
         }
 
-        // function getDistrict() {
-        //     var division_id = $('#divison_id').val();
-        //     // console.log(division_id);
-        //     $.ajax({
-        //         type: "get",
-        //         url: "{{ route('admin.people.getDistrict') }}",
-        //         data: {
-        //             division_id
-        //         },
-        //         dataType: "json",
-        //         success: function(response) {
-        //             console.log(response.districts);
-        //             var ht = `<select class="form-control" id="district_id" name="district_id" onChange="getArea()">
-    //                 <option value="">Selecet District</option>`;
-        //             $.each(response.districts, function(key, value) {
-        //                 ht += `<option value="${value.id}">${value.district_name}</option>`;
-        //                 // console.log(value);
-        //             });
-        //             ht += `</select>`;
-        //             $('#dist').hide();
-        //             $('#district').html(ht);
-
-        //         }
-        //     });
-        // }
+       
 
         function getArea() {
             var district_id = $('#district_id').val();
@@ -1578,7 +1554,6 @@
                 }
             });
         }
-
 
         function getAreaEdit() {
             var district_id = $('#edit_district_id').val();
@@ -1670,31 +1645,6 @@
             });
 
         });
-
-        function getArea() {
-            var district_id = $('#district_id').val();
-            // console.log(district_id);
-            $.ajax({
-                type: "get",
-                url: "{{ route('admin.people.getArea') }}",
-                data: {
-                    district_id
-                },
-                dataType: "json",
-                success: function(response) {
-                    // console.log(response.area);
-                    var ht = `<select class="form-control" name="area_id" id="area_id" required>`;
-                    $.each(response.area, function(key, value) {
-                        ht += `<option value="${value.id}">${value.name}</option>`;
-                        // console.log(value);
-                    });
-                    ht += `</select>`;
-                    $('#ar').hide();
-                    $('#area').html(ht);
-
-                }
-            });
-        }
 
         function saveCustomer() {
             // $('#saleCuatomerForm').submit();

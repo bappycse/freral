@@ -657,7 +657,7 @@
                     $("#amount").val(data.due);
                     $("#old_due_amount").val(data.due);
                     $("#paid_amount").val(data.paid);
-                    $("#total_amount").val(data.total_amount);
+                    $("#total_amount").val(data.grand_total);
                     $("#customerId").val(data.customer_id);
                     $("#sId").val(data.id);
                     // console.log(data.id);

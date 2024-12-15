@@ -1635,7 +1635,7 @@ class SaleController extends Controller
     }
     public function sales_payment(Request $request)
     {
-         //return $request->all();
+        //return $request->all();
         $old_due_amount = $request->old_due_amount;
         $amount = $request->amount;
         $paid_amount = $request->paid_amount;
@@ -1662,7 +1662,9 @@ class SaleController extends Controller
             'payment_status' => $payment_status,
             // 'id' =>$request->customer_id,
         ];
-
+		
+		
+		//return $payment_status;
         $order_details=ProductOrder::where('id', $request->sales_id)->update($purchase_payment);
 		//$result = ProductOrder::findOrFail($request->sales_id);
 		
