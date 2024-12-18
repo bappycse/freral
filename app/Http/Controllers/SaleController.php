@@ -40,7 +40,6 @@ class SaleController extends Controller
     }
     public function index(Request $request)
     {
-
         $warehouses = Warehouse::all();
         $per_page = \Request::get('per_page') ?: 20;
         $keyword = $request->keyword;
@@ -51,6 +50,7 @@ class SaleController extends Controller
             ->WithSaleFilters($keyword)
             ->paginate($per_page)
             ->withQueryString();
+		return $orders;
         return view('admin.pages.sales.index', compact('orders', 'warehouses', 'per_page', 'keyword'));
     }
 
