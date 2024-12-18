@@ -137,6 +137,10 @@
                             </tbody>
                         </table>
                     </div>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6"></div>
+                        <div class="text-right col-sm-6 col-md-6"> {{ $data['customer_payment']->links() }}</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -346,12 +350,12 @@
                 $("#payment_method").hide();
                 $("#credit_card").html(ht);
             } else if (paid_by == 'Cheque') {
-                ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>   
+                ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>
                 <input name="cheque_no" type="number" id="cheque_no" class="form-control cheque_no" required placeholder="Enter Cheque Number">
                             </div>`;
                 $("#credit_card").html(ht);
             } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
-                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>   
+                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>
                 <input name="mobile_banking" type="number" id="mobile_banking" class="form-control" required placeholder="Enter Transaction Number">
                             </div>`;
                 $("#credit_card").html(ht);
@@ -389,13 +393,13 @@
                 $("#edit_payment_method").hide();
                 $("#edit_credit_card").html(ht);
             } else if (paid_by == 'Cheque') {
-                ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>   
+                ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>
                 <input name="cheque_no" type="number" id="cheque_no" class="form-control cheque_no" value="" required placeholder="Enter Cheque Number">
                             </div>`;
                 $("#edit_payment_method").hide();
                 $("#edit_credit_card").html(ht);
             } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
-                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>   
+                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>
                 <input name="mobile_banking" type="number" id="mobile_banking" class="form-control" value="" required placeholder="Enter Transaction Number">
                             </div>`;
                 $("#edit_payment_method").hide();

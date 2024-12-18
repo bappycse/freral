@@ -182,12 +182,12 @@
 											@else
 												@if ($item->reseller_id != null)
 													@php
-														$reseller = App\Models\Reseller::where('id', $item->reseller_id)->first();
+														$resellerstore = App\Models\ResellerStore::where('reseller_id', $item->reseller_id)->first();
 
 													@endphp
 													<td class="text-center" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-												{{ $reseller->name }}
+												{{ $resellerstore->store_name }}
 												</td>
 												@else
 												<td class="text-center" onClick="saleDetails({{ $item->id }})"
@@ -368,14 +368,25 @@
                                                         <li><a href="{{ route('admin.sales.generatePDF', $item->id) }}"><i
                                                                     class="fa fa-file-pdf-o"></i> Download as PDF</a>
                                                         </li>
-                                                        <li><a href="{{ route('admin.sales.printInvoice', $item->id) }}"
-                                                                target="_blank"><i class="fa fa-print"></i> Print
-                                                                invoice</a>
-                                                        </li>
-														<li><a href="{{ route('admin.sales.printStoreInvoice', $item->id) }}"
+                                                        
+														@if($item->reseller_id!='')
+															<li><a href="{{ route('admin.sales.printResellerInvoice', $item->id) }}"
+                                                                target="_blank"><i class="fa fa-print"></i> Reseller Invoice</a>
+															</li>
+															<li><a href="{{ route('admin.sales.printCustomerInvoice', $item->id) }}"
+                                                                target="_blank"><i class="fa fa-print"></i> Customer Invoice</a>
+															</li>
+														@else
+															<li><a href="{{ route('admin.sales.printInvoice', $item->id) }}"
+																	target="_blank"><i class="fa fa-print"></i> Print
+																	invoice</a>
+															</li>
+															<li><a href="{{ route('admin.sales.printStoreInvoice', $item->id) }}"
                                                                 target="_blank"><i class="fa fa-print"></i> Print Store
                                                                 invoice</a>
-                                                        </li>
+															</li>
+														@endif
+														
                                                         <li><a href="" data-toggle="modal"
                                                                 data-target="#myModal"><i class="fa fa-envelope"></i>
                                                                 Email Sale </a>

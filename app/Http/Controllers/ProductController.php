@@ -182,6 +182,7 @@ class ProductController extends Controller
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
                 $data['cost_price'] = $request->cost_price != NULL ? $request->cost_price : 0;
+                $data['wholesale_price'] = $request->wholesale_price != NULL ? $request->wholesale_price : 0;
                 $data['status'] = $request->cost_price == 0 ? 0 : 1;
                 $data['status_2'] = 0;
 
@@ -352,6 +353,7 @@ class ProductController extends Controller
             'shipping_type',
             'flat_rate_value',
             'cost_price',
+            'wholesale_price',
 
             'product_unit_id',
             'weight',
@@ -609,6 +611,7 @@ class ProductController extends Controller
             'shipping_type',
             'flat_rate_value',
             'cost_price',
+            'wholesale_price',
 
             'product_unit_id',
             'weight',

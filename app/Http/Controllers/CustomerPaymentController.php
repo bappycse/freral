@@ -8,11 +8,12 @@ use Illuminate\Http\Request;
 
 class CustomerPaymentController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $data['customer'] = Customer::orderBy('id', 'DESC')->get();
+        $per_page = \Request::get('per_page') ?: 100;
+        $data['customer'] = Customer::orderBy('id', 'DESC')->paginate($per_page);
         $data['customer_payment'] = CustomerPayment::with('customer')
-        ->orderBy('id', 'DESC')->get();
+        ->orderBy('id', 'DESC')->paginate($per_page);
         return view('admin.pages.people.customer-payment.index', compact('data'));
     }
 
@@ -26,13 +27,13 @@ class CustomerPaymentController extends Controller
         $customerPaymentData = [
             'customer_id' => $request->customer,
             'amount' => $request->amount,
-            'date' => $request->date, 
-            'paid_by' => $request->paid_by, 
-            'pcc_no' => $request->pcc_no, 
-            'pcc_holder' => $request->pcc_holder, 
-            'phone' => $request->phone, 
-            'cheque_no' => $request->cheque_no, 
-            'mobile_banking' => $request->mobile_banking, 
+            'date' => $request->date,
+            'paid_by' => $request->paid_by,
+            'pcc_no' => $request->pcc_no,
+            'pcc_holder' => $request->pcc_holder,
+            'phone' => $request->phone,
+            'cheque_no' => $request->cheque_no,
+            'mobile_banking' => $request->mobile_banking,
             'note' => $request->comment,
             'status' => 1,
         ];
@@ -62,14 +63,14 @@ class CustomerPaymentController extends Controller
         $customerPaymentData = [
             'customer_id' => $request->customer,
             'amount' => $request->amount,
-            'date' => $request->date, 
-            'paid_by' => $request->paid_by, 
-            'pcc_no' => $request->pcc_no, 
-            'pcc_holder' => $request->pcc_holder, 
-            'phone' => $request->phone, 
-            'cheque_no' => $request->cheque_no, 
-            'mobile_banking' => $request->mobile_banking, 
-            'note' => $request->comment, 
+            'date' => $request->date,
+            'paid_by' => $request->paid_by,
+            'pcc_no' => $request->pcc_no,
+            'pcc_holder' => $request->pcc_holder,
+            'phone' => $request->phone,
+            'cheque_no' => $request->cheque_no,
+            'mobile_banking' => $request->mobile_banking,
+            'note' => $request->comment,
             'status' => 1,
         ];
         // return $customerPaymentData;

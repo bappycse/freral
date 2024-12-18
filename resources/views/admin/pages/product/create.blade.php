@@ -221,7 +221,10 @@
                             <input class="form-control set_null" type="number" value="0" name="cost_price"
                                 id="cost_price" />
                             {{-- <div class="error-msg" id="cost_price_error"></div> --}}
-
+							<label for="wholesale_price">WholeSale Price </label>
+                            <input class="form-control set_null" type="number" value="0" name="wholesale_price"
+                                id="wholesale_price" />
+							{{-- <div class="error-msg" id="wholesale_price_error"></div> --}}
                         </div>
                     </div>
                 </form>

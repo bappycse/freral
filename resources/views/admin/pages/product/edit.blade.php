@@ -251,10 +251,16 @@
                                 @endforelse
                             </select>
                             <div class="error-msg" id="manufacture_country_error"></div>
+							
                             <label for="cost_price">Cost Price </label>
                             <input class="form-control set_null" name="cost_price" value="{{ $product->cost_price }}"
                                 id="cost_price" />
                             {{-- <div class="error-msg" id="cost_price_error"></div> --}}
+							
+                            <label for="wholesale_price">WholeSale Price </label>
+                            <input class="form-control set_null" name="wholesale_price" value="{{ $product->wholesale_price }}"
+                                id="wholesale_price" />
+                            {{-- <div class="error-msg" id="wholesale_price_error"></div> --}}
 
                         </div>
                     </div>

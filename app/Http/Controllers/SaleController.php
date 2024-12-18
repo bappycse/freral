@@ -1463,6 +1463,39 @@ class SaleController extends Controller
         }])->where('order_id', $id)->get();
         return view('admin.pages.sales.printStoreInvoice', compact('data', 'sales_return'));
     }
+	//reseller invoice function
+	public function printResellerInvoice($id)
+    {
+        $product_order = ['print_status' => 1];
+
+        $productOrder = ProductOrder::findOrFail($id);
+        $productOrder->update($product_order);
+
+        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
+        $sales_return = ProductReturn::with(['customer', 'user', 'warehouse', 'product_return_item' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->where('order_id', $id)->get();
+        return view('admin.pages.sales.reseller.printResellerInvoice', compact('data', 'sales_return'));
+    }
+	
+	 public function printCustomerInvoice($id)
+    {
+        $product_order = ['print_status' => 1];
+
+        $productOrder = ProductOrder::findOrFail($id);
+        $productOrder->update($product_order);
+
+        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
+        $sales_return = ProductReturn::with(['customer', 'user', 'warehouse', 'product_return_item' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->where('order_id', $id)->get();
+        return view('admin.pages.sales.reseller.printCustomerInvoice', compact('data', 'sales_return'));
+    }
+	//reseller invoice function
 
     public function salesSearch(Request $request, $id)
     {
