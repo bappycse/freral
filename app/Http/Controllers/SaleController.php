@@ -50,7 +50,7 @@ class SaleController extends Controller
             ->WithSaleFilters($keyword)
             ->paginate($per_page)
             ->withQueryString();
-		return $orders;
+		//return $orders;
         return view('admin.pages.sales.index', compact('orders', 'warehouses', 'per_page', 'keyword'));
     }
 
