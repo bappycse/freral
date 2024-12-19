@@ -50,11 +50,11 @@
 									<a href="" class="ComName">
 									@if ($data->reseller_id != null)
 										@php
-											$resellerstore = App\Models\ResellerStore::where('reseller_id', $data->reseller_id)->first();
+											$resellerstore = App\Models\ResellerStore::with('district')->where('reseller_id', $data->reseller_id)->first();
 
 										@endphp
 										
-										<img src="{{ @App::make('url')->to('/') . $resellerstore->logo }}" alt="{{ $resellerstore->store_name }}">
+										<img src="https://backend.azanwholesale.com/{{ str_replace('public', '', $resellerstore->logo) }}" alt="{{ $resellerstore->store_name }}">
 										
 									@endif
 									</a>
@@ -70,8 +70,9 @@
 								</h3>
 								
 										<h3 class="addressHead" style="line-height:16px;">
-											<br />{{ $resellerstore ? $resellerstore->store_address : '' }}<br />{{ $resellerstore ? $resellerstore->store_phone : '' }}
+											<br />{{ $resellerstore ? $resellerstore->store_phone : '' }}
 											<br />{{ $resellerstore ? $resellerstore->email : '' }}
+											<br />{{ $resellerstore ? $resellerstore->store_address : '' }}, {{ $resellerstore ? $resellerstore->district->district_name : '' }}
 										</h3>
 									
 							</td>
@@ -80,24 +81,6 @@
 							<td colspan="2"><br /><br /></td>
 						</tr>
 						<tr>
-							<td align="left" valign="top" width="50%">
-								<table width="95%" border="0" cellpadding="0" cellspacing="0">
-									<tr>
-										<td class="borderLt borderR padding15x10 tableHead">Billing Address</td>
-									</tr>
-									<tr>
-										<td class="borderLt borderRb padding15x10"><br />
-											{{ ucfirst($data->billing_name) }} <br />
-											{{ $data->billing_address }}<br />
-											{{ $data->area ? ucfirst($data->billing_area->name) : '' }}<br />
-											{{ $data->district ? ucfirst($data->billing_district->district_name) : '' }}
-											<br /> <br />
-											{{ $data->billing_phone }}
-										</td>
-									</tr>
-								</table>
-							</td>
-
 							<td align="right" valign="top" width="50%">
 								<table width="95%" border="0" cellpadding="0" cellspacing="0">
 									<tr>
@@ -123,6 +106,25 @@
 									</tr>
 								</table>
 							</td>
+							<td align="left" valign="top" width="50%">
+								<table width="95%" border="0" cellpadding="0" cellspacing="0">
+									<tr>
+										<td class="borderLt borderR padding15x10 tableHead">Billing Address</td>
+									</tr>
+									<tr>
+										<td class="borderLt borderRb padding15x10"><br />
+											{{ ucfirst($data->billing_name?$data->billing_name : $data->name) }} <br />
+											{{ $data->billing_address? $data->billing_address : $data->address}}<br />
+											{{ $data->area ? ucfirst($data->billing_area->name) : '' }}<br />
+											{{ $data->district ? ucfirst($data->billing_district->district_name) : '' }}
+											<br /> <br />
+											{{ $data->billing_phone }}
+										</td>
+									</tr>
+								</table>
+							</td>
+
+							
 						</tr>
 						<tr>
 							<td colspan="2" align="left" valign="top" width="50%">
