@@ -54,7 +54,7 @@
 
 										@endphp
 										
-										<img src="https://backend.azanwholesale.com/{{ str_replace('public', '', $resellerstore->logo) }}" alt="{{ $resellerstore->store_name }}" style="max-width: 65px;max-height: 65px;">
+										<img src="https://backend.azanwholesale.com/{{ str_replace('public', '', $resellerstore->logo) }}" alt="{{ $resellerstore->store_name }}" style="max-width: 100px;max-height: 65px;">
 										
 									@endif
 									</a>
