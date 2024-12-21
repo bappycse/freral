@@ -54,7 +54,7 @@
 
 										@endphp
 										
-										<img src="https://backend.azanwholesale.com/{{ str_replace('public', '', $resellerstore->logo) }}" alt="{{ $resellerstore->store_name }}">
+										<img src="https://backend.azanwholesale.com/{{ str_replace('public', '', $resellerstore->logo) }}" alt="{{ $resellerstore->store_name }}" style="max-width: 65px;max-height: 65px;">
 										
 									@endif
 									</a>
@@ -81,6 +81,25 @@
 							<td colspan="2"><br /><br /></td>
 						</tr>
 						<tr>
+							
+							<td align="left" valign="top" width="50%">
+								<table width="95%" border="0" cellpadding="0" cellspacing="0">
+									<tr>
+										<td class="borderLt borderR padding15x10 tableHead">Billing Address</td>
+									</tr>
+									<tr>
+										<td class="borderLt borderRb padding15x10"><br />
+											{{ ucfirst($data->billing_name?$data->billing_name : $data->name) }} <br />
+											Address:{{ $data->billing_address? $data->billing_address : $data->address}}<br />
+											{{ $data->area ? ucfirst($data->billing_area->name) : '' }}<br />
+											{{ $data->district ? ucfirst($data->billing_district->district_name) : '' }}
+											<br />
+											Phone:{{ $data->billing_phone }}
+										</td>
+									</tr>
+								</table>
+							</td>
+							
 							<td align="right" valign="top" width="50%">
 								<table width="95%" border="0" cellpadding="0" cellspacing="0">
 									<tr>
@@ -106,24 +125,6 @@
 									</tr>
 								</table>
 							</td>
-							<td align="left" valign="top" width="50%">
-								<table width="95%" border="0" cellpadding="0" cellspacing="0">
-									<tr>
-										<td class="borderLt borderR padding15x10 tableHead">Billing Address</td>
-									</tr>
-									<tr>
-										<td class="borderLt borderRb padding15x10"><br />
-											{{ ucfirst($data->billing_name?$data->billing_name : $data->name) }} <br />
-											{{ $data->billing_address? $data->billing_address : $data->address}}<br />
-											{{ $data->area ? ucfirst($data->billing_area->name) : '' }}<br />
-											{{ $data->district ? ucfirst($data->billing_district->district_name) : '' }}
-											<br /> <br />
-											{{ $data->billing_phone }}
-										</td>
-									</tr>
-								</table>
-							</td>
-
 							
 						</tr>
 						<tr>
