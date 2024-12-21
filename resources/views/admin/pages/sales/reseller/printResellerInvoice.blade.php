@@ -48,7 +48,7 @@
 							<td align="left">
 								<h1 style="margin-top: 10px;margin-left: 20px;">
 									<a href="" class="ComName">
-										<img src="{{ @App::make('url')->to('/') . '/storage/images/warehouse/azan-logo.png' }}" alt="Azan Wholesale" style="max-width: 75px;max-height: 75px;">		
+										<img src="{{ @App::make('url')->to('/') . '/storage/images/warehouse/azan-logo.png' }}" alt="Azan Wholesale" style="max-width: 130px;max-height: 100px;">		
 									</a>
 								</h1>
 							</td>
