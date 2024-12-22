@@ -178,7 +178,15 @@
                                         </td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
-                                            {{ $item->customer ? ucfirst($item->customer->name) : '' }}
+											@if ($item->reseller_id != null)
+												@php
+													$resellerstore = App\Models\ResellerStore::where('reseller_id', $item->reseller_id)->first();
+
+												@endphp
+												{{ $resellerstore->store_name }}
+											@else
+												{{ $item->customer ? ucfirst($item->customer->name) : '' }}
+											@endif
                                         </td>
                                         <td class="text-center" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
