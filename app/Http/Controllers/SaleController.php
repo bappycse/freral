@@ -465,8 +465,8 @@ class SaleController extends Controller
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $product_id)
                 ->where('product_prices.deleted_at',  null)
-                ->where('product_prices.warehouse_id', $warehouse_id)
-                ->where('product_prices.quantity', '>', 0)->first();
+                ->where('product_prices.warehouse_id', $warehouse_id)->first();
+                //->where('product_prices.quantity', '>', 0)->first();
         }
 
 
@@ -896,6 +896,121 @@ class SaleController extends Controller
             return response()->json($msg);
         }
     }
+	/*public function update_search_product_details(Request $request)
+	{
+		// Extract inputs from the request
+		$product_id = $request->id;
+		$warehouse_id = $request->warehouse_id;
+		$web_id = $request->web_id ?? 'nai';
+		$sale_quantity = $request->sale_quantity;
+		$customer_id = $request->customer_id;
+		$sale_price = $request->sale_price;
+		$type = $request->type;
+
+		// Validate inputs
+		if (!$product_id || !$warehouse_id || !$sale_quantity || !$sale_price) {
+			return response()->json([
+				'msg' => 'Invalid input parameters. Please ensure all required fields are provided.',
+				'data' => null,
+			], 400); // HTTP 400 Bad Request
+		}
+
+		// Fetch product details based on type
+		if ($type == 3) {
+			$product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+				->where('products.id', $product_id)
+				->where('product_prices.deleted_at', null)
+				->where('product_prices.warehouse_id', $warehouse_id)
+				->first();
+		} else {
+			$product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+				->where('products.id', $product_id)
+				->where('product_prices.deleted_at', null)
+				->where('product_prices.warehouse_id', $warehouse_id)
+				->where('product_prices.quantity', '>', 0)
+				->first();
+		}
+
+		// Check if product details exist
+		if (!$product_details) {
+			return response()->json([
+				'msg' => 'Product not found in the specified warehouse or insufficient stock.',
+				'data' => null,
+			], 404); // HTTP 404 Not Found
+		}
+
+		// Retrieve session cart list
+		$cart_list = $request->session()->get('update_cart_product_list', []);
+
+		if ($web_id == 2) {
+			// Case when $web_id is 2
+			if (!$cart_list) {
+				$offer_price = 0;
+				if (
+					strtotime($product_details->offer_start_date_2) <= strtotime(date('Y-m-d')) &&
+					strtotime($product_details->offer_end_date_2) >= strtotime(date('Y-m-d'))
+				) {
+					$offer_price = $product_details->offer_price_2;
+					$sale_price = $product_details->offer_price_2;
+				} else {
+					$sale_price = $product_details->price_2;
+				}
+
+				$sale_price = $sale_price ?: ($product_details->price - $offer_price);
+
+				$update_cart_product_list = [
+					[
+						"product_id" => $product_details->product_id,
+						"warehouse_id" => $warehouse_id,
+						"sale_quantity" => $sale_quantity,
+						"sale_price" => $sale_price,
+						"customer_id" => $customer_id,
+					]
+				];
+
+				$request->session()->put('update_cart_product_list', $update_cart_product_list);
+			}
+		} else {
+			// Case when $web_id is NOT 2
+			$offer_price = 0;
+			if($warehouse_id==3){
+				$sale_price = $sale_price;
+			}else{
+				if (
+				strtotime($product_details->offer_start_date) <= strtotime(date('Y-m-d')) &&
+				strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))
+				) {
+					$offer_price = $product_details->offer_price;
+					$sale_price = $product_details->offer_price;
+				} else {
+					$sale_price = $product_details->price;
+				}
+				$sale_price = $sale_price ?: ($product_details->price - $offer_price);
+			}
+			
+
+			
+
+			$update_cart_product_list = [
+				[
+					"product_id" => $product_details->product_id,
+					"warehouse_id" => $warehouse_id,
+					"sale_quantity" => $sale_quantity,
+					"sale_price" => $sale_price,
+					"customer_id" => $customer_id,
+				]
+			];
+
+			$request->session()->put('update_cart_product_list', $update_cart_product_list);
+		}
+
+		// Return success response
+		return response()->json([
+			'msg' => 'Product details successfully updated.',
+			'data' => $request->session()->get('update_cart_product_list'),
+		], 200); // HTTP 200 OK
+	}*/
+
 
     public function update_sales_get_total_amount_quantity(Request $request)
     {

@@ -98,6 +98,12 @@
                             <strong> {{ $result->cost_price }} </strong>
                         </td>
                     </tr>
+					<tr>
+                        <td>Whole Sale price</td>
+                        <td>
+                            <strong> {{ $result->wholesale_price }} </strong>
+                        </td>
+                    </tr>
 
                 </tbody>
             </table>

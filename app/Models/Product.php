@@ -133,6 +133,11 @@ class Product extends Model
   {
     return $this->hasOne(ProductOrderItem::class);
   }
+ 
+  public function return_items(): HasMany
+ {
+    return $this->hasMany(ProductReturnItem::class);
+ }
 
   public function unit(): BelongsTo
   {

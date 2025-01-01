@@ -40,4 +40,16 @@ class ProductReturnItem extends Model
     {
         return $this->belongsTo(ProductReturn::class, 'product_return_id');
     }
+	public function scopeWithFilters($query, $startDate, $endDate, $warehouseId)
+	{
+		return $query->when($startDate, function ($query) use ($startDate) {
+				$query->where('created_at', '>=', $startDate);
+			})
+			->when($endDate, function ($query) use ($endDate) {
+				$query->where('created_at', '<=', $endDate);
+			})
+			->when($warehouseId, function ($query) use ($warehouseId) {
+				$query->where('warehouse_id', $warehouseId);
+			});
+	}
 }

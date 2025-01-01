@@ -195,6 +195,65 @@ class ProductReportController extends Controller
         $request->session()->put('product_report_search',  $search_data);
         return view('admin.pages.reports.product.product-report', compact('data', 'categories', 'warehouse', 'brand'));
     }
+	
+	public function getProductSalesReturnReport(Request $request)
+    {
+        $categories = Category::orderby('name', 'ASC')->get();
+        $warehouse = Warehouse::orderby('name', 'ASC')->get();
+        $brand = Brand::orderby('brand_name', 'ASC')->get();
+        $per_page = \Request::get('per_page') ?: 100;
+
+        $keyword = $request->keyword;
+
+            $data = Product::with([
+                'productPrice' => function ($query) use ($request) {
+                    if ($request->warehouse_id) {
+                        $query->where('warehouse_id', $request->warehouse_id);
+                    }
+                    $query->groupBy('product_id')
+                        ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
+                },'return_items' => function ($query) use ($request) {
+					$query->groupBy('product_id')
+                        ->selectRaw('product_id, sum(price) as total_return_amount, sum(quantity) as total_return')
+                        ->WithFilters(
+                            $request->start_date,
+                            $request->end_date,
+                            $request->warehouse_id
+                        );
+					
+				}, 'ord_item' => function ($query) use ($request) {
+                    $query->groupBy('product_id')
+                        ->selectRaw('total_amount,product_id,quantity,cost_price, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold, sum(cost_price) as total_cost_price')
+                        ->withReportFilters(
+                            $request->start_date,
+                            $request->end_date,
+                            $request->warehouse_id
+                        );
+                },
+            ])
+                ->withProductFilters(
+                    $request->product_id,
+                    $request->brand_id
+                )->paginate($per_page)
+                ->withQueryString();
+
+
+           
+        
+
+		//return $data;
+        $search_data = [
+            'start_date' => $request->start_date ?? '',
+            'end_date' => $request->end_date ?? '',
+            'warehouse_id' => $request->warehouse_id ?? '',
+            'brand_id' => $request->brand_id ?? '',
+            'category_id' => $request->category_id ?? '',
+            'product_id' => $request->product_id ?? '',
+        ];
+
+        $request->session()->put('product_report_search',  $search_data);
+        return view('admin.pages.reports.product.product-sales-return-report', compact('data', 'categories', 'warehouse', 'brand'));
+    }
 
 
 

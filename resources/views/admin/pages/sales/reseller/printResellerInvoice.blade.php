@@ -221,8 +221,8 @@
 												class="borderLt borderRb padding15x10 tableText">Item</td>
 											{{-- <td width="10%" style="font-weight:bold;text-align:center;"
 											class="borderLt padding15x10 tableText">Packaging</td> --}}
-											<td width="13%" style="font-weight:bold;text-align:center;"
-												class="borderLt borderRb padding15x10 tableText">Unit Price</td>
+											{{--<td width="13%" style="font-weight:bold;text-align:center;"
+												class="borderLt borderRb padding15x10 tableText">Unit Price</td>--}}
 											<td width="13%" style="font-weight:bold;text-align:center;"
 												class="borderLt borderRb padding15x10 tableText">Sell Price</td>
 											<td width="8%" style="font-weight:bold;text-align:center;"
@@ -251,10 +251,10 @@
 															style="float:left;">{{ $item->product_name }}</span>
 													</td>
 													{{-- <td style='text-align:center;' class="borderLt padding15x10">{{ $item->product_sku }}</td> --}}
-													<td style='text-align:center;'
+													{{--<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
-														{{ $item->unit_price }}৳</td>
+														{{ $item->unit_price }}৳</td>--}}
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
