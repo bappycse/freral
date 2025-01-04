@@ -541,16 +541,22 @@
                                                         <td class="text-center">
                                                             {{ $item->purchase_return_date }}</td>
 														<td class="text-center"
-															onClick="productDetails({{ $item->id}})"
+															onClick="productDetails({{ $item->purchase_id}})"
 															data-toggle="modal" data-target="#modalDetails">
 															@php
 																$prsReturnId = '';
 																if ($item->purchase_id) {
 																	$extrastr = $item->purchase_id;
-																	if (strlen($item->purchase_id)<6){
+																	if (strlen($item->purchase_id) < 6){
 																		$extrastr = substr('000000', 0, floor(6 - strlen($item->purchase_id)));
 																	}
 																	$prsReturnId = 'PRS-' . date('Ymd', strtotime($item->purchase->purchase_date)) . '-' . $extrastr . $item->purchase_id;
+																}else{
+																	$extrastr = $item->id;
+																	if (strlen($item->id) < 6){
+																		$extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+																	}
+																	$prsReturnId = 'PRSWO-' . date('Ymd', strtotime($item->purchase_return_date)) . '-' . $extrastr . $item->id;
 																}
 															@endphp
 															{{ $prsReturnId }}
@@ -747,7 +753,7 @@
                                                         </td>
                                                         <td class="text-right">
                                                             @php
-                                                                
+                                                                $purchase_return_total = 0;
                                                                 if ($item->purchase_return) {
                                                                     $purchase_return_total = $item->purchase_return->purchase_return_amount;
                                                                     $purchase_return_total_amount += $purchase_return_total;
@@ -812,8 +818,19 @@
                                                     <tr>
                                                         <td class="text-center">{{ $loop->iteration }}</td>
                                                         <td class="text-center">{{ $item->purchase_return_date }}</td>
-                                                        <td></td>
-                                                        <td></td>
+                                                        <td>
+															@php
+																$prsId = '';
+																if ($item->id) {
+																	$extrastr = $item->id;
+																	if (strlen($item->id) < 6) {
+																		$extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+																	}
+																	$prsId = 'PRSW-' . date('Ymd', strtotime($item->purchase_return_date)) . '-' . $extrastr . $item->id;
+																}
+															@endphp
+															{{ $prsId }}
+														</td>
                                                         <td></td>
                                                         <td class="text-right">
                                                             @php
@@ -821,6 +838,7 @@
                                                             @endphp
                                                             {{ number_format($item->total_amount, 2) }}
                                                         </td>
+														<td></td>
                                                         <td></td>
                                                         <td class="text-right">{{ number_format($item->total_amount, 2) }}
                                                         </td>
@@ -841,14 +859,15 @@
                                                         <td class="text-center">{{ $item->purchase_return_date }}</td>
                                                         <td></td>
                                                         <td></td>
-                                                        <td></td>
-                                                        <td></td>
+                                                        
                                                         <td class="text-right">
                                                             @php
                                                                 $total_payment_without_purchase_id += $item->amount;
                                                             @endphp
                                                             {{ number_format($item->amount, 2) }}
                                                         </td>
+														<td></td>
+                                                        <td></td>
                                                         <td class="text-right">{{ number_format($item->amount, 2) }}
                                                         </td>
                                                     </tr>

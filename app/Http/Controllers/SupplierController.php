@@ -388,13 +388,19 @@ class SupplierController extends Controller
             }, 'supplier_payment' => function ($q) {
                 $q->groupBy('purchase_id')
                     ->selectRaw('*, sum(amount) as supplier_payment_amount');
-            }])->get();
+            }])->orderBy('id', 'desc')->get();
 
         $data['purchase_return_without_purchase_id'] = PurchaseReturn::with('purchase_return_item')->where('supplier_id', $id)
-            ->where('purchase_id', NULL)->get();
+            ->where('purchase_id', NULL)->orderBy('id', 'desc')->get();
+		
+		$data['purchase_return_without_purchase_id_sum'] = PurchaseReturn::with('purchase_return_item')->where('supplier_id', $id)
+            ->where('purchase_id', NULL)->sum('total_amount');
 
         $data['payment_without_purchase_id'] = SupplierPayment::where('supplier_id', $id)
-            ->where('purchase_id', NULL)->get();
+            ->where('purchase_id', NULL)->orderBy('id', 'desc')->get();
+			
+		$data['payment_without_purchase_id_sum'] = SupplierPayment::where('supplier_id', $id)
+            ->where('purchase_id', NULL)->sum('amount');
 
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.people.supplier.balancePDF', $data);
@@ -409,13 +415,20 @@ class SupplierController extends Controller
             }, 'supplier_payment' => function ($q) {
                 $q->groupBy('purchase_id')
                     ->selectRaw('*, sum(amount) as supplier_payment_amount');
-            }])->get();
+            }])->orderBy('id', 'desc')->get();
 
         $data['purchase_return_without_purchase_id'] = PurchaseReturn::with('purchase_return_item')->where('supplier_id', $id)
-            ->where('purchase_id', NULL)->get();
+            ->where('purchase_id', NULL)->orderBy('id', 'desc')->get();
+		
+		$data['purchase_return_without_purchase_id_sum'] = PurchaseReturn::with('purchase_return_item')->where('supplier_id', $id)
+            ->where('purchase_id', NULL)->sum('total_amount');
 
         $data['payment_without_purchase_id'] = SupplierPayment::where('supplier_id', $id)
-            ->where('purchase_id', NULL)->get();
+            ->where('purchase_id', NULL)->orderBy('id', 'desc')->get();
+			
+		$data['payment_without_purchase_id_sum'] = SupplierPayment::where('supplier_id', $id)
+            ->where('purchase_id', NULL)->sum('amount');
+			
         $exl = Excel::download(new SupplierBalanceReportExport($data), 'Supplier-Balance-Report.xlsx');
         ob_end_clean();
         return $exl;
