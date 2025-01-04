@@ -23,7 +23,7 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="small-box padding1010 col-sm-4 bblue">
-                                <h3>{{ number_format(intval($data['total_amount']) - intval($data['total_purchase_return_amount']), 2) }}
+                                <h3>{{ number_format(intval($data['total_amount']), 2) }}
                                 </h3>
 
                                 <p>Net Purchase Amount</p>
@@ -34,7 +34,7 @@
                                 <p>Total Payment</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>{{ number_format(intval($data['total_amount']) - intval($data['total_purchase_return_amount']) - intval($data['total_payment_amount']), 2) }}
+                                <h3>{{ number_format(intval($data['total_amount']) - (intval($data['total_payment_amount']+intval($data['purchase_return_without_purchase_id_sum'])+intval($data['payment_without_purchase_id_sum']))), 2) }}
                                 </h3>
 
                                 <p>Due Amount</p>
@@ -520,6 +520,8 @@
                                                 <tr>
                                                     <th>SL</th>
                                                     <th>Date</th>
+													<th>Purchase ID</th>
+                                                    <th>Biller</th>
                                                     <th>Warehouse</th>
                                                     <th>Resone for cancelation</th>
                                                     <th>Note</th>
@@ -538,6 +540,24 @@
                                                         <td class="text-center">{{ $loop->iteration }}</td>
                                                         <td class="text-center">
                                                             {{ $item->purchase_return_date }}</td>
+														<td class="text-center"
+															onClick="productDetails({{ $item->id}})"
+															data-toggle="modal" data-target="#modalDetails">
+															@php
+																$prsReturnId = '';
+																if ($item->purchase_id) {
+																	$extrastr = $item->purchase_id;
+																	if (strlen($item->purchase_id)<6){
+																		$extrastr = substr('000000', 0, floor(6 - strlen($item->purchase_id)));
+																	}
+																	$prsReturnId = 'PRS-' . date('Ymd', strtotime($item->purchase->purchase_date)) . '-' . $extrastr . $item->purchase_id;
+																}
+															@endphp
+															{{ $prsReturnId }}
+														</td>
+														<td onClick="productDetails({{ $item->id }})"
+															data-toggle="modal" data-target="#modalDetails">
+															{{ $item->user ? ucfirst($item->user->name) : '' }}</td>
                                                         <td>
                                                             {{ ucfirst($item->warehouse->name) }}</td>
                                                         <td>
@@ -680,13 +700,15 @@
                                                     <th>SL</th>
                                                     <th>Date</th>
                                                     <th>Purchase ID</th>
-                                                    <th>Purchase Amount</th>
+                                                    <th>Full Purchase</th>
                                                     <th>Purchase Return Amount</th>
+													<th>Net Purchase Amount</th>
                                                     <th>Payment Amount</th>
                                                     <th>Amount Blance</th>
                                                 </tr>
                                             </thead>
                                             @php
+                                                $purchase_full_total_amount = 0;
                                                 $purchase_total_amount = 0;
                                                 $purchase_return_total_amount = 0;
                                                 $total_purchase_return_without_purchase_id = 0;
@@ -714,21 +736,32 @@
                                                         </td>
                                                         <td class="text-right">
                                                             @php
-                                                                
-                                                                $purchase_total_amount += $item->total_amount;
+															
+																$purchase_return_total = 0;
+																if ($item->purchase_return) {
+                                                                    $purchase_return_total = $item->purchase_return->purchase_return_amount;
+																}
+																$purchase_full_total_amount+=$item->total_amount + $purchase_return_total;
                                                             @endphp
-                                                            {{ number_format($item->total_amount, 2) }}
+                                                            {{ number_format($item->total_amount + $purchase_return_total, 2) }}
                                                         </td>
                                                         <td class="text-right">
                                                             @php
-                                                                $purchase_return_total = 0;
+                                                                
                                                                 if ($item->purchase_return) {
                                                                     $purchase_return_total = $item->purchase_return->purchase_return_amount;
                                                                     $purchase_return_total_amount += $purchase_return_total;
                                                                 }
-                                                                $net_purchase_amount = intval($item->total_amount) - intval($purchase_return_total);
+                                                                $net_purchase_amount = intval($item->total_amount);
                                                             @endphp
                                                             {{ number_format($purchase_return_total, 2) }}
+                                                        </td>
+														<td class="text-right">
+                                                            @php
+                                                                
+                                                                $purchase_total_amount += $item->total_amount;
+                                                            @endphp
+                                                            {{ number_format($item->total_amount ,2) }}
                                                         </td>
                                                         <td class="text-right">
                                                             @php
@@ -752,28 +785,34 @@
                                                     </tr>
                                                 @empty
                                                     <tr>
-                                                        <td colspan="7" class="text-center">No Data Found</td>
+                                                        <td colspan="8" class="text-center">No Data Found</td>
                                                     </tr>
                                                 @endforelse
                                                 <tr>
                                                     <th colspan="3"></th>
-                                                    <th class="text-right">{{ number_format($purchase_total_amount, 2) }}
-                                                    </th>
                                                     <th class="text-right">
+														{{ number_format($purchase_full_total_amount, 2) }}
+                                                    </th>
+													<th class="text-right">
                                                         {{ number_format($purchase_return_total_amount, 2) }}
                                                     </th>
+													<th class="text-right">
+														{{ number_format($purchase_total_amount, 2) }}
+                                                    </th>
+                                                    
                                                     <th class="text-right">{{ number_format($payment_total_amount, 2) }}
                                                     </th>
                                                     <th class="text-right">{{ number_format($balance_amount, 2) }}</th>
                                                 </tr>
                                                 <tr>
-                                                    <th colspan="7">Following the purchase return value
+                                                    <th colspan="8">Following the purchase return value
                                                         without purchase id </th>
                                                 </tr>
                                                 @forelse ($data['purchase_return_without_purchase_id'] as $item)
                                                     <tr>
                                                         <td class="text-center">{{ $loop->iteration }}</td>
                                                         <td class="text-center">{{ $item->purchase_return_date }}</td>
+                                                        <td></td>
                                                         <td></td>
                                                         <td></td>
                                                         <td class="text-right">
@@ -788,18 +827,19 @@
                                                     </tr>
                                                 @empty
                                                     <tr>
-                                                        <td colspan="7"></td>
+                                                        <td colspan="8"></td>
                                                     </tr>
                                                 @endforelse
 
                                                 <tr>
-                                                    <th colspan="7">Following the supplier payment without purchase id
+                                                    <th colspan="8">Following the supplier payment without purchase id
                                                     </th>
                                                 </tr>
                                                 @forelse ($data['payment_without_purchase_id'] as $item)
                                                     <tr>
                                                         <td class="text-center">{{ $loop->iteration }}</td>
                                                         <td class="text-center">{{ $item->purchase_return_date }}</td>
+                                                        <td></td>
                                                         <td></td>
                                                         <td></td>
                                                         <td></td>
@@ -814,22 +854,25 @@
                                                     </tr>
                                                 @empty
                                                     <tr>
-                                                        <td colspan="7"></td>
+                                                        <td colspan="8"></td>
                                                     </tr>
                                                 @endforelse
                                             </tbody>
                                             <tfoot>
                                                 <tr>
                                                     <th class="text-right" colspan="3">Total :</th>
-                                                    <th class="text-right">
-                                                        {{ number_format($purchase_total_amount, 2) }}</th>
-                                                    <th class="text-right">
+													<th class="text-right">
+                                                        {{ number_format($purchase_full_total_amount, 2) }}</th>
+														<th class="text-right">
                                                         {{ number_format($purchase_return_total_amount + $total_purchase_return_without_purchase_id, 2) }}
                                                     </th>
+                                                    <th class="text-right">
+                                                        {{ number_format($purchase_total_amount, 2) }}</th>
+                                                    
                                                     <th class="text-right">{{ number_format($payment_total_amount, 2) }}
                                                     </th>
                                                     <th class="text-right">
-                                                        {{ number_format($purchase_return_total_amount + $total_purchase_return_without_purchase_id + $payment_total_amount - $purchase_total_amount, 2) }}
+                                                        {{ number_format($purchase_return_total_amount + $total_purchase_return_without_purchase_id + $payment_total_amount - $purchase_full_total_amount, 2) }}
                                                     </th>
                                                 </tr>
                                             </tfoot>

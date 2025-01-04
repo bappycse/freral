@@ -119,7 +119,7 @@
                         <div id="" class="" role="">
                             <div class="row">
 
-                                <table id="example" class="table table-bordered table-hover table-striped dataTable">
+                                <table id="example" class="table table-bordered table-hover table-striped">
                                     <thead>
                                         <tr role="row">
                                             <th>Sl</th>
@@ -211,6 +211,10 @@
                                         @endforeach
                                     </tbody>
                                 </table>
+								<div class="row">
+									<div class="col-sm-6 col-md-6"></div>
+									<div class="text-right col-sm-6 col-md-6"> {{ $returns_purchases->links() }}</div>
+								</div>
                                 {{-- {{ $returns_purchases->links() }} --}}
                             </div>
                         </div>
