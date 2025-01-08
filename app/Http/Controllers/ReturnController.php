@@ -293,15 +293,18 @@ class ReturnController extends Controller
                 'unit_price' => $product['price'],
                 // 'unit_discount' => $product['price'] - $product['offer_price'],
                 'price' => $product['price'],
+                'customer_price' => $product['customer_price'],
                 'quantity' => $product['quantity'],
                 // 'total_discount' => $request->discounts,
                 // 'tax_rate_id' => $request->tax_rate_id,
                 // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
                 'total_amount' => $product['price'] * $product['quantity']
+                'customer_total_amount' => $product['customer_price'] * $product['quantity']
             ];
             array_push($product_return_items, $product_item);
 
             $grand_total_amount += $product['price'] * $product['quantity'];
+            $customer_grand_total_amount += $product['customer_price'] * $product['quantity'];
             $total_qty += $product['quantity'];
         }
 
@@ -317,6 +320,7 @@ class ReturnController extends Controller
             'warehouse_id' => $request->warehouse_id,
             'total_qty' => $total_qty,
             'total_amount' => $grand_total_amount,
+            'customer_total_amount' => $customer_grand_total_amount,
 
             'reference_no' => $request->reference_no,
             'return_date' => $request->return_date,
@@ -492,6 +496,7 @@ class ReturnController extends Controller
 
             if ($returnItem['product_id'] == $product_id) {
                 $return_total_amount = $quantity * $returnItem['price'];
+                $return_customer_total_amount = $quantity * $returnItem['customer_price'];
                 $cart_return_list = array(
                     "product_order_id" => $returnItem['product_order_id'],
                     "warehouse_id" => $returnItem['warehouse_id'],
@@ -514,6 +519,7 @@ class ReturnController extends Controller
                     "old_quantity" => $oldPrOrdItem->quantity,
                     "total_discount" => $returnItem['unit_discount'] * $quantity,
                     "total_amount" => $return_total_amount,
+                    "customer_total_amount" => $return_customer_total_amount,
                     "is_checked" => $returnItem['is_checked'],
                 );
             } else {
@@ -535,10 +541,12 @@ class ReturnController extends Controller
                     "unit_price" => $returnItem['unit_price'],
                     "unit_discount" => $returnItem['unit_discount'],
                     "price" => $returnItem['price'],
+                    "cusomer_price" => $returnItem['customer_price'],
                     "quantity" => $returnItem['quantity'],
                     "old_quantity" => $oldPrOrdItem->quantity,
                     "total_discount" => $returnItem['total_discount'],
                     "total_amount" => $returnItem['total_amount'],
+                    "customer_total_amount" => $returnItem['customer_total_amount'],
                     "is_checked" => $returnItem['is_checked'],
                 );
             }

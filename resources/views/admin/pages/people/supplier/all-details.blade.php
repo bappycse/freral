@@ -727,7 +727,8 @@
                                                     <tr>
                                                         <td class="text-center">{{ $loop->iteration }}</td>
                                                         <td class="text-center">{{ $item->purchase_date }}</td>
-                                                        <td class="text-center">
+                                                        <td class="text-center" onClick="productDetails({{ $item->id}})"
+															data-toggle="modal" data-target="#modalDetails" style="color:blue">
                                                             @php
                                                                 $prsId = '';
                                                                 if ($item->id) {

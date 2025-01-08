@@ -22,17 +22,24 @@
                 {{ $item['price'] }}
                 <input type="hidden" name="price[]" id="price_{{ $item['product_id'] }}"
                     value="{{ $item['price'] }}">
+				<input type="hidden" name="customer_price[]" id="customer_price_{{ $item['product_id'] }}"
+                    value="{{ $item['customer_price'] }}">
             </th>
             <th>
                 <input type="number" name="quantity[]" id="quantity_{{ $item['product_id'] }}"
                     onKeyup="count_return_total({{ $item['product_id'] }})"
                     onChange="count_return_total({{ $item['product_id'] }})" value="{{ $item['quantity'] }}"
                     min="1" max="{{ $item['old_quantity'] }}" class="form-control">
+					
+				
             </th>
             <th class="text-right" id="subTotal_{{ $item['product_id'] }}">
                 {{ number_format($item['total_amount'], 2) }}
                 <input type="hidden" class="subTotal" name="total_amount[]"
                     id="total_amount_{{ $item['product_id'] }}" value="{{ $item['total_amount'] }}">
+				
+				<input type="hidden" class="customer_subTotal" name="customer_total_amount[]"
+                    id="customer_total_amount_{{ $item['product_id'] }}" value="{{ $item['customer_total_amount'] }}">
             </th>
             <th style="width: 30px !important; text-align: center;">
                 <!--i onClick="deleteRow({{ $item['product_id'] }})" class="fa fa-trash-o"
