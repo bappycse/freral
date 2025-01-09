@@ -298,7 +298,7 @@ class ReturnController extends Controller
                 // 'total_discount' => $request->discounts,
                 // 'tax_rate_id' => $request->tax_rate_id,
                 // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
-                'total_amount' => $product['price'] * $product['quantity']
+                'total_amount' => $product['price'] * $product['quantity'],
                 'customer_total_amount' => $product['customer_price'] * $product['quantity']
             ];
             array_push($product_return_items, $product_item);
