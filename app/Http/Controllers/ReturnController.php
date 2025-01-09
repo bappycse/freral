@@ -454,10 +454,12 @@ class ReturnController extends Controller
                     "unit_price" => $item->unit_price,
                     "unit_discount" => $item->unit_discount,
                     "price" => $item->price,
+                    "customer_price" => $item->customer_price,
                     "quantity" => $item->quantity,
                     "old_quantity" => $item->quantity,
                     "total_discount" => $item->total_discount,
                     "total_amount" => $item->total_amount,
+                    "customer_total_amount" => $item->customer_total_amount,
                     "is_checked" => 0,
                 );
             }
