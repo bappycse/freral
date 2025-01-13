@@ -109,7 +109,7 @@ class ReturnController extends Controller
     {
 
 
-        // return $request->all();
+        return $request->all();
 
         $shipping_charge = 0;
 
