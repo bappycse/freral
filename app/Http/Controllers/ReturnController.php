@@ -14,6 +14,7 @@ use App\Models\ProductReturn;
 use App\Models\TaxRate;
 use App\Models\Warehouse;
 use App\Models\ComboProduct;
+use App\Models\TemporaryOrderData;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -438,7 +439,7 @@ class ReturnController extends Controller
     }
 
 
-    public function return_order_details(Request $request)
+  /*  public function return_order_details(Request $request)
     {
         if ($request->id != 0) {
             $order_details = ProductOrder::with(['warehouse', 'order_items'])
@@ -495,6 +496,63 @@ class ReturnController extends Controller
             return 'Order Not Found!!!';
         }
     }
+	*/
+	
+	public function return_order_details(Request $request)
+	{
+		if ($request->id != 0) {
+			$order_details = ProductOrder::with(['warehouse', 'order_items'])
+				->find($request->id);
+
+			$return_item_list = [];
+
+			foreach ($order_details->order_items as $item) {
+				$return_item_list[] = [
+					"product_order_id" => $request->id,
+					"warehouse_id" => $item->warehouse_id,
+					"customer_id" => $order_details->customer_id,
+					"product_id" => $item->product_id,
+					"product_name" => $item->product_name,
+					"product_sku" => $item->product_sku,
+					"product_type" => $item->product_type,
+					"brand_id" => $item->brand_id,
+					"product_size_id" => $item->product_size_id,
+					"product_color_id" => $item->product_color_id,
+					"cost_price" => $item->cost_price,
+					"unit_price" => $item->unit_price,
+					"unit_discount" => $item->unit_discount,
+					"price" => $item->price,
+					"customer_price" => $item->customer_price,
+					"quantity" => $item->quantity,
+					"old_quantity" => $item->quantity,
+					"total_discount" => $item->total_discount,
+					"total_amount" => $item->total_amount,
+					"customer_total_amount" => $item->customer_total_amount,
+					"is_checked" => 0,
+				];
+			}
+
+			// Store in the database
+			TemporaryOrderData::updateOrCreate(
+				['product_order_id' => $request->id],
+				['order_items' => json_encode($return_item_list)]
+			);
+
+			$data['warehouseId'] = $order_details->warehouse_id;
+			$data['warehouseName'] = $order_details->warehouse->name;
+			$data['customerId'] = $order_details->customer_id;
+			$data['customerName'] = $order_details->name;
+
+			// Retrieve data for rendering
+			$order_details = $return_item_list;
+
+			$view = view('admin.pages.returns.return-list', compact('order_details'))->render();
+			return response()->json(['html' => $view, 'data' => $data]);
+		} else {
+			TemporaryOrderData::where('product_order_id', $request->id)->delete();
+			return 'Order Not Found!!!';
+		}
+	}
 
     function return_order_details_updated(Request $request)
     {
