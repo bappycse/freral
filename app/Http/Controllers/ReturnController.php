@@ -320,7 +320,7 @@ class ReturnController extends Controller
 						'unit_price' => $request->unit_price[$key],
 						'price' => $request->price[$key],
 						'customer_price' => $request->customer_price[$key],
-						"customer_total_amount" => $returnItem['customer_total_amount'],
+						"customer_total_amount" => $request->customer_total_amount[$key],
 						'quantity' => $request->quantity[$key],
 						'total_amount' => $request->total_amount[$key],
 						"customer_total_amount" => $request->customer_total_amount[$key],
