@@ -123,6 +123,7 @@ class ReturnController extends Controller
             $test = '';
             $grand_total_amount = 0;
             $return_items = [];
+			$error_items =[];
             foreach ($request->product_id as $key => $value) {
                 $product_id = $request->product_id[$key];
 				if(!empty($request->price[$key])){
