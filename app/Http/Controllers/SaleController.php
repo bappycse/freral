@@ -1616,10 +1616,13 @@ class SaleController extends Controller
     {
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
         $data['product'] = Product::where('id', $id)->first(['name', 'sku']);
-        $data['order_item'] = ProductOrderItem::with(['product' => function ($query) {
+        $data['order_item'] = ProductOrderItem::with(['order','product' => function ($query) {
             $query->with('brand', 'productColor', 'productSize', 'productImages');
-        }, 'order'])->where('product_id', $id)
-            ->get();
+        }])
+		->where('product_id', $id)
+		->where('deleted_at', NULL)
+		->get();
+		//return $data;
         $request->session()->put('product_sales_data',  $data);
 
         return view('admin.pages.product.sales-search', compact('warehouse', 'id', 'data'));

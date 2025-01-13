@@ -164,7 +164,13 @@
                                                         $extrastr = substr('000000', 0, floor(6 - strlen($item->product_order_id)));
                                                     }
                                                 @endphp
-                                                ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->product_order_id }}
+												@if(!empty($item->order) && $item->order->order_date)
+													ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->product_order_id }}
+												@else
+													No order date available.
+													{{ $item->id }}
+												@endif
+                                                
                                             @endif
                                         </td>
                                         <td class="text-center">
