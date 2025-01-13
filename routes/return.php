@@ -22,7 +22,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('return-order-details', [ReturnController::class, 'return_order_details'])
         ->name('product.return_order_details');
 
-    Route::get('return-total-amount/{id}', [ReturnController::class, 'returnTotalAmount'])
+    Route::get('return-total-amount', [ReturnController::class, 'returnTotalAmount'])
         ->name('product.total_return');
 
     Route::get('return-total-amount-update', [ReturnController::class, 'return_order_details_updated'])
