@@ -284,7 +284,7 @@ class ReturnController extends Controller
 	
 	public function store(Request $request)
 	{
-		return $request->product_id;
+		return $request->slid;
 		$shipping_charge = 0;
 
 		if ($request->product_id) {
