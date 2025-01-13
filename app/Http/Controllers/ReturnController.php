@@ -637,6 +637,104 @@ class ReturnController extends Controller
             return 'Order Not Found!!!';
         }
     }*/
+	public function return_order_details_updated(Request $request)
+	{
+		$product_id = $request->product_id;
+		$quantity = $request->return_quantity;
+
+		// Fetch return data for the given product_order_id
+		$return_items_record = TemporaryOrderReturnItems::where('product_order_id', $request->order_id)->first();
+
+		if (!$return_items_record) {
+			return response()->json(['message' => 'Order Not Found!!!'], 404);
+		}
+
+		$return_items = json_decode($return_items_record->order_items, true); // Decode JSON to array
+		$cart_return_lists = [];
+
+		foreach ($return_items as $returnItem) {
+			// Get the original product order item for reference
+			$oldPrOrdItem = ProductOrderItem::where('product_order_id', $returnItem['product_order_id'])
+				->where('product_id', $returnItem['product_id'])
+				->first();
+
+			if ($returnItem['product_id'] == $product_id) {
+				// Update quantity and recalculate amounts for the specific product
+				$return_total_amount = $quantity * $returnItem['price'];
+				$return_customer_total_amount = $quantity * $returnItem['customer_price'];
+
+				$cart_return_list = [
+					"product_order_id" => $returnItem['product_order_id'],
+					"warehouse_id" => $returnItem['warehouse_id'],
+					"customer_id" => $returnItem['customer_id'],
+					"product_id" => $returnItem['product_id'],
+
+					"product_name" => $returnItem['product_name'],
+					"product_sku" => $returnItem['product_sku'],
+					"product_type" => $returnItem['product_type'],
+
+					"brand_id" => $returnItem['brand_id'],
+					"product_size_id" => $returnItem['product_size_id'],
+					"product_color_id" => $returnItem['product_color_id'],
+
+					"cost_price" => $returnItem['cost_price'],
+					"unit_price" => $returnItem['unit_price'],
+					"unit_discount" => $returnItem['unit_discount'],
+					"price" => $returnItem['price'],
+					"customer_price" => $returnItem['customer_price'],
+					"quantity" => $quantity,
+					"old_quantity" => $oldPrOrdItem->quantity,
+					"total_discount" => $returnItem['unit_discount'] * $quantity,
+					"total_amount" => $return_total_amount,
+					"customer_total_amount" => $return_customer_total_amount,
+					"is_checked" => $returnItem['is_checked'],
+				];
+			} else {
+				// Retain existing data for other products
+				$cart_return_list = [
+					"product_order_id" => $returnItem['product_order_id'],
+					"warehouse_id" => $returnItem['warehouse_id'],
+					"customer_id" => $returnItem['customer_id'],
+					"product_id" => $returnItem['product_id'],
+
+					"product_name" => $returnItem['product_name'],
+					"product_sku" => $returnItem['product_sku'],
+					"product_type" => $returnItem['product_type'],
+
+					"brand_id" => $returnItem['brand_id'],
+					"product_size_id" => $returnItem['product_size_id'],
+					"product_color_id" => $returnItem['product_color_id'],
+
+					"cost_price" => $returnItem['cost_price'],
+					"unit_price" => $returnItem['unit_price'],
+					"unit_discount" => $returnItem['unit_discount'],
+					"price" => $returnItem['price'],
+					"customer_price" => $returnItem['customer_price'],
+					"quantity" => $returnItem['quantity'],
+					"old_quantity" => $oldPrOrdItem->quantity,
+					"total_discount" => $returnItem['total_discount'],
+					"total_amount" => $returnItem['total_amount'],
+					"customer_total_amount" => $returnItem['customer_total_amount'],
+					"is_checked" => $returnItem['is_checked'],
+				];
+			}
+
+			$cart_return_lists[] = $cart_return_list;
+		}
+
+		// Update the database record with the modified return items
+		$return_items_record->update(['order_items' => json_encode($cart_return_lists)]);
+
+		// Fetch updated return items for rendering
+		$order_details = $cart_return_lists;
+
+		if ($order_details) {
+			$view = view('admin.pages.returns.return-list', compact('order_details'))->render();
+			return response()->json(['html' => $view]);
+		} else {
+			return response()->json(['message' => 'Order Not Found!!!'], 404);
+		}
+	}
 
     function return_order_details_deleted(Request $request)
     {
