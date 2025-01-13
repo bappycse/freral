@@ -121,6 +121,7 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                                 <thead>
                                                     <tr>
+                                                        <th>#SL</th>
                                                         <th>Product (Name,SKU)</th>
                                                         <th>Unit Price</th>
                                                         <th>Sale Price</th>

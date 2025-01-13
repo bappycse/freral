@@ -1,7 +1,13 @@
+@php
+	$i=1;
+@endphp
 @forelse ($order_details as $item)
     @if ($item['quantity'] == 0)
     @else
         <tr id="rowId_{{ $item['product_id'] }}">
+			<th class="text-center">
+                {{ $i }}
+            </th>
             <th onClick="productDetails({{ $item['product_id'] }})"
             data-toggle="modal" data-target="#modalDetails">
                 {{ $item['product_sku'] }} - {{ $item['product_name'] }}
@@ -47,6 +53,10 @@
                 <input type="checkbox" {{ $item['is_checked'] ? 'checked' : '' }} name="delete_check[{{ $item['product_id'] }}]" onchange="add_is_checked({{ $item['product_id'] }})" id="delete_check_{{ $item['product_id'] }}" value="1" />
             </th>
         </tr>
+		@php
+			$i++;
+		@endphp
     @endif
+	
 @empty
 @endforelse
