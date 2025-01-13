@@ -11,7 +11,8 @@
             <th onClick="productDetails({{ $item['product_id'] }})"
             data-toggle="modal" data-target="#modalDetails">
                 {{ $item['product_sku'] }} - {{ $item['product_name'] }}
-                <input type="hidden" name="product_id[]" id="productId_" value="{{ $item['product_id'] }}">
+                <input type="hidden" name="product_id[]" id="productId_{{ $item['product_id'] }}" value="{{ $item['product_id'] }}">
+                <input type="hidden" name="slid[]" id="slId_" value="{{ $i }}">
                 <input type="hidden" name="product_name[]" value="{{ $item['product_name'] }}">
                 <input type="hidden" name="product_sku[]" value="{{ $item['product_sku'] }}">
                 <input type="hidden" name="product_type[]" value="{{ $item['product_type'] }}">
@@ -26,10 +27,9 @@
 
             <th class="text-center">
                 {{ $item['price'] }}
-                <input type="hidden" name="price[]" id="price_{{ $item['product_id'] }}"
-                    value="{{ $item['price'] }}">
-				<input type="hidden" name="customer_price[]" id="customer_price_{{ $item['product_id'] }}"
-                    value="{{ $item['customer_price'] }}">
+                <input type="hidden" name="price[]" id="price_{{ $item['product_id'] }}" value="{{ $item['price'] }}">
+				
+				<input type="hidden" name="customer_price[]" id="customer_price_{{ $item['product_id'] }}" value="{{ $item['customer_price'] }}">
             </th>
             <th>
                 <input type="number" name="quantity[]" id="quantity_{{ $item['product_id'] }}"
