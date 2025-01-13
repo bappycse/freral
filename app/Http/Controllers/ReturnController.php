@@ -106,11 +106,11 @@ class ReturnController extends Controller
     }
 
 
-    public function store(Request $request)
+   /* public function store(Request $request)
     {
 
 
-        return $request->all();
+        //return $request->all();
 
         $shipping_charge = 0;
 
@@ -280,7 +280,151 @@ class ReturnController extends Controller
 
         $request->session()->forget('product_order_data');
         return redirect()->route('admin.sales.index')->with('success', 'Product Return Successfully!!!');
-    }
+    }*/
+	
+	public function store(Request $request)
+	{
+		$shipping_charge = 0;
+
+		if ($request->product_id) {
+			// Retrieve return items from TemporaryOrderReturnItems table
+			$return_items_record = TemporaryOrderReturnItems::where('product_order_id', $request->order_id)->first();
+
+			if (!$return_items_record) {
+				return redirect()->route('admin.sales.index')->with('error', 'No product return data found.');
+			}
+
+			$product_order_data = json_decode($return_items_record->order_items, true);
+			$shipping_charge = ProductOrder::findOrFail($product_order_data[0]['product_order_id'])->shipping_charge ?? 0;
+
+			$total_qty = 0;
+			$grand_total_amount = 0;
+			$return_items = [];
+			$error_items = [];
+
+			foreach ($request->product_id as $key => $value) {
+				$product_id = $request->product_id[$key];
+
+				if (!empty($request->price[$key])) {
+					$return_item = [
+						'warehouse_id' => $product_order_data[0]['warehouse_id'],
+						'customer_id' => $product_order_data[0]['customer_id'],
+						'product_id' => $request->product_id[$key],
+						'product_name' => $request->product_name[$key],
+						'product_sku' => $request->product_sku[$key],
+						'product_type' => $request->product_type[$key],
+						'brand_id' => $request->brand_id[$key],
+						'product_size_id' => $request->product_size_id[$key],
+						'product_color_id' => $request->product_color_id[$key],
+						'unit_price' => $request->unit_price[$key],
+						'price' => $request->price[$key],
+						'quantity' => $request->quantity[$key],
+						'total_amount' => $request->total_amount[$key],
+					];
+
+					if (isset($request->delete_check[$product_id]) && $request->delete_check[$product_id] == 1) {
+						array_push($return_items, $return_item);
+						$grand_total_amount += $request->total_amount[$key];
+						$total_qty += $request->quantity[$key];
+					}
+				} else {
+					$error_items[] = [
+						'warehouse_id' => $product_order_data[0]['warehouse_id'],
+						'customer_id' => $product_order_data[0]['customer_id'],
+						'product_id' => $request->product_id[$key],
+						'product_name' => $request->product_name[$key],
+						'product_sku' => $request->product_sku[$key],
+					];
+				}
+			}
+
+			if (!empty($error_items)) {
+				return redirect()->back()->with('error', 'Some items have missing prices. Please review the data.');
+			}
+
+			$product_return = [
+				'order_id' => $product_order_data[0]['product_order_id'],
+				'biller_id' => $request->biller_id,
+				'warehouse_id' => $product_order_data[0]['warehouse_id'],
+				'customer_id' => $product_order_data[0]['customer_id'],
+				'product_return_publish' => 1,
+				'total_qty' => $total_qty,
+				'total_amount' => $grand_total_amount,
+				'return_date' => $request->return_date,
+				'return_note' => $request->return_note,
+				'reson_for_cancellation' => $request->reson_for_cancellation,
+				'created_by' => Auth::user()->id,
+			];
+
+			$created_order = ProductReturn::create($product_return);
+			$created_order->product_return_item()->createMany($return_items);
+
+			foreach ($return_items as $item) {
+				$ord_item = ProductOrderItem::where('product_id', $item['product_id'])
+					->where('product_order_id', $product_return['order_id'])
+					->where('warehouse_id', $item['warehouse_id'])->first();
+
+				if ($item['product_type'] == 3) {
+					$combo_products = ComboProduct::where('combo_product_id', $item['product_id'])->get();
+					foreach ($combo_products as $combo_item_data) {
+						ProductPrice::where('product_id', $combo_item_data['product_id'])
+							->where('warehouse_id', $item['warehouse_id'])
+							->increment('quantity', $item['quantity']);
+					}
+				} else {
+					ProductPrice::where('product_id', $item['product_id'])
+						->where('warehouse_id', $item['warehouse_id'])
+						->increment('quantity', $item['quantity']);
+				}
+
+				ProductOrderItem::where('product_id', $item['product_id'])
+					->where('product_order_id', $product_return['order_id'])
+					->where('warehouse_id', $item['warehouse_id'])
+					->decrement('quantity', $item['quantity']);
+
+				ProductOrderItem::where('product_id', $item['product_id'])
+					->where('product_order_id', $product_return['order_id'])
+					->where('warehouse_id', $item['warehouse_id'])
+					->decrement('total_amount', $item['total_amount']);
+
+				ProductOrderItem::where('product_id', $item['product_id'])
+					->where('product_order_id', $product_return['order_id'])
+					->where('warehouse_id', $item['warehouse_id'])
+					->increment('return_quantity', $item['quantity']);
+
+				if ($ord_item->sale_quantity == $item['quantity']) {
+					ProductOrderItem::where('product_order_id', $product_return['order_id'])
+						->where('product_id', $item['product_id'])
+						->update(['status' => 0]);
+				} elseif ($ord_item->sale_quantity > $item['quantity']) {
+					ProductOrderItem::where('product_order_id', $product_return['order_id'])
+						->where('product_id', $item['product_id'])
+						->update(['status' => 2]);
+				}
+			}
+
+			ProductOrder::where('id', $product_return['order_id'])
+				->decrement('total_qty', $product_return['total_qty'])
+				->decrement('total_amount', $product_return['total_amount'])
+				->decrement('sub_total', $product_return['total_amount'])
+				->decrement('grand_total', $product_return['total_amount'])
+				->decrement('due', $product_return['total_amount']);
+
+			if ($request->deleveryChearge) {
+				ProductOrder::where('id', $product_return['order_id'])
+					->decrement('shipping_charge', $shipping_charge)
+					->decrement('grand_total', $shipping_charge)
+					->decrement('due', $shipping_charge);
+			}
+
+			// Clear temporary return items after processing
+			$return_items_record->delete();
+
+			return redirect()->route('admin.sales.index')->with('success', 'Product Return Successfully!!!');
+		}
+
+		return redirect()->route('admin.sales.index')->with('error', 'Invalid product return request.');
+	}
 
     public function store_return_product(Request $request)
     {
