@@ -341,7 +341,7 @@ class ReturnController extends Controller
 					];
 				}
 			}
-
+			return $error_items;
 			if (!empty($error_items)) {
 				return redirect()->back()->with('error', 'Some items have missing prices. Please review the data.');
 			}
