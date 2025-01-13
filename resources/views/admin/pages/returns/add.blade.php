@@ -320,7 +320,7 @@
                     success: function(response) {
                         $('#tbody').html(response.html);
                         // console.log(response.html);
-                        get_return_total_amount_quantity();
+                        get_return_total_amount_quantity(id);
                     },
                     dataType: 'json',
                     maxResults: 10,
@@ -363,7 +363,7 @@
                 success: function(response) {
                     $('#tbody').html(response.html);
                     // console.log(response.html);
-                    get_return_total_amount_quantity();
+                    get_return_total_amount_quantity(id);
                 },
                 dataType: 'json',
                 maxResults: 10,
