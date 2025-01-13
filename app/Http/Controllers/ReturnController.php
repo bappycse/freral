@@ -125,25 +125,36 @@ class ReturnController extends Controller
             $return_items = [];
             foreach ($request->product_id as $key => $value) {
                 $product_id = $request->product_id[$key];
-
-                $return_item = [
-                    'warehouse_id' => $product_order_data[0]['warehouse_id'],
-                    'customer_id' => $product_order_data[0]['customer_id'],
-                    'product_id' => $request->product_id[$key],
-                    'product_name' => $request->product_name[$key],
-                    'product_sku' => $request->product_sku[$key],
-                    'product_type' => $request->product_type[$key],
-                    'brand_id' => $request->brand_id[$key],
-                    //'product_size_id' => $request->product_size_id[$key],
-                    //'product_color_id' => $request->product_color_id[$key] ?? '',
-                    // 'cost_price' => $request->cost_price[$key],
-                    //'unit_price' => $request->unit_price[$key],
-                    // 'unit_discount' => $request->unit_discount[$key],
-                    'price' => $request->price[$key],
-                    'quantity' => $request->quantity[$key],
-                    // 'total_discount' => $request->total_discount[$key],
-                    'total_amount' => $request->total_amount[$key],
-                ];
+				if(!empty($request->price[$key])){
+					 $return_item = [
+						'warehouse_id' => $product_order_data[0]['warehouse_id'],
+						'customer_id' => $product_order_data[0]['customer_id'],
+						'product_id' => $request->product_id[$key],
+						'product_name' => $request->product_name[$key],
+						'product_sku' => $request->product_sku[$key],
+						'product_type' => $request->product_type[$key],
+						'brand_id' => $request->brand_id[$key],
+						'product_size_id' => $request->product_size_id[$key],
+						'product_color_id' => $request->product_color_id[$key],
+						// 'cost_price' => $request->cost_price[$key],
+						'unit_price' => $request->unit_price[$key],
+						// 'unit_discount' => $request->unit_discount[$key],
+						'price' => $request->price[$key],
+						'quantity' => $request->quantity[$key],
+						// 'total_discount' => $request->total_discount[$key],
+						'total_amount' => $request->total_amount[$key],
+					];
+				}else{
+					$error_items=[
+						'warehouse_id' => $product_order_data[0]['warehouse_id'],
+						'customer_id' => $product_order_data[0]['customer_id'],
+						'product_id' => $request->product_id[$key],
+						'product_name' => $request->product_name[$key],
+						'product_sku' => $request->product_sku[$key]
+					]
+				}
+				return $error_items;
+               
                 //return $request->product_id[$key];
                 //return $request->delete_check;
                 if (isset($request->delete_check[$product_id]) && $request->delete_check[$product_id] == 1) {
