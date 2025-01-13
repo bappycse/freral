@@ -554,7 +554,7 @@ class ReturnController extends Controller
 		}
 	}
 
-    function return_order_details_updated(Request $request)
+    /*function return_order_details_updated(Request $request)
     {
         $product_id = $request->product_id;
         $quantity = $request->return_quantity;
@@ -636,7 +636,7 @@ class ReturnController extends Controller
         } else {
             return 'Order Not Found!!!';
         }
-    }
+    }*/
 
     function return_order_details_deleted(Request $request)
     {
@@ -761,7 +761,7 @@ class ReturnController extends Controller
         }
     }
 
-    public function returnTotalAmount(Request $request)
+   /* public function returnTotalAmount(Request $request)
     {
         $return_list =   $request->session()->get('product_order_data');
 
@@ -773,7 +773,30 @@ class ReturnController extends Controller
             $data['amount'] +=  $value['total_amount'];
         }
         return response()->json($data);
-    }
+    }*/
+	
+	public function returnTotalAmount(Request $request)
+	{
+		// Fetch the return items for the given product_order_id
+		$return_list = TemporaryOrderReturnItems::where('product_order_id', $request->id)->first();
+
+		// Initialize response data
+		$data['quantity'] = 0;
+		$data['amount'] = 0;
+
+		// Check if return list exists
+		if ($return_list) {
+			$order_items = json_decode($return_list->order_items, true); // Decode JSON to array
+
+			foreach ($order_items as $item) {
+				$data['quantity'] += $item['quantity'];
+				$data['amount'] += $item['total_amount'];
+			}
+		}
+
+		return response()->json($data);
+	}
+	
 
     public function product_return_session_destroy(Request $request)
     {
