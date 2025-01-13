@@ -1025,7 +1025,10 @@ class ReturnController extends Controller
     }*/
 	function total_return_update_add_is_checked(Request $request)
 	{
-		$return_order_id = $request->return_order_id;
+		$product_id = $request->product_id;
+
+        //$order_details =  $request->session()->get('product_order_data');
+		$return_order_id =  $request->session()->get('return_order_id');
 
 		// Fetch return items record from TemporaryOrderReturnItems
 		$return_items_record = TemporaryOrderReturnItems::where('product_order_id', $return_order_id)->first();
