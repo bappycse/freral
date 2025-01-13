@@ -272,7 +272,7 @@
                             $('#warehouseID').val(response.data.warehouseName);
                             $('#customerID').val(response.data.customerName);
 
-                            get_return_total_amount_quantity();
+                            get_return_total_amount_quantity(order_id);
 
                         }
                     },
@@ -285,12 +285,12 @@
         });
 
 
-        function get_return_total_amount_quantity() {
+        function get_return_total_amount_quantity(order_id) {
             $.ajax({
                 type: "get",
                 url: '{{ URL::route('admin.product.total_return') }}',
                 data: {
-
+					id: order_id
                 },
                 success: function(result) {
                     // alert(result.amount);
