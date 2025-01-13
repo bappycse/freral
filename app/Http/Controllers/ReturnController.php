@@ -151,7 +151,7 @@ class ReturnController extends Controller
 						'product_id' => $request->product_id[$key],
 						'product_name' => $request->product_name[$key],
 						'product_sku' => $request->product_sku[$key]
-					]
+					];
 				}
 				return $error_items;
                
