@@ -14,7 +14,6 @@ use App\Models\ProductReturn;
 use App\Models\TaxRate;
 use App\Models\Warehouse;
 use App\Models\ComboProduct;
-use App\Models\TemporaryOrderReturnItems;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -106,11 +105,11 @@ class ReturnController extends Controller
     }
 
 
-   /* public function store(Request $request)
+    public function store(Request $request)
     {
 
 
-        //return $request->all();
+        // return $request->all();
 
         $shipping_charge = 0;
 
@@ -124,39 +123,27 @@ class ReturnController extends Controller
             $test = '';
             $grand_total_amount = 0;
             $return_items = [];
-			$error_items =[];
             foreach ($request->product_id as $key => $value) {
                 $product_id = $request->product_id[$key];
-				if(!empty($request->price[$key])){
-					 $return_item = [
-						'warehouse_id' => $product_order_data[0]['warehouse_id'],
-						'customer_id' => $product_order_data[0]['customer_id'],
-						'product_id' => $request->product_id[$key],
-						'product_name' => $request->product_name[$key],
-						'product_sku' => $request->product_sku[$key],
-						'product_type' => $request->product_type[$key],
-						'brand_id' => $request->brand_id[$key],
-						'product_size_id' => $request->product_size_id[$key],
-						'product_color_id' => $request->product_color_id[$key],
-						// 'cost_price' => $request->cost_price[$key],
-						'unit_price' => $request->unit_price[$key],
-						// 'unit_discount' => $request->unit_discount[$key],
-						'price' => $request->price[$key],
-						'quantity' => $request->quantity[$key],
-						// 'total_discount' => $request->total_discount[$key],
-						'total_amount' => $request->total_amount[$key],
-					];
-				}else{
-					$error_items=[
-						'warehouse_id' => $product_order_data[0]['warehouse_id'],
-						'customer_id' => $product_order_data[0]['customer_id'],
-						'product_id' => $request->product_id[$key],
-						'product_name' => $request->product_name[$key],
-						'product_sku' => $request->product_sku[$key]
-					];
-				}
-				return $error_items;
-               
+
+                $return_item = [
+                    'warehouse_id' => $product_order_data[0]['warehouse_id'],
+                    'customer_id' => $product_order_data[0]['customer_id'],
+                    'product_id' => $request->product_id[$key],
+                    'product_name' => $request->product_name[$key],
+                    'product_sku' => $request->product_sku[$key],
+                    'product_type' => $request->product_type[$key],
+                    'brand_id' => $request->brand_id[$key],
+                    'product_size_id' => $request->product_size_id[$key],
+                    'product_color_id' => $request->product_color_id[$key],
+                    // 'cost_price' => $request->cost_price[$key],
+                    'unit_price' => $request->unit_price[$key],
+                    // 'unit_discount' => $request->unit_discount[$key],
+                    'price' => $request->price[$key],
+                    'quantity' => $request->quantity[$key],
+                    // 'total_discount' => $request->total_discount[$key],
+                    'total_amount' => $request->total_amount[$key],
+                ];
                 //return $request->product_id[$key];
                 //return $request->delete_check;
                 if (isset($request->delete_check[$product_id]) && $request->delete_check[$product_id] == 1) {
@@ -280,157 +267,7 @@ class ReturnController extends Controller
 
         $request->session()->forget('product_order_data');
         return redirect()->route('admin.sales.index')->with('success', 'Product Return Successfully!!!');
-    }*/
-	
-	public function store(Request $request)
-	{
-		return $request->slid;
-		$shipping_charge = 0;
-
-		if ($request->product_id) {
-			// Retrieve return items from TemporaryOrderReturnItems table
-			$return_order_id =  $request->session()->get('return_order_id');
-			$return_items_record = TemporaryOrderReturnItems::where('product_order_id', $return_order_id)->first();
-
-			if (!$return_items_record) {
-				return redirect()->route('admin.sales.index')->with('error', 'No product return data found.');
-			}
-
-			$product_order_data = json_decode($return_items_record->order_items, true);
-			$shipping_charge = ProductOrder::findOrFail($product_order_data[0]['product_order_id'])->shipping_charge ?? 0;
-
-			$total_qty = 0;
-			$grand_total_amount = 0;
-			$return_items = [];
-			$error_items = [];
-
-			foreach ($request->product_id as $key => $value) {
-				$product_id = $request->product_id[$key];
-
-				if (!empty($request->price[$key])) {
-					$return_item = [
-						'warehouse_id' => $product_order_data[0]['warehouse_id'],
-						'customer_id' => $product_order_data[0]['customer_id'],
-						'product_id' => $request->product_id[$key],
-						'product_name' => $request->product_name[$key],
-						'product_sku' => $request->product_sku[$key],
-						'product_type' => $request->product_type[$key],
-						'brand_id' => $request->brand_id[$key],
-						'product_size_id' => $request->product_size_id[$key],
-						'product_color_id' => $request->product_color_id[$key],
-						'unit_price' => $request->unit_price[$key],
-						'price' => $request->price[$key],
-						'customer_price' => $request->customer_price[$key],
-						"customer_total_amount" => $request->customer_total_amount[$key],
-						'quantity' => $request->quantity[$key],
-						'total_amount' => $request->total_amount[$key],
-						"customer_total_amount" => $request->customer_total_amount[$key],
-					];
-
-					if (isset($request->delete_check[$product_id]) && $request->delete_check[$product_id] == 1) {
-						array_push($return_items, $return_item);
-						$grand_total_amount += $request->total_amount[$key];
-						$total_qty += $request->quantity[$key];
-					}
-				} else {
-					$error_items[] = [
-						'warehouse_id' => $product_order_data[0]['warehouse_id'],
-						'customer_id' => $product_order_data[0]['customer_id'],
-						'product_id' => $request->product_id[$key],
-						'product_name' => $request->product_name[$key],
-						'product_sku' => $request->product_sku[$key],
-					];
-				}
-			}
-			return $error_items;
-			if (!empty($error_items)) {
-				return redirect()->back()->with('error', 'Some items have missing prices. Please review the data.');
-			}
-
-			$product_return = [
-				'order_id' => $product_order_data[0]['product_order_id'],
-				'biller_id' => $request->biller_id,
-				'warehouse_id' => $product_order_data[0]['warehouse_id'],
-				'customer_id' => $product_order_data[0]['customer_id'],
-				'product_return_publish' => 1,
-				'total_qty' => $total_qty,
-				'total_amount' => $grand_total_amount,
-				'return_date' => $request->return_date,
-				'return_note' => $request->return_note,
-				'reson_for_cancellation' => $request->reson_for_cancellation,
-				'created_by' => Auth::user()->id,
-			];
-
-			$created_order = ProductReturn::create($product_return);
-			$created_order->product_return_item()->createMany($return_items);
-
-			foreach ($return_items as $item) {
-				$ord_item = ProductOrderItem::where('product_id', $item['product_id'])
-					->where('product_order_id', $product_return['order_id'])
-					->where('warehouse_id', $item['warehouse_id'])->first();
-
-				if ($item['product_type'] == 3) {
-					$combo_products = ComboProduct::where('combo_product_id', $item['product_id'])->get();
-					foreach ($combo_products as $combo_item_data) {
-						ProductPrice::where('product_id', $combo_item_data['product_id'])
-							->where('warehouse_id', $item['warehouse_id'])
-							->increment('quantity', $item['quantity']);
-					}
-				} else {
-					ProductPrice::where('product_id', $item['product_id'])
-						->where('warehouse_id', $item['warehouse_id'])
-						->increment('quantity', $item['quantity']);
-				}
-
-				ProductOrderItem::where('product_id', $item['product_id'])
-					->where('product_order_id', $product_return['order_id'])
-					->where('warehouse_id', $item['warehouse_id'])
-					->decrement('quantity', $item['quantity']);
-
-				ProductOrderItem::where('product_id', $item['product_id'])
-					->where('product_order_id', $product_return['order_id'])
-					->where('warehouse_id', $item['warehouse_id'])
-					->decrement('total_amount', $item['total_amount']);
-
-				ProductOrderItem::where('product_id', $item['product_id'])
-					->where('product_order_id', $product_return['order_id'])
-					->where('warehouse_id', $item['warehouse_id'])
-					->increment('return_quantity', $item['quantity']);
-
-				if ($ord_item->sale_quantity == $item['quantity']) {
-					ProductOrderItem::where('product_order_id', $product_return['order_id'])
-						->where('product_id', $item['product_id'])
-						->update(['status' => 0]);
-				} elseif ($ord_item->sale_quantity > $item['quantity']) {
-					ProductOrderItem::where('product_order_id', $product_return['order_id'])
-						->where('product_id', $item['product_id'])
-						->update(['status' => 2]);
-				}
-			}
-
-			ProductOrder::where('id', $product_return['order_id'])
-				->decrement('total_qty', $product_return['total_qty'])
-				->decrement('total_amount', $product_return['total_amount'])
-				->decrement('sub_total', $product_return['total_amount'])
-				->decrement('grand_total', $product_return['total_amount'])
-				->decrement('due', $product_return['total_amount']);
-
-			if ($request->deleveryChearge) {
-				ProductOrder::where('id', $product_return['order_id'])
-					->decrement('shipping_charge', $shipping_charge)
-					->decrement('grand_total', $shipping_charge)
-					->decrement('due', $shipping_charge);
-			}
-
-			// Clear temporary return items after processing
-			$return_items_record->delete();
-			$request->session()->forget('return_order_id');
-
-			return redirect()->route('admin.sales.index')->with('success', 'Product Return Successfully!!!');
-		}
-
-		return redirect()->route('admin.sales.index')->with('error', 'Invalid product return request.');
-	}
+    }
 
     public function store_return_product(Request $request)
     {
@@ -589,7 +426,7 @@ class ReturnController extends Controller
     }
 
 
-  /*  public function return_order_details(Request $request)
+    public function return_order_details(Request $request)
     {
         if ($request->id != 0) {
             $order_details = ProductOrder::with(['warehouse', 'order_items'])
@@ -646,75 +483,8 @@ class ReturnController extends Controller
             return 'Order Not Found!!!';
         }
     }
-	*/
-	
-	public function return_order_details(Request $request)
-	{
-		if ($request->id != 0) {
-			$return_items_record = TemporaryOrderReturnItems::where('product_order_id', $request->id)->first();
-			if(!empty($return_items_record)){
-				TemporaryOrderReturnItems::where('product_order_id', $request->id)->delete();
-			}
-			$order_details = ProductOrder::with(['warehouse', 'order_items'])
-				->find($request->id);
 
-			$return_item_list = [];
-			$request->session()->forget('return_order_id');
-			
-			
-
-			foreach ($order_details->order_items as $item) {
-				$return_item_list[] = [
-					"product_order_id" => $request->id,
-					"warehouse_id" => $item->warehouse_id,
-					"customer_id" => $order_details->customer_id,
-					"product_id" => $item->product_id,
-					"product_name" => $item->product_name,
-					"product_sku" => $item->product_sku,
-					"product_type" => $item->product_type,
-					"brand_id" => $item->brand_id,
-					"product_size_id" => $item->product_size_id,
-					"product_color_id" => $item->product_color_id,
-					"cost_price" => $item->cost_price,
-					"unit_price" => $item->unit_price,
-					"unit_discount" => $item->unit_discount,
-					"price" => $item->price,
-					"customer_price" => $item->customer_price,
-					"quantity" => $item->quantity,
-					"old_quantity" => $item->quantity,
-					"total_discount" => $item->total_discount,
-					"total_amount" => $item->total_amount,
-					"customer_total_amount" => $item->customer_total_amount,
-					"is_checked" => 0,
-				];
-			}
-
-			// Store in the database
-			TemporaryOrderReturnItems::updateOrCreate(
-				['product_order_id' => $request->id],
-				['order_items' => json_encode($return_item_list)]
-			);
-
-			$data['warehouseId'] = $order_details->warehouse_id;
-			$data['warehouseName'] = $order_details->warehouse->name;
-			$data['customerId'] = $order_details->customer_id;
-			$data['customerName'] = $order_details->name;
-
-			// Retrieve data for rendering
-			$order_details = $return_item_list;
-			
-			$request->session()->put('return_order_id', $request->id);
-			
-
-			$view = view('admin.pages.returns.return-list', compact('order_details'))->render();
-			return response()->json(['html' => $view, 'data' => $data]);
-		} else {
-			TemporaryOrderReturnItems::where('product_order_id', $request->id)->delete();
-			return 'Order Not Found!!!';
-		}
-	}
-
-    /*function return_order_details_updated(Request $request)
+    function return_order_details_updated(Request $request)
     {
         $product_id = $request->product_id;
         $quantity = $request->return_quantity;
@@ -796,106 +566,7 @@ class ReturnController extends Controller
         } else {
             return 'Order Not Found!!!';
         }
-    }*/
-	public function return_order_details_updated(Request $request)
-	{
-		$product_id = $request->product_id;
-		$quantity = $request->return_quantity;
-
-		// Fetch return data for the given product_order_id
-		$return_order_id =  $request->session()->get('return_order_id');
-		$return_items_record = TemporaryOrderReturnItems::where('product_order_id', $return_order_id)->first();
-
-		if (!$return_items_record) {
-			return response()->json(['message' => 'Order Not Found!!!'], 404);
-		}
-
-		$return_items = json_decode($return_items_record->order_items, true); // Decode JSON to array
-		$cart_return_lists = [];
-
-		foreach ($return_items as $returnItem) {
-			// Get the original product order item for reference
-			$oldPrOrdItem = ProductOrderItem::where('product_order_id', $returnItem['product_order_id'])
-				->where('product_id', $returnItem['product_id'])
-				->first();
-
-			if ($returnItem['product_id'] == $product_id) {
-				// Update quantity and recalculate amounts for the specific product
-				$return_total_amount = $quantity * $returnItem['price'];
-				$return_customer_total_amount = $quantity * $returnItem['customer_price'];
-
-				$cart_return_list = [
-					"product_order_id" => $returnItem['product_order_id'],
-					"warehouse_id" => $returnItem['warehouse_id'],
-					"customer_id" => $returnItem['customer_id'],
-					"product_id" => $returnItem['product_id'],
-
-					"product_name" => $returnItem['product_name'],
-					"product_sku" => $returnItem['product_sku'],
-					"product_type" => $returnItem['product_type'],
-
-					"brand_id" => $returnItem['brand_id'],
-					"product_size_id" => $returnItem['product_size_id'],
-					"product_color_id" => $returnItem['product_color_id'],
-
-					"cost_price" => $returnItem['cost_price'],
-					"unit_price" => $returnItem['unit_price'],
-					"unit_discount" => $returnItem['unit_discount'],
-					"price" => $returnItem['price'],
-					"customer_price" => $returnItem['customer_price'],
-					"quantity" => $quantity,
-					"old_quantity" => $oldPrOrdItem->quantity,
-					"total_discount" => $returnItem['unit_discount'] * $quantity,
-					"total_amount" => $return_total_amount,
-					"customer_total_amount" => $return_customer_total_amount,
-					"is_checked" => $returnItem['is_checked'],
-				];
-			} else {
-				// Retain existing data for other products
-				$cart_return_list = [
-					"product_order_id" => $returnItem['product_order_id'],
-					"warehouse_id" => $returnItem['warehouse_id'],
-					"customer_id" => $returnItem['customer_id'],
-					"product_id" => $returnItem['product_id'],
-
-					"product_name" => $returnItem['product_name'],
-					"product_sku" => $returnItem['product_sku'],
-					"product_type" => $returnItem['product_type'],
-
-					"brand_id" => $returnItem['brand_id'],
-					"product_size_id" => $returnItem['product_size_id'],
-					"product_color_id" => $returnItem['product_color_id'],
-
-					"cost_price" => $returnItem['cost_price'],
-					"unit_price" => $returnItem['unit_price'],
-					"unit_discount" => $returnItem['unit_discount'],
-					"price" => $returnItem['price'],
-					"customer_price" => $returnItem['customer_price'],
-					"quantity" => $returnItem['quantity'],
-					"old_quantity" => $oldPrOrdItem->quantity,
-					"total_discount" => $returnItem['total_discount'],
-					"total_amount" => $returnItem['total_amount'],
-					"customer_total_amount" => $returnItem['customer_total_amount'],
-					"is_checked" => $returnItem['is_checked'],
-				];
-			}
-
-			$cart_return_lists[] = $cart_return_list;
-		}
-
-		// Update the database record with the modified return items
-		$return_items_record->update(['order_items' => json_encode($cart_return_lists)]);
-
-		// Fetch updated return items for rendering
-		$order_details = $cart_return_lists;
-
-		if ($order_details) {
-			$view = view('admin.pages.returns.return-list', compact('order_details'))->render();
-			return response()->json(['html' => $view]);
-		} else {
-			return response()->json(['message' => 'Order Not Found!!!'], 404);
-		}
-	}
+    }
 
     function return_order_details_deleted(Request $request)
     {
@@ -946,19 +617,11 @@ class ReturnController extends Controller
         }
     }
 
-    /*function total_return_update_add_is_checked(Request $request)
+    function total_return_update_add_is_checked(Request $request)
     {
         $product_id = $request->product_id;
 
-        //$order_details =  $request->session()->get('product_order_data');
-		$return_order_id =  $request->session()->get('return_order_id');
-		$return_items_record = TemporaryOrderReturnItems::where('product_order_id', $return_order_id)->first();
-
-		if (!$return_items_record) {
-			return response()->json(['message' => 'Order Not Found!!!'], 404);
-		}
-
-		$order_details = json_decode($return_items_record->order_items, true); // Decode JSON to array
+        $order_details =  $request->session()->get('product_order_data');
 
         foreach ($order_details as $key => $returnItem) {
             if ($returnItem['product_id'] == $product_id) {
@@ -1026,100 +689,9 @@ class ReturnController extends Controller
         } else {
             return 'Order Not Found!!!';
         }
-    }*/
-	function total_return_update_add_is_checked(Request $request)
-	{
-		$product_id = $request->product_id;
+    }
 
-        //$order_details =  $request->session()->get('product_order_data');
-		$return_order_id =  $request->session()->get('return_order_id');
-
-		// Fetch return items record from TemporaryOrderReturnItems
-		$return_items_record = TemporaryOrderReturnItems::where('product_order_id', $return_order_id)->first();
-
-		if (!$return_items_record) {
-			return response()->json(['message' => 'Order Not Found!!!'], 404);
-		}
-
-		// Decode the order_items JSON field into an array
-		$order_details = json_decode($return_items_record->order_items, true);
-
-		// Initialize an empty list for the updated return items
-		$cart_return_lists = [];
-
-		foreach ($order_details as $returnItem) {
-			if ($returnItem['product_id'] == $request->product_id) {
-				$cart_return_list = [
-					"product_order_id" => $returnItem['product_order_id'],
-					"warehouse_id" => $returnItem['warehouse_id'],
-					"customer_id" => $returnItem['customer_id'],
-					"product_id" => $returnItem['product_id'],
-					"product_name" => $returnItem['product_name'],
-					"product_sku" => $returnItem['product_sku'],
-					"product_type" => $returnItem['product_type'],
-					"brand_id" => $returnItem['brand_id'],
-					"product_size_id" => $returnItem['product_size_id'],
-					"product_color_id" => $returnItem['product_color_id'],
-					"cost_price" => $returnItem['cost_price'],
-					"unit_price" => $returnItem['unit_price'],
-					"unit_discount" => $returnItem['unit_discount'],
-					"price" => $returnItem['price'],
-					"customer_price" => $returnItem['customer_price'],
-					"quantity" => $returnItem['quantity'],
-					"old_quantity" => $returnItem['quantity'], // Assuming old_quantity is initially equal to quantity
-					"total_discount" => $returnItem['total_discount'],
-					"total_amount" => $returnItem['total_amount'],
-					"customer_total_amount" => $returnItem['customer_total_amount'],
-					"is_checked" => 1, // Mark as checked
-				];
-			} else {
-				$cart_return_list = [
-					"product_order_id" => $returnItem['product_order_id'],
-					"warehouse_id" => $returnItem['warehouse_id'],
-					"customer_id" => $returnItem['customer_id'],
-					"product_id" => $returnItem['product_id'],
-					"product_name" => $returnItem['product_name'],
-					"product_sku" => $returnItem['product_sku'],
-					"product_type" => $returnItem['product_type'],
-					"brand_id" => $returnItem['brand_id'],
-					"product_size_id" => $returnItem['product_size_id'],
-					"product_color_id" => $returnItem['product_color_id'],
-					"cost_price" => $returnItem['cost_price'],
-					"unit_price" => $returnItem['unit_price'],
-					"unit_discount" => $returnItem['unit_discount'],
-					"price" => $returnItem['price'],
-					"customer_price" => $returnItem['customer_price'],
-					"quantity" => $returnItem['quantity'],
-					"old_quantity" => $returnItem['quantity'],
-					"total_discount" => $returnItem['total_discount'],
-					"total_amount" => $returnItem['total_amount'],
-					"customer_total_amount" => $returnItem['customer_total_amount'],
-					"is_checked" => $returnItem['is_checked'], // Keep original checked status
-				];
-			}
-			$cart_return_lists[] = $cart_return_list;
-		}
-
-		// Save the updated list back to the database as JSON
-		$return_items_record->order_items = json_encode($cart_return_lists);
-		$return_items_record->save();
-		
-		$return_items_record = TemporaryOrderReturnItems::where('product_order_id', $return_order_id)->first();
-
-		if (!$return_items_record) {
-			return response()->json(['message' => 'Order Not Found!!!'], 404);
-		}
-
-		// Decode the order_items JSON field into an array
-		$order_details = json_decode($return_items_record->order_items, true);
-
-		// Render the updated return list
-		$view = view('admin.pages.returns.return-list', compact('order_details'))->render();
-
-		return response()->json(['html' => $view]);
-	}
-
-   /* public function returnTotalAmount(Request $request)
+    public function returnTotalAmount(Request $request)
     {
         $return_list =   $request->session()->get('product_order_data');
 
@@ -1131,31 +703,7 @@ class ReturnController extends Controller
             $data['amount'] +=  $value['total_amount'];
         }
         return response()->json($data);
-    }*/
-	
-	public function returnTotalAmount(Request $request)
-	{
-		// Fetch the return items for the given product_order_id
-		$return_order_id =  $request->session()->get('return_order_id');
-		$return_list = TemporaryOrderReturnItems::where('product_order_id', $return_order_id)->first();
-
-		// Initialize response data
-		$data['quantity'] = 0;
-		$data['amount'] = 0;
-
-		// Check if return list exists
-		if ($return_list) {
-			$order_items = json_decode($return_list->order_items, true); // Decode JSON to array
-
-			foreach ($order_items as $item) {
-				$data['quantity'] += $item['quantity'];
-				$data['amount'] += $item['total_amount'];
-			}
-		}
-
-		return response()->json($data);
-	}
-	
+    }
 
     public function product_return_session_destroy(Request $request)
     {

@@ -121,7 +121,7 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                                 <thead>
                                                     <tr>
-                                                        <th>#SL</th>
+                                                        <th>#Sl</th>
                                                         <th>Product (Name,SKU)</th>
                                                         <th>Unit Price</th>
                                                         <th>Sale Price</th>
@@ -273,7 +273,7 @@
                             $('#warehouseID').val(response.data.warehouseName);
                             $('#customerID').val(response.data.customerName);
 
-                            get_return_total_amount_quantity(order_id);
+                            get_return_total_amount_quantity();
 
                         }
                     },
@@ -286,12 +286,12 @@
         });
 
 
-        function get_return_total_amount_quantity(order_id) {
+        function get_return_total_amount_quantity() {
             $.ajax({
                 type: "get",
                 url: '{{ URL::route('admin.product.total_return') }}',
                 data: {
-					id: order_id
+
                 },
                 success: function(result) {
                     // alert(result.amount);
@@ -321,7 +321,7 @@
                     success: function(response) {
                         $('#tbody').html(response.html);
                         // console.log(response.html);
-                        get_return_total_amount_quantity(id);
+                        get_return_total_amount_quantity();
                     },
                     dataType: 'json',
                     maxResults: 10,
@@ -364,7 +364,7 @@
                 success: function(response) {
                     $('#tbody').html(response.html);
                     // console.log(response.html);
-                    get_return_total_amount_quantity(id);
+                    get_return_total_amount_quantity();
                 },
                 dataType: 'json',
                 maxResults: 10,
