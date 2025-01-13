@@ -1095,9 +1095,18 @@ class ReturnController extends Controller
 		// Save the updated list back to the database as JSON
 		$return_items_record->order_items = json_encode($cart_return_lists);
 		$return_items_record->save();
+		
+		$return_items_record = TemporaryOrderReturnItems::where('product_order_id', $return_order_id)->first();
+
+		if (!$return_items_record) {
+			return response()->json(['message' => 'Order Not Found!!!'], 404);
+		}
+
+		// Decode the order_items JSON field into an array
+		$order_details = json_decode($return_items_record->order_items, true);
 
 		// Render the updated return list
-		$view = view('admin.pages.returns.return-list', compact('cart_return_lists'))->render();
+		$view = view('admin.pages.returns.return-list', compact('order_details'))->render();
 
 		return response()->json(['html' => $view]);
 	}
