@@ -14,7 +14,7 @@ use App\Models\ProductReturn;
 use App\Models\TaxRate;
 use App\Models\Warehouse;
 use App\Models\ComboProduct;
-use App\Models\TemporaryOrderData;
+use App\Models\TemporaryOrderReturnItems;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -533,7 +533,7 @@ class ReturnController extends Controller
 			}
 
 			// Store in the database
-			TemporaryOrderData::updateOrCreate(
+			TemporaryOrderReturnItems::updateOrCreate(
 				['product_order_id' => $request->id],
 				['order_items' => json_encode($return_item_list)]
 			);
@@ -549,7 +549,7 @@ class ReturnController extends Controller
 			$view = view('admin.pages.returns.return-list', compact('order_details'))->render();
 			return response()->json(['html' => $view, 'data' => $data]);
 		} else {
-			TemporaryOrderData::where('product_order_id', $request->id)->delete();
+			TemporaryOrderReturnItems::where('product_order_id', $request->id)->delete();
 			return 'Order Not Found!!!';
 		}
 	}
