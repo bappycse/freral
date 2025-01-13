@@ -319,8 +319,11 @@ class ReturnController extends Controller
 						'product_color_id' => $request->product_color_id[$key],
 						'unit_price' => $request->unit_price[$key],
 						'price' => $request->price[$key],
+						'customer_price' => $request->customer_price[$key],
+						"customer_total_amount" => $returnItem['customer_total_amount'],
 						'quantity' => $request->quantity[$key],
 						'total_amount' => $request->total_amount[$key],
+						"customer_total_amount" => $request->customer_total_amount[$key],
 					];
 
 					if (isset($request->delete_check[$product_id]) && $request->delete_check[$product_id] == 1) {
@@ -1060,10 +1063,12 @@ class ReturnController extends Controller
 					"unit_price" => $returnItem['unit_price'],
 					"unit_discount" => $returnItem['unit_discount'],
 					"price" => $returnItem['price'],
+					"customer_price" => $returnItem['customer_price'],
 					"quantity" => $returnItem['quantity'],
 					"old_quantity" => $returnItem['quantity'], // Assuming old_quantity is initially equal to quantity
 					"total_discount" => $returnItem['total_discount'],
 					"total_amount" => $returnItem['total_amount'],
+					"customer_total_amount" => $returnItem['customer_total_amount'],
 					"is_checked" => 1, // Mark as checked
 				];
 			} else {
@@ -1082,10 +1087,12 @@ class ReturnController extends Controller
 					"unit_price" => $returnItem['unit_price'],
 					"unit_discount" => $returnItem['unit_discount'],
 					"price" => $returnItem['price'],
+					"customer_price" => $returnItem['customer_price'],
 					"quantity" => $returnItem['quantity'],
 					"old_quantity" => $returnItem['quantity'],
 					"total_discount" => $returnItem['total_discount'],
 					"total_amount" => $returnItem['total_amount'],
+					"customer_total_amount" => $returnItem['customer_total_amount'],
 					"is_checked" => $returnItem['is_checked'], // Keep original checked status
 				];
 			}
