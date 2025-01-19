@@ -42,6 +42,15 @@ class ProductOrder extends Model
     {
         return $this->hasOne(CustomerPayment::class, 'sales_id');
     }
+	
+	public function reseller_payments(): HasMany
+    {
+        return $this->hasMany(ResellerPayment::class, 'sales_id');
+    }
+    public function reseller_payment(): HasOne
+    {
+        return $this->hasOne(ResellerPayment::class, 'sales_id');
+    }
     public function product_returns(): HasMany
     {
         return $this->hasMany(ProductReturn::class, 'order_id');

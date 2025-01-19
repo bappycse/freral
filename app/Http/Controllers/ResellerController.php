@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Exports\CustomerBalanceReportExport;
-use App\Exports\CustomerReturnReportExport;
-use App\Exports\CustomerSalesReportExport;
+use App\Exports\ResellerBalanceReportExport;
+use App\Exports\ResellerReturnReportExport;
+use App\Exports\ResellerSalesReportExport;
 use App\Models\Area;
 use App\Models\Reseller;
-use App\Models\CustomerAddress;
+use App\Models\ResellerAddress;
 use App\Models\ResellerPayment;
-use App\Models\ResellerStores;
+use App\Models\ResellerInvoice;
+use App\Models\ResellerPaymentout;
+use App\Models\ResellerStore;
 use App\Models\CustomerPoint;
 use App\Models\District;
 use App\Models\Division;
@@ -17,6 +19,7 @@ use App\Models\ProductOrder;
 use App\Models\ProductReturn;
 use App\Models\Quotation;
 use App\Models\Warehouse;
+use App\Models\PaymentInfo;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -61,19 +64,9 @@ class ResellerController extends Controller
         return view('admin.pages.people.reseller.index', compact('resellers', 'districts'));
     }
 
-    // public function getDistrictsByDivision(Request $request){
-    //     $data=$request->all();
-    //     $districts=DB::table('districts')
-    //     ->where('districts.division_id','=',$data['division'])
-    //     ->select('id','district_name')
-    //     ->get();
-    //     return Response::json($districts);
-    // }
-
-
     public function create()
     {
-        //
+        
     }
 
 
@@ -97,12 +90,15 @@ class ResellerController extends Controller
             'name' => $request->name,
             'phone' => $request->phone,
             'email' => $request->email,
-            'nid_no' => $request->address,
+            'nid' => $request->nid_no,
+            'reseller_percentage' => $request->reseller_percentage,
+            'password' => bcrypt($request->password),
+			'status' => 0
             
         ];
 		
 		$created_reseller = Reseller::create($reseller_details);
-		$reseller_id=$created_reseller->d;
+		$reseller_id=$created_reseller->id;
 		
 		$reseller_store_details =[
 			'store_name' => $request->store_name,
@@ -118,7 +114,7 @@ class ResellerController extends Controller
 
         
 		
-		$created_reseller = ResellerStores::create($reseller_store_details);
+		$created_reseller = ResellerStore::create($reseller_store_details);
 		
         return redirect()->route('admin.resellers.index')->with('success', 'Customer Added Successfully');
     }
@@ -126,11 +122,11 @@ class ResellerController extends Controller
 
     public function show(Request $request, $id)
     {
-        $result = Reseller::with('reseller_store', 'reseller_store.division', 'reseller_store.district')
+        $result = Reseller::with('resellerStores', 'resellerStores.division', 'resellerStores.district')
             ->findOrFail($request->id);
         //$customer_point_earn = CustomerPoint::where('customer_id', $request->id)->sum('earned_point');
         //$customer_point_use = CustomerPoint::where('customer_id', $request->id)->sum('used_point');
-        //return $customer_point;
+        //return $result;
 
         $view = view('admin.pages.people.reseller.reseller-details', compact('result'))->render();
         return response()->json(['html' => $view]);
@@ -140,10 +136,10 @@ class ResellerController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $reseller = Reseller::with('reseller_store', 'reseller_store.division', 'reseller_store.district')
+            $reseller = Reseller::with('resellerStores', 'resellerStores.division', 'resellerStores.district')
                 ->findOrFail($id);
             $districts = District::orderBy('district_name', 'ASC')->get();
-
+			return $reseller;
             $view = view('admin.pages.people.reseller.updateform', compact('reseller', 'districts'))->render();
             return response()->json(['html' => $view]);
         }
@@ -155,38 +151,60 @@ class ResellerController extends Controller
         // return $request->all();
         $this->validate($request, [
             'name' => 'required',
-            'phone' => 'required|unique:customers,phone,' . $id,
-            'address' => 'required',
+            'phone' => 'required|unique:resellers',
+            'nid_no' => 'required',
+            'store_name' => 'required',
+            'store_phone' => 'required',
+            'store_type' => 'required',
+            'store_url' => 'required',
+            'store_address' => 'required',
             'district_id' => 'required',
+            'area_id' => 'required',
         ]);
-        $customer_details = [
-            'name' => $request->name,
-            'phone' => $request->phone,
-            'email' => $request->email,
-            'address' => $request->address,
-            'district_id' => $request->district_id,
-            'area_id' => $request->area_id,
-            'zip' => $request->zip,
-        ];
-
-        $customerData = [
-            'name' => $request->name,
-            'phone' => $request->phone,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ];
+		if($request->password!=''){
+			$password=bcrypt($request->password);
+			$reseller_details = [
+				'name' => $request->name,
+				'phone' => $request->phone,
+				'email' => $request->email,
+				'nid' => $request->nid_no,
+				'reseller_percentage' => $request->reseller_percentage,
+				'password' => $password,
+				'status' => 0
+				
+			];
+		}else{
+			$reseller_details = [
+				'name' => $request->name,
+				'phone' => $request->phone,
+				'email' => $request->email,
+				'nid' => $request->nid_no,
+				'reseller_percentage' => $request->reseller_percentage,
+				'status' => 0
+				
+			];
+		}
 
         // $customer->save();
 
-        $customer = Reseller::find($id);
-        $customer->update($customerData);
-        $customer_address = CustomerAddress::where('customer_id', $id)->first();
-        if ($customer_address) {
-            CustomerAddress::where('customer_id', $id)->update($customer_details);
-        } else {
-            $customer->customer_address()->create($customer_details);
-        }
-        return redirect()->route('admin.customers.index')->with('info', 'Customer Updated Successfully!');
+        $reseller = Reseller::find($id);
+        $reseller->update($reseller_details);
+		
+		$reseller_store_details =[
+			'store_name' => $request->store_name,
+			'store_address' => $request->store_address,
+			'store_phone' => $request->store_phone,
+			'store_type' => $request->store_type,
+			'store_url ' => $request->store_url ,
+			'district_id' => $request->district_id,
+            'area_id' => $request->area_id,
+            'zip' => $request->zip,
+            'reseller_id' => $reseller_id
+		];
+		
+        $reseller_store = ResellerStore::where('reseller_id', $id)->update($reseller_store_details);
+        
+        return redirect()->route('admin.reseller.index')->with('info', 'Reseller and store info Updated Successfully!');
     }
 
     public function destroy($id)
@@ -206,19 +224,20 @@ class ResellerController extends Controller
         $this->validate($request, [
             'status' => 'required'
         ]);
-        Reseller::findOrFail($request->customer_id)->update(array('status' => $request->status));
+        Reseller::findOrFail($request->reseller_id)->update(array('status' => $request->status));
+        ResellerStore::where('reseller_id',$request->reseller_id)->update(array('status' => $request->status));
         return redirect()->back()
-            ->with('info', 'Customer Status change successfully');
+            ->with('info', 'Reseller Status change successfully');
     }
     public function getAllDetails(Request $request, $id)
     {
-        $customer = Reseller::find($id);
+        $reseller = Reseller::find($id);
 
-        $data['sales'] = ProductOrder::where('customer_id', $id)
+        $data['sales'] = ProductOrder::where('reseller_id', $id)
             ->with(['product_return' => function ($q) {
                 $q->groupBy('order_id')
                     ->selectRaw('*, sum(total_amount) as order_return_amount');
-            }, 'customer_payment' => function ($q) {
+            }, 'reseller_payment' => function ($q) {
                 $q->groupBy('sales_id')
                     ->selectRaw('*, sum(amount) as order_payment_amount');
             }, 'warehouse', 'user'])->get();
@@ -226,15 +245,12 @@ class ResellerController extends Controller
         $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $id)
             ->where('order_id', NULL)->get();
 
-        $data['payment_without_order_id'] = CustomerPayment::where('customer_id', $id)
+        $data['payment_without_order_id'] = ResellerPayment::where('reseller_id', $id)
             ->where('sales_id', NULL)->get();
 
         // $data['total_amount'] = ProductOrder::where('customer_id', $id)->sum('grand_total');
-        $data['total_return_amount'] = ProductReturn::where('customer_id', $id)->sum('total_amount');
-        $data['total_payment_amount'] = CustomerPayment::where('customer_id', $id)->sum('amount');
-
-        // $data['total_sales'] = ProductOrder::where('customer_id', $id)->count('customer_id');
-        $data['total_quotations'] = Quotation::where('customer_id', $id)->count('customer_id');
+        $data['total_return_amount'] = ProductReturn::where('reseller_id', $id)->sum('total_amount');
+        $data['total_payment_amount'] = ResellerPayment::where('reseller_id', $id)->sum('amount');
         $data['total_return'] = ProductReturn::where('customer_id', $id)->count('customer_id');
         $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
 
@@ -242,11 +258,27 @@ class ResellerController extends Controller
         // $data['sales'] =  ProductOrder::where('customer_id', $id)
         // ->with('warehouse', 'user')->get();
         $data['total_amount'] =  $data['sales']->where('order_status', '!=', 0)->sum('grand_total');
-        $data['total_sales'] =  $data['sales']->where('order_status', '!=', 0)->count('customer_id');
+        $data['total_sales'] =  $data['sales']->where('order_status', '!=', 0)->count('reseller_id');
+		
+		$data_all=  DB::table('product_order_items')
+    ->join('product_orders', 'product_orders.id', '=', 'product_order_items.product_order_id')
+    ->select(
+        DB::raw('SUM(product_order_items.quantity) as total_sale_qty'),
+        DB::raw('SUM(product_order_items.return_quantity) as total_return_qty'),
+        DB::raw('SUM(product_order_items.return_quantity * product_order_items.customer_price) as total_return_price'),
+        DB::raw('SUM(product_order_items.return_quantity * product_order_items.customer_price) as total_return_cost_price'),
+        DB::raw('SUM(product_order_items.quantity * product_order_items.cost_price) as total_cost_price'),
+        DB::raw('SUM(product_order_items.quantity * product_order_items.price) as total_reseller_price'),
+        DB::raw('SUM(product_order_items.quantity * product_order_items.customer_price) as total_sale_price')
+    )
+    ->where('product_orders.reseller_id', $id)
+    ->where('product_orders.order_status', '!=',0)
+    ->first();
+        $data['total_profit'] =  $data_all->total_sale_price - $data_all->total_reseller_price;
 
-        $data['return'] = ProductReturn::where('customer_id', $id)
+        $data['return'] = ProductReturn::where('reseller_id', $id)
             ->with('order', 'warehouse')->get();
-        return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
+        return view('admin.pages.people.reseller.all-details', compact('data', 'reseller'));
     }
 
     public function salesReport(Request $request)
@@ -618,4 +650,62 @@ class ResellerController extends Controller
             return response()->json($results);
         }
     }
+	
+	public function reseller_paymentout_list($reseller_id){
+		$per_page = \Request::get('per_page') ?: 100;
+		$paymentoutlist=ResellerPaymentout::where('reseller_id',$reseller_id)
+		->orderBy('id', 'DESC')
+        ->paginate($per_page);
+		return view('admin.pages.people.reseller.paymentoutlist', compact('paymentoutlist','reseller_id'));
+	}
+	
+	public function reseller_paymentout_create($reseller_id){
+		$per_page = \Request::get('per_page') ?: 100;
+		$paymentoutlist=ResellerPaymentout::where('reseller_id',$reseller_id)
+		->orderBy('id', 'DESC')
+        ->paginate($per_page);
+		$reseller_sales=  ProductOrder::where('reseller_id', $reseller_id)
+            ->with('warehouse', 'user')->get();
+		return view('admin.pages.people.reseller.paymentoutcreate', compact('paymentoutlist','reseller_id','reseller_sales'));
+	}
+	
+	public function reseller_paymentout_store(){
+		 $this->validate($request, [
+            'name' => 'required',
+            'phone' => 'required|unique:customers',
+            'address' => 'required',
+            'district_id' => 'required',
+        ]);
+        $customer_details = [
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'address' => $request->address,
+            'district_id' => $request->district_id,
+            'area_id' => $request->area_id,
+            'zip' => $request->zip,
+        ];
+
+        $customerData = [
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            // 'customer_details' => $customer_details
+        ];
+
+        // $customer->save();
+        // if ($validate) {
+        //     return redirect()->back();
+        // }else{
+
+        // }
+        $created_customer = Reseller::create($customerData);
+        $created_customer->customer_address()->create($customer_details);
+        // return response()->json($created_customer->id);
+        $customers = Reseller::orderBy('id', 'DESC')->get();
+        $customer_id = $created_customer->id;
+        $view = view('admin.pages.people.customer.updatelist', compact('customers', 'customer_id'))->render();
+        return response()->json(['html' => $view]);
+	}
 }

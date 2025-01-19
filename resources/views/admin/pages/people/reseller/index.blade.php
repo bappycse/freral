@@ -187,6 +187,16 @@
                                                             <i class="fa fa-edit"></i>Edit Reseller
                                                         </a>
                                                     </li>
+													 <li>
+                                                        <a href="{{ route('admin.reseller.details', $reseller->id) }}">
+                                                            <i class="fa fa-download"></i>Create Invoice
+                                                        </a>
+                                                    </li>
+													 <li>
+                                                        <a href="{{ route('admin.reseller.paymentout_list', $reseller->id) }}">
+                                                            <i class="fa fa-save"></i>Payment Out Reseller
+                                                        </a>
+                                                    </li>
                                                     <li>
                                                         <a class="" href="#"
                                                             onclick="

@@ -34,10 +34,10 @@
             <ul class="breadcrumb">
                 <li><a href="">Home</a></li>
                 <li><a href="">Reports</a></li>
-                <li><a href="">Customers Report</a></li>
-                <li class="active">{{ $customer->name }}</li>
-                <li class="right_log hidden-xs">
-                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 20/03/2022 16:03 )</span> </li>
+                <li><a href="">Reseller Report</a></li>
+                <li class="active">{{ $reseller->name }}</li>
+                <!--li class="right_log hidden-xs">
+                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 20/03/2022 16:03 )</span> </li-->
             </ul>
         </div>
     </div>
@@ -89,12 +89,16 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
-                                    <div class="small-box padding1010 blightBlue">
+								  @if($data['total_profit']>0)
+                                    <div class="small-box padding1010 bmGreen">
+								  @else
+									<div class="small-box padding1010 bred">
+								  @endif
                                         <div class="inner clearfix">
                                             <a>
-                                                <h3>{{ $data['total_quotations'] }}</h3>
+                                                <h3>{{ $data['total_profit'] }}</h3>
 
-                                                <p>Total Quotations</p>
+                                                <p>Total Profit/Loss</p>
                                             </a>
                                         </div>
                                     </div>
@@ -142,7 +146,7 @@
 
                     <div class="box sales-table">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>Customer Sales Report </h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>Reseller Sales Report </h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -163,13 +167,13 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.customer_sales_report_pdf.salesPDF', $customer->id) }}"
+                                        <a href="{{ route('admin.customer_sales_report_pdf.salesPDF', $reseller->id) }}"
                                             class="tip" title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.customer_sales_report_xlxs.salesXLXS', $customer->id) }}"
+                                        <a href="{{ route('admin.customer_sales_report_xlxs.salesXLXS', $reseller->id) }}"
                                             class="tip" title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
@@ -193,7 +197,7 @@
                                         <form action="{{ route('admin.customer.sales_report') }}" method="post"
                                             enctype="multipart/form-data">
                                             @csrf
-                                            <input type="hidden" name="customer_id" value="{{ $customer->id }}">
+                                            <input type="hidden" name="customer_id" value="{{ $reseller->id }}">
                                             <div class="row">
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
@@ -471,13 +475,13 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.customer_return_report_pdf.returnPDF', $customer->id) }}"
+                                        <a href="{{ route('admin.customer_return_report_pdf.returnPDF', $reseller->id) }}"
                                             class="tip" title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.customer_return_report_xlxs.returnXLXS', $customer->id) }}"
+                                        <a href="{{ route('admin.customer_return_report_xlxs.returnXLXS', $reseller->id) }}"
                                             class="tip" title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
@@ -501,7 +505,7 @@
                                         <form action="{{ route('admin.customer.return_report') }}" method="post"
                                             enctype="multipart/form-data">
                                             @csrf
-                                            <input type="hidden" name="customer_id" value="{{ $customer->id }}">
+                                            <input type="hidden" name="customer_id" value="{{ $reseller->id }}">
                                             <div class="row">
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
@@ -658,13 +662,13 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.customer_balance_report_pdf.balancePDF', $customer->id) }}"
+                                        <a href="{{ route('admin.customer_balance_report_pdf.balancePDF', $reseller->id) }}"
                                             class="tip" title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.customer_balance_report_xlxs.balanceXLXS', $customer->id) }}"
+                                        <a href="{{ route('admin.customer_balance_report_xlxs.balanceXLXS', $reseller->id) }}"
                                             class="tip" title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>

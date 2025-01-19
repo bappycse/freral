@@ -836,6 +836,7 @@
                                                         <td class="text-right">
                                                             @php
                                                                 $total_purchase_return_without_purchase_id += $item->total_amount;
+																
                                                             @endphp
                                                             {{ number_format($item->total_amount, 2) }}
                                                         </td>
@@ -892,7 +893,7 @@
                                                     <th class="text-right">{{ number_format($payment_total_amount, 2) }}
                                                     </th>
                                                     <th class="text-right">
-                                                        {{ number_format($purchase_return_total_amount + $total_purchase_return_without_purchase_id + $payment_total_amount - $purchase_full_total_amount, 2) }}
+                                                        {{ number_format($purchase_return_total_amount + $total_purchase_return_without_purchase_id + $payment_total_amount + $total_payment_without_purchase_id - $purchase_full_total_amount, 2) }}
                                                     </th>
                                                 </tr>
                                             </tfoot>

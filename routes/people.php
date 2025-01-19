@@ -157,4 +157,13 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
 
     Route::get('/resellers/search-for-people', [ResellerController::class, 'search_people_for_customer'])
         ->name('reseller.search_product_for_people');
+		
+	Route::get('/resellers/paymentout-list/{id}', [ResellerController::class, 'reseller_paymentout_list'])
+        ->name('reseller.paymentout_list');
+		
+	Route::get('/resellers/paymentout-create/{id}', [ResellerController::class, 'reseller_paymentout_create'])
+        ->name('reseller.paymentout_create');
+		
+	Route::post('/resellers/paymentout-store/{id}', [ResellerController::class, 'reseller_paymentout_store'])
+        ->name('reseller.paymentout_store');
 });
