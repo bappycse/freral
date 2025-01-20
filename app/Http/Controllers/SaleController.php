@@ -1240,6 +1240,36 @@ class SaleController extends Controller
             $productOrder->update($product_order);
 
             $order_details = ProductOrder::with('order_items')->findOrFail($id);
+			
+			if ($request->paid > 0 && $request->payment_status > 0) {
+				// Fetch customer payment information
+				$customer_payment_info = CustomerPayment::where('sales_id', $id)->get();
+
+				// Check if payment information exists
+				if ($customer_payment_info->isNotEmpty()) {
+					foreach ($customer_payment_info as $customer_payments_data) {
+						// Prepare the data for soft delete
+						$delete_data = [
+							'deleted_at' => now()
+						];
+
+						// Perform the update for soft delete
+						CustomerPayment::where('id', $customer_payments_data->id)->update($delete_data);
+					}
+				}
+
+				// Create a new payment record
+				$customer_payment = [
+					'customer_id' => $request->customer_id,
+					'sales_id' => $id,
+					'amount' => $request->paid,
+					'paid_by' => $request->payment_term,
+					'note' => "This payment is updated or Order <strong> $id </strong> Edit",
+					'date' => now(),
+					'status' => 1,
+				];
+				CustomerPayment::create($customer_payment);
+			}
 
             if ($product_order['order_status'] == 0) {
                 foreach ($order_details->order_items as $item) {
