@@ -201,7 +201,7 @@
                                                     <li>
                                                         <a
                                                             href="{{ route('admin.reseller.paymentout_create', $reseller->id) }}">
-                                                            <i class="fa fa-save"></i>Reseller Payment Out
+                                                            <i class="fa fa-save"></i>Create Payment Out
                                                         </a>
                                                     </li>
                                                     <li>

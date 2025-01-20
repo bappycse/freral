@@ -46,15 +46,15 @@
                                     <i class="fa fa-plus"></i>Add Payment out </a>
                             </li>
                             <!--li>
-                                    <a href="#">
-                                        <i class="fa fa-file-excel-o"></i>Export to Excel file
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#">
-                                        <i class="fa fa-file-pdf-o"></i>Download to Pdf file
-                                    </a>
-                                </li-->
+                                                                <a href="#">
+                                                                    <i class="fa fa-file-excel-o"></i>Export to Excel file
+                                                                </a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="#">
+                                                                    <i class="fa fa-file-pdf-o"></i>Download to Pdf file
+                                                                </a>
+                                                            </li-->
                             <li class="divider"></li>
 
                         </ul>
@@ -94,7 +94,18 @@
                                         <td>{{ $paymentouts->date }}</td>
                                         <td>{{ $paymentouts->amount }}</td>
                                         <td>{{ $paymentouts->payment_by }}</td>
-                                        <td>{{ $paymentouts->payment_info }}</td>
+                                        <td>
+                                            {{-- {{ $paymentouts->payment_info }} --}}
+                                            @php
+                                                $formattedPaymentInfo = str_replace(
+                                                    '<br>',
+                                                    ",\n",
+                                                    $paymentouts->payment_info,
+                                                );
+                                            @endphp
+                                            <div style="line-height: 0.9; margin: -2 px;">{!! nl2br(e($formattedPaymentInfo)) !!}</div>
+
+                                        </td>
                                         <td>{{ $paymentouts->status }}</td>
                                         <td>
                                             <a href="#">

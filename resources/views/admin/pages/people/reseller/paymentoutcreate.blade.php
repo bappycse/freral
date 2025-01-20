@@ -48,7 +48,7 @@
                                 <h2>Payment Out Details</h2>
                                 <div class="md-form mb-6">
                                     <label for="name">Transaction Id/Track Id <span
-                                            class="text-danger">*</span></label>\
+                                            class="text-danger">*</span></label>
                                     <input type="hidden" name="reseller_id" id="reseller_id" value="{{ $reseller_id }}">
                                     <input type="text" name="payment_number" id="payment_number"
                                         class="form-control validate" placeholder="Transaction Id/Track Id" required>
@@ -67,18 +67,9 @@
                                     @enderror
                                 </div>
 
-                                {{-- <div class="md-form mb-6">
-                                    <label for="phone">Amount</label>
-                                    <input type="text" name="amount" id="amount" class="form-control validate"
-                                        value="" placeholder="Amount" required>
-                                    <span id="amount_error"></span>
-                                    @error('amount')
-                                        <div class="alert alert-danger">{{ $message }}</div>
-                                    @enderror
-                                </div> --}}
-
                                 <div class="md-form mb-6">
-                                    <label for="phone">Amount</label>
+                                    <label for="phone">Amount<span
+                                        class="text-danger">*</span></label>
                                     <input type="text" name="amount" id="amount" class="form-control validate"
                                         value="" placeholder="Amount" required>
                                     <span id="amount_error"></span>
@@ -93,7 +84,7 @@
                                 <div class="md-form mb-4">
                                     <label for="address">Payment By</label>
                                     <input type="text" name="payment_by" id="payment_by" Class="form-control validate"
-                                        placeholder="" value="{{ $reseller_payment_info->payment_method ?: '' }}" required
+                                        placeholder="" value="{{ $reseller_payment_info?->payment_method }}" required
                                         readonly>
                                     @error('payment_by')
                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -102,35 +93,35 @@
                                 <div class="md-form mb-4">
                                     <label for="district_id">Payment info</label>
                                     <textarea style="display:none;" name="payment_info" id="payment_info" Class="form-control validate" required>
-                                             @if ($reseller_payment_info->payment_method == 'bank_transfer')
-Bank Name: {{ $reseller_payment_info->bank_name }}<br>
-                                                Account Name: {{ $reseller_payment_info->account_holder_name }}<br>
-                                                Account Number: {{ $reseller_payment_info->account_number }}<br>
-                                                Branch: {{ $reseller_payment_info->branch_name }}<br>
-@elseif(
-    $reseller_payment_info->payment_method == 'bkash' ||
-        $reseller_payment_info->payment_method == 'rocket' ||
-        $reseller_payment_info->payment_method == 'nagad')
-Mobile Number: {{ $reseller_payment_info->mobile_number }}
-@else
-No Data Found
-@endif
+                                             @if ($reseller_payment_info?->payment_method == 'bank_transfer')
+                                                Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
+                                                Account Name: {{ $reseller_payment_info?->account_holder_name }}<br>
+                                                Account Number: {{ $reseller_payment_info?->account_number }}<br>
+                                                Branch: {{ $reseller_payment_info?->branch_name }}<br>
+                                            @elseif(
+                                                $reseller_payment_info?->payment_method == 'bkash' ||
+                                                    $reseller_payment_info?->payment_method == 'rocket' ||
+                                                    $reseller_payment_info?->payment_method == 'nagad')
+                                                Mobile Number: {{ $reseller_payment_info?->mobile_number }}
+                                            @else
+                                                No Data Found
+                                            @endif
 
 									</textarea>
-                                    <br />
-                                    @if ($reseller_payment_info->payment_method == 'bank_transfer')
+                                    {{-- <br />
+                                    @if ($reseller_payment_info?->payment_method == 'bank_transfer')
                                         Bank Name: {{ $reseller_payment_info->bank_name }}<br>
                                         Account Name: {{ $reseller_payment_info->account_holder_name }}<br>
                                         Account Number: {{ $reseller_payment_info->account_number }}<br>
                                         Branch: {{ $reseller_payment_info->branch_name }}<br>
                                     @elseif(
-                                        $reseller_payment_info->payment_method == 'bkash' ||
-                                            $reseller_payment_info->payment_method == 'rocket' ||
-                                            $reseller_payment_info->payment_method == 'nagad')
+                                        $reseller_payment_info?->payment_method == 'bkash' ||
+                                            $reseller_payment_info?->payment_method == 'rocket' ||
+                                            $reseller_payment_info?->payment_method == 'nagad')
                                         Mobile Number: {{ $reseller_payment_info->mobile_number }}
                                     @else
                                         No Data Found
-                                    @endif
+                                    @endif --}}
                                     @error('store_phone')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -348,7 +339,7 @@ No Data Found
     </div>
 @endsection
 @push('scripts')
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    {{-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
 
     <!-- WITHOUT FILTER DATA CHECKBOX -->
     <script>
@@ -723,7 +714,7 @@ No Data Found
             filteredSales.forEach(function(sale) {
                 if (sale.order_status !== 0) {
                     html += `<tr>
-                <td class="text-center"><input type="checkbox" name="order_check_box_{{ $item->id }}" class="row-checkbox" /></td>
+                <td class="text-center"><input type="checkbox" class="row-checkbox" /></td>
                 <td class="text-center">${new Date(sale.created_at).toLocaleDateString()}</td>
                 <td class="text-center">ORD-${new Date(sale.created_at).toLocaleDateString().replace(/\//g, '')}-${sale.id}</td>
                 <td class="text-center">${sale.warehouse ? sale.warehouse.name : 'N/A'}</td>
