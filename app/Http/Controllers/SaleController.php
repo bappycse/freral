@@ -1181,7 +1181,7 @@ class SaleController extends Controller
 
             $product_order = [
                 'customer_id' => $request->customer_id,
-                //'biller_id' => Auth::user()->id,
+                'biller_id' => Auth::user()->id,
                 'warehouse_id' => $request->warehouse_id,
                 //'division_id' => $customer_details ? $customer_details->division_id : $old_order_data->division_id,
                 //'district_id' => $customer_details ? $customer_details->district_id : $old_order_data->district_id,
