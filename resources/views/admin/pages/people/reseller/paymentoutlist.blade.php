@@ -11,7 +11,7 @@
                 <li class="active">Payment Out List</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span>
-				</li>
+                </li>
             </ul>
         </div>
     </div>
@@ -46,15 +46,15 @@
                                     <i class="fa fa-plus"></i>Add Payment out </a>
                             </li>
                             <!--li>
-                                <a href="#">
-                                    <i class="fa fa-file-excel-o"></i>Export to Excel file
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#">
-                                    <i class="fa fa-file-pdf-o"></i>Download to Pdf file
-                                </a>
-                            </li-->
+                                    <a href="#">
+                                        <i class="fa fa-file-excel-o"></i>Export to Excel file
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <i class="fa fa-file-pdf-o"></i>Download to Pdf file
+                                    </a>
+                                </li-->
                             <li class="divider"></li>
 
                         </ul>
@@ -65,7 +65,7 @@
         <div class="box-content">
             <div class="row">
                 <div class="col-lg-12">
-                    
+
                     @include('admin.alert_message')
                     <div class="table-responsive">
                         <table id="examplee" class="table table-bordered table-hover table-striped reports-table">
@@ -93,18 +93,18 @@
                                             {{ $paymentouts->payment_number }}</td>
                                         <td>{{ $paymentouts->date }}</td>
                                         <td>{{ $paymentouts->amount }}</td>
-										<td>{{ $paymentouts->payment_by }}</td>
-										<td>{{ $paymentouts->payment_info }}</td>
-										<td>{{ $paymentouts->status }}</td>
-										<td>
-											<a href="#">
-												<i class="fa fa-file-excel-o"></i>
-											</a>&nbsp;&nbsp;&nbsp;
-											<a href="#">
-												<i class="fa fa-file-pdf-o"></i>
-											</a>
-										</td>
-                                       
+                                        <td>{{ $paymentouts->payment_by }}</td>
+                                        <td>{{ $paymentouts->payment_info }}</td>
+                                        <td>{{ $paymentouts->status }}</td>
+                                        <td>
+                                            <a href="#">
+                                                <i class="fa fa-file-excel-o"></i>
+                                            </a>&nbsp;&nbsp;&nbsp;
+                                            <a href="#">
+                                                <i class="fa fa-file-pdf-o"></i>
+                                            </a>
+                                        </td>
+
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -165,7 +165,7 @@
                     alert("server not responding....");
                 })
         }
-		
+
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true
@@ -173,7 +173,7 @@
 
         });
 
-    
+
         function getArea() {
             var district_id = $('#district_id').val();
             // console.log(district_id);
@@ -212,8 +212,8 @@
                 dataType: "json",
                 success: function(response) {
                     // console.log(response.area);
-                    var ht = '<select class="form-control" name="area_id" id="edit_area_id" required>'
-                    +'<option value="">Selecet Area</option>';
+                    var ht = '<select class="form-control" name="area_id" id="edit_area_id" required>' +
+                        '<option value="">Selecet Area</option>';
                     $.each(response.area, function(key, value) {
                         ht += `<option value="${value.id}">${value.name}</option>`;
                         // console.log(value);
@@ -225,7 +225,7 @@
                 }
             });
         }
-		
+
         $("#email").keyup(function() {
             var email = $(this).val();
 
@@ -253,7 +253,7 @@
             });
 
         });
-		
+
         $("#phone").keyup(function() {
             var phone = $(this).val();
 

@@ -104,4 +104,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 
     Route::get('/warehouse/{id}', [SaleController::class, 'getDataByWarehouse'])
         ->name('sale.by_warehouse');
+		
+	Route::get('/resellersales/{id}', [SaleController::class, 'getDataByReseller'])
+        ->name('sale.by_reseller');
 });

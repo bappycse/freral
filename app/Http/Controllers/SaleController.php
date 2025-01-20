@@ -21,6 +21,7 @@ use App\Models\TaxRate;
 use App\Models\User;
 use App\Models\Warehouse;
 use App\Models\Coupon;
+use App\Models\Reseller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -40,7 +41,8 @@ class SaleController extends Controller
     }
     public function index(Request $request)
     {
-        $warehouses = Warehouse::all();
+        $warehouses = Warehouse::where('deleted_at',null)->get();
+        $resellers = Reseller::where('deleted_at',null)->get();
         $per_page = \Request::get('per_page') ?: 20;
         $keyword = $request->keyword;
         $orders = ProductOrder::orderBy('id', 'DESC')
@@ -51,12 +53,13 @@ class SaleController extends Controller
             ->paginate($per_page)
             ->withQueryString();
 		//return $orders;
-        return view('admin.pages.sales.index', compact('orders', 'warehouses', 'per_page', 'keyword'));
+        return view('admin.pages.sales.index', compact('orders', 'warehouses', 'resellers', 'per_page', 'keyword'));
     }
 
     public function getDataByWarehouse(Request $request, $warehouse_id)
     {
-        $warehouses = Warehouse::all();
+        $warehouses = Warehouse::where('deleted_at',null)->get();
+        $resellers = Reseller::where('deleted_at',null)->get();
         $per_page = \Request::get('per_page') ?: 20;
         $keyword = $request->keyword;
         $orders = ProductOrder::orderBy('id', 'DESC')
@@ -64,12 +67,28 @@ class SaleController extends Controller
                 $query->with('customer_address');
             }])
             ->where('warehouse_id', $warehouse_id)
+            ->where('reseller_id', null)
             ->WithSaleFilters($keyword)
             ->paginate($per_page)
             ->withQueryString();
-        return view('admin.pages.sales.index', compact('orders', 'warehouses', 'per_page', 'keyword'));
+        return view('admin.pages.sales.index', compact('orders', 'warehouses', 'resellers','per_page', 'keyword'));
     }
-
+	 public function getDataByReseller(Request $request, $reseller_id)
+    {
+        $warehouses = Warehouse::where('deleted_at',null)->get();
+        $resellers = Reseller::where('deleted_at',null)->get();
+        $per_page = \Request::get('per_page') ?: 20;
+        $keyword = $request->keyword;
+        $orders = ProductOrder::orderBy('id', 'DESC')
+            ->with(['order_items', 'user', 'customer' => function ($query) {
+                $query->with('customer_address');
+            }])
+            ->where('reseller_id', $reseller_id)
+            ->WithSaleFilters($keyword)
+            ->paginate($per_page)
+            ->withQueryString();
+        return view('admin.pages.sales.index', compact('orders', 'warehouses', 'resellers', 'per_page', 'keyword'));
+    }
     public function create()
     {
         $billers = Auth::user();
