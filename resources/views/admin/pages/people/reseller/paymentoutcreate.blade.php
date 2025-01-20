@@ -108,7 +108,7 @@
                                             @endif
 
 									</textarea>
-                                    {{-- <br />
+                                    <br />
                                     @if ($reseller_payment_info?->payment_method == 'bank_transfer')
                                         Bank Name: {{ $reseller_payment_info->bank_name }}<br>
                                         Account Name: {{ $reseller_payment_info->account_holder_name }}<br>
@@ -121,7 +121,7 @@
                                         Mobile Number: {{ $reseller_payment_info->mobile_number }}
                                     @else
                                         No Data Found
-                                    @endif --}}
+                                    @endif
                                     @error('store_phone')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
