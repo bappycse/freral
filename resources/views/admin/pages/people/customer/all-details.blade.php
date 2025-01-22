@@ -842,7 +842,7 @@
 																if (strlen($item->id) < 6){
 																	$extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
 																}
-																$ordId = 'ORDWOID-' . date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id;
+																$ordId = 'ORDWOID-' . date('Ymd', strtotime($item->return_date)) . '-' . $extrastr . $item->id;
 															}
 														@endphp
 														{{ $ordId }}
