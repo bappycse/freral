@@ -757,13 +757,14 @@ class ResellerController extends Controller
     public function reseller_invoice_list($reseller_id){    
  
         $per_page = \Request::get('per_page') ?: 100;
+		$reseller_info=Reseller::where('id',$reseller_id)->first();
         $invoices = ResellerInvoice::where('reseller_id', $reseller_id)
         ->with('reseller', 'resellerStore')  // Eager load both reseller and resellerStore
         ->orderBy('id', 'DESC')
         ->paginate($per_page);
     
         
-        return view('admin.pages.people.reseller.indexInvoice', compact('invoices','reseller_id'));
+        return view('admin.pages.people.reseller.indexInvoice', compact('invoices','reseller_id','reseller_info'));
     }
 
    

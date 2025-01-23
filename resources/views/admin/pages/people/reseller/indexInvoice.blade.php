@@ -16,7 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Invoices
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Invoices:: {{ $reseller_info->name }}
             </h2>
 
             <div class="box-icon">
@@ -41,7 +41,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="#" data-toggle="modal" data-target="#modalResellerADD">
+                                <a href="{{ route('admin.reseller.invoice_list', $reseller_id) }}" data-toggle="modal" data-target="#modalResellerADD">
                                     <i class="fa fa-plus"></i>Add Invoice </a>
                             </li>
                             <li>
