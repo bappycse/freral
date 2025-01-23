@@ -73,8 +73,10 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::resource('customers-payment', CustomerPaymentController::class);
     Route::get('customer/all-details/{id}', [CustomerController::class, 'getAllDetails'])
         ->name('customer.details');
+        
     Route::post('customer/sales_report', [CustomerController::class, 'salesReport'])
         ->name('customer.sales_report');
+        
     Route::post('customer/return_report', [CustomerController::class, 'returnReport'])
         ->name('customer.return_report');
 
@@ -113,6 +115,10 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::post('/reseller-status', [ResellerController::class, 'activeInactive'])
         ->name('reseller.status');
 
+
+    Route::get('admin/reseller/paymentout/{reseller_id}', [ResellerController::class, 'reseller_paymentout_create'])
+    ->name('admin.reseller.paymentout_create');
+
     //Route::get('store-from-sale', [ResellerController::class, 'storeFromSale'])
        // ->name('reseller.store_from_sale');
     //Route::get('edit-store-from-sale/{id}', [ResellerController::class, 'editStoreFromSale'])
@@ -128,8 +134,13 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::resource('resellers-payment', ResellerPaymentController::class);
     Route::get('resellers/all-details/{id}', [ResellerController::class, 'getAllDetails'])
         ->name('reseller.details');
-    Route::post('resellers/sales_report', [ResellerController::class, 'salesReport'])
-        ->name('reseller.sales_report');
+
+    // Route::post('resellers/sales_report', [ResellerController::class, 'salesReport'])
+    //     ->name('reseller.sales_report');
+        
+    Route::post('/sales-report', [ResellerController::class, 'salesReport'])->name('admin.customer.sales_report');
+
+        
     Route::post('resellers/return_report', [ResellerController::class, 'returnReport'])
         ->name('reseller.return_report');
 
@@ -155,7 +166,7 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::get('get-area', [ResellerController::class, 'getArea'])
         ->name('people.getArea');*/
 
-    Route::get('/resellers/search-for-people', [ResellerController::class, 'search_people_for_customer'])
+    Route::get('/resellers/search-for-people', [ResellerController::class, 'search_people_for_people'])
         ->name('reseller.search_product_for_people');
 		
 	Route::get('/resellers/paymentout-list/{id}', [ResellerController::class, 'reseller_paymentout_list'])
@@ -166,4 +177,26 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
 		
 	Route::post('/resellers/paymentout-store/{id}', [ResellerController::class, 'reseller_paymentout_store'])
         ->name('reseller.paymentout_store');
+        
+        
+    //reseller invoice
+    Route::get('/resellers/list-invoice/{id}', [ResellerController::class, 'reseller_invoice_list'])
+        ->name('reseller.invoice_list');
+        
+    Route::get('/resellers/create-invoice/{id}', [ResellerController::class, 'reseller_create_invoice'])
+        ->name('reseller.create_invoice');
+        
+    Route::post('/resellers/store-invoice/{id}', [ResellerController::class, 'reseller_store_invoice'])
+        ->name('reseller.store_invoice');
+        
+    Route::get('/resellers/invoice-details/{id}', [ResellerController::class, 'reseller_invoice_details'])
+        ->name('reseller.invoice_details');
+        
+    Route::get('/resellers/invoice-show/{id}', [ResellerController::class, 'reseller_invoice_show'])
+        ->name('reseller.invoice_show');
+        
+    Route::get('/resellers/invoice-print/{id}', [ResellerController::class, 'reseller_invoice_print'])
+        ->name('reseller.invoice_print');
+    
+    
 });
