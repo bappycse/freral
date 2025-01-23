@@ -41,7 +41,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="{{ route('admin.reseller.invoice_list', $reseller_id) }}" data-toggle="modal" data-target="#modalResellerADD">
+                                <a href="{{ route('admin.reseller.create_invoice', $reseller_id) }}" data-toggle="modal" data-target="#modalResellerADD">
                                     <i class="fa fa-plus"></i>Add Invoice </a>
                             </li>
                             <li>
