@@ -188,8 +188,15 @@
                                                         </a>
                                                     </li>
                                                     <li>
-                                                        <a href="{{ route('admin.reseller.details', $reseller->id) }}">
+                                                        <a
+                                                            href="{{ route('admin.reseller.create_invoice', $reseller->id) }}">
                                                             <i class="fa fa-download"></i>Create Invoice
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a
+                                                            href="{{ route('admin.reseller.invoice_list', $reseller->id) }}">
+                                                            <i class="fa fa-download"></i>Invoice List
                                                         </a>
                                                     </li>
                                                     <li>
@@ -201,7 +208,7 @@
                                                     <li>
                                                         <a
                                                             href="{{ route('admin.reseller.paymentout_create', $reseller->id) }}">
-                                                            <i class="fa fa-save"></i>Create Payment Out
+                                                            <i class="fa fa-save"></i>Reseller Payment Out
                                                         </a>
                                                     </li>
                                                     <li>

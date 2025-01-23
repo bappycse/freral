@@ -47,8 +47,7 @@
                             <div class="col-md-6">
                                 <h2>Payment Out Details</h2>
                                 <div class="md-form mb-6">
-                                    <label for="name">Transaction Id/Track Id <span
-                                            class="text-danger">*</span></label>
+                                    <label for="name">Transaction Id/Track Id <span class="text-danger">*</span></label>
                                     <input type="hidden" name="reseller_id" id="reseller_id" value="{{ $reseller_id }}">
                                     <input type="text" name="payment_number" id="payment_number"
                                         class="form-control validate" placeholder="Transaction Id/Track Id" required>
@@ -68,8 +67,7 @@
                                 </div>
 
                                 <div class="md-form mb-6">
-                                    <label for="phone">Amount<span
-                                        class="text-danger">*</span></label>
+                                    <label for="phone">Amount<span class="text-danger">*</span></label>
                                     <input type="text" name="amount" id="amount" class="form-control validate"
                                         value="" placeholder="Amount" required>
                                     <span id="amount_error"></span>
@@ -94,7 +92,7 @@
                                     <label for="district_id">Payment info</label>
                                     <textarea style="display:none;" name="payment_info" id="payment_info" Class="form-control validate" required>
                                              @if ($reseller_payment_info?->payment_method == 'bank_transfer')
-                                                Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
+Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                 Account Name: {{ $reseller_payment_info?->account_holder_name }}<br>
                                                 Account Number: {{ $reseller_payment_info?->account_number }}<br>
                                                 Branch: {{ $reseller_payment_info?->branch_name }}<br>
@@ -102,9 +100,9 @@
                                                 $reseller_payment_info?->payment_method == 'bkash' ||
                                                     $reseller_payment_info?->payment_method == 'rocket' ||
                                                     $reseller_payment_info?->payment_method == 'nagad')
-                                                Mobile Number: {{ $reseller_payment_info?->mobile_number }}
+                                            Mobile Number: {{ $reseller_payment_info?->mobile_number }}
                                             @else
-                                                No Data Found
+                                            No Data Found
                                             @endif
 
 									</textarea>
@@ -338,8 +336,11 @@
         </div>
     </div>
 @endsection
+
+
 @push('scripts')
-   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    {{-- <script src="https://code.jquery.com/jquery-3.6.0.min.js" defer></script> --}}
+
 
     <!-- WITHOUT FILTER DATA CHECKBOX -->
     <script>
@@ -553,95 +554,6 @@
         console.log('Sales Data:', salesData);
     </script>
 
-    {{-- <script>
-        $('#submitFilter').on('click', function() {
-            var startDate = new Date($('#start_date').val());
-            var endDate = new Date($('#end_date').val());
-
-            if (!startDate || !endDate) {
-                alert("Please select both start and end dates.");
-                return;
-            }
-
-            // Filter sales data based on date range
-            var filteredSales = salesData.filter(function(sale) {
-                var saleDate = new Date(sale.created_at);
-                return saleDate >= startDate && saleDate <= endDate;
-            });
-
-            // If no sales are found in the date range
-            if (filteredSales.length === 0) {
-                $("#reportResult").html('<p>No sales found for the selected date range.</p>');
-                $('#salesReportTable tbody').empty(); // Clear previous rows
-                $('#salesReportTable tfoot').html(''); // Clear the footer
-                return;
-            }
-
-            var html = '';
-            var grand_qty = 0,
-                total = 0,
-                total_paid = 0,
-                total_due = 0,
-                total_profit = 0;
-
-            // Generate the filtered rows and accumulate totals
-            filteredSales.forEach(function(sale) {
-                if (sale.order_status !== 0) { // Handle conditional logic for order status
-                    html += `<tr>
-            <td class="text-center"><input type="checkbox" class="row-checkbox" /></td>
-            <td class="text-center">${new Date(sale.created_at).toLocaleDateString()}</td>
-            <td class="text-center">ORD-${new Date(sale.created_at).toLocaleDateString().replace(/\//g, '')}-${sale.id}</td>
-            <td class="text-center">${sale.warehouse ? sale.warehouse.name : 'N/A'}</td>
-            <td class="text-right">${sale.total_qty}</td>
-            <td class="text-right">${sale.grand_total}</td>
-            <td class="text-right">${sale.paid}</td>
-            <td class="text-right">${sale.due}</td>
-            <td class="text-center">
-                <span class="label ${sale.payment_status === 2 ? 'label-warning' : sale.payment_status === 1 ? 'label-success' : 'label-danger'}">
-                    ${sale.payment_status === 2 ? 'Partial' : sale.payment_status === 1 ? 'Paid' : 'Due'}
-                </span>
-            </td>
-            <td class="text-right">${(sale.customer_sub_total - sale.sub_total).toFixed(2)}</td>
-        </tr>`;
-
-                    // Accumulate totals
-                    grand_qty += sale.total_qty;
-                    total += sale.grand_total;
-                    total_paid += sale.paid;
-                    total_due += sale.due;
-                    total_profit += (sale.customer_sub_total - sale.sub_total);
-                }
-            });
-
-            // Append the generated rows to the table
-            $('#salesReportTable tbody').html(html);
-
-            // Update totals in the footer
-            $('#salesReportTable tfoot').html(`
-        <tr class="active">
-            <th colspan="4" class="text-right">Total:</th>
-            <th class="text-right">${grand_qty.toFixed(2)}</th>
-            <th class="text-right">${total.toFixed(2)}</th>
-            <th class="text-right">${total_paid.toFixed(2)}</th>
-            <th class="text-right">${total_due.toFixed(2)}</th>
-            <th></th>
-            <th class="text-right">${total_profit.toFixed(2)}</th>
-        </tr>
-        `);
-
-            // If no sales meet the order status condition
-            if (html === '') {
-                $('#salesReportTable tbody').html(
-                    '<tr><td colspan="10" class="text-center">No sales found for the selected filters.</td></tr>'
-                );
-                $('#salesReportTable tfoot').html('');
-            }
-
-            // Call updateTotalAmount after new data is populated to update the total amount
-            updateTotalAmount();
-        });
-    </script> --}}
-
 
     <script>
         // Initialize salesData for filtered data after clicking "Filter"
@@ -714,7 +626,7 @@
             filteredSales.forEach(function(sale) {
                 if (sale.order_status !== 0) {
                     html += `<tr>
-                <td class="text-center"><input type="checkbox" class="row-checkbox" /></td>
+                <td class="text-center"><input type="checkbox" name="order_check_box[]" class="row-checkbox" /></td>
                 <td class="text-center">${new Date(sale.created_at).toLocaleDateString()}</td>
                 <td class="text-center">ORD-${new Date(sale.created_at).toLocaleDateString().replace(/\//g, '')}-${sale.id}</td>
                 <td class="text-center">${sale.warehouse ? sale.warehouse.name : 'N/A'}</td>
@@ -767,4 +679,9 @@
             updateTotalAmount();
         });
     </script>
+@endpush
+
+@push('scripts')
+    <!-- Latest jQuery version -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 @endpush
