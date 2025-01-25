@@ -18,6 +18,7 @@
 			<thead>
 				<tr>
 					<th>Sl</th>
+					<th>Order Id</th>
 					<th>Product Name</th>
 					<th>Sku</th>
 					<th>Price</th>
