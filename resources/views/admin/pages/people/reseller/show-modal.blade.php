@@ -29,12 +29,12 @@
 				@foreach ($orderDetails as $orderDetail_data)
 					<tr>
 						<td>{{ $loop->iteration }}</td>
-						<td>{{ $orderDetail_data->product_order_id }}</td>
-						<td>{{ $orderDetail_data->product_name }}</td>
-						<td>{{ $orderDetail_data->product_sku }}</td>
-						<td>{{ $orderDetail_data->price }}</td>
-						<td>{{ $orderDetail_data->quantity }}</td>
-						<td>{{ $orderDetail_data->total_amount }}</td>
+						<td>{{ $orderDetail_data['product_order_id'] }}</td>
+						<td>{{ $orderDetail_data['product_name'] }}</td>
+						<td>{{ $orderDetail_data['product_sku'] }}</td>
+						<td>{{ $orderDetail_data['price'] }}</td>
+						<td>{{ $orderDetail_data['quantity'] }}</td>
+						<td>{{ $orderDetail_data['total_amount'] }}</td>
 					</tr>
 				@endforeach
 			</tbody>
