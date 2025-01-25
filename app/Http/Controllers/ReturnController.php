@@ -396,11 +396,11 @@ class ReturnController extends Controller
 
         $product_return = ProductReturn::where('order_id', $search_result)->first();
 
-        if ($product_return) {
-            $order = "Already added this order";
-            $results[] = array('value' =>  $order, 'data' => 0);
-            return response()->json($results);
-        } else {
+        // if ($product_return) {
+            // $order = "Already added this order";
+            // $results[] = array('value' =>  $order, 'data' => 0);
+            // return response()->json($results);
+        // } else {
             $product_orders = ProductOrder::select("id")
                 ->where('id', 'LIKE', "%$search_result%")
                 ->get();
@@ -421,7 +421,7 @@ class ReturnController extends Controller
                     $results[] = array('value' =>  $order, 'data' => $product_order->id);
                 }
                 return  response()->json($results);
-            }
+            //}
         }
     }
 
