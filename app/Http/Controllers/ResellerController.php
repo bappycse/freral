@@ -886,12 +886,14 @@ class ResellerController extends Controller
             ->get();
 
         // Group orders by their sale ID for easy access in the view
-        //$groupedOrders = $orders->groupBy('id');
+        $groupedOrders = $orders->groupBy('id');
+		return $groupedOrders;
 
         // Render the modal view with invoice details
-        $view = view('admin.pages.people.reseller.show-modal', compact('invoice', 'orders'))->render();
+        $view = view('admin.pages.people.reseller.show-modal', compact('invoice', 'groupedOrders'))->render();
         return response()->json(['html' => $view]);
     }
+    
     
     public function reseller_invoice_print($id)
     {
