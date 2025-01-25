@@ -872,7 +872,7 @@ class ResellerController extends Controller
     public function reseller_invoice_show(Request $request, $id)
     {
         
-    
+		$orderDetails=array();
         // Fetch the specific ResellerInvoice by its ID
         $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user'])
             ->find($id);
@@ -881,7 +881,7 @@ class ResellerController extends Controller
         }
         $sale_ids = $invoice->sale_ids = explode(',', $invoice->sale_ids);
 		foreach($sale_ids as $orders_ids){
-			$orderDetails[] = ProductOrderItem::where('product_order_id',$orders_ids)->get();
+			$orderDetails = ProductOrderItem::where('product_order_id',$orders_ids)->get();
 		}
 		
 		return $orderDetails;
