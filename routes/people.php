@@ -182,6 +182,9 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     //reseller invoice
     Route::get('/resellers/list-invoice/{id}', [ResellerController::class, 'reseller_invoice_list'])
         ->name('reseller.invoice_list');
+	
+	Route::get('/resellers/sales-show-date-wise/{id}', [ResellerController::class, 'sales_show_date_wise'])
+        ->name('reseller.sales_show_date_wise');
         
     Route::get('/resellers/create-invoice/{id}', [ResellerController::class, 'reseller_create_invoice'])
         ->name('reseller.create_invoice');

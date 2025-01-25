@@ -767,8 +767,7 @@ class ResellerController extends Controller
         return view('admin.pages.people.reseller.indexInvoice', compact('invoices','reseller_id','reseller_info'));
     }
 
-   
-    public function reseller_create_invoice($reseller_id){
+	public function reseller_create_invoice($reseller_id){
 		$per_page = \Request::get('per_page') ?: 100;
 		$paymentoutlist=ResellerPaymentout::where('reseller_id',$reseller_id)
 		->orderBy('id', 'DESC')
@@ -782,6 +781,19 @@ class ResellerController extends Controller
 			})
             ->with('warehouse', 'user')->get();
 		return view('admin.pages.people.reseller.createinvoice', compact('paymentoutlist','reseller_id','reseller_sales','reseller_payment_info'));
+	}
+   
+    public function sales_show_date_wise(Request $request,$reseller_id){
+		$per_page = \Request::get('per_page') ?: 100;
+		$startDate = $request->startDate.' 00:00:00'; // 5 days ago, start of the day
+		$endDate = $request->endDate.' 23:59:59'; // Today, end of the day
+		$reseller_sales=  ProductOrder::where('reseller_id', $reseller_id)->where('reseller_payment_status', 0)
+			->when(true, function ($query) use ($startDate, $endDate) {
+				$query->whereBetween('created_at', [$startDate, $endDate]);
+			})
+            ->with('warehouse', 'user')->get();
+		$view = view('admin.pages.people.reseller.reseller-details-date-wise', compact('reseller_id','reseller_sales',))->render();
+        return response()->json(['html' => $view]);
 	}
     
 
