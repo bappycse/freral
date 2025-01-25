@@ -780,7 +780,7 @@ class ResellerController extends Controller
 	}
     
 
-    public function reseller_store_invoice(Request $request)
+    /*public function reseller_store_invoice(Request $request)
     {
 
         // return $request->all();
@@ -810,7 +810,35 @@ class ResellerController extends Controller
             }
         }
         return redirect()->route('admin.reseller.invoice_list',$request->reseller_id)->with('success', 'Invoice Added Successfully');
-    }
+    }*/
+	
+	public function reseller_store_invoice(Request $request)
+    {
+        // Validate the request
+        $this->validate($request, [
+            'reseller_id' => 'required',
+        ]);
+
+        // Get all selected order IDs from the checkboxes
+        $selected_order_ids = collect($request->order_check_box)
+            ->filter(fn($value) => $value === 'on') // Filter only checked boxes
+            ->keys() // Get the keys (order IDs)
+            ->implode(','); // Convert to a comma-separated string
+
+        // Prepare the payment data
+        $payment_data = [
+            'reseller_id' => $request->reseller_id,
+            'sale_ids' => $selected_order_ids, // Store the comma-separated order IDs
+            'date' => date('Y-m-d')//Carbon::today()->toDateString(),
+        ];
+
+        // Create the reseller payment entry
+        ResellerInvoice::create($payment_data);
+
+        // Redirect back with success message
+        return redirect()->route('admin.reseller.invoice_list', $request->reseller_id)
+                        ->with('success', 'Invoice Added Successfully');
+    }
     
 
     public function reseller_invoice_details(Request $request, $id)
