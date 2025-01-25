@@ -1,6 +1,6 @@
 <div id="printableArea">
     <div class="col-md-4">
-        <h5>Date:{{ $invoice->date }} </h5>
+        <h5>Date:{{ $invoice->created_at }} </h5>
     </div>
     <div class="col-md-4">
 

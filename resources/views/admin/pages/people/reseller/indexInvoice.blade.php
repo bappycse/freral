@@ -137,7 +137,7 @@
                                         </td>
                                         <td onClick="saleDetails({{ $invoice->id }})" data-toggle="modal"
                                             data-target="#modalDetails" tabindex="-1">
-                                            {{ $invoice->date }}
+                                            {{ $invoice->created_at }}
                                         </td>
 
                                         <td onClick="saleDetails({{ $invoice->id }})" data-toggle="modal"
