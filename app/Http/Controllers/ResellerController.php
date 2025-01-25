@@ -829,7 +829,7 @@ class ResellerController extends Controller
         $payment_data = [
             'reseller_id' => $request->reseller_id,
             'sale_ids' => $selected_order_ids, // Store the comma-separated order IDs
-            'date' => date('Y-m-d')//Carbon::today()->toDateString(),
+            'date' => Carbon::today()->toDateString(),
         ];
 		
 		// Create the reseller payment entry
