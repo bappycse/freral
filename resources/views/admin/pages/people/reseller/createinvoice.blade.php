@@ -565,8 +565,8 @@
                 url: '{{ route('admin.reseller.sales_show_date_wise', ':id') }}'.replace(':id', reseller_id),
                 type: 'GET',
                 data: {
-					'startDate':startDate,
-					'endDate':endDate
+					'startDate':formattedStartDate,
+					'endDate':formattedEndDate
 				},
 
                 success: function(data) {
