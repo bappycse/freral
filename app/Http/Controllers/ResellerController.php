@@ -872,7 +872,7 @@ class ResellerController extends Controller
     public function reseller_invoice_show(Request $request, $id)
     {
         
-		$orderDetails=array();
+		$orderDetails[]='';
         // Fetch the specific ResellerInvoice by its ID
         $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user'])
             ->find($id);
