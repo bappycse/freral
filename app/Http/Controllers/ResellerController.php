@@ -773,8 +773,13 @@ class ResellerController extends Controller
 		$paymentoutlist=ResellerPaymentout::where('reseller_id',$reseller_id)
 		->orderBy('id', 'DESC')
         ->paginate($per_page);
+		$startDate = Carbon::now()->subDays(5)->startOfDay(); // 5 days ago, start of the day
+		$endDate = Carbon::now()->endOfDay(); // Today, end of the day
         $reseller_payment_info=PaymentInfo::where('reseller_id',$reseller_id)->first();
 		$reseller_sales=  ProductOrder::where('reseller_id', $reseller_id)->where('reseller_payment_status', 0)
+			->when(true, function ($query) use ($startDate, $endDate) {
+				$query->whereBetween('created_at', [$startDate, $endDate]);
+			})
             ->with('warehouse', 'user')->get();
 		return view('admin.pages.people.reseller.createinvoice', compact('paymentoutlist','reseller_id','reseller_sales','reseller_payment_info'));
 	}
