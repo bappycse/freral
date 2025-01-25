@@ -504,43 +504,7 @@
             });
         });
 
-        $('#submitFilter').on('click', function() {
-			var reseller_id={{ $reseller_id}};
-            var startDate = new Date($('#start_date').val());
-            var endDate = new Date($('#end_date').val());
-			if (!startDate || !endDate) {
-                alert("Please select both start and end dates.");
-                return;
-            }
-
-            $.ajax({
-                url: '{{ route('admin.reseller.sales_show_date_wise', ':id') }}'.replace(':id', reseller_id),
-                type: 'GET',
-                data: {
-					'startDate':startDate,
-					'endDate':endDate
-				},
-
-                success: function(data) {
-                    $("#details_content").html(data.html); // Load content into modal body
-					$('#salesReportTable tbody').html(data.html);
-                },
-                error: function(jqXHR, ajaxOptions, thrownError) {
-                    alert("Server not responding...");
-                }
-            });
-
-            // Re-initialize checkboxes for filtered rows and bind events
-            document.querySelectorAll('.row-checkbox').forEach(function(checkbox) {
-                checkbox.addEventListener('change', function() {
-                    updateTotalAmount();
-                });
-            });
-
-            // Reset the "select all" checkbox state
-            document.getElementById('select-all').checked = false;
-            updateTotalAmount();
-        });
+       
     </script> --}}
     <script type="text/javascript">
         // Initialize salesData for filtered data after clicking "Filter"
@@ -579,87 +543,41 @@
         });
 
         $('#submitFilter').on('click', function() {
-            // Retrieve and validate start and end dates
-            var startDate = $('#start_date').val();
-            var endDate = $('#end_date').val();
-
-            if (!startDate || !endDate) {
+			var reseller_id={{ $reseller_id}};
+            var startDate = new Date($('#start_date').val());
+            var endDate = new Date($('#end_date').val());
+			if (!startDate || !endDate) {
                 alert("Please select both start and end dates.");
                 return;
             }
 
-            // Convert dates to JavaScript Date objects
-            startDate = new Date(startDate);
-            endDate = new Date(endDate);
+            $.ajax({
+                url: '{{ route('admin.reseller.sales_show_date_wise', ':id') }}'.replace(':id', reseller_id),
+                type: 'GET',
+                data: {
+					'startDate':startDate,
+					'endDate':endDate
+				},
 
-            // Debug: Log dates
-            console.log("Start Date:", startDate);
-            console.log("End Date:", endDate);
-
-            // Filter sales data based on date range
-            filteredSales = salesData.filter(function(sale) {
-                var saleDate = new Date(sale.created_at);
-                return saleDate >= startDate && saleDate <= endDate;
-            });
-
-            // Debug: Log filtered sales
-            console.log("Filtered Sales:", filteredSales);
-
-            // Handle no sales found case
-            if (filteredSales.length === 0) {
-                $("#reportResult").html('<p>No sales found for the selected date range.</p>');
-                $('#salesReportTable tbody').empty(); // Clear previous rows
-                $('#salesReportTable tfoot').html(''); // Clear the footer
-                return;
-            }
-
-            var html = '';
-            var grand_qty = 0,
-                total = 0,
-                total_paid = 0,
-                total_due = 0;
-
-            // Generate the filtered rows and accumulate totals
-            filteredSales.forEach(function(sale) {
-                if (sale.order_status !== 0) {
-                    html += `<tr>
-                        <td class="text-center"><input type="checkbox" name="order_check_box[]" class="row-checkbox" /></td>
-                        <td class="text-center">${new Date(sale.created_at).toLocaleDateString()}</td>
-                        <td class="text-center">ORD-${new Date(sale.created_at).toLocaleDateString().replace(/\//g, '')}-${sale.id}</td>
-                        <td class="text-center">${sale.warehouse ? sale.warehouse.name : 'N/A'}</td>
-                        <td class="text-right">${sale.total_qty}</td>
-                        <td class="text-right">${sale.grand_total}</td>
-                        <td class="text-right">${sale.paid}</td>
-                        <td class="text-right">${sale.due}</td>
-                        <td class="text-center">
-                            <span class="label ${sale.payment_status === 2 ? 'label-warning' : sale.payment_status === 1 ? 'label-success' : 'label-danger'}">
-                                ${sale.payment_status === 2 ? 'Partial' : sale.payment_status === 1 ? 'Paid' : 'Due'}
-                            </span>
-                        </td>
-                    </tr>`;
-
-                    // Accumulate totals
-                    grand_qty += sale.total_qty;
-                    total += sale.grand_total;
-                    total_paid += sale.paid;
-                    total_due += sale.due;
+                success: function(data) {
+                    $("#details_content").html(data.html); // Load content into modal body
+					$('#salesReportTable tbody').html(data.html);
+                },
+                error: function(jqXHR, ajaxOptions, thrownError) {
+                    alert("Server not responding...");
                 }
             });
 
-            // Append the generated rows to the table
-            $('#salesReportTable tbody').html(html);
+            // Re-initialize checkboxes for filtered rows and bind events
+            document.querySelectorAll('.row-checkbox').forEach(function(checkbox) {
+                checkbox.addEventListener('change', function() {
+                    updateTotalAmount();
+                });
+            });
 
-            // Update totals in the footer
-            $('#salesReportTable tfoot').html(`
-                <tr class="active">
-                    <th colspan="4" class="text-right">Total:</th>
-                    <th class="text-right">${grand_qty.toFixed(2)}</th>
-                    <th class="text-right">${total.toFixed(2)}</th>
-                    <th class="text-right">${total_paid.toFixed(2)}</th>
-                    <th class="text-right">${total_due.toFixed(2)}</th>
-                    <th></th>
-                </tr>
-            `);
+            // Reset the "select all" checkbox state
+            document.getElementById('select-all').checked = false;
+            updateTotalAmount();
 
             // Re-initialize checkboxes for filtered rows and bind events
             document.querySelectorAll('.row-checkbox').forEach(function(checkbox) {
