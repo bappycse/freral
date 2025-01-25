@@ -1,3 +1,10 @@
+ @php
+	$grand_qty = 0;
+	$total = 0;
+	$total_paid = 0;
+	$total_due = 0;
+	$total_profit = 0;
+@endphp
 @forelse ($reseller_sales as $item)
 	@if ($item->order_status != 0)
 		<tr>
