@@ -883,7 +883,7 @@ class ResellerController extends Controller
 		foreach($sale_ids as $orders_ids){
 			$orderDetails_data = ProductOrderItem::where('product_order_id',$orders_ids)->get();
 			
-			array_merge($orderDetails,$orderDetails_data);
+			$orderDetails = array_merge($orderDetails, $orderDetails_data);
 		}
 		
 		return $orderDetails;
