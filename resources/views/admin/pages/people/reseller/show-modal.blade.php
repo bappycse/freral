@@ -26,7 +26,7 @@
         <tbody>
             @php $sl = 1; @endphp
             {{-- Loop through all grouped orders --}}
-            @foreach ($groupedOrders as $sale_id => $orders)
+            @foreach ($orders as $sale_id => $orders)
                 @foreach ($orders as $orderDetail)
                     <tr>
                         <td>{{ $sl++ }}</td>
