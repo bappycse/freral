@@ -17,6 +17,7 @@ use App\Models\CustomerPoint;
 use App\Models\District;
 use App\Models\Division;
 use App\Models\ProductOrder;
+use App\Models\ProductOrderItem;
 use App\Models\ProductReturn;
 use App\Models\Quotation;
 use App\Models\Warehouse;
@@ -875,13 +876,18 @@ class ResellerController extends Controller
         // Fetch the specific ResellerInvoice by its ID
         $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user'])
             ->find($id);
-    
-        if (!$invoice) {
+		if (!$invoice) {
             return response()->json(['html' => '<p>Invoice not found.</p>']);
         }
+        $sale_ids = $invoice->sale_ids = explode(',', $invoice->sale_ids);
+		foreach($sale_ids as $orders_ids){
+			$orderDetails[] = ProductOrderItem::where('product_order_id',$orders->id)->get();
+		}
+    
+       
     
         // Render the modal view with invoice details
-        $view = view('admin.pages.people.reseller.show-modal', compact('invoice'))->render();
+        $view = view('admin.pages.people.reseller.show-modal', compact('invoice','orderDetails'))->render();
         return response()->json(['html' => $view]);
     }
     
