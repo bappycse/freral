@@ -881,7 +881,7 @@ class ResellerController extends Controller
         }
         $sale_ids = $invoice->sale_ids = explode(',', $invoice->sale_ids);
 		foreach($sale_ids as $orders_ids){
-			$orderDetails[] = ProductOrderItem::where('product_order_id',$orders->id)->get();
+			$orderDetails[] = ProductOrderItem::where('product_order_id',$orders_ids)->get();
 		}
     
        
