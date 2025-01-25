@@ -891,12 +891,12 @@ class ResellerController extends Controller
 			$orderDetails = array_merge($orderDetails, $orderDetails_data);
 		}
 
-		return response()->json($orderDetails); // Return the result as JSON
+		//return response()->json($orderDetails); // Return the result as JSON
 
     
         // Render the modal view with invoice details
-        //$view = view('admin.pages.people.reseller.show-modal', compact('invoice','orderDetails'))->render();
-        //return response()->json(['html' => $view]);
+        $view = view('admin.pages.people.reseller.show-modal', compact('invoice','orderDetails'))->render();
+        return response()->json(['html' => $view]);
     }
     
     
