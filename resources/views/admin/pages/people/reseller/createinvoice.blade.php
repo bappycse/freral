@@ -224,7 +224,7 @@
                                                     <th class="text-right">{{ number_format($total_due, 2) }}</th>
                                                     <th></th>
 
-                                                    {{-- <th class="text-right">{{ number_format($total_profit, 2) }}</th> --}}
+                                                    <!--th class="text-right">{{ number_format($total_profit, 2) }}</th-->
 
 											</tr>--}}
                                             </tfoot>
