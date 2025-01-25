@@ -462,8 +462,8 @@
 
     <!-- FILTER DATA CHECKBOX -->
     <script>
-        var salesData = @json($reseller_sales);
-        console.log('Sales Data:', salesData);
+        //var salesData = @json($reseller_sales);
+        //console.log('Sales Data:', salesData);
     </script>
 
 
@@ -509,7 +509,12 @@
     <script type="text/javascript">
         // Initialize salesData for filtered data after clicking "Filter"
         var filteredSales = [];
-
+		function formatDateToYMD(date) {
+			var year = date.getFullYear();
+			var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+			var day = String(date.getDate()).padStart(2, '0');
+			return `${year}-${month}-${day}`;
+		}
         function updateTotalAmount() {
             let totalAmount = 0;
 
@@ -544,8 +549,13 @@
 
         $('#submitFilter').on('click', function() {
 			var reseller_id={{ $reseller_id}};
-            var startDate = new Date($('#start_date').val());
-            var endDate = new Date($('#end_date').val());
+            // Get the date values
+			var startDate = new Date($('#start_date').val());
+			var endDate = new Date($('#end_date').val());
+
+			// Format the dates to 'Y-m-d'
+			var formattedStartDate = startDate.toISOString().slice(0, 10); // 'YYYY-MM-DD'
+			var formattedEndDate = endDate.toISOString().slice(0, 10);
 			if (!startDate || !endDate) {
                 alert("Please select both start and end dates.");
                 return;
@@ -590,6 +600,8 @@
             document.getElementById('select-all').checked = false;
             updateTotalAmount();
         });
+		
+		
     </script>
 @endpush
 
