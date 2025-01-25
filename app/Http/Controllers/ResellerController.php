@@ -883,12 +883,14 @@ class ResellerController extends Controller
 		foreach($sale_ids as $orders_ids){
 			$orderDetails[] = ProductOrderItem::where('product_order_id',$orders_ids)->get();
 		}
+		
+		return $orderDetails;
     
        
     
         // Render the modal view with invoice details
-        $view = view('admin.pages.people.reseller.show-modal', compact('invoice','orderDetails'))->render();
-        return response()->json(['html' => $view]);
+        //$view = view('admin.pages.people.reseller.show-modal', compact('invoice','orderDetails'))->render();
+        //return response()->json(['html' => $view]);
     }
     
     
