@@ -869,26 +869,30 @@ class ResellerController extends Controller
         return view('admin.pages.people.reseller.invoice-details', compact('invoice'));
     }
     
-    public function reseller_invoice_show(Request $request, $id)
-    {
-        
-		$orderDetails[]='';
-        // Fetch the specific ResellerInvoice by its ID
-        $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user'])
-            ->find($id);
+   public function reseller_invoice_show(Request $request, $id)
+	{
+		$orderDetails = []; // Initialize an empty array
+
+		// Fetch the specific ResellerInvoice by its ID
+		$invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user'])
+			->find($id);
+
 		if (!$invoice) {
-            return response()->json(['html' => '<p>Invoice not found.</p>']);
-        }
-        $sale_ids = $invoice->sale_ids = explode(',', $invoice->sale_ids);
-		foreach($sale_ids as $orders_ids){
-			$orderDetails_data = ProductOrderItem::where('product_order_id',$orders_ids)->get();
-			
+			return response()->json(['html' => '<p>Invoice not found.</p>']);
+		}
+
+		$sale_ids = $invoice->sale_ids = explode(',', $invoice->sale_ids);
+
+		foreach ($sale_ids as $orders_ids) {
+			// Fetch order details and convert the collection to an array
+			$orderDetails_data = ProductOrderItem::where('product_order_id', $orders_ids)->get()->toArray();
+
+			// Merge the arrays
 			$orderDetails = array_merge($orderDetails, $orderDetails_data);
 		}
-		
-		return $orderDetails;
-    
-       
+
+		return response()->json($orderDetails); // Return the result as JSON
+
     
         // Render the modal view with invoice details
         //$view = view('admin.pages.people.reseller.show-modal', compact('invoice','orderDetails'))->render();
