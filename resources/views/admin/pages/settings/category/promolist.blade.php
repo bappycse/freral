@@ -85,7 +85,7 @@
 
                                         <td class=" sorting_1">{{ $slidercategory->category?->name }}</td>
                                         <td class=" sorting_1">{{ $slidercategory->url }}</td>
-                                        <td class="text-center">{{ $slidercategory->position_in_row  }}</td>
+                                        <td class="text-center">{{ $slidercategory->position_in_row }}</td>
                                         <td class="text-center">
                                             @if ($slidercategory->status == 1)
                                                 <span class="label label-info">Published</span>
@@ -179,7 +179,7 @@
                                     <label data-error="wrong" data-success="right" for="name">
                                         Category Name
                                     </label>
-                                    <select name="category_id" id="category_id" class="form-control select2">
+                                    <select name="category_id" id="category_id" class="form-control ">
                                         <option value="" selected disabled>Select Category</option>
                                         @foreach ($categories as $category)
                                             <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -203,7 +203,7 @@
                                     <label data-error="wrong" data-success="right" for="url"> Url</label>
                                     <input type="text" id="url" name="url" class="form-control">
                                 </div>
-                                
+
 
                             </div>
                         </div>
@@ -221,34 +221,26 @@
     <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
-
             <div class="modal-content">
-
                 <div class="modal-header">
                     <h4 class="modal-title w-100 font-weight-bold">Update Category</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <div class="modal-body mx-6">
+                <div class="modal-body">
                     <p>Please update the information below. The field labels marked with * are required input fields.</p>
+                    <div id="UpdateCateModal" class="form-group"></div>
                 </div>
-
-                <div id="UpdateCateModal">
-
-                </div>
-
             </div>
         </div>
     </div>
 
-
-
-
     {{-- End Edit Modal --}}
 @endsection
+
 @push('scripts')
-    <script>
+    {{-- <script>
         $(document).ready(function() {
             // Initialize Select2
             $('#category_id').select2({
@@ -262,13 +254,39 @@
                 console.log("Selected Category ID:", selectedCategory);
             });
         });
+    </script> --}}
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Initialize Select2 for the Add Modal
+            $('#category_id').select2({
+                placeholder: "Select Category",
+                allowClear: true
+            });
+
+            // Reinitialize Select2 when the Edit Modal is shown
+            $('#modalEditForm').on('shown.bs.modal', function() {
+                $('#edit_category_id').select2({
+                    placeholder: "Select Category",
+                    allowClear: true,
+                    dropdownParent: $('#modalEditForm') // Attach the dropdown to the modal
+                });
+            });
+
+            // Optional: Destroy Select2 when the modal is hidden to avoid duplication
+            $('#modalEditForm').on('hidden.bs.modal', function() {
+                $('#edit_category_id').select2('destroy');
+            });
+        });
     </script>
+
 
     <script>
         function editCatModal(catId) {
             // console.log(brandId);
             $.ajax({
-                    url: '{{ URL::route('admin.category.promo_edit', 'catId') }}',
+                    url: '{{ URL::route('admin.category.promo_edit', '') }}/' + catId,
                     type: 'GET',
                     data: {
                         id: catId

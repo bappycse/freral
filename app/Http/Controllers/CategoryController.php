@@ -611,8 +611,8 @@ class CategoryController extends Controller
         ->orderBy('category_id', 'asc')
         ->orderBy('position_in_row', 'asc')
         ->get();
-        $categories = Category::orderBy('id', 'DESC')->get();
-        return view('admin.pages.settings.category.Promolist', compact('categories','promoCategories'));
+        $categories = Category::orderBy('id', 'asc')->get();
+        return view('admin.pages.settings.category.promolist', compact('categories','promoCategories'));
     
     }
     
@@ -705,11 +705,11 @@ class CategoryController extends Controller
         $validatedData['status'] = $request->input('status', 1);
     
         // Retrieve the existing record
-        $sliderCategory = SliderCategory::find($id);
+        $promoCategories = PromoCategory::find($id);
     
         // If the record does not exist, return an error response
-        if (!$sliderCategory) {
-            return redirect()->back()->withErrors(['error' => 'Slider Category not found.']);
+        if (!$promoCategories) {
+            return redirect()->back()->withErrors(['error' => 'Promo Category not found.']);
         }
     
         // Handle image upload
@@ -719,16 +719,16 @@ class CategoryController extends Controller
             $validatedData['image'] = $imagePath;
     
             // Optionally delete the old image if it exists
-            if ($sliderCategory->image) {
-                \Storage::delete($sliderCategory->image);
+            if ($promoCategories->image) {
+                \Storage::delete($promoCategories->image);
             }
         }
     
         // Update the existing record
-        $sliderCategory->update($validatedData);
+        $promoCategories->update($validatedData);
     
         // Redirect back with a success message
-        return redirect()->back()->with('success', 'Slider Category updated successfully!');
+        return redirect()->back()->with('success', 'Promo Category updated successfully!');
     }
 
     public function promoDelete($id)

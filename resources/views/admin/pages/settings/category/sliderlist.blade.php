@@ -77,7 +77,7 @@
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td class="">
-                                            
+
                                             <img src="{{ asset($slidercategory->image) }}" alt="Slider Image"
                                                 class="img-fluid" style="width:50px; height:50px;">
                                         </td>
