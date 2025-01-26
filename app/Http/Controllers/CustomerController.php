@@ -485,7 +485,7 @@ class CustomerController extends Controller
     }
     public function salesPDF(Request $request, $id)
     {
-
+        
         $data['sales'] =  ProductOrder::where('customer_id', $id)
             ->with('warehouse', 'user')->get();
 

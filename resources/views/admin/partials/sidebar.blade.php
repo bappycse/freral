@@ -865,6 +865,17 @@
                                             class="fa fa-folder-open"></i><span class="text">All Categories</span> </a>
                                 </li>
                                 <li id=""
+                                    class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.category.slider_list') }}"> <i
+                                            class="fa fa-folder-open"></i><span class="text">Slider Categories</span> </a>
+                                </li>
+                                <li id=""
+                                    class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.category.promo_list') }}"> <i
+                                            class="fa fa-folder-open"></i><span class="text">Promo Categories</span> </a>
+                                </li>
+
+                                <li id=""
                                     class="{{ request()->is('admin/settings/special') ? 'active' : '' }}">
                                     <a href="{{ route('admin.category.special') }}"> <i
                                             class="fa fa-folder-open"></i><span class="text">Special Categories</span>
@@ -1024,6 +1035,16 @@
                                         class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
                                         <a href="{{ route('admin.categories.index') }}"> <i
                                                 class="fa fa-folder-open"></i><span class="text">All Categories</span> </a>
+                                    </li>
+                                    <li id=""
+                                        class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
+                                        <a href="{{ route('admin.category.slider_list') }}"> <i
+                                                class="fa fa-folder-open"></i><span class="text">Slider Categories</span> </a>
+                                    </li>
+                                    <li id=""
+                                        class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
+                                        <a href="{{ route('admin.category.promo_list') }}"> <i
+                                                class="fa fa-folder-open"></i><span class="text"> Promo Categories</span> </a>
                                     </li>
 
 

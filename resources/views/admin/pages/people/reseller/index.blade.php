@@ -187,14 +187,28 @@
                                                             <i class="fa fa-edit"></i>Edit Reseller
                                                         </a>
                                                     </li>
-													 <li>
-                                                        <a href="{{ route('admin.reseller.details', $reseller->id) }}">
+                                                    <li>
+                                                        <a
+                                                            href="{{ route('admin.reseller.create_invoice', $reseller->id) }}">
                                                             <i class="fa fa-download"></i>Create Invoice
                                                         </a>
                                                     </li>
-													 <li>
-                                                        <a href="{{ route('admin.reseller.paymentout_list', $reseller->id) }}">
-                                                            <i class="fa fa-save"></i>Payment Out Reseller
+                                                    <li>
+                                                        <a
+                                                            href="{{ route('admin.reseller.invoice_list', $reseller->id) }}">
+                                                            <i class="fa fa-download"></i>Invoice List
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a
+                                                            href="{{ route('admin.reseller.paymentout_list', $reseller->id) }}">
+                                                            <i class="fa fa-save"></i>Payment Out List
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a
+                                                            href="{{ route('admin.reseller.paymentout_create', $reseller->id) }}">
+                                                            <i class="fa fa-save"></i>Reseller Payment Out
                                                         </a>
                                                     </li>
                                                     <li>
@@ -278,19 +292,19 @@
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
-								<div class="md-form mb-6">
+                                <div class="md-form mb-6">
                                     <label for="nid_no">NID No</label>
                                     <input type="text" name="nid_no" id="nid_no" class="form-control validate"
                                         value="" placeholder="NID no" required>
-									<span id="nid_no_error"></span>
+                                    <span id="nid_no_error"></span>
                                     @error('nid_no')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
-								<div class="md-form mb-4">
+                                <div class="md-form mb-4">
                                     <label for="reseller_percentage">Reseller Percentage</label>
-                                    <input type="number" name="reseller_percentage" id="reseller_percentage" class="form-control validate"
-                                        placeholder="Reseller Percentage" required>
+                                    <input type="number" name="reseller_percentage" id="reseller_percentage"
+                                        class="form-control validate" placeholder="Reseller Percentage" required>
                                 </div>
                                 <div class="md-form mb-6">
                                     <label for="password">Password</label>
@@ -303,35 +317,35 @@
 
                                 <div class="md-form mb-4">
                                     <label for="address">Store Name</label>
-                                    <input type="text" name="store_name" id="store_name" Class="form-control validate"
-                                        placeholder="Store Name" required>
+                                    <input type="text" name="store_name" id="store_name"
+                                        Class="form-control validate" placeholder="Store Name" required>
                                     @error('store_name')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
-								<div class="md-form mb-4">
+                                <div class="md-form mb-4">
                                     <label for="district_id">Store Phone</label>
-                                    <input type="text" name="store_phone" id="store_phone" Class="form-control validate"
-                                        placeholder="Store Phone" required>
+                                    <input type="text" name="store_phone" id="store_phone"
+                                        Class="form-control validate" placeholder="Store Phone" required>
                                     @error('store_phone')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
-								<div class="md-form mb-4">
+                                <div class="md-form mb-4">
                                     <label for="district_id">Store Type</label>
                                     <select class="form-control" name="store_type" id="store_type" required>
                                         <option value="">Select Type</option>
-                                            <option value="1">Facebook</option>
-                                            <option value="2">Youtube</option>
-                                            <option value="3">Instagram</option>
-                                            <option value="4">Website</option>
-                                            <option value="5">Other</option>
+                                        <option value="1">Facebook</option>
+                                        <option value="2">Youtube</option>
+                                        <option value="3">Instagram</option>
+                                        <option value="4">Website</option>
+                                        <option value="5">Other</option>
                                     </select>
                                     @error('district_id')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
-								<div class="md-form mb-4">
+                                <div class="md-form mb-4">
                                     <label for="district_id">Store Url</label>
                                     <input type="text" name="store_url" id="store_url" Class="form-control validate"
                                         placeholder="Store Url" required>
@@ -339,10 +353,10 @@
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
-								<div class="md-form mb-4">
+                                <div class="md-form mb-4">
                                     <label for="store_address">Store Address</label>
-                                    <input type="text" name="store_address" id="store_address" Class="form-control validate"
-                                        placeholder="Store Address" required>
+                                    <input type="text" name="store_address" id="store_address"
+                                        Class="form-control validate" placeholder="Store Address" required>
                                     @error('store_address')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -543,7 +557,7 @@
                     alert("server not responding....");
                 })
         }
-		
+
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true
@@ -551,7 +565,7 @@
 
         });
 
-    
+
         function getArea() {
             var district_id = $('#district_id').val();
             // console.log(district_id);
@@ -590,8 +604,8 @@
                 dataType: "json",
                 success: function(response) {
                     // console.log(response.area);
-                    var ht = '<select class="form-control" name="area_id" id="edit_area_id" required>'
-                    +'<option value="">Selecet Area</option>';
+                    var ht = '<select class="form-control" name="area_id" id="edit_area_id" required>' +
+                        '<option value="">Selecet Area</option>';
                     $.each(response.area, function(key, value) {
                         ht += `<option value="${value.id}">${value.name}</option>`;
                         // console.log(value);
@@ -603,7 +617,7 @@
                 }
             });
         }
-		
+
         $("#email").keyup(function() {
             var email = $(this).val();
 
@@ -631,7 +645,7 @@
             });
 
         });
-		
+
         $("#phone").keyup(function() {
             var phone = $(this).val();
 

@@ -6,6 +6,7 @@
         onclick="printDiv('printableArea')">
         <i class="fa fa-print"></i> Print </button>
 </div>
+
 <div class="modal-body" id="printableArea">
 
 	<h4 class="modal-title" id="myModalLabel">

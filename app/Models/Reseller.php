@@ -14,11 +14,6 @@ class Reseller extends Authenticatable
 {
     use SoftDeletes, HasApiTokens, HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
     protected $fillable = [
         'name',
         'phone',
@@ -31,29 +26,23 @@ class Reseller extends Authenticatable
         'avatar',
     ];
 
-    /**
-     * The attributes that should be hidden for arrays.
-     *
-     * @var array
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Define the relationship with the ResellerStore model (one-to-many).
-     */
     public function resellerStores(): HasMany
     {
         return $this->hasMany(ResellerStore::class, 'reseller_id', 'id');
     }
 
-    /**
-     * Custom password accessor for authentication.
-     */
+    public function resellerInvoices(): HasMany
+    {
+        return $this->hasMany(ResellerInvoice::class, 'reseller_id', 'id');
+    }
+
     public function getAuthPassword()
     {
-        return $this->password; // Ensure this matches your password column
+        return $this->password;
     }
 }

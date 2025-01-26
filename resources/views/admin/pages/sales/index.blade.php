@@ -80,7 +80,7 @@
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
                     <div class="">
-						<form id="filter-form" action="{{ route('admin.sales.index') }}" method="GET">
+                        <form id="filter-form" action="{{ route('admin.sales.index') }}" method="GET">
 
                             <table class="table">
                                 <tr>
@@ -96,7 +96,9 @@
                                     </th>
                                     <th></th>
                                     <th style="width: 300px">
-                                        <input type="text" name="keyword" value="" onclick="set_null();" id="keyword" class="form-control ui-autocomplete-input" placeholder="Search" autocomplete="on">
+                                        <input type="text" name="keyword" value="" onclick="set_null();"
+                                            id="keyword" class="form-control ui-autocomplete-input" placeholder="Search"
+                                            autocomplete="on" style="display: block !important;">
                                     </th>
                                 </tr>
                             </table>
@@ -151,7 +153,7 @@
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
                                             {{ ucfirst($item->name) }} <br>
-                                           {{ $item->phone }} <br>
+                                            {{ $item->phone }} <br>
                                             @if ($item->email)
                                                 {{ $item->email }},<br>
                                             @endif
@@ -168,35 +170,38 @@
                                             </p>
 
                                         </td>
-                                        
-											@if($item->web_id==1)
-												<td class="text-center" onClick="saleDetails({{ $item->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">
-												SaversHall
-												</td>
-											@elseif($item->web_id==2)
-												<td class="text-center" onClick="saleDetails({{ $item->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">
-												EurasiaSupplies
-												</td>
-											@else
-												@if ($item->reseller_id != null)
-													@php
-														$resellerstore = App\Models\ResellerStore::where('reseller_id', $item->reseller_id)->first();
 
-													@endphp
-													<td class="text-center" onClick="saleDetails({{ $item->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">
-												{{ $resellerstore->store_name }}
-												</td>
-												@else
-												<td class="text-center" onClick="saleDetails({{ $item->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">
-												{{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}
-												</td>
-												@endif
-											@endif
-                                           
+                                        @if ($item->web_id == 1)
+                                            <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                SaversHall
+                                            </td>
+                                        @elseif($item->web_id == 2)
+                                            <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                EurasiaSupplies
+                                            </td>
+                                        @else
+                                            @if ($item->reseller_id != null)
+                                                @php
+                                                    $resellerstore = App\Models\ResellerStore::where(
+                                                        'reseller_id',
+                                                        $item->reseller_id,
+                                                    )->first();
+
+                                                @endphp
+                                                <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
+                                                    {{ $resellerstore->store_name }}
+                                                </td>
+                                            @else
+                                                <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
+                                                    {{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}
+                                                </td>
+                                            @endif
+                                        @endif
+
                                         <td class="text-center">
                                             <div class="text-center">
                                                 <form action="{{ route('admin.change.order_status') }}"
@@ -262,12 +267,12 @@
                                                     <span class="label label-danger">{{ 'Canceled' }}</span>
                                                 @elseif ($item->order_status == 1)
                                                     <span class="label label-info">
-													@if($item->print_status==1)
-														<b style="color:red">{{ 'Pending' }}</b>
-													@else
-														{{ 'Pending' }}
-													@endif
-													</span>
+                                                        @if ($item->print_status == 1)
+                                                            <b style="color:red">{{ 'Pending' }}</b>
+                                                        @else
+                                                            {{ 'Pending' }}
+                                                        @endif
+                                                    </span>
                                                 @elseif ($item->order_status == 2)
                                                     <span class="label label-info">{{ 'Confirm' }}</span>
                                                 @elseif ($item->order_status == 3)
@@ -297,16 +302,16 @@
                                             data-toggle="modal" data-target="#modalDetails">{{ $item->due }}</td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
-											
+
                                             <div class="text-center">
 
-                                                @if ($item->payment_status == 2 && $item->due!=0)
+                                                @if ($item->payment_status == 2 && $item->due != 0)
                                                     <span
                                                         class="payment_status label label-warning">{{ 'Partial' }}</span>
                                                 @elseif($item->payment_status == 0)
                                                     <span
                                                         class="payment_status label label-danger">{{ 'Due' }}</span>
-                                                @elseif($item->payment_status == 1 || $item->due==0)
+                                                @elseif($item->payment_status == 1 || $item->due == 0)
                                                     <span
                                                         class="payment_status label label-success">{{ 'Paid' }}</span>
                                                 @endif
@@ -332,7 +337,9 @@
                                                                     class="sledit"> <i class="fa fa-edit"></i>Edit
                                                                     Sale</a>
                                                             </li>
-															<li><a href="#" onClick="addressEdit({{ $item->id }})" data-toggle="modal" data-target="#modaladdressform"
+                                                            <li><a href="#"
+                                                                    onClick="addressEdit({{ $item->id }})"
+                                                                    data-toggle="modal" data-target="#modaladdressform"
                                                                     class="sledit"> <i class="fa fa-edit"></i>Edit
                                                                     Order Address</a>
                                                             </li>
@@ -359,40 +366,44 @@
                                                         <li><a href="" data-toggle="modal"
                                                                 data-target="#myModal"><i class="fa fa-truck"></i> Add
                                                                 Delivery</a></li> --}}
-														<li>
+                                                        <li>
                                                             <a href="{{ route('admin.sales.sendParcel', $item->id) }}">
-																<i class="fa fa-file-text-o"></i> Send to RedX
-															</a>
-                                                        </li>
+                                                                <i class="fa fa-file-text-o"></i> Send to RedX
+                                                            </a>
+
+                                                        </li>
 
                                                         <li><a href="{{ route('admin.sales.generatePDF', $item->id) }}"><i
                                                                     class="fa fa-file-pdf-o"></i> Download as PDF</a>
                                                         </li>
-                                                        
-														@if($item->reseller_id!='')
-															<li><a href="{{ route('admin.sales.printResellerInvoice', $item->id) }}"
-                                                                target="_blank"><i class="fa fa-print"></i> Reseller Invoice</a>
-															</li>
-															<li><a href="{{ route('admin.sales.printCustomerInvoice', $item->id) }}"
-                                                                target="_blank"><i class="fa fa-print"></i> Customer Invoice</a>
-															</li>
-															@if($item->reseller_id==1)
-																<li><a href="{{ route('admin.sales.printInvoice', $item->id) }}"
-																		target="_blank"><i class="fa fa-print"></i> Print
-																		invoice</a>
-																</li>
-															@endif
-														@else
-															<li><a href="{{ route('admin.sales.printInvoice', $item->id) }}"
-																	target="_blank"><i class="fa fa-print"></i> Print
-																	invoice</a>
-															</li>
-															<li><a href="{{ route('admin.sales.printStoreInvoice', $item->id) }}"
-                                                                target="_blank"><i class="fa fa-print"></i> Print Store
-                                                                invoice</a>
-															</li>
-														@endif
-														
+
+                                                        @if ($item->reseller_id != '')
+                                                            <li><a href="{{ route('admin.sales.printResellerInvoice', $item->id) }}"
+                                                                    target="_blank"><i class="fa fa-print"></i> Reseller
+                                                                    Invoice</a>
+                                                            </li>
+                                                            <li><a href="{{ route('admin.sales.printCustomerInvoice', $item->id) }}"
+                                                                    target="_blank"><i class="fa fa-print"></i> Customer
+                                                                    Invoice</a>
+                                                            </li>
+                                                            @if ($item->reseller_id == 1)
+                                                                <li><a href="{{ route('admin.sales.printInvoice', $item->id) }}"
+                                                                        target="_blank"><i class="fa fa-print"></i> Print
+                                                                        invoice</a>
+                                                                </li>
+                                                            @endif
+                                                        @else
+                                                            <li><a href="{{ route('admin.sales.printInvoice', $item->id) }}"
+                                                                    target="_blank"><i class="fa fa-print"></i> Print
+                                                                    invoice</a>
+                                                            </li>
+                                                            <li><a href="{{ route('admin.sales.printStoreInvoice', $item->id) }}"
+                                                                    target="_blank"><i class="fa fa-print"></i> Print
+                                                                    Store
+                                                                    invoice</a>
+                                                            </li>
+                                                        @endif
+
                                                         <li><a href="" data-toggle="modal"
                                                                 data-target="#myModal"><i class="fa fa-envelope"></i>
                                                                 Email Sale </a>
@@ -403,11 +414,12 @@
                                                                     <i class="fa fa-angle-double-left"></i> Return Sale</a>
                                                             </li>
                                                         @endif
-                                                        @if ($item->payment_status == 1 ||
-                                                            $item->payment_status == 2 ||
-                                                            $item->order_status == 4 ||
-                                                            $item->order_status == 5 ||
-                                                            $item->order_status == 6)
+                                                        @if (
+                                                            $item->payment_status == 1 ||
+                                                                $item->payment_status == 2 ||
+                                                                $item->order_status == 4 ||
+                                                                $item->order_status == 5 ||
+                                                                $item->order_status == 6)
                                                         @else
                                                             <li>
                                                                 <a class="" href="#"
@@ -432,9 +444,9 @@
                             </tbody>
                         </table>
                         <div class="row">
-							<div class="col-sm-6 col-md-6"></div>
-							<div class="text-right col-sm-6 col-md-6"> {{ $orders->links() }}</div>
-						</div>
+                            <div class="col-sm-6 col-md-6"></div>
+                            <div class="text-right col-sm-6 col-md-6"> {{ $orders->links() }}</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -593,8 +605,8 @@
             </div>
         </div>
     </div>
-	
-	<div class="modal fade" id="modaladdressform" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+
+    <div class="modal fade" id="modaladdressform" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -614,7 +626,7 @@
                 $('#filter-form').submit();
             }, 2000);
         }
-		
+
         function saleDetails(saletId) {
             // console.log(saletId);
             $.ajax({
@@ -636,7 +648,8 @@
                     alert("server not responding....");
                 })
         }
-		function addressEdit(saletId) {
+
+        function addressEdit(saletId) {
             // console.log(saletId);
             $.ajax({
                     url: '{{ URL::route('admin.sales.orderaddressmodal', 'saletId') }}',
@@ -685,7 +698,7 @@
                 })
         }
 
-		function getorderArea() {
+        function getorderArea() {
             var district_id = $('#orderdistrict_id').val();
             // console.log(district_id);
             $.ajax({
@@ -803,9 +816,9 @@
 
         }
         // $(document).ready(function() {
-            // var table = $('#example').DataTable({
-                // responsive: true
-            // });
+        // var table = $('#example').DataTable({
+        // responsive: true
+        // });
 
 
         // });

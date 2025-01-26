@@ -155,7 +155,7 @@ class SaleController extends Controller
 
     public function store(Request $request)
     {
-        // return $request->all();
+        return $request->all();
         $total_qty = $request->quantity1;
         //$total_qty = 0;
         $taxes_value =  $request->taxes_value ? $request->taxes_value : 0;
@@ -372,6 +372,8 @@ class SaleController extends Controller
             return view('admin.pages.sales.details', compact('order_detail', 'sales_return'));
         }
     }
+
+    
     public function sales_modal(Request $request, $id)
     {
         $result = ProductOrder::with(['order_items' => function ($query) {
@@ -433,6 +435,7 @@ class SaleController extends Controller
 
                 "customer_id" => $product_orders->customer_id,
             );
+            
 
             $request->session()->put('update_cart_product_list', $update_cart_product_list);
         }
@@ -896,6 +899,7 @@ class SaleController extends Controller
             return response()->json($msg);
         }
     }
+    
 	/*public function update_search_product_details(Request $request)
 	{
 		// Extract inputs from the request
@@ -1314,7 +1318,7 @@ class SaleController extends Controller
         return redirect()->back()->with('error', 'Purchase Deleted successfully!');
     }
 
-  /*  public function sales_get_total_amount_quantity(Request $request)
+    /* public function sales_get_total_amount_quantity(Request $request)
     {
         $cart_list = $request->session()->get('cart_product_list');
         $data['sale_quantity'] = 0;
@@ -1345,49 +1349,49 @@ class SaleController extends Controller
         // return $amount;
     }*/
 
- public function sales_get_total_amount_quantity(Request $request)
-{
-    $cart_list = $request->session()->get('cart_product_list', []);
-	//return response()->json(['cart_list' => $cart_list]);
-    // Initialize data
-    $data = [
-        'sale_quantity' => 0,
-        'sale_amount' => 0,
-        'unit_price' => 0,
-        'offer_price' => 0,
-        'adminsaleing_price' => 0,
-        'discount' => 0,
-    ];
+    public function sales_get_total_amount_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('cart_product_list', []);
+        //return response()->json(['cart_list' => $cart_list]);
+        // Initialize data
+        $data = [
+            'sale_quantity' => 0,
+            'sale_amount' => 0,
+            'unit_price' => 0,
+            'offer_price' => 0,
+            'adminsaleing_price' => 0,
+            'discount' => 0,
+        ];
 
-    // Process each item in the cart
-    foreach ($cart_list as $item) {
-        $item_price = $item['price'] ?? 0;
-        $item_offer_price = $item['offer_price'] ?? 0;
-        $item_sale_quantity = $item['sale_quantity'] ?? 0;
-        $item_admin_price = $item['adminsaleing_price'] ?? 0;
+        // Process each item in the cart
+        foreach ($cart_list as $item) {
+            $item_price = $item['price'] ?? 0;
+            $item_offer_price = $item['offer_price'] ?? 0;
+            $item_sale_quantity = $item['sale_quantity'] ?? 0;
+            $item_admin_price = $item['adminsaleing_price'] ?? 0;
 
-        $data['unit_price'] += $item_price;
-        $data['offer_price'] += $item_offer_price;
-        $data['sale_quantity'] += $item_sale_quantity;
+            $data['unit_price'] += $item_price;
+            $data['offer_price'] += $item_offer_price;
+            $data['sale_quantity'] += $item_sale_quantity;
 
-        // Calculate discount
-        if ($item_offer_price > 0 && $item_admin_price == 0) {
-            $data['discount'] += ($item_price - $item_offer_price) * $item_sale_quantity;
+            // Calculate discount
+            if ($item_offer_price > 0 && $item_admin_price == 0) {
+                $data['discount'] += ($item_price - $item_offer_price) * $item_sale_quantity;
+            }
+
+            // Calculate sale amount
+            if ($item_admin_price > 0) {
+                $data['sale_amount'] += $item_sale_quantity * $item_admin_price;
+            } elseif ($item_offer_price > 0) {
+                $data['sale_amount'] += $item_sale_quantity * $item_offer_price;
+            } else {
+                $data['sale_amount'] += $item_sale_quantity * $item_price;
+            }
         }
 
-        // Calculate sale amount
-        if ($item_admin_price > 0) {
-            $data['sale_amount'] += $item_sale_quantity * $item_admin_price;
-        } elseif ($item_offer_price > 0) {
-            $data['sale_amount'] += $item_sale_quantity * $item_offer_price;
-        } else {
-            $data['sale_amount'] += $item_sale_quantity * $item_price;
-        }
+        // Return calculated data
+        return response()->json($data);
     }
-
-    // Return calculated data
-    return response()->json($data);
-}
 
 
 	public function sales_cart_product_delete(Request $request)

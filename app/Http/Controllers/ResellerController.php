@@ -6,6 +6,7 @@ use App\Exports\ResellerBalanceReportExport;
 use App\Exports\ResellerReturnReportExport;
 use App\Exports\ResellerSalesReportExport;
 use App\Models\Area;
+use App\Models\CustomerPayment;
 use App\Models\Reseller;
 use App\Models\ResellerAddress;
 use App\Models\ResellerPayment;
@@ -20,6 +21,9 @@ use App\Models\ProductReturn;
 use App\Models\Quotation;
 use App\Models\Warehouse;
 use App\Models\PaymentInfo;
+use App\Models\ProductOrderItem;
+use Barryvdh\DomPDF\PDF as DomPDFPDF;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -229,9 +233,12 @@ class ResellerController extends Controller
         return redirect()->back()
             ->with('info', 'Reseller Status change successfully');
     }
+    
     public function getAllDetails(Request $request, $id)
     {
         $reseller = Reseller::find($id);
+
+  
 
         $data['sales'] = ProductOrder::where('reseller_id', $id)
             ->with(['product_return' => function ($q) {
@@ -261,8 +268,8 @@ class ResellerController extends Controller
         $data['total_sales'] =  $data['sales']->where('order_status', '!=', 0)->count('reseller_id');
 		
 		$data_all=  DB::table('product_order_items')
-    ->join('product_orders', 'product_orders.id', '=', 'product_order_items.product_order_id')
-    ->select(
+        ->join('product_orders', 'product_orders.id', '=', 'product_order_items.product_order_id')
+        ->select(
         DB::raw('SUM(product_order_items.quantity) as total_sale_qty'),
         DB::raw('SUM(product_order_items.return_quantity) as total_return_qty'),
         DB::raw('SUM(product_order_items.return_quantity * product_order_items.customer_price) as total_return_price'),
@@ -270,61 +277,88 @@ class ResellerController extends Controller
         DB::raw('SUM(product_order_items.quantity * product_order_items.cost_price) as total_cost_price'),
         DB::raw('SUM(product_order_items.quantity * product_order_items.price) as total_reseller_price'),
         DB::raw('SUM(product_order_items.quantity * product_order_items.customer_price) as total_sale_price')
-    )
-    ->where('product_orders.reseller_id', $id)
-    ->where('product_orders.order_status', '!=',0)
-    ->first();
+        )
+        ->where('product_orders.reseller_id', $id)
+        ->where('product_orders.order_status', '!=',0)
+        ->first();
         $data['total_profit'] =  $data_all->total_sale_price - $data_all->total_reseller_price;
 
         $data['return'] = ProductReturn::where('reseller_id', $id)
             ->with('order', 'warehouse')->get();
+        
+        $data['reseller_payment'] = ResellerPayment::where('reseller_id', $id);
+        
+       
+            
         return view('admin.pages.people.reseller.all-details', compact('data', 'reseller'));
     }
 
+    // public function salesReport(Request $request)
+    // {
+    //     $customer = Reseller::find($request->customer_id);
+
+    //     $data['customer_payment'] = ProductOrder::where('customer_id', $request->customer_id)
+    //         ->with(['product_return' => function ($q) {
+    //             $q->groupBy('order_id')
+    //                 ->selectRaw('*, sum(total_amount) as order_return_amount');
+    //         }, 'customer_payment' => function ($q) {
+    //             $q->groupBy('sales_id')
+    //                 ->selectRaw('*, sum(amount) as order_payment_amount');
+    //         }])->get();
+
+    //     $data['return_without_order_id'] = ProductReturn::with('product_return_item')
+    //         ->where('customer_id', $request->customer_id)
+    //         ->where('order_id', NULL)->get();
+
+    //     $data['payment_without_order_id'] = CustomerPayment::where('customer_id', $request->customer_id)
+    //         ->where('sales_id', NULL)->get();
+
+    //     $data['total_amount'] = ProductOrder::where('customer_id', $request->customer_id)->sum('grand_total');
+    //     $data['total_return_amount'] = ProductReturn::where('customer_id', $request->customer_id)->sum('total_amount');
+    //     $data['total_payment_amount'] = CustomerPayment::where('customer_id', $request->customer_id)->sum('amount');
+
+    //     $data['total_sales'] = ProductOrder::where('customer_id', $request->customer_id)->count('customer_id');
+    //     $data['total_quotations'] = Quotation::where('customer_id', $request->customer_id)->count('customer_id');
+    //     $data['total_return'] = ProductReturn::where('customer_id', $request->customer_id)->count('customer_id');
+    //     $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
+
+    //     $data['sales'] =  ProductOrder::where('customer_id', $request->customer_id)
+    //         ->with('warehouse', 'user')
+    //         ->withFilters(
+    //             $request->start_date,
+    //             $request->end_date,
+    //             $request->warehouse_id,
+    //             $request->order_status
+    //         )->get();
+
+    //     $data['return'] = ProductReturn::where('customer_id', $request->customer_id)
+    //         ->with('order', 'warehouse')->get();
+
+    //     return view('admin.pages.people.reseller.paymentoutcreate', compact('data', 'customer'));
+    // }
+
+
+
     public function salesReport(Request $request)
     {
+        // Fetch customer details (optional)
         $customer = Reseller::find($request->customer_id);
-
-        $data['customer_payment'] = ProductOrder::where('customer_id', $request->customer_id)
-            ->with(['product_return' => function ($q) {
-                $q->groupBy('order_id')
-                    ->selectRaw('*, sum(total_amount) as order_return_amount');
-            }, 'customer_payment' => function ($q) {
-                $q->groupBy('sales_id')
-                    ->selectRaw('*, sum(amount) as order_payment_amount');
-            }])->get();
-
-        $data['return_without_order_id'] = ProductReturn::with('product_return_item')
-            ->where('customer_id', $request->customer_id)
-            ->where('order_id', NULL)->get();
-
-        $data['payment_without_order_id'] = CustomerPayment::where('customer_id', $request->customer_id)
-            ->where('sales_id', NULL)->get();
-
-        $data['total_amount'] = ProductOrder::where('customer_id', $request->customer_id)->sum('grand_total');
-        $data['total_return_amount'] = ProductReturn::where('customer_id', $request->customer_id)->sum('total_amount');
-        $data['total_payment_amount'] = CustomerPayment::where('customer_id', $request->customer_id)->sum('amount');
-
-        $data['total_sales'] = ProductOrder::where('customer_id', $request->customer_id)->count('customer_id');
-        $data['total_quotations'] = Quotation::where('customer_id', $request->customer_id)->count('customer_id');
-        $data['total_return'] = ProductReturn::where('customer_id', $request->customer_id)->count('customer_id');
-        $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
-
-        $data['sales'] =  ProductOrder::where('customer_id', $request->customer_id)
-            ->with('warehouse', 'user')
-            ->withFilters(
-                $request->start_date,
-                $request->end_date,
-                $request->warehouse_id,
-                $request->order_status
-            )->get();
-
-        $data['return'] = ProductReturn::where('customer_id', $request->customer_id)
-            ->with('order', 'warehouse')->get();
-
-        return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
+    
+        // Filter sales data from the ProductOrder table
+        $reseller_sales = ProductOrder::where('customer_id', $request->customer_id)
+            ->when($request->start_date && $request->end_date, function ($query) use ($request) {
+                $startDate = Carbon::parse($request->start_date)->startOfDay();
+                $endDate = Carbon::parse($request->end_date)->endOfDay();
+                $query->whereBetween('created_at', [$startDate, $endDate]);
+            })
+            ->with('warehouse', 'user') 
+            ->where('order_status', '!=', 0)
+            ->where('reseller_payment_status', 0)
+            ->get();
+    
+        return response()->json(['reseller_sales' => $reseller_sales, 'customer' => $customer]);
     }
-
+    
     public function returnReport(Request $request)
     {
         $customer = Reseller::find($request->customer_id);
@@ -367,6 +401,7 @@ class ResellerController extends Controller
 
         return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
     }
+    
     public function getDistrict(Request $request)
     {
         if ($request->ajax()) {
@@ -486,6 +521,7 @@ class ResellerController extends Controller
         $view = view('admin.pages.people.customer.updatelist', compact('customers', 'customer_id'))->render();
         return response()->json(['html' => $view]);
     }
+    
     public function storeFromPos(Request $request)
     {
         $this->validate($request, [
@@ -515,6 +551,7 @@ class ResellerController extends Controller
         $view = view('admin.pages.people.customer.updatelist', compact('customers', 'customer_id'))->render();
         return response()->json(['html' => $view]);
     }
+    
     public function editStoreFromPos(request $request)
     {
         if ($request->ajax()) {
@@ -620,7 +657,7 @@ class ResellerController extends Controller
     }
 
 
-    public function search_people_for_customer(Request $request)
+    public function search_people_for_people(Request $request)
     {
         $peoples = [];
         $search_result = $request->term;
@@ -664,48 +701,231 @@ class ResellerController extends Controller
 		$paymentoutlist=ResellerPaymentout::where('reseller_id',$reseller_id)
 		->orderBy('id', 'DESC')
         ->paginate($per_page);
-		$reseller_sales=  ProductOrder::where('reseller_id', $reseller_id)
+        $reseller_payment_info=PaymentInfo::where('reseller_id',$reseller_id)->first();
+		$reseller_sales=  ProductOrder::where('reseller_id', $reseller_id)->where('reseller_payment_status', 0)
             ->with('warehouse', 'user')->get();
-		return view('admin.pages.people.reseller.paymentoutcreate', compact('paymentoutlist','reseller_id','reseller_sales'));
+		return view('admin.pages.people.reseller.paymentoutcreate', compact('paymentoutlist','reseller_id','reseller_sales','reseller_payment_info'));
 	}
-	
-	public function reseller_paymentout_store(){
+		
+
+
+	public function reseller_paymentout_store(Request $request)
+    {
+
+        //return $request->all();
+      
+        
 		 $this->validate($request, [
-            'name' => 'required',
-            'phone' => 'required|unique:customers',
-            'address' => 'required',
-            'district_id' => 'required',
+            'payment_number' => 'required',
+            'amount' => 'required'
         ]);
-        $customer_details = [
-            'name' => $request->name,
-            'phone' => $request->phone,
-            'email' => $request->email,
-            'address' => $request->address,
-            'district_id' => $request->district_id,
-            'area_id' => $request->area_id,
-            'zip' => $request->zip,
+        $paymentOuts_data= [
+            'payment_number' => $request->payment_number,
+            'reseller_id' => $request->reseller_id,
+            'date' => $request->date,
+            'amount' => $request->amount,
+            'payment_by' => $request->payment_by,
+            'payment_info' => $request->payment_info,
+            'status' => $request->status,
         ];
+       
+        // return $paymentOuts_data;
 
-        $customerData = [
-            'name' => $request->name,
-            'phone' => $request->phone,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            // 'customer_details' => $customer_details
-        ];
+        $created_paymentout = ResellerPaymentout::create($paymentOuts_data);
+        $paymentout_id=$created_paymentout->id;
+        foreach($request->order_id as $value=>$order_id){
+            if(isset($request->order_check_box[$value]) && $request->order_check_box[$value]=='on'){
+                $reseller_paymetns_data= [
+                    'reseller_id' => $request->reseller_id,
+                    'sales_id' => $order_id,
+                    'date' => $request->date,
+                    'reseller_paymentout_id' => $paymentout_id,
+                    'amount' => $request->profit[$value],
+                    'status' => 1,
+                ];
+               $reseller_payment=ResellerPayment::create($reseller_paymetns_data);
 
-        // $customer->save();
-        // if ($validate) {
-        //     return redirect()->back();
-        // }else{
-
-        // }
-        $created_customer = Reseller::create($customerData);
-        $created_customer->customer_address()->create($customer_details);
-        // return response()->json($created_customer->id);
-        $customers = Reseller::orderBy('id', 'DESC')->get();
-        $customer_id = $created_customer->id;
-        $view = view('admin.pages.people.customer.updatelist', compact('customers', 'customer_id'))->render();
-        return response()->json(['html' => $view]);
+                $orders_payments=[
+                    'reseller_payment_status'=>1
+                ];
+                ProductOrder::where('id',$order_id)->update($orders_payments);
+            }
+        }
+        return redirect()->route('admin.reseller.paymentout_list',$request->reseller_id)->with('success', 'Payment Out Added Successfully');
 	}
+
+    //invoice all method start
+    public function reseller_invoice_list($reseller_id){    
+ 
+        $per_page = \Request::get('per_page') ?: 100;
+        $reseller_info = Reseller::find($reseller_id);
+        $invoices = ResellerInvoice::where('reseller_id', $reseller_id)
+        ->with('reseller', 'resellerStore')  // Eager load both reseller and resellerStore
+        ->orderBy('id', 'DESC')
+        ->paginate($per_page);
+    
+        
+        return view('admin.pages.people.reseller.indexInvoice', compact('invoices','reseller_id','reseller_info'));
+    }
+
+   
+    public function reseller_create_invoice($reseller_id){
+		$per_page = \Request::get('per_page') ?: 100;
+		$paymentoutlist=ResellerPaymentout::where('reseller_id',$reseller_id)
+		->orderBy('id', 'DESC')
+        ->paginate($per_page);
+        $reseller_payment_info=PaymentInfo::where('reseller_id',$reseller_id)->first();
+		$reseller_sales=  ProductOrder::where('reseller_id', $reseller_id)->where('reseller_payment_status', 0)
+            ->with('warehouse', 'user')->get();
+		return view('admin.pages.people.reseller.createinvoice', compact('paymentoutlist','reseller_id','reseller_sales','reseller_payment_info'));
+	}
+    
+
+    /*public function reseller_store_invoice(Request $request)
+    {
+
+        // return $request->all();
+
+        $this->validate($request, [
+            'reseller_id' => 'required',
+        ]);
+        $invoices_data= [
+            'reseller_id' => $request->reseller_id,
+            'date' => Carbon::today()->toDateString(),
+        ];
+        // return   $invoices_data;
+
+        $created_invoice = ResellerInvoice::create($invoices_data);
+        $paymentout_id=$created_invoice->id;
+        foreach($request->order_id as $value=>$order_id){
+            if(isset($request->order_check_box[$value]) && $request->order_check_box[$value]=='on'){
+                $invoices_data= [
+                    'reseller_id' => $request->reseller_id,
+                    'sale_ids' => $order_id,
+                    'date' => Carbon::today()->toDateString(),
+                    // 'reseller_paymentout_id' => $paymentout_id,
+                ];
+                $reseller_payment= ResellerInvoice::create($invoices_data);
+
+                
+            }
+        }
+        return redirect()->route('admin.reseller.invoice_list',$request->reseller_id)->with('success', 'Invoice Added Successfully');
+    }*/
+
+    public function reseller_store_invoice(Request $request)
+    {
+        // Validate the request
+        $this->validate($request, [
+            'reseller_id' => 'required',
+        ]);
+
+        // Get all selected order IDs from the checkboxes
+        $selected_order_ids = collect($request->order_check_box)
+            ->filter(fn($value) => $value === 'on') // Filter only checked boxes
+            ->keys() // Get the keys (order IDs)
+            ->implode(','); // Convert to a comma-separated string
+
+        // Prepare the payment data
+        $payment_data = [
+            'reseller_id' => $request->reseller_id,
+            'sale_ids' => $selected_order_ids, 
+            'date' => Carbon::today()->toDateString(),
+        ];
+
+        // Create the reseller payment entry
+        ResellerInvoice::create($payment_data);
+
+        // Redirect back with success message
+        return redirect()->route('admin.reseller.invoice_list', $request->reseller_id)
+                        ->with('success', 'Invoice Added Successfully');
+    }
+    
+
+    public function reseller_invoice_details(Request $request, $id)
+    {
+        // $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user'])
+        // ->find($id);
+        $invoice = ResellerInvoice::with(['order.warehouse', 'order.items'])->find($id);
+
+
+        return view('admin.pages.people.reseller.invoice-details', compact('invoice'));
+    }
+    
+    // public function reseller_invoice_show(Request $request, $id)
+    // {
+        
+    
+    //     // Fetch the specific ResellerInvoice by its ID
+    //     $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user'])
+    //         ->find($id);
+    
+    //     if (!$invoice) {
+    //         return response()->json(['html' => '<p>Invoice not found.</p>']);
+    //     }
+    
+    //     // Render the modal view with invoice details
+    //     $view = view('admin.pages.people.reseller.show-modal', compact('invoice'))->render();
+    //     return response()->json(['html' => $view]);
+    // }
+    
+
+    public function reseller_invoice_show(Request $request, $id)
+    {
+        // Fetch the specific ResellerInvoice by its ID
+        $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user', 'orderItems'])->find($id);
+
+        if (!$invoice) {
+            return response()->json(['html' => '<p>Invoice not found.</p>']);
+        }
+
+        // Get related ProductOrder items
+        $sale_ids = explode(',', $invoice->sale_ids);
+        $orders = ProductOrderItem::whereIn('id', $sale_ids)
+            ->with(['warehouse'])
+            ->orderBy('id', 'DESC')
+            ->get();
+
+        // Group orders by their sale ID for easy access in the view
+        $groupedOrders = $orders->groupBy('id');
+
+        // Render the modal view with invoice details
+        $view = view('admin.pages.people.reseller.show-modal', compact('invoice', 'groupedOrders'))->render();
+        return response()->json(['html' => $view]);
+    }
+
+    
+    public function reseller_invoice_print(Request $request, $id)
+    {
+        // Fetch the specific ResellerInvoice by its ID
+        $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user', 'orderItems'])->find($id);
+
+        if (!$invoice) {
+            return response()->json(['html' => '<p>Invoice not found.</p>']);
+        }
+
+        // Get related ProductOrder items
+        $sale_ids = explode(',', $invoice->sale_ids);
+        $orders = ProductOrderItem::whereIn('id', $sale_ids)
+            ->with(['warehouse'])
+            ->orderBy('id', 'DESC')
+            ->get();
+
+        // Group orders by their sale ID for easy access in the view
+        $groupedOrders = $orders->groupBy('id');
+
+      
+        $pdf = PDF::loadView('admin.pages.people.reseller.invoice-print', compact('invoice','groupedOrders'));
+        return $pdf->stream('invoice.pdf'); 
+    }
+
+
+    
+    public function reseller_invoice_print2($id)
+    {
+        $invoice = ResellerInvoice::with(['order.warehouse', 'order.items'])->find($id);
+        $pdf = PDF::loadView('admin.pages.people.reseller.invoice-print', compact('invoice'));
+        return $pdf->stream('invoice.pdf'); 
+        
+    }
 }

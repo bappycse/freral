@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Helper\File;
+use App\Models\SliderCategory;
 
 class CategoryController extends Controller
 {
@@ -480,4 +481,133 @@ class CategoryController extends Controller
             return response()->json(['success' => false]);
         }
     }
+
+
+    public function sliderList(Request $request)
+    {
+        $sliderCategories = SliderCategory::orderBy('id', 'DESC')->get();
+        $categories = Category::orderBy('id', 'DESC')->get();
+        return view('admin.pages.settings.category.sliderlist', compact('categories','sliderCategories'));
+    
+    }
+    
+    public function promrList(Request $request)
+    {
+        $sliderCategories = SliderCategory::orderBy('id', 'DESC')->get();
+        $categories = Category::orderBy('id', 'DESC')->get();
+        return view('admin.pages.settings.category.Promolist', compact('categories','sliderCategories'));
+    
+    }
+
+    public function sliderStore(Request $request)
+    {
+        // Validate the request data
+        $validatedData = $request->validate([
+            'category_id' => 'required|exists:categories,id',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'url' => 'nullable|url',    
+        ]);
+    
+        // Set default value for 'status'
+        $validatedData['status'] = $request->input('status', 1);
+    
+        // Handle the image upload
+        if ($file = $request->file('image')) {
+            $path = 'sliders/';
+            $imagePath = $this->file($file, $path, 960, 400); // Ensure this returns the file path as a string
+            $validatedData['image'] = $imagePath;
+        }
+    
+        // Create the slider category record
+        SliderCategory::create($validatedData);
+    
+        // Redirect back with a success message
+        return redirect()->back()->with('success', 'Slider Category created successfully!');
+    }
+    
+
+    public function sliderEdit(Request $request)
+    {
+        if ($request->ajax()) {
+            $id = $request->id;
+            $slider = SliderCategory::findOrFail($id);
+            $categories = Category::orderBy('id', 'DESC')->get();
+            $view = view('admin.pages.settings.category.slideredit', compact('slider', 'categories'))->render();
+            return response()->json(['html' => $view]);
+        }
+    }
+    
+    
+    public function sliderUpdate(Request $request, $id)
+    {
+        // Validate the request data
+        $validatedData = $request->validate([
+            'category_id' => 'required|exists:categories,id',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'url' => 'nullable|url',
+        ]);
+    
+        // Default 'status' to 1 if not provided
+        $validatedData['status'] = $request->input('status', 1);
+    
+        // Retrieve the existing record
+        $sliderCategory = SliderCategory::find($id);
+    
+        // If the record does not exist, return an error response
+        if (!$sliderCategory) {
+            return redirect()->back()->withErrors(['error' => 'Slider Category not found.']);
+        }
+    
+        // Handle image upload
+        if ($file = $request->file('image')) {
+            $path = 'sliders/';
+            $imagePath = $this->file($file, $path, 960, 400);
+            $validatedData['image'] = $imagePath;
+    
+            // Optionally delete the old image if it exists
+            if ($sliderCategory->image) {
+                \Storage::delete($sliderCategory->image);
+            }
+        }
+    
+        // Update the existing record
+        $sliderCategory->update($validatedData);
+    
+        // Redirect back with a success message
+        return redirect()->back()->with('success', 'Slider Category updated successfully!');
+    }
+    
+
+    
+    
+    public function sliderDelete($id)
+    {
+        // Find the slider category record
+        $slider = SliderCategory::findOrFail($id);
+    
+        // Delete the image file
+        if ($slider->image) {
+            Storage::delete('public/' . $slider->image);
+        }
+    
+        // Delete the slider category record
+        $slider->delete();
+    
+        // Redirect back with a success message
+        return redirect()->back()->with('success', 'Slider Category deleted successfully!');
+    }
+
+
+    // category publish & unpublish for two sites
+    public function sliderPublish($id)
+    {
+        SliderCategory::where('id', $id)->update(array('status' => 1));
+        return back();
+    }
+    public function sliderUnPublish($id)
+    {
+        SliderCategory::where('id', $id)->update(array('status' => 0));
+        return back();
+    }
+    
 }

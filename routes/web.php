@@ -144,6 +144,20 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::put('/category/home_update/{id}', [CategoryController::class, 'home_update'])->name('category.home_update');
         Route::post('/home-status', [CategoryController::class, 'homeActiveInactive'])->name('category.home.status');
 
+        //slider category
+        Route::get('/category/slider-list', [CategoryController::class, 'sliderList'])->name('category.slider_list');
+        
+        Route::get('/category/promo-list', [CategoryController::class, 'promrList'])->name('category.promo_list');
+  
+        Route::post('/category/slider-store', [CategoryController::class, 'sliderStore'])->name('category.slider_store');
+        Route::get('/category/slider-edit/{id}', [CategoryController::class, 'sliderEdit'])->name('category.slider_edit');
+        Route::put('/category/slider-update/{id}', [CategoryController::class, 'sliderUpdate'])->name('category.slider_update');
+        Route::get('/category/slider-delete/{id}', [CategoryController::class, 'sliderDelete'])->name('category.slider_delete');
+
+        Route::get('/category/slider-publish/{id}', [CategoryController::class, 'sliderPublish'])->name('category.slider_publish');
+        Route::get('/category/slider-un-publish/{id}', [CategoryController::class, 'sliderUnPublish'])->name('category.slider_unpublish');
+
+        
         Route::get('/category-publish/{id}', [CategoryController::class, 'Publish'])->name('category.publish');
         Route::get('/category-un-publish/{id}', [CategoryController::class, 'UnPublish'])->name('category.unpublish');
         Route::get('/category-publish-eurasia/{id}', [CategoryController::class, 'PublishForEurasia'])->name('category.publish.eurasia');
@@ -189,6 +203,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('productcolor-status/{id}', [ProductColorController::class, 'status'])->name('productcolor.status');
         Route::resource('productsize', ProductSizeController::class);
         Route::get('productsize-status/{id}', [ProductSizeController::class, 'status'])->name('productsize.status');
+
+        
     });
 
     // Frontend
