@@ -852,23 +852,7 @@ class ResellerController extends Controller
         return view('admin.pages.people.reseller.invoice-details', compact('invoice'));
     }
     
-    // public function reseller_invoice_show(Request $request, $id)
-    // {
-        
-    
-    //     // Fetch the specific ResellerInvoice by its ID
-    //     $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user'])
-    //         ->find($id);
-    
-    //     if (!$invoice) {
-    //         return response()->json(['html' => '<p>Invoice not found.</p>']);
-    //     }
-    
-    //     // Render the modal view with invoice details
-    //     $view = view('admin.pages.people.reseller.show-modal', compact('invoice'))->render();
-    //     return response()->json(['html' => $view]);
-    // }
-    
+   
 
     public function reseller_invoice_show(Request $request, $id)
     {
