@@ -29,13 +29,22 @@
                         Date: {{ $return_details->return_date }}
                         <br>Reference: {{ $return_details->reference_no }}
                         @php
+						if($return_details->order_id){
                             $extrastr = $return_details->order_id;
                             if (strlen($return_details->order_id) < 6) {
                                 $extrastr = substr('000000', 0, floor(6 - strlen($return_details->order_id)));
                             }
+							$order_id='ORD-'.date('Ymd', strtotime($return_details ? $return_details->return_date : '')) . '-' . $extrastr . $return_details->order_id;
+						}else{
+							$extrastr = $return_details->id;
+                            if (strlen($return_details->order_id) < 6) {
+                                $extrastr = substr('000000', 0, floor(6 - strlen($return_details->id)));
+                            }
+							$order_id='ORDWOID-'.date('Ymd', strtotime($return_details ? $return_details->return_date : '')) . '-' . $extrastr . $return_details->id;
+						}
                         @endphp
-                        <br>Order ID:
-                        ORD-{{ date('Ymd', strtotime($return_details ? $return_details->return_date : '')) . '-' . $extrastr . $return_details->order_id }}
+                        <br>Order ID: {{ $order_id }}
+                        
 
                     </div>
                     <div class="col-xs-6 pull-right text-right order_barcodes">

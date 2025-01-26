@@ -17,11 +17,11 @@ use App\Models\CustomerPoint;
 use App\Models\District;
 use App\Models\Division;
 use App\Models\ProductOrder;
+use App\Models\ProductOrderItem;
 use App\Models\ProductReturn;
 use App\Models\Quotation;
 use App\Models\Warehouse;
 use App\Models\PaymentInfo;
-use App\Models\ProductOrderItem;
 use Barryvdh\DomPDF\PDF as DomPDFPDF;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -203,7 +203,7 @@ class ResellerController extends Controller
 			'district_id' => $request->district_id,
             'area_id' => $request->area_id,
             'zip' => $request->zip,
-            'reseller_id' => $reseller_id
+            'reseller_id' => $id
 		];
 		
         $reseller_store = ResellerStore::where('reseller_id', $id)->update($reseller_store_details);
@@ -758,7 +758,7 @@ class ResellerController extends Controller
     public function reseller_invoice_list($reseller_id){    
  
         $per_page = \Request::get('per_page') ?: 100;
-        $reseller_info = Reseller::find($reseller_id);
+		$reseller_info=Reseller::where('id',$reseller_id)->first();
         $invoices = ResellerInvoice::where('reseller_id', $reseller_id)
         ->with('reseller', 'resellerStore')  // Eager load both reseller and resellerStore
         ->orderBy('id', 'DESC')
@@ -768,16 +768,33 @@ class ResellerController extends Controller
         return view('admin.pages.people.reseller.indexInvoice', compact('invoices','reseller_id','reseller_info'));
     }
 
-   
-    public function reseller_create_invoice($reseller_id){
+	public function reseller_create_invoice($reseller_id){
 		$per_page = \Request::get('per_page') ?: 100;
 		$paymentoutlist=ResellerPaymentout::where('reseller_id',$reseller_id)
 		->orderBy('id', 'DESC')
         ->paginate($per_page);
+		$startDate = Carbon::now()->subDays(5)->startOfDay(); // 5 days ago, start of the day
+		$endDate = Carbon::now()->endOfDay(); // Today, end of the day
         $reseller_payment_info=PaymentInfo::where('reseller_id',$reseller_id)->first();
 		$reseller_sales=  ProductOrder::where('reseller_id', $reseller_id)->where('reseller_payment_status', 0)
+			->when(true, function ($query) use ($startDate, $endDate) {
+				$query->whereBetween('created_at', [$startDate, $endDate]);
+			})
             ->with('warehouse', 'user')->get();
 		return view('admin.pages.people.reseller.createinvoice', compact('paymentoutlist','reseller_id','reseller_sales','reseller_payment_info'));
+	}
+   
+    public function sales_show_date_wise(Request $request,$reseller_id){
+		$per_page = \Request::get('per_page') ?: 100;
+		$startDate = $request->startDate.' 00:00:00'; // 5 days ago, start of the day
+		$endDate = $request->endDate.' 23:59:59'; // Today, end of the day
+		$reseller_sales=  ProductOrder::where('reseller_id', $reseller_id)->where('reseller_payment_status', 0)
+			->when(true, function ($query) use ($startDate, $endDate) {
+				$query->whereBetween('created_at', [$startDate, $endDate]);
+			})
+            ->with('warehouse', 'user')->get();
+		$view = view('admin.pages.people.reseller.reseller-details-date-wise', compact('reseller_id','reseller_sales',))->render();
+        return response()->json(['html' => $view]);
 	}
     
 
@@ -812,8 +829,8 @@ class ResellerController extends Controller
         }
         return redirect()->route('admin.reseller.invoice_list',$request->reseller_id)->with('success', 'Invoice Added Successfully');
     }*/
-
-    public function reseller_store_invoice(Request $request)
+	
+	public function reseller_store_invoice(Request $request)
     {
         // Validate the request
         $this->validate($request, [
@@ -825,21 +842,21 @@ class ResellerController extends Controller
             ->filter(fn($value) => $value === 'on') // Filter only checked boxes
             ->keys() // Get the keys (order IDs)
             ->implode(','); // Convert to a comma-separated string
-
-        // Prepare the payment data
+		
+		// Prepare the payment data
         $payment_data = [
             'reseller_id' => $request->reseller_id,
-            'sale_ids' => $selected_order_ids, 
+            'sale_ids' => $selected_order_ids, // Store the comma-separated order IDs
             'date' => Carbon::today()->toDateString(),
         ];
-
-        // Create the reseller payment entry
+		
+		// Create the reseller payment entry
         ResellerInvoice::create($payment_data);
-
-        // Redirect back with success message
+		
+		// Redirect back with success message
         return redirect()->route('admin.reseller.invoice_list', $request->reseller_id)
                         ->with('success', 'Invoice Added Successfully');
-    }
+	}
     
 
     public function reseller_invoice_details(Request $request, $id)
@@ -852,64 +869,53 @@ class ResellerController extends Controller
         return view('admin.pages.people.reseller.invoice-details', compact('invoice'));
     }
     
-   
+   public function reseller_invoice_show(Request $request, $id)
+	{
+		$orderDetails = []; // Initialize an empty array
 
-    public function reseller_invoice_show(Request $request, $id)
-    {
-        // Fetch the specific ResellerInvoice by its ID
-        $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user', 'orderItems'])->find($id);
+		// Fetch the specific ResellerInvoice by its ID
+		$invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user'])
+			->find($id);
 
-        if (!$invoice) {
-            return response()->json(['html' => '<p>Invoice not found.</p>']);
-        }
+		if (!$invoice) {
+			return response()->json(['html' => '<p>Invoice not found.</p>']);
+		}
 
-        // Get related ProductOrder items
-        $sale_ids = explode(',', $invoice->sale_ids);
-        $orders = ProductOrderItem::whereIn('id', $sale_ids)
-            ->with(['warehouse'])
-            ->orderBy('id', 'DESC')
-            ->get();
+		$sale_ids = $invoice->sale_ids = explode(',', $invoice->sale_ids);
 
-        // Group orders by their sale ID for easy access in the view
-        $groupedOrders = $orders->groupBy('id');
+		foreach ($sale_ids as $orders_ids) {
+			// Fetch order details and convert the collection to an array
+			$orderDetails_data = ProductOrderItem::where('product_order_id', $orders_ids)->get()->toArray();
 
+			// Merge the arrays
+			$orderDetails = array_merge($orderDetails, $orderDetails_data);
+		}
+
+		//return response()->json($orderDetails); // Return the result as JSON
+
+    
         // Render the modal view with invoice details
-        $view = view('admin.pages.people.reseller.show-modal', compact('invoice', 'groupedOrders'))->render();
+        $view = view('admin.pages.people.reseller.show-modal', compact('invoice','orderDetails'))->render();
         return response()->json(['html' => $view]);
     }
-
     
-    public function reseller_invoice_print(Request $request, $id)
-    {
-        // Fetch the specific ResellerInvoice by its ID
-        $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user', 'orderItems'])->find($id);
-
-        if (!$invoice) {
-            return response()->json(['html' => '<p>Invoice not found.</p>']);
-        }
-
-        // Get related ProductOrder items
-        $sale_ids = explode(',', $invoice->sale_ids);
-        $orders = ProductOrderItem::whereIn('id', $sale_ids)
-            ->with(['warehouse'])
-            ->orderBy('id', 'DESC')
-            ->get();
-
-        // Group orders by their sale ID for easy access in the view
-        $groupedOrders = $orders->groupBy('id');
-
-      
-        $pdf = PDF::loadView('admin.pages.people.reseller.invoice-print', compact('invoice','groupedOrders'));
-        return $pdf->stream('invoice.pdf'); 
-    }
-
-
     
-    public function reseller_invoice_print2($id)
+    public function reseller_invoice_print($id)
     {
-        $invoice = ResellerInvoice::with(['order.warehouse', 'order.items'])->find($id);
-        $pdf = PDF::loadView('admin.pages.people.reseller.invoice-print', compact('invoice'));
-        return $pdf->stream('invoice.pdf'); 
+        $orderDetails = [];
+        $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user'])
+        ->find($id);
+
+        $sale_ids = $invoice->sale_ids = explode(',', $invoice->sale_ids);
+
+		foreach ($sale_ids as $orders_ids) {
+		
+			$orderDetails_data = ProductOrderItem::where('product_order_id', $orders_ids)->get()->toArray();
+
+			$orderDetails = array_merge($orderDetails, $orderDetails_data);
+		}
         
+        $pdf = PDF::loadView('admin.pages.people.reseller.invoice-print', compact('invoice','orderDetails','sale_ids'));
+        return $pdf->stream('invoice.pdf'); 
     }
 }

@@ -405,7 +405,13 @@
                                         <label for="payment_status">Payment Status</label>
                                         <select name="payment_status" id="payment_status" class="form-control input-tip"
                                             required>
-                                            <option value="0">Due</option>
+											@if($product_orders->payment_status==0)
+												<option value="0">Due</option>
+											@elseif($product_orders->payment_status==1)
+												<option value="1">Paid</option>
+											@else
+												<option value="2">Partial</option>
+											@endif
                                         </select>
 
                                     </div>

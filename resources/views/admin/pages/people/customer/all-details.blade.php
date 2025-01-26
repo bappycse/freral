@@ -577,7 +577,9 @@
                                                                         $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
                                                                     }
                                                                     $ordId = 'ORD-' . date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id;
-                                                                }
+                                                                }else{
+																	$ordId = 'ORDWOID-' . date('Ymd', strtotime($item->return_date)) . '-' . $extrastr . $item->id;
+																}
                                                             @endphp
                                                             {{ $ordId }}
                                                         </td>
@@ -753,6 +755,8 @@
 																			$extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
 																		}
 																		$ordId = 'ORD-' . date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id;
+																	}else{
+																		$ordId = 'ORDWOID-' . date('Ymd', strtotime($item->return_date)) . '-' .$item->id;
 																	}
 																@endphp
 																{{ $ordId }}
@@ -830,7 +834,19 @@
                                                     <tr>
                                                         <td class="text-center">{{ $loop->iteration }}</td>
                                                         <td class="text-center">{{ $item->return_date }}</td>
-                                                        <td></td>
+                                                        <td>
+														@php
+														$ordId='';
+															if ($item->id) {
+																$extrastr = $item->id;
+																if (strlen($item->id) < 6){
+																	$extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+																}
+																$ordId = 'ORDWOID-' . date('Ymd', strtotime($item->return_date)) . '-' . $extrastr . $item->id;
+															}
+														@endphp
+														{{ $ordId }}
+														</td>
                                                         <td></td>
                                                         <td class="text-right">
                                                             
@@ -854,7 +870,9 @@
                                                     <tr>
                                                         <td class="text-center">{{ $loop->iteration }}</td>
                                                         <td class="text-center">{{ $item->date }}</td>
-                                                        <td></td>
+                                                        <td>
+														
+														</td>
                                                         <td></td>
                                                         <td></td>
                                                         <td></td>

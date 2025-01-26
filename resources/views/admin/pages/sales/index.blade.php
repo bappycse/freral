@@ -45,6 +45,7 @@
                             <li class="divider"></li>
                         </ul>
                     </li>
+					
                     <li class="dropdown">
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i
                                 class="icon fa fa-building-o tip" data-placement="left" title=""
@@ -55,6 +56,22 @@
                             <li class="divider"></li>
                             @foreach ($warehouses as $item)
                                 <li><a href="{{ route('admin.sale.by_warehouse', $item->id) }}">
+                                        <i class="fa fa-building"></i>{{ ucfirst($item->name) }}</a>
+                                </li>
+                            @endforeach
+
+                        </ul>
+                    </li>
+					<li class="dropdown">
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i
+                                class="icon fa fa-building-o tip" data-placement="left" title=""
+                                data-original-title="Reseller List"></i></a>
+                        <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            <li><a href="{{ route('admin.sales.index') }}"><i class="fa fa-building-o"></i> All
+                                    Reseller</a></li>
+                            <li class="divider"></li>
+                            @foreach ($resellers as $item)
+                                <li><a href="{{ route('admin.sale.by_reseller', $item->id) }}">
                                         <i class="fa fa-building"></i>{{ ucfirst($item->name) }}</a>
                                 </li>
                             @endforeach

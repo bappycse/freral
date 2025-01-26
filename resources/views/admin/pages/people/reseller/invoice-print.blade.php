@@ -19,7 +19,7 @@
     .head {
         background-color: #428BCA;
         color: white;
-        border-color: #357EBD;
+        text-align: center !important;
         border: 1px solid #141414;
         text-align: center;
     }
@@ -34,33 +34,18 @@
 
     .content {
         text-align: center;
-        border: 1px solid #141414;
 
     }
 
-    .second-head {
-        /* background-color: #a6afb8;
-        color: white;
-        border-color: #7c7c7c; */
-        border-top: 1px solid #696969;
-        text-align: center;
-    }
 
-    .second-head th {
+
+    .table th {
         text-align: center;
         border: 1px solid #141414;
 
     }
 
-    .second-table {
-        width: 100%;
-        margin-bottom: 20px;
-        border: 1px solid #141414;
-        padding: 5px;
-        margin: 5px;
-    }
-
-    .second-table td {
+    .table td {
         text-align: center;
         padding: 5px;
         border: 1px solid #141414;
@@ -68,6 +53,7 @@
 </style>
 
 <body>
+
 
 
     {{-- <div id="printableArea">
@@ -159,51 +145,52 @@
     </div> --}}
 
 
-
     <div id="printableArea">
-        <div class="col-md-4">
-            <h5>Date: {{ $invoice->date }}</h5>
+        <div class="row">
+            <div class="col-md-4">
+                <h5>Date:{{ $invoice->created_at->format('d/m/Y') }} </h5>
+            </div>
+            <div class="col-md-4">
+
+            </div>
+
+            <div class="col-md-4" style="text-align: right;">
+                Reseller Name: {{ $invoice->reseller->name }}<br>
+                Store Name: {{ $invoice->resellerStore->store_name }}<br>
+                Phone: {{ $invoice->resellerStore->store_phone }}<br>
+                Address: {{ $invoice->resellerStore->store_address }}<br><br>
+
+            </div>
         </div>
-        <div class="col-md-4"></div>
-        <div class="col-md-4">
-            Reseller Name: {{ $invoice->reseller->name }}<br>
-            Store Name: {{ $invoice->resellerStore->store_name }}<br>
-            Phone: {{ $invoice->resellerStore->store_phone }}<br>
-            Address: {{ $invoice->resellerStore->store_address }}<br><br>
-        </div>
-    
-        {{-- Single table to display all orders --}}
         <table class="table table-bordered ">
             <thead class="head">
-                <tr >
-                    <th class="content">Sl</th>
-                    <th>Sales ID</th>
+                <tr>
+                    <th class="text-center">Sl</th>
+                    <th>Order Id</th>
                     <th>Product Name</th>
-                    <th>SKU</th>
+                    <th>Sku</th>
                     <th>Price</th>
                     <th>Quantity</th>
-                    <th>Total Amount</th>
+                    <th>Total</th>
                 </tr>
             </thead>
-            <tbody>
-                @php $sl = 1; @endphp
-                {{-- Loop through all grouped orders --}}
-                @foreach ($groupedOrders as $sale_id => $orders)
-                    @foreach ($orders as $orderDetail)
-                        <tr>
-                            <td>{{ $sl++ }}</td>
-                            <td>{{ $sale_id }}</td>
-                            <td>{{ $orderDetail->product_name }}</td>
-                            <td>{{ $orderDetail->product_sku }}</td>
-                            <td>{{ $orderDetail->price }}</td>
-                            <td>{{ $orderDetail->quantity }}</td>
-                            <td>{{ $orderDetail->total_amount }}</td>
-                        </tr>
-                    @endforeach
+            <tbody class="content">
+                @foreach ($orderDetails as $orderDetail_data)
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td>{{ $orderDetail_data['product_order_id'] }}</td>
+                        <td>{{ $orderDetail_data['product_name'] }}</td>
+                        <td>{{ $orderDetail_data['product_sku'] }}</td>
+                        <td>{{ $orderDetail_data['price'] }}</td>
+                        <td>{{ $orderDetail_data['quantity'] }}</td>
+                        <td>{{ $orderDetail_data['total_amount'] }}</td>
+                    </tr>
                 @endforeach
             </tbody>
         </table>
+
     </div>
+
 </body>
 
 </html>
