@@ -63,21 +63,33 @@
                         </ul>
                     </li>
 					<li class="dropdown">
-                        <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i
-                                class="icon fa fa-building-o tip" data-placement="left" title=""
-                                data-original-title="Reseller List"></i></a>
-                        <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li><a href="{{ route('admin.sales.index') }}"><i class="fa fa-building-o"></i> All
-                                    Reseller</a></li>
-                            <li class="divider"></li>
-                            @foreach ($resellers as $item)
-                                <li><a href="{{ route('admin.sale.by_reseller', $item->id) }}">
-                                        <i class="fa fa-building"></i>{{ ucfirst($item->name) }}</a>
-                                </li>
-                            @endforeach
-
-                        </ul>
-                    </li>
+						<a data-toggle="dropdown" class="dropdown-toggle" href="#" onclick="return false;">
+							<i class="icon fa fa-building-o tip" data-placement="left" title="" data-original-title="Reseller List"></i>
+						</a>
+						<ul class="dropdown-menu pull-right tasks-menus" style="height:250px;overflow-y: auto;padding: 0px 10px;" role="menu" aria-labelledby="dLabel">
+							<li>
+								<input 
+									type="text" 
+									id="resellerSearch" 
+									class="form-control" 
+									placeholder="Search Reseller..." 
+									style="margin: 10px; width: 90%;" 
+									onkeyup="filterResellers(event)" />
+							</li>
+							<li class="divider"></li>
+							<li><a href="{{ route('admin.sales.index') }}"><i class="fa fa-building-o"></i> All Reseller</a></li>
+							<li class="divider"></li>
+							<div id="resellerList">
+								@foreach ($resellers as $item)
+									<li class="reseller-item">
+										<a href="{{ route('admin.sale.by_reseller', $item->id) }}">
+											<i class="fa fa-building"></i>{{ ucfirst($item->name) }}
+										</a>
+									</li>
+								@endforeach
+							</div>
+						</ul>
+					</li>
                     <li class="dropdown">
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-list-alt tip"
                                 data-placement="left" title="" data-original-title="Sales"></i></a>
@@ -638,6 +650,25 @@
 
 @push('scripts')
     <script>
+		// Prevent dropdown from closing when interacting with the search box
+		document.getElementById('resellerSearch').addEventListener('click', function (event) {
+			event.stopPropagation();
+		});
+
+		// Filter function for searching resellers
+		function filterResellers(event) {
+			const searchInput = event.target.value.toLowerCase();
+			const resellerItems = document.querySelectorAll('.reseller-item');
+
+			resellerItems.forEach(item => {
+				const text = item.textContent.toLowerCase();
+				if (text.includes(searchInput)) {
+					item.style.display = 'block';
+				} else {
+					item.style.display = 'none';
+				}
+			});
+		}
         function getProductsByFilter() {
             setTimeout(() => {
                 $('#filter-form').submit();
