@@ -240,7 +240,7 @@
 @endsection
 
 @push('scripts')
-    {{-- <script>
+    <script>
         $(document).ready(function() {
             // Initialize Select2
             $('#category_id').select2({
@@ -254,32 +254,8 @@
                 console.log("Selected Category ID:", selectedCategory);
             });
         });
-    </script> --}}
-
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script>
-        $(document).ready(function() {
-            // Initialize Select2 for the Add Modal
-            $('#category_id').select2({
-                placeholder: "Select Category",
-                allowClear: true
-            });
-
-            // Reinitialize Select2 when the Edit Modal is shown
-            $('#modalEditForm').on('shown.bs.modal', function() {
-                $('#edit_category_id').select2({
-                    placeholder: "Select Category",
-                    allowClear: true,
-                    dropdownParent: $('#modalEditForm') // Attach the dropdown to the modal
-                });
-            });
-
-            // Optional: Destroy Select2 when the modal is hidden to avoid duplication
-            $('#modalEditForm').on('hidden.bs.modal', function() {
-                $('#edit_category_id').select2('destroy');
-            });
-        });
     </script>
+
 
 
     <script>

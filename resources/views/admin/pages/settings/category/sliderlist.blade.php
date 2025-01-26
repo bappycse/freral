@@ -234,13 +234,13 @@
                 <div id="UpdateCateModal">
 
                 </div>
-
             </div>
         </div>
     </div>
 
     {{-- End Edit Modal --}}
 @endsection
+
 @push('scripts')
     <script>
         $(document).ready(function() {

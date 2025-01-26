@@ -691,7 +691,7 @@ class CategoryController extends Controller
         }
     }
     
-    
+
     public function promoUpdate(Request $request, $id)
     {
         // Validate the request data
