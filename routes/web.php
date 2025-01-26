@@ -146,9 +146,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         //slider category
         Route::get('/category/slider-list', [CategoryController::class, 'sliderList'])->name('category.slider_list');
-        
-        Route::get('/category/promo-list', [CategoryController::class, 'promrList'])->name('category.promo_list');
-  
+
         Route::post('/category/slider-store', [CategoryController::class, 'sliderStore'])->name('category.slider_store');
         Route::get('/category/slider-edit/{id}', [CategoryController::class, 'sliderEdit'])->name('category.slider_edit');
         Route::put('/category/slider-update/{id}', [CategoryController::class, 'sliderUpdate'])->name('category.slider_update');
@@ -156,6 +154,21 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::get('/category/slider-publish/{id}', [CategoryController::class, 'sliderPublish'])->name('category.slider_publish');
         Route::get('/category/slider-un-publish/{id}', [CategoryController::class, 'sliderUnPublish'])->name('category.slider_unpublish');
+
+        //promo category
+         Route::get('/category/promo-list', [CategoryController::class, 'promrList'])->name('category.promo_list');
+  
+        Route::post('/category/promo-store', [CategoryController::class, 'promoStore'])->name('category.promo_store');
+        
+        Route::get('/category/promo-edit/{id}', [CategoryController::class, 'promoEdit'])->name('category.promo_edit'); 
+
+        Route::put('/category/promo-update/{id}', [CategoryController::class, 'promoUpdate'])->name('category.promo_update');
+        
+        Route::get('/category/promo-delete/{id}', [CategoryController::class, 'promoDelete'])->name('category.promo_delete');
+        
+        Route::get('/category/promo-publish/{id}', [CategoryController::class, 'promoPublish'])->name('category.promo_publish');
+        
+        Route::get('/category/promo-un-publish/{id}', [CategoryController::class, 'promoUnPublish'])->name('category.promo_unpublish');
 
         
         Route::get('/category-publish/{id}', [CategoryController::class, 'Publish'])->name('category.publish');

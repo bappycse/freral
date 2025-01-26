@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Helper\File;
+use App\Models\PromoCategory;
 use App\Models\SliderCategory;
 
 class CategoryController extends Controller
@@ -483,6 +484,7 @@ class CategoryController extends Controller
     }
 
 
+    //slider category
     public function sliderList(Request $request)
     {
         $sliderCategories = SliderCategory::orderBy('id', 'DESC')->get();
@@ -491,13 +493,6 @@ class CategoryController extends Controller
     
     }
     
-    public function promrList(Request $request)
-    {
-        $sliderCategories = SliderCategory::orderBy('id', 'DESC')->get();
-        $categories = Category::orderBy('id', 'DESC')->get();
-        return view('admin.pages.settings.category.Promolist', compact('categories','sliderCategories'));
-    
-    }
 
     public function sliderStore(Request $request)
     {
@@ -524,6 +519,7 @@ class CategoryController extends Controller
         // Redirect back with a success message
         return redirect()->back()->with('success', 'Slider Category created successfully!');
     }
+      
     
 
     public function sliderEdit(Request $request)
@@ -576,10 +572,7 @@ class CategoryController extends Controller
         // Redirect back with a success message
         return redirect()->back()->with('success', 'Slider Category updated successfully!');
     }
-    
 
-    
-    
     public function sliderDelete($id)
     {
         // Find the slider category record
@@ -598,7 +591,7 @@ class CategoryController extends Controller
     }
 
 
-    // category publish & unpublish for two sites
+    //slider category publish & unpublish for two sites
     public function sliderPublish($id)
     {
         SliderCategory::where('id', $id)->update(array('status' => 1));
@@ -610,4 +603,161 @@ class CategoryController extends Controller
         return back();
     }
     
+
+    //promo category
+     public function promrList(Request $request)
+    {
+        $promoCategories = PromoCategory::with('category')
+        ->orderBy('category_id', 'asc')
+        ->orderBy('position_in_row', 'asc')
+        ->get();
+        $categories = Category::orderBy('id', 'DESC')->get();
+        return view('admin.pages.settings.category.Promolist', compact('categories','promoCategories'));
+    
+    }
+    
+    // public function promoStore(Request $request)
+    // {
+    //     // return $request->all(); 
+     
+    //     $validatedData = $request->validate([
+    //         'category_id' => 'required|exists:categories,id',
+    //         'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+    //         'url' => 'nullable|url',    
+    //     ]);
+    
+    //     // Set default value for 'status'
+    //     $validatedData['status'] = $request->input('status', 1);
+    
+    //     // return $validatedData;
+    //     // Handle the image upload
+    //     if ($file = $request->file('image')) {
+    //         $path = 'promos/';
+    //         $imagePath = $this->file($file, $path, 960, 400); 
+    //         $validatedData['image'] = $imagePath;
+    //     }
+    
+    //     // Create the slider category record
+    //     PromoCategory::create($validatedData);
+    
+    //     // Redirect back with a success message
+    //     return redirect()->back()->with('success', 'Promo Category created successfully!');
+    // }
+
+    public function promoStore(Request $request)
+    {
+        // Validate the request data
+        $validatedData = $request->validate([
+            'category_id' => 'required|exists:categories,id',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'url' => 'nullable|url',
+        ]);
+
+        // Set default value for 'status'
+        $validatedData['status'] = $request->input('status', 1);
+
+        // Handle the image upload
+        if ($file = $request->file('image')) {
+            $path = 'promos/';
+            $imagePath = $this->file($file, $path, 960, 400);
+            $validatedData['image'] = $imagePath;
+        }
+
+        // Fetch existing promos for the category and increment their positions
+        PromoCategory::where('category_id', $validatedData['category_id'])
+            ->increment('position_in_row');
+
+        // Set positions for the new promo
+        $validatedData['position_in_row'] = 1;
+        $validatedData['position_in_column'] = 1; 
+
+        // Create the promo category record
+        PromoCategory::create($validatedData);
+
+        // Redirect back with a success message
+        return redirect()->back()->with('success', 'Promo Category created successfully!');
+    }
+
+
+
+    public function promoEdit(Request $request)
+    {
+        if ($request->ajax()) {
+            $id = $request->id;
+            $promo = PromoCategory::findOrFail($id);
+            $categories = Category::orderBy('id', 'DESC')->get();
+            $view = view('admin.pages.settings.category.promo_category_edit', compact('promo', 'categories'))->render();
+            return response()->json(['html' => $view]);
+        }
+    }
+    
+    
+    public function promoUpdate(Request $request, $id)
+    {
+        // Validate the request data
+        $validatedData = $request->validate([
+            'category_id' => 'required|exists:categories,id',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'url' => 'nullable|url',
+        ]);
+    
+        // Default 'status' to 1 if not provided
+        $validatedData['status'] = $request->input('status', 1);
+    
+        // Retrieve the existing record
+        $sliderCategory = SliderCategory::find($id);
+    
+        // If the record does not exist, return an error response
+        if (!$sliderCategory) {
+            return redirect()->back()->withErrors(['error' => 'Slider Category not found.']);
+        }
+    
+        // Handle image upload
+        if ($file = $request->file('image')) {
+            $path = 'sliders/';
+            $imagePath = $this->file($file, $path, 960, 400);
+            $validatedData['image'] = $imagePath;
+    
+            // Optionally delete the old image if it exists
+            if ($sliderCategory->image) {
+                \Storage::delete($sliderCategory->image);
+            }
+        }
+    
+        // Update the existing record
+        $sliderCategory->update($validatedData);
+    
+        // Redirect back with a success message
+        return redirect()->back()->with('success', 'Slider Category updated successfully!');
+    }
+
+    public function promoDelete($id)
+    {
+        // Find the slider category record
+        $promo = PromoCategory::findOrFail($id);
+    
+        // Delete the image file
+        if ($promo->image) {
+            Storage::delete('public/' . $promo->image);
+        }
+    
+        // Delete the promo category record
+        $promo->delete();
+    
+        // Redirect back with a success message
+        return redirect()->back()->with('success', 'Promo Category deleted successfully!');
+    }
+    
+    // promo publish & unpublish for two sites
+    public function promoPublish($id)
+    {
+        PromoCategory::where('id', $id)->update(array('status' => 1));
+        return back();
+    }
+    public function promoUnPublish($id)
+    {
+        PromoCategory::where('id', $id)->update(array('status' => 0));
+        return back();
+    }
+
 }

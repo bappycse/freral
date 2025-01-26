@@ -900,7 +900,7 @@ class ResellerController extends Controller
     }
     
     
-    public function reseller_invoice_print($id)
+    public function reseller_invoice_print(Request $request, $id)
     {
         $orderDetails = [];
         $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user'])
@@ -918,4 +918,6 @@ class ResellerController extends Controller
         $pdf = PDF::loadView('admin.pages.people.reseller.invoice-print', compact('invoice','orderDetails','sale_ids'));
         return $pdf->stream('invoice.pdf'); 
     }
+
+    
 }
