@@ -174,7 +174,7 @@ class SaleController extends Controller
 
     public function store(Request $request)
     {
-        return $request->all();
+        // return $request->all();
         $total_qty = $request->quantity1;
         //$total_qty = 0;
         $taxes_value =  $request->taxes_value ? $request->taxes_value : 0;
