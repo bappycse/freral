@@ -29,7 +29,7 @@
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#modalAddCategoryForm">
-                                    <i class="fa fa-plus"></i> Add Slider Category </a>
+                                    <i class="fa fa-plus"></i> Add Promo Category </a>
                             </li>
                             <li>
                                 <a href="#" id="excel">
@@ -68,12 +68,13 @@
                                     <th>Cover Image </th>
                                     <th>Category Name</th>
                                     <th>Url</th>
+                                    <th>Position</th>
                                     <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($sliderCategories as $slidercategory)
+                                @foreach ($promoCategories as $slidercategory)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td class="">
@@ -84,6 +85,7 @@
 
                                         <td class=" sorting_1">{{ $slidercategory->category?->name }}</td>
                                         <td class=" sorting_1">{{ $slidercategory->url }}</td>
+                                        <td class="text-center">{{ $slidercategory->position_in_row  }}</td>
                                         <td class="text-center">
                                             @if ($slidercategory->status == 1)
                                                 <span class="label label-info">Published</span>
@@ -102,12 +104,12 @@
                                                         <li>
                                                             @if ($slidercategory->status == 0)
                                                                 <a
-                                                                    href="{{ route('admin.category.slider_publish', $slidercategory->id) }}">
+                                                                    href="{{ route('admin.category.promo_publish', $slidercategory->id) }}">
                                                                     <i class="fa fa-toggle-off"></i> Publish
                                                                 </a>
                                                             @else
                                                                 <a
-                                                                    href="{{ route('admin.category.slider_unpublish', $slidercategory->id) }}">
+                                                                    href="{{ route('admin.category.promo_unpublish', $slidercategory->id) }}">
                                                                     <i class="fa fa-toggle-on"></i> UnPublish
                                                                 </a>
                                                             @endif
@@ -121,7 +123,7 @@
 
                                                         </li>
                                                         <li>
-                                                            <a href="{{ route('admin.category.slider_delete', $slidercategory->id) }}"
+                                                            <a href="{{ route('admin.category.promo_delete', $slidercategory->id) }}"
                                                                 onclick="return confirm('Are you sure to delete this category?')"
                                                                 class="tip" data-original-title="Delete Category"><i
                                                                     class="fa fa-trash-o"></i>Delete Category</a>
@@ -158,7 +160,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add slider Categories</h4>
+                    <h4 class="modal-title w-100 font-weight-bold">Add Promo Categories</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -168,7 +170,7 @@
                     </p>
                 </div>
 
-                <form action="{{ route('admin.category.slider_store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.category.promo_store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="modal-body mx-3">
                         <div class="row">
@@ -189,7 +191,7 @@
                                 </div>
 
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="image">Slider Image </label>
+                                    <label data-error="wrong" data-success="right" for="image">Image </label>
                                     <input type="file" value="" id="image" name="image"
                                         class="form-control validate">
                                     @error('image')
@@ -198,16 +200,17 @@
                                 </div>
 
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="url">Slider Url</label>
+                                    <label data-error="wrong" data-success="right" for="url"> Url</label>
                                     <input type="text" id="url" name="url" class="form-control">
                                 </div>
+                                
 
                             </div>
                         </div>
 
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
-                        <button class="btn btn-primary">Add Slider Category</button>
+                        <button class="btn btn-primary">Add Promo Category</button>
                     </div>
                 </form>
             </div>
@@ -265,7 +268,7 @@
         function editCatModal(catId) {
             // console.log(brandId);
             $.ajax({
-                    url: '{{ URL::route('admin.category.slider_edit', 'catId') }}',
+                    url: '{{ URL::route('admin.category.promo_edit', 'catId') }}',
                     type: 'GET',
                     data: {
                         id: catId

@@ -16,7 +16,8 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Invoices:: {{ $reseller_info->name }}
+            <h2 class="blue" style="float: left;"><i class="fa-fw fa fa-folder-open"></i>Invoices::
+                {{ $reseller_info->name }}
             </h2>
 
             <div class="box-icon">
@@ -41,7 +42,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="{{ route('admin.reseller.create_invoice', $reseller_id) }}" >
+                                <a href="{{ route('admin.reseller.create_invoice', $reseller_id) }}">
                                     <i class="fa fa-plus"></i>Add Invoice </a>
                             </li>
                             <li>
@@ -223,63 +224,73 @@
     </div>
 
     {{-- Start Show Modal --}}
-    @foreach ($invoices as $invoice)
-        <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="modalLabel"
-            aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
-                <div class="modal-content">
-                    <div class="modal-header"style="min-height:50px;">
-                        <h5 class="modal-title" id="modalLabel">Details</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
 
-                        {{-- <button type="button" class="btn btn-xs btn-default no-print pull-right"
-                            style="margin-right:15px; margin-top: -10px;" onclick="printDiv('printableArea')">
-                            <i class="fa fa-print"></i> Print
-                        </button> --}}
+    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="modalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header"style="min-height:50px;">
+                    <h5 class="modal-title" id="modalLabel">Details</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
 
-                        <a href="{{ route('admin.reseller.invoice_print', $invoice->id) }}"
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                        style="margin-right:15px; margin-top: -10px;" onclick="printDiv('printableArea')">
+                        <i class="fa fa-print"></i> Print
+                    </button>
+
+                    {{-- <a href="{{ route('admin.reseller.invoice_print', $invoice->id) }}"
                             class="btn btn-xs btn-default no-print pull-right"
                             style="margin-right:15px; margin-top: -10px;" target="_blank"> <i class="fa fa-print"></i>
                             Print
-                        </a>
-                    </div>
-                    <!-- script for print -->
-                    <script type="text/javascript">
-                        $(document).ready(function() {
-                            $('.tip').tooltip();
-                        });
+                        </a> --}}
+                </div>
+                <!-- script for print -->
+                <script type="text/javascript">
+                    $(document).ready(function() {
+                        $('.tip').tooltip();
+                    });
 
-                        function printDiv(divName) {
-                            var printContents = document.getElementById(divName).innerHTML;
-                            var originalContents = document.body.innerHTML;
+                    function printDiv(divName) {
+                        var printContents = document.getElementById(divName).innerHTML;
+                        var originalContents = document.body.innerHTML;
 
-                            document.body.innerHTML = printContents;
+                        document.body.innerHTML = printContents;
 
-                            window.print();
+                        window.print();
 
-                            document.body.innerHTML = originalContents;
-                        }
-                    </script>
-
-
-                    <div class="modal-body" id="details_content">
-                        <!-- Content will be loaded here -->
-                    </div>
+                        document.body.innerHTML = originalContents;
+                        location.reload(); // Reload the page to restore modal functionality
+                    }
+                </script>
 
 
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    </div>
+                <div class="modal-body" id="details_content">
+                    <!-- Content will be loaded here -->
+                </div>
+
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>
-    @endforeach
-
-
+    </div>
     {{-- End Show Modal --}}
 @endsection
+
+@push('styles')
+    <style>
+        @media print {
+            .table th {
+                background-color: #428BCA !important;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+@endpush
+
 @push('scripts')
     <script>
         function editResellerModal(resellerId) {

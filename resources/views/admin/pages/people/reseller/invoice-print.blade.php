@@ -38,6 +38,12 @@
     }
 
 
+    @media print {
+        .table th {
+            background-color: #428BCA !important;
+            -webkit-print-color-adjust: exact;
+        }
+    }
 
     .table th {
         text-align: center;
@@ -146,48 +152,48 @@
 
 
     <div id="printableArea">
-        <div class="row">
-            <div class="col-md-4">
-                <h5>Date:{{ $invoice->created_at->format('d/m/Y') }} </h5>
-            </div>
-            <div class="col-md-4">
-
-            </div>
-
-            <div class="col-md-4" style="text-align: right;">
-                Reseller Name: {{ $invoice->reseller->name }}<br>
-                Store Name: {{ $invoice->resellerStore->store_name }}<br>
-                Phone: {{ $invoice->resellerStore->store_phone }}<br>
-                Address: {{ $invoice->resellerStore->store_address }}<br><br>
-
-            </div>
+    <div class="row">
+        <div class="col-md-4">
+            <h5>Date:{{ $invoice->created_at->format('d/m/Y') }} </h5>
         </div>
-        <table class="table table-bordered ">
-            <thead class="head">
+        <div class="col-md-4">
+
+        </div>
+
+        <div class="col-md-4" style="text-align: right !important;">
+            Reseller Name: {{ $invoice->reseller->name }}<br>
+            Store Name: {{ $invoice->resellerStore->store_name }}<br>
+            Phone: {{ $invoice->resellerStore->store_phone }}<br>
+            Address: {{ $invoice->resellerStore->store_address }}<br><br>
+
+        </div>
+    </div>
+    <table class="table table-bordered ">
+        <thead class="head">
+            <tr>
+                <th class="text-center">Sl</th>
+                <th>Order Id</th>
+                <th>Product Name</th>
+                <th>Sku</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody class="content">
+            @foreach ($orderDetails as $orderDetail_data)
                 <tr>
-                    <th class="text-center">Sl</th>
-                    <th>Order Id</th>
-                    <th>Product Name</th>
-                    <th>Sku</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                    <th>Total</th>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $orderDetail_data['product_order_id'] }}</td>
+                    <td>{{ $orderDetail_data['product_name'] }}</td>
+                    <td>{{ $orderDetail_data['product_sku'] }}</td>
+                    <td>{{ $orderDetail_data['price'] }}</td>
+                    <td>{{ $orderDetail_data['quantity'] }}</td>
+                    <td>{{ $orderDetail_data['total_amount'] }}</td>
                 </tr>
-            </thead>
-            <tbody class="content">
-                @foreach ($orderDetails as $orderDetail_data)
-                    <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        <td>{{ $orderDetail_data['product_order_id'] }}</td>
-                        <td>{{ $orderDetail_data['product_name'] }}</td>
-                        <td>{{ $orderDetail_data['product_sku'] }}</td>
-                        <td>{{ $orderDetail_data['price'] }}</td>
-                        <td>{{ $orderDetail_data['quantity'] }}</td>
-                        <td>{{ $orderDetail_data['total_amount'] }}</td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
+            @endforeach
+        </tbody>
+    </table>
 
     </div>
 
