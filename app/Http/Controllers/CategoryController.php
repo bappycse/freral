@@ -612,7 +612,7 @@ class CategoryController extends Controller
         ->orderBy('position_in_row', 'asc')
         ->get();
         $categories = Category::orderBy('id', 'DESC')->get();
-        return view('admin.pages.settings.category.Promolist', compact('categories','promoCategories'));
+        return view('admin.pages.settings.category.promolist', compact('categories','promoCategories'));
     
     }
     
