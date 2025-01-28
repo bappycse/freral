@@ -415,8 +415,7 @@
 				<tr>
 					<td colspan="4" style="text-align:right; font-weight:bold;">Packet
                     </td>
-					<td class="borderLt borderR padding15x10"
-						style="text-align:center;">
+					<td style="text-align:right; font-weight:bold;">
 						{{ $result->reseller_package_price ? $result->reseller_package_price : 0 }}
 					</td>
 				</tr>
