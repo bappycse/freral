@@ -27,6 +27,9 @@
 				</tr>
 			</thead>
 			<tbody>
+			@php
+				$total_amount=0;
+				$total_qty=0;
 				@foreach ($orderDetails as $orderDetail_data)
 					<tr>
 						<td>{{ $loop->iteration }}</td>
@@ -37,8 +40,17 @@
 						<td>{{ $orderDetail_data['quantity'] }}</td>
 						<td>{{ $orderDetail_data['total_amount'] }}</td>
 					</tr>
+					@php
+						$total_amount+=$orderDetail_data['total_amount'];
+						$total_qty+=$orderDetail_data['quantity'];
 				@endforeach
 			</tbody>
+			<tfoot>
+				<tr>
+						<td colspan="5"></td>
+						<td>{{ $orderDetail_data['total_amount'] }}</td>
+						<td>{{ $orderDetail_data['total_amount'] }}</td>
+			</tfoot>
 		</table>
                     
 </div>

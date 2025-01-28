@@ -270,7 +270,7 @@
 											@endif
 										@empty
 											<tr>
-												<td colspan="7" class=red18bold>There are currently no
+												<td colspan="5" class=red18bold>There are currently no
 													Product
 													Order found
 												</td>
@@ -280,7 +280,7 @@
 										@if ($sales_return->isNotEmpty())
 											<tr>
 
-												<th colspan="" style="padding: 5px 0"><strong> Returned
+												<th colspan="5" style="padding: 5px 0"><strong> Returned
 														Items</strong></th>
 											</tr>
 										@endif
@@ -327,7 +327,7 @@
 									
 										@if ($sales_return->isNotEmpty())
 											<tr>
-												<td colspan="5" class="borderLt borderRb "
+												<td colspan="4" class="borderLt borderRb "
 													style="text-align:right; padding-right:10px;">Total Return
 													(BDT)
 												</td>

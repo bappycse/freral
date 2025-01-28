@@ -411,6 +411,17 @@
 
                     </td>
                 </tr>
+				@if($result->reseller_package_price>0)
+				<tr>
+					<td colspan="4"> </td>
+					<td colspan="1" class="borderLt padding15x10 tableText">Packet
+					</td>
+					<td class="borderLt borderR padding15x10"
+						style="text-align:center;">
+						{{ $result->reseller_package_price ? $result->reseller_package_price : 0 }} ৳
+					</td>
+				</tr>
+				@endif
 
                 @if ($result->paid > 0)
                     <tr>
