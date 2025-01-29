@@ -213,15 +213,11 @@
 
 
                             <div class="col-xs-6 text-center">
-                                {{-- <form action="" method="post">
-                                <button type="submit" name="submit" class="btn btn-primary btn-lg btn-block"><i
-                                        class="fa fa-money"></i> Pay by Skrill</button>
-                            </form> --}}
+                        
                             </div>
                             <div class="clearfix"></div>
                         </div>
                     </div>
-
 
 
                 </div>
