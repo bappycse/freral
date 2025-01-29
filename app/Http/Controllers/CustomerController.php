@@ -212,9 +212,9 @@ class CustomerController extends Controller
             }, 'warehouse', 'user'])->get();
 
         $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $id)
-            ->where('order_id', NULL)->get();
+            ->where('order_id', NULL)->where('deleted_at',null)->get();
 
-        $data['payment_without_order_id'] = CustomerPayment::where('customer_id', $id)
+        $data['payment_without_order_id'] = CustomerPayment::where('customer_id', $id)->where('deleted_at',null)
             ->where('sales_id', NULL)->get();
 
         // $data['total_amount'] = ProductOrder::where('customer_id', $id)->sum('grand_total');
