@@ -104,7 +104,7 @@
                                 </thead>
                                 <tbody>
                                     @php
-                                        $sale_ids = explode(',', $invoice->sale_ids); // Extract sale_ids from the single invoice
+                                        $sale_ids = explode(',', $invoice->sale_ids);
                                         $i = 0;
                                         $total_amount = 0;
                                         $total_qty = 0;
@@ -113,8 +113,8 @@
                                         @php
                                             $orders = App\Models\ProductOrder::find($order_id);
                                             if ($orders) {
-                                                $total_amount += $orders->total_amount; // Corrected access
-                                                $total_qty += $orders->total_qty; // Corrected access
+                                                $total_amount += $orders->total_amount;
+                                                $total_qty += $orders->total_qty;
                                             }
                                         @endphp
                                         @if ($orders)
@@ -209,14 +209,12 @@
                             </form> --}}
                             </div>
 
-
                             <div class="col-xs-6 text-center">
-                        
+
                             </div>
                             <div class="clearfix"></div>
                         </div>
                     </div>
-
 
                 </div>
                 <div class="buttons">
