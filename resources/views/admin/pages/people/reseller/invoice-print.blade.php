@@ -152,48 +152,63 @@
 
 
     <div id="printableArea">
-    <div class="row">
-        <div class="col-md-4">
-            <h5>Date:{{ $invoice->created_at->format('d/m/Y') }} </h5>
-        </div>
-        <div class="col-md-4">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>Date:{{ $invoice->created_at->format('d/m/Y') }} </h5>
+            </div>
+            <div class="col-md-4">
 
-        </div>
+            </div>
 
-        <div class="col-md-4" style="text-align: right !important;">
-            Reseller Name: {{ $invoice->reseller->name }}<br>
-            Store Name: {{ $invoice->resellerStore->store_name }}<br>
-            Phone: {{ $invoice->resellerStore->store_phone }}<br>
-            Address: {{ $invoice->resellerStore->store_address }}<br><br>
+            <div class="col-md-4" style="text-align: right !important;">
+                Reseller Name: {{ $invoice->reseller->name }}<br>
+                Store Name: {{ $invoice->resellerStore->store_name }}<br>
+                Phone: {{ $invoice->resellerStore->store_phone }}<br>
+                Address: {{ $invoice->resellerStore->store_address }}<br><br>
 
+            </div>
         </div>
-    </div>
-    <table class="table table-bordered ">
-        <thead class="head">
-            <tr>
-                <th class="text-center">Sl</th>
-                <th>Order Id</th>
-                <th>Product Name</th>
-                <th>Sku</th>
-                <th>Price</th>
-                <th>Quantity</th>
-                <th>Total</th>
-            </tr>
-        </thead>
-        <tbody class="content">
-            @foreach ($orderDetails as $orderDetail_data)
+        <table class="table table-bordered ">
+            <thead class="head">
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td>{{ $orderDetail_data['product_order_id'] }}</td>
-                    <td>{{ $orderDetail_data['product_name'] }}</td>
-                    <td>{{ $orderDetail_data['product_sku'] }}</td>
-                    <td>{{ $orderDetail_data['price'] }}</td>
-                    <td>{{ $orderDetail_data['quantity'] }}</td>
-                    <td>{{ $orderDetail_data['total_amount'] }}</td>
+                    <th class="text-center">Sl</th>
+                    <th>Order Id</th>
+                    <th>Product Name</th>
+                    <th>Sku</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+            </thead>
+            <tbody class="content">
+                @php
+                    $total_amount = 0;
+                    $total_qty = 0;
+                @endphp
+                @foreach ($orderDetails as $orderDetail_data)
+                    @php
+                        $total_amount += $orderDetail_data['total_amount'];
+                        $total_qty += $orderDetail_data['quantity'];
+                    @endphp
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td>{{ $orderDetail_data['product_order_id'] }}</td>
+                        <td>{{ $orderDetail_data['product_name'] }}</td>
+                        <td>{{ $orderDetail_data['product_sku'] }}</td>
+                        <td>{{ $orderDetail_data['price'] }}</td>
+                        <td>{{ $orderDetail_data['quantity'] }}</td>
+                        <td>{{ $orderDetail_data['total_amount'] }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="5"><strong>Total</strong></td>
+                    <td><strong>{{ $total_qty }}</strong></td>
+                    <td><strong>{{ number_format($total_amount, 2) }}</strong></td>
+                </tr>
+            </tfoot>
+        </table>
 
     </div>
 

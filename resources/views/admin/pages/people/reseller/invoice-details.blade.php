@@ -106,10 +106,16 @@
                                     @php
                                         $sale_ids = explode(',', $invoice->sale_ids); // Extract sale_ids from the single invoice
                                         $i = 0;
+                                        $total_amount = 0;
+                                        $total_qty = 0;
                                     @endphp
                                     @foreach ($sale_ids as $order_id)
                                         @php
-                                            $orders = App\Models\ProductOrder::find($order_id); // Fetch the ProductOrder for each sale_id
+                                            $orders = App\Models\ProductOrder::find($order_id);
+                                            if ($orders) {
+                                                $total_amount += $orders->total_amount; // Corrected access
+                                                $total_qty += $orders->total_qty; // Corrected access
+                                            }
                                         @endphp
                                         @if ($orders)
                                             <tr>
@@ -157,6 +163,13 @@
                                         @endif
                                     @endforeach
                                 </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3"><strong>Total</strong></td>
+                                        <td><strong>{{ $total_qty }}</strong></td>
+                                        <td><strong>{{ number_format($total_amount, 2) }}</strong></td>
+                                    </tr>
+                                </tfoot>
                             </table>
 
 

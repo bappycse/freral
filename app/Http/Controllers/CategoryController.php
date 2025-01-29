@@ -484,7 +484,7 @@ class CategoryController extends Controller
     }
 
 
-    //slider category
+    // category slider
     public function sliderList(Request $request)
     {
         $sliderCategories = SliderCategory::orderBy('id', 'DESC')->get();
@@ -509,7 +509,7 @@ class CategoryController extends Controller
         // Handle the image upload
         if ($file = $request->file('image')) {
             $path = 'sliders/';
-            $imagePath = $this->file($file, $path, 960, 400); // Ensure this returns the file path as a string
+            $imagePath = $this->file($file, $path, 1960, 800); 
             $validatedData['image'] = $imagePath;
         }
     
@@ -604,7 +604,7 @@ class CategoryController extends Controller
     }
     
 
-    //promo category
+    // category promo
      public function promrList(Request $request)
     {
         $promoCategories = PromoCategory::with('category')
@@ -748,7 +748,7 @@ class CategoryController extends Controller
         return redirect()->back()->with('success', 'Promo Category deleted successfully!');
     }
     
-    // promo publish & unpublish for two sites
+    //category promo publish & unpublish for two sites
     public function promoPublish($id)
     {
         PromoCategory::where('id', $id)->update(array('status' => 1));
