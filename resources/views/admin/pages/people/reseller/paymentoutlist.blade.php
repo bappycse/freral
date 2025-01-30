@@ -46,15 +46,15 @@
                                     <i class="fa fa-plus"></i>Add Payment out </a>
                             </li>
                             <!--li>
-                                                                <a href="#">
-                                                                    <i class="fa fa-file-excel-o"></i>Export to Excel file
-                                                                </a>
-                                                            </li>
-                                                            <li>
-                                                                <a href="#">
-                                                                    <i class="fa fa-file-pdf-o"></i>Download to Pdf file
-                                                                </a>
-                                                            </li-->
+                                                                            <a href="#">
+                                                                                <i class="fa fa-file-excel-o"></i>Export to Excel file
+                                                                            </a>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="#">
+                                                                                <i class="fa fa-file-pdf-o"></i>Download to Pdf file
+                                                                            </a>
+                                                                        </li-->
                             <li class="divider"></li>
 
                         </ul>
@@ -108,10 +108,12 @@
                                         </td>
                                         <td>{{ $paymentouts->status }}</td>
                                         <td>
-                                            <a href="#">
+                                            <a
+                                                href="{{ route('admin.reseller_report_xlxs.resellerXLXS', $paymentouts->id) }}" title="excel download">
                                                 <i class="fa fa-file-excel-o"></i>
                                             </a>&nbsp;&nbsp;&nbsp;
-                                            <a href="#">
+                                            <a
+                                                href="{{ route('admin.resellers_report_pdf.resellerPDF', $paymentouts->id) }}" title="pdf download">
                                                 <i class="fa fa-file-pdf-o"></i>
                                             </a>
                                         </td>

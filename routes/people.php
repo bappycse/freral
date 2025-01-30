@@ -148,6 +148,16 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
         ->name('resellers_sales_report_pdf.salesPDF');
     Route::get('resellers/sales_report_xlxs/{id}', [ResellerController::class, 'salesXLXS'])
         ->name('reseller_sales_report_xlxs.salesXLXS');
+        
+        
+    // Route::get('resellers/report_pdf/{reseller_id}', [ResellerController::class, 'resellerPDF'])
+    //     ->name('resellers_report_pdf.resellerPDF');
+        
+        Route::get('reseller-pdf/{id}', [ResellerController::class, 'resellerPDF'])->name('resellers_report_pdf.resellerPDF');
+
+        
+    Route::get('resellers/report_xlxs/{id}', [ResellerController::class, 'resellerXLXS'])
+        ->name('reseller_report_xlxs.resellerXLXS');
 
     Route::get('resellers/return_report_pdf/{id}', [ResellerController::class, 'returnPDF'])
         ->name('reseller_return_report_pdf.returnPDF');

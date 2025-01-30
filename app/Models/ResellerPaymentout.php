@@ -18,8 +18,19 @@ class ResellerPaymentout extends Model
     {
         return $this->belongsTo(Reseller::class,'reseller_id');
     }
+   
     public function order(): BelongsTo
     {
-        return $this->belongsTo(ProductOrder::class,'sales_id');
+        return $this->belongsTo(ProductOrder::class, 'order_id', 'id');
     }
+    public function orderItems(): BelongsTo
+    {
+        return $this->belongsTo(ProductOrderItem::class, 'order_item_id', 'id');
+    }
+    public function invoice()
+    {
+        return $this->belongsTo(ResellerInvoice::class, 'invoice_id');
+    }
+   
+    
 }

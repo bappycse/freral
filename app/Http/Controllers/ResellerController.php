@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exports\ResellerBalanceReportExport;
+use App\Exports\ResellerpaymentOutListReportExport;
 use App\Exports\ResellerReturnReportExport;
 use App\Exports\ResellerSalesReportExport;
 use App\Models\Area;
@@ -23,13 +24,15 @@ use App\Models\Quotation;
 use App\Models\Warehouse;
 use App\Models\PaymentInfo;
 use Barryvdh\DomPDF\PDF as DomPDFPDF;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Maatwebsite\Excel\Facades\Excel;
-use PDF;
+use Illuminate\Support\Facades\Log;
+// use PDF;
 
 class ResellerController extends Controller
 {
@@ -690,12 +693,129 @@ class ResellerController extends Controller
 	
 	public function reseller_paymentout_list($reseller_id){
 		$per_page = \Request::get('per_page') ?: 100;
-		$paymentoutlist=ResellerPaymentout::where('reseller_id',$reseller_id)
+		$paymentoutlist = ResellerPaymentout::where('reseller_id',$reseller_id)
 		->orderBy('id', 'DESC')
         ->paginate($per_page);
 		return view('admin.pages.people.reseller.paymentoutlist', compact('paymentoutlist','reseller_id'));
 	}
 	
+    
+    // public function resellerPDF(Request $request, $id)
+    // {
+    //     // Fetch data
+    //     $paymentoutlist = ResellerPaymentout::where('id', $id)->get();
+
+    //         // dd($paymentoutlist);
+    //     // Generate PDF
+    //     $pdf = Pdf::loadView('admin.pages.people.reseller.paymentoutlistPDF', ['paymentoutlist' => $paymentoutlist]);
+
+    //     // Download PDF
+    //     return $pdf->download('Reseller-Paymentout-Report.pdf');
+    // }
+
+    // public function resellerPDF(Request $request, $id)
+    // {
+    //     // Fetch the specific Reseller Payment Out
+    //     $paymentoutlist = ResellerPaymentout::find($id);
+
+    //     if (!$paymentoutlist) {
+    //         return back()->with('error', 'No payment record found.');
+    //     }
+
+    //     // Find invoice that matches both reseller_id and payment_id
+    //     $invoice = ResellerInvoice::where('reseller_id', $paymentoutlist->reseller_id)
+    //                             ->first();
+
+    //     if (!$invoice) {
+    //         return back()->with('error', 'No invoice found for this reseller.');
+    //     }
+
+    //     // Ensure sale_ids is not null
+    //     $sale_ids = isset($invoice->sale_ids) ? explode(',', $invoice->sale_ids) : [];
+
+    //     if (empty($sale_ids)) {
+    //         return back()->with('error', 'No sales records found for this invoice.');
+    //     }
+
+    //     // Fetch orders using sale_ids
+    //     $orders = ProductOrder::with(['warehouse', 'order_items'])->whereIn('id', $sale_ids)->get();
+
+    //     // Generate PDF
+    //     $pdf = Pdf::loadView('admin.pages.people.reseller.paymentoutlistPDF', [
+    //         'paymentoutlist' => $paymentoutlist,
+    //         'invoice' => $invoice,
+    //         'orders' => $orders,
+    //     ]);
+
+    //     return $pdf->download('Reseller-Paymentout-Report.pdf');
+    // }
+
+
+    public function resellerPDF(Request $request, $id)
+    {
+        $paymentoutlist = ResellerPaymentout::find($id);
+     
+        // Fetch the specific Reseller Payment Out entry
+        
+
+        if (!$paymentoutlist) {
+            return back()->with('error', 'No payment record found.');
+        }
+
+        // Find the correct invoice for this reseller's payment
+        $invoice = ResellerInvoice::where('reseller_id', $paymentoutlist->reseller_id)
+                                ->first();
+
+        if (!$invoice) {
+            return back()->with('error', 'No invoice found for this reseller.');
+        }
+
+        // Ensure sale_ids is not null and explode them into an array
+        $sale_ids = isset($invoice->sale_ids) ? explode(',', $invoice->sale_ids) : [];
+
+        if (empty($sale_ids)) {
+            return back()->with('error', 'No sales records found for this invoice.');
+        }
+
+        // Fetch only the orders related to the sale_ids
+        $orders = ProductOrder::with(['warehouse', 'order_items'])
+                            ->whereIn('id', $sale_ids)
+                            ->get();
+
+        // Generate the PDF for the specific payment ID
+        $pdf = Pdf::loadView('admin.pages.people.reseller.paymentoutlistPDF', [
+            'paymentoutlist' => $paymentoutlist,
+            'invoice' => $invoice,
+            'orders' => $orders,
+        ]);
+        return view('admin.pages.people.reseller.paymentoutlistPDF',compact('paymentoutlist','orders'));
+        return $pdf->download("Reseller-Paymentout-Report-{$paymentoutlist->id}.pdf");
+    }
+
+
+
+
+    // public function resellerXLXS(Request $request, $id)
+    // {
+
+        
+    //     $paymentoutlist = ResellerPaymentout::where('id', $id)
+    //     ->get();
+
+    //     // dd($paymentoutlist);
+    //     $exl = Excel::download(new ResellerpaymentOutListReportExport($paymentoutlist), 'Reseller-Paymentout-Report.xlsx');
+    //     ob_end_clean();
+    //     return $exl;
+    // }
+    
+    public function resellerXLXS(Request $request, $id)
+    {
+        $paymentoutlist = ResellerPaymentout::where('id', $id)
+            ->get();
+
+        return Excel::download(new ResellerpaymentOutListReportExport($paymentoutlist), 'Reseller-Paymentout-Report.xlsx');
+    }
+
 	public function reseller_paymentout_create($reseller_id){
 		$per_page = \Request::get('per_page') ?: 100;
 		$paymentoutlist=ResellerPaymentout::where('reseller_id',$reseller_id)
@@ -730,6 +850,7 @@ class ResellerController extends Controller
         ];
        
         // return $paymentOuts_data;
+       
 
         $created_paymentout = ResellerPaymentout::create($paymentOuts_data);
         $paymentout_id=$created_paymentout->id;
@@ -753,6 +874,10 @@ class ResellerController extends Controller
         }
         return redirect()->route('admin.reseller.paymentout_list',$request->reseller_id)->with('success', 'Payment Out Added Successfully');
 	}
+
+
+
+
 
     //invoice all method start
     public function reseller_invoice_list($reseller_id){    
@@ -864,8 +989,8 @@ class ResellerController extends Controller
         // $invoice = ResellerInvoice::with(['reseller', 'resellerStore', 'user'])
         // ->find($id);
         $invoice = ResellerInvoice::with(['order.warehouse', 'order.items'])->find($id);
-
-
+        // dd($invoice);
+        
         return view('admin.pages.people.reseller.invoice-details', compact('invoice'));
     }
     
