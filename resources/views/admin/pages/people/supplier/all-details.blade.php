@@ -748,9 +748,9 @@
 																if ($item->purchase_return) {
                                                                     $purchase_return_total = $item->purchase_return->purchase_return_amount;
 																}
-																$purchase_full_total_amount+=$item->total_amount + $purchase_return_total;
+																$purchase_full_total_amount+=$item->total_amount + $purchase_return_total-$item->discount_amount;
                                                             @endphp
-                                                            {{ number_format($item->total_amount + $purchase_return_total, 2) }}
+                                                            {{ number_format($item->total_amount + $purchase_return_total-$item->discount_amount, 2) }}
                                                         </td>
                                                         <td class="text-right">
                                                             @php

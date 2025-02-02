@@ -468,11 +468,11 @@ class PurchaseReturnController extends Controller
 
         $product_return = PurchaseReturn::where('purchase_id', $search_result)->first();
 
-        if ($product_return) {
-            $purchase = "Already added this purchase";
-            $results[] = array('value' =>  $purchase, 'data' => 0);
-            return response()->json($results);
-        } else {
+        // if ($product_return) {
+            // $purchase = "Already added this purchase";
+            // $results[] = array('value' =>  $purchase, 'data' => 0);
+            // return response()->json($results);
+        // } else {
             $product_purchases = Purchase::select("id")
                 ->where('id', 'LIKE', "%$search_result%")
                 ->get();
@@ -493,7 +493,7 @@ class PurchaseReturnController extends Controller
                     $results[] = array('value' =>  $purchase, 'data' => $item->id);
                 }
                 return  response()->json($results);
-            }
+            //}
         }
     }
 
