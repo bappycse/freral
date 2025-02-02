@@ -801,7 +801,7 @@
 															</td>
 															<td class="text-right">
 																@php
-																	$balance = intval($net_order_cost-($order_payment_amount-$item->order_discount));
+																	$balance = intval($net_order_cost-$order_payment_amount);
 																	$total_blance += $balance;
 																@endphp
 																{{ number_format($balance, 2) }}
