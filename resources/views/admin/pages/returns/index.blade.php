@@ -265,6 +265,7 @@
                                 </table>
                                 {{-- {{ $returns->links() }} --}}
                             </div>
+                            
                             <div class="row">
                                 <div class="col-sm-6 col-md-6"></div>
                                 <div class="text-right col-sm-6 col-md-6"> {{ $returns->links() }}</div>
@@ -284,7 +285,7 @@
                             <span aria-hidden="true">&times;</span>
                         </button>
                         <button type="button" class="btn btn-xs btn-default no-print pull-right"
-                            style="margin-right:15px;" onclick="printModalContent()" id="printThis">
+                            style="margin-right:15px;" onclick="printModalContent()">
                             <i class="fa fa-print"></i> Print
                         </button>
 
@@ -370,9 +371,6 @@
                 document.body.innerHTML = originalContents;
                 location.reload(); // Refresh the page to restore event listeners
             }
-
-
-
 
             $(document).ready(function() {
                 var table = $('#example').DataTable({
