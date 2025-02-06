@@ -274,6 +274,7 @@
                 </div>
             </div>
         </div>
+
         <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
             aria-hidden="true">
             <div class="modal-dialog modal-lg" role="document">
@@ -283,8 +284,10 @@
                             <span aria-hidden="true">&times;</span>
                         </button>
                         <button type="button" class="btn btn-xs btn-default no-print pull-right"
-                            style="margin-right:15px;" onclick="window.print();">
-                            <i class="fa fa-print"></i> Print </button>
+                            style="margin-right:15px;" onclick="printModalContent()" id="printThis">
+                            <i class="fa fa-print"></i> Print
+                        </button>
+
                         <h4 class="modal-title" id="myModalLabel">Return Product Details</h4>
                     </div>
                     <div class="modal-body">
@@ -316,27 +319,61 @@
                 }, 2000);
             }
 
-            function returnProductDetails(rProductId) {
-                // console.log(rProductId);
+            // function returnProductDetails(Id) {
+            //     // console.log(Id);
+            //     $.ajax({
+            //             url: '{{ URL::route('admin.return.modal', 'Id') }}',
+            //             type: 'GET',
+            //             data: {
+            //                 id: Id
+            //             },
+
+            //         })
+
+            //         .done(function(data) {
+
+            //             $("#details_content").html(data.html);
+            //             // console.log(data);
+
+            //         })
+            //         .fail(function(jqXHR, ajaxOptions, thrownError) {
+            //             alert("server not responding....");
+            //         })
+            // };
+
+            function returnProductDetails(Id) {
                 $.ajax({
-                        url: '{{ URL::route('admin.return.modal', 'rProductId') }}',
-                        type: 'GET',
-                        data: {
-                            id: rProductId
-                        },
-
-                    })
-
-                    .done(function(data) {
-
+                    url: '{{ route('admin.return.modal', ':id') }}'.replace(':id', Id),
+                    type: 'GET',
+                    data: {
+                        id: Id
+                    },
+                    success: function(data) {
                         $("#details_content").html(data.html);
+                        $("#modalDetails").modal("show");
                         // console.log(data);
+                        
+                    },
+                    error: function() {
+                        alert("Server not responding...");
+                    }
+                });
+            }
 
-                    })
-                    .fail(function(jqXHR, ajaxOptions, thrownError) {
-                        alert("server not responding....");
-                    })
-            };
+            // Print only modal content
+            function printModalContent() {
+                var printContents = document.getElementById("modalDetails").innerHTML;
+                var originalContents = document.body.innerHTML;
+
+                document.body.innerHTML = printContents;
+                window.print();
+                document.body.innerHTML = originalContents;
+                location.reload(); // Refresh the page to restore event listeners
+            }
+
+
+
+
             $(document).ready(function() {
                 var table = $('#example').DataTable({
                     responsive: true
