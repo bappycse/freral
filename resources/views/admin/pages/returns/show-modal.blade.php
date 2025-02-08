@@ -218,6 +218,7 @@
                 <p>Address: {{ $return_details->warehouse->address }}</p>
             </div>
         </div>
+
         <div class="table-responsive">
             <table class="table table-bordered table-hover table-striped order-table">
                 <thead>
@@ -251,10 +252,12 @@
                         @endphp
                     @empty
                     @endforelse
+
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colspan="4" style="text-align:right; font-weight:bold;">Total: </td>
+                        <td> </td>
+                        <td colspan="3" style="text-align:right; font-weight:bold;">Total:</td>
                         <td style="text-align:right; font-weight:bold;">{{ number_format($totalItemQuantity, 2) }}
                         </td>
                         <td style="text-align:right; font-weight:bold;">
@@ -263,6 +266,7 @@
                 </tfoot>
             </table>
         </div>
+
         <div class="row">
             <div class="col-xs-12">
             </div>
@@ -319,3 +323,28 @@
         </div>
     </div>
 </div>
+
+<style>
+    @media print {
+        .modal-header h4 {
+            display: none;
+        }
+
+        .table-footer {
+            font-weight: bold;
+            background-color: #f8f9fa !important;
+            display: table-row !important;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table td,
+        table th {
+            border: 1px solid #000;
+            padding: 5px;
+        }
+    }
+</style>

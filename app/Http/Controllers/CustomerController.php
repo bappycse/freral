@@ -218,12 +218,12 @@ class CustomerController extends Controller
             ->where('sales_id', NULL)->get();
 
         // $data['total_amount'] = ProductOrder::where('customer_id', $id)->sum('grand_total');
-        $data['total_return_amount'] = ProductReturn::where('customer_id', $id)->sum('total_amount');
-        $data['total_payment_amount'] = CustomerPayment::where('customer_id', $id)->sum('amount');
+        $data['total_return_amount'] = ProductReturn::where('customer_id', $id)->where('deleted_at',null)->sum('total_amount');
+        $data['total_payment_amount'] = CustomerPayment::where('customer_id', $id)->where('deleted_at',null)->sum('amount');
 
         // $data['total_sales'] = ProductOrder::where('customer_id', $id)->count('customer_id');
         $data['total_quotations'] = Quotation::where('customer_id', $id)->count('customer_id');
-        $data['total_return'] = ProductReturn::where('customer_id', $id)->count('customer_id');
+        $data['total_return'] = ProductReturn::where('customer_id', $id)->where('deleted_at',null)->count('customer_id');
         $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
 
         // $data['sales'] =   $data['customer_payment'];
@@ -233,7 +233,7 @@ class CustomerController extends Controller
         $data['total_sales'] =  $data['sales']->where('order_status', '!=', 0)->count('customer_id');
 
         $data['return'] = ProductReturn::where('customer_id', $id)
-            ->with('order', 'warehouse')->get();
+            ->where('deleted_at',null)->with('order', 'warehouse')->get();
         return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
     }
 

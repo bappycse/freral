@@ -265,7 +265,7 @@
                                 </table>
                                 {{-- {{ $returns->links() }} --}}
                             </div>
-                            
+
                             <div class="row">
                                 <div class="col-sm-6 col-md-6"></div>
                                 <div class="text-right col-sm-6 col-md-6"> {{ $returns->links() }}</div>
@@ -305,6 +305,7 @@
                 </div>
             </div>
         </div>
+        
     @endsection
     @push('scripts')
         <script>
@@ -353,7 +354,7 @@
                         $("#details_content").html(data.html);
                         $("#modalDetails").modal("show");
                         // console.log(data);
-                        
+
                     },
                     error: function() {
                         alert("Server not responding...");
