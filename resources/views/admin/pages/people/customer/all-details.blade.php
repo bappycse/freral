@@ -62,6 +62,7 @@
                             <div class="small-box padding1010 col-sm-4 borange">
                                 <h3>
 								@php
+								
 									$total_due_amount=number_format(intval($data['total_amount']) - intval($data['total_payment_amount'])-$total_payment_without_order_id-$total_return_without_order_id, 2);
 								@endphp
 								{{ $total_due_amount }}
