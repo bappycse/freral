@@ -69,11 +69,11 @@
 									</b><br />
 								</h3>
 								
-										<h3 class="addressHead" style="line-height:16px;">
-											<br />{{ $resellerstore ? $resellerstore->store_phone : '' }}
-											<br />{{ $resellerstore ? $resellerstore->email : '' }}
-											<br />{{ $resellerstore ? $resellerstore->store_address : '' }}, {{ $resellerstore ? $resellerstore->district->district_name : '' }}
-										</h3>
+								<h3 class="addressHead" style="line-height:16px;">
+									<br />{{ $resellerstore ? $resellerstore->store_phone : '' }}
+									<br />{{ $resellerstore ? $resellerstore->email : '' }}
+									<br />{{ $resellerstore ? $resellerstore->store_address : '' }} <br/>{{ $resellerstore ? $resellerstore->district->district_name : '' }}
+								</h3>
 									
 							</td>
 						</tr>
