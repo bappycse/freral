@@ -425,7 +425,7 @@ class ProductController extends Controller
                 'price_2' => $price_2,
                 'offer_price' => $offer_price,
                 'offer_price_2' => $offer_price_2,
-                'quantity' => $value['quantity'],
+                'quantity' => 0,//$value['quantity'],
                 'offer_start_date' => $offer_start_date,
                 'offer_start_date_2' => $offer_start_date_2,
                 'offer_end_date' => $offer_end_date,

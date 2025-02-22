@@ -77,7 +77,7 @@
 									</h3>
 									
 									<h3 class="addressHead" style="line-height:16px;">
-										<br />2n floor, House:162, Road:19, Mohakhali DOHS, Dhaka <br />01685796895
+										<br />2n floor, House:162, Road:19, Mohakhali DOHS, Dhaka <br />01823119955
 										<br />Support@azanwholesale.com
 									</h3>
 								@endif
@@ -300,11 +300,11 @@
 														<span
 															style="float:left;">{{ $item->product_name }}</span>
 													</td>
-													{{-- <td style='text-align:center;' class="borderLt padding15x10">{{ $item->product_sku }}</td> --}}
+													{{-- <td style='text-align:center;' class="borderLt padding15x10">{{ $item->product_sku }}</td> 
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
-														{{ $item->unit_price }}৳</td>
+														{{ $item->unit_price }}৳</td>--}}
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
@@ -338,7 +338,7 @@
 										@endif
 
 										<tr>
-											<td colspan="4" class="borderLt  padding15x10"
+											<td colspan="3" class="borderLt  padding15x10"
 												style="border-left:none;">
 												&nbsp;</td>
 											<td colspan="1" class="borderLt padding15x10 tableText">Sub
@@ -352,7 +352,7 @@
 												{{ $sub_total }} ৳</td>
 										</tr>
 										<tr>
-											<td colspan="4" class="borderLt  padding15x10"
+											<td colspan="3" class="borderLt  padding15x10"
 												style="border-left:none;">
 												&nbsp;</td>
 											<td colspan="1" class="borderLt padding15x10 tableText">Coupon
@@ -363,7 +363,7 @@
 												{{ $data->coupon_discount ? $data->coupon_discount : 0 }}৳</td>
 										</tr>
 										<tr>
-											<td colspan="4">
+											<td colspan="3">
 												This order is PROUDLY processed by
 											</td>
 											<td colspan="1" class="borderLt padding15x10 tableText">
@@ -376,7 +376,7 @@
 											</td>
 										</tr>
 										<tr>
-											<td colspan="4"> </td>
+											<td colspan="3"> </td>
 											<td colspan="1" class="borderLt padding15x10 tableText">Tax
 											</td>
 											<td class="borderLt borderR padding15x10"
@@ -386,7 +386,7 @@
 										</tr>
 										@if($data->reseller_package_price>0)
 										<tr>
-											<td colspan="4"> </td>
+											<td colspan="3"> </td>
 											<td colspan="1" class="borderLt padding15x10 tableText">Packet
 											</td>
 											<td class="borderLt borderR padding15x10"
@@ -396,7 +396,7 @@
 										</tr>
 										@endif
 										<tr>
-											<td colspan="4">
+											<td colspan="3">
 												<b>-----------------------------------</b>
 											</td>
 											<td colspan="1"
@@ -408,18 +408,18 @@
 											</td>
 										</tr>
 										<tr>
-											<td colspan="7"></td>
+											<td colspan="5"></td>
 										</tr>
 
 										<tr style="text-align:center;">
-											<td align="left" valign="middle" colspan="3">
+											<td align="left" valign="middle" colspan="2">
 												<label for="">Note:</label>
 												<div class="note_div">
 													<b style="font-size:12px;position:relative;">{!! $data->sale_note !!}
 													</b>
 												</div>
 											</td>
-											<td align="right" valign="middle" colspan="4">
+											<td align="right" valign="middle" colspan="3">
 												<div class="discount_div">
 													@php
 														$save_amout = $item->unit_price * $item->quantity - $item->total_amount + $data->coupon_discount;
@@ -437,7 +437,7 @@
 						</tr>
 						@if ($data->warehouse)
 							<tr>
-								<td colspan="2">
+								<td colspan="5">
 									<b>Do you want to return your item?</b><br />
 									Please read our return policy.<a
 										href="https://azanwholesale.com/terms-and-conditions/#answer4">
@@ -447,7 +447,7 @@
 								</td>
 							</tr>
 							<tr>
-								<td>
+								<td colspan="4">
 									<h4>Thank you for buying from <a
 											href="https://azanwholesale.com.com">Azan Wholesale</a>.
 									</h4> <br />
