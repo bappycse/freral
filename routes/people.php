@@ -76,6 +76,9 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
         
     Route::post('customer/sales_report', [CustomerController::class, 'salesReport'])
         ->name('customer.sales_report');
+		
+	Route::get('/customer/sales-product-report/{id}', [CustomerController::class, 'getProductReport'])
+        ->name('customer.sale_products_report');
         
     Route::post('customer/return_report', [CustomerController::class, 'returnReport'])
         ->name('customer.return_report');

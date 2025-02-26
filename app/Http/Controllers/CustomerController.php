@@ -16,11 +16,17 @@ use App\Models\ProductOrder;
 use App\Models\ProductReturn;
 use App\Models\Quotation;
 use App\Models\Warehouse;
+use App\Models\Brand;
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\ProductPrice;
+use App\Models\ProductOrderItem;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Maatwebsite\Excel\Facades\Excel;
+use Carbon\Carbon;
 use PDF;
 
 class CustomerController extends Controller
@@ -605,6 +611,71 @@ class CustomerController extends Controller
             $results[] = array('value' =>  $msg, 'data' => 0, 'total_item' => 0);
             return response()->json($results);
         }
+    }
+	
+	 public function getProductReport(Request $request, $id)
+    {
+        $categories = Category::orderby('name', 'ASC')->get();
+        $warehouse = Warehouse::orderby('name', 'ASC')->get();
+        $brand = Brand::orderby('brand_name', 'ASC')->get();
+		$start_date=$request->start_date ?? '2023-01-01';
+		$end_date=$request->end_date ?? Carbon::today()->toDateString();
+        // return $request->all();
+        $per_page = \Request::get('per_page') ?: 100;
+		
+		$customer = Customer::find($id);
+      
+        $keyword = $request->keyword;
+		$per_page = \Request::get('per_page') ?: 100;
+		if($keyword!=''){
+			$data= ProductOrderItem::whereHas('order', function ($query) use ($id, $start_date, $end_date) {
+				$query->where('order_status', '!=', 0) // Exclude canceled orders
+					  ->where('customer_id', $id) // Filter by customer_id
+					  ->whereBetween('order_date', [$start_date, $end_date]); // Filter by date range
+			})
+			->select('product_name', 'product_sku', 'product_id', \DB::raw('SUM(quantity) as total_quantity'))
+			->where('product_name','like',"%$keyword%")
+			->where('quantity','>',0)
+			->groupBy('product_order_id', 'product_id') // Ensure correct grouping
+			->orderByDesc('total_quantity') // Order by total quantity in descending order
+			->paginate($per_page);
+		}elseif($request->product_id!=''){
+			$data= ProductOrderItem::whereHas('order', function ($query) use ($id, $start_date, $end_date) {
+				$query->where('order_status', '!=', 0) // Exclude canceled orders
+					  ->where('customer_id', $id) // Filter by customer_id
+					  ->whereBetween('order_date', [$start_date, $end_date]); // Filter by date range
+			})
+			->select('product_name', 'product_sku', 'product_id', \DB::raw('SUM(quantity) as total_quantity'))
+			->where('product_id',$request->product_id)
+			->where('quantity','>',0)
+			->groupBy('product_order_id', 'product_id') // Ensure correct grouping
+			->orderByDesc('total_quantity') // Order by total quantity in descending order
+			->paginate($per_page);
+		}else{
+			$data= ProductOrderItem::whereHas('order', function ($query) use ($id, $start_date, $end_date) {
+				$query->where('order_status', '!=', 0) // Exclude canceled orders
+					  ->where('customer_id', $id) // Filter by customer_id
+					  ->whereBetween('order_date', [$start_date, $end_date]); // Filter by date range
+			})
+			->select('product_name', 'product_sku', 'product_id', \DB::raw('SUM(quantity) as total_quantity'))
+			->where('quantity','>',0)
+			->groupBy('product_order_id', 'product_id') // Ensure correct grouping
+			->orderByDesc('total_quantity') // Order by total quantity in descending order
+			->paginate($per_page);
+		}
+		
+
+        $search_data = [
+            'start_date' => $request->start_date ?? Carbon::yesterday()->toDateString(),
+            'end_date' => $request->end_date ?? Carbon::today()->toDateString(),
+            'warehouse_id' => $request->warehouse_id ?? '',
+            //'brand_id' => $request->brand_id ?? '',
+            //'category_id' => $request->category_id ?? '',
+            'product_id' => $request->product_id ?? '',
+        ];
+		//return $data;
+        //$request->session()->put('product_report_search',  $search_data);
+        return view('admin.pages.people.customer.product-report', compact('data', 'categories', 'warehouse', 'brand','customer','keyword'));
     }
 
 }

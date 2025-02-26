@@ -179,6 +179,12 @@
                                                             <i class="fa fa-file-text-o"></i> Customer Details
                                                         </a>
                                                     </li>
+													
+													<li>
+                                                        <a href="{{ route('admin.customer.sale_products_report', $customer->id) }}">
+                                                            <i class="fa fa-file-text-o"></i> Sales Products List
+                                                        </a>
+                                                    </li>
 
                                                     <li>
                                                         <a href=""
