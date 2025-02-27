@@ -15,21 +15,13 @@ class Reseller extends Authenticatable
     use SoftDeletes, HasApiTokens, HasFactory, Notifiable;
 
     protected $fillable = [
-        'name',
-        'phone',
-        'email',
-        'nid',
-        'password',
-        'status',
-        'admin_status',
-        'reseller_percentage',
-        'avatar',
+        'name', 'phone', 'email', 'nid', 'password', 'status',
+        'admin_status', 'reseller_percentage', 'avatar',
     ];
 
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    protected $hidden = ['password', 'remember_token'];
+
+    protected $dates = ['deleted_at']; // Ensure soft delete works
 
     public function resellerStores(): HasMany
     {

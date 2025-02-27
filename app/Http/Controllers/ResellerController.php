@@ -127,7 +127,7 @@ class ResellerController extends Controller
     }
 
 
-    public function show(Request $request, $id)
+    /*public function show(Request $request, $id)
     {
         $result = Reseller::with('resellerStores', 'resellerStores.division', 'resellerStores.district')
             ->findOrFail($request->id);
@@ -137,7 +137,17 @@ class ResellerController extends Controller
 
         $view = view('admin.pages.people.reseller.reseller-details', compact('result'))->render();
         return response()->json(['html' => $view]);
-    }
+    }*/
+	public function show($id)
+	{
+		$reseller = Reseller::find($id);
+
+		if (!$reseller) {
+			return redirect()->route('admin.resellers.index')->with('error', 'Reseller not found!');
+		}
+
+		return view('admin.reseller.show', compact('reseller'));
+	}
 
     public function edit(request $request)
     {
@@ -663,7 +673,7 @@ class ResellerController extends Controller
     public function search_people_for_people(Request $request)
     {
         $peoples = [];
-        $search_result = $request->term;
+        return $search_result = $request->term;
 
 
         $peoples = Reseller::select("id", "name", 'phone')

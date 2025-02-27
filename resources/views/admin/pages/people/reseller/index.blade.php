@@ -79,7 +79,7 @@
                                         <label for="add_reseller">Name</label>
                                         <input type="text" class="form-control" name="name"
                                             value="{{ request()->name }}"
-                                            id="add_reseller"placeholder="Enter Resellers Name " autocomplete="on">
+                                            id="add_reseller" placeholder="Enter Resellers Name " autocomplete="on">
 
                                         <input type="hidden" id="reseller_id" name="reseller_id"
                                             value="{{ request()->reseller_id }}">
