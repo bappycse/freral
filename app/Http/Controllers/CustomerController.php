@@ -659,7 +659,7 @@ class CustomerController extends Controller
 			})
 			->select('product_name', 'product_sku', 'product_id', \DB::raw('SUM(quantity) as total_quantity'))
 			->where('quantity','>',0)
-			->groupBy('product_order_id', 'product_id') // Ensure correct grouping
+			->groupBy('product_id') // Ensure correct grouping
 			->orderByDesc('total_quantity') // Order by total quantity in descending order
 			->paginate($per_page);
 		}
