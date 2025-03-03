@@ -1061,6 +1061,8 @@
                                                     <input type="hidden" id="customerId" name="customer_id"
                                                         value="">
                                                     <input type="hidden" id="sId" name="sales_id" value="">
+													
+                                                    <input type="hidden" id="backcustomer_details" name="backcustomer_details" value="1">
                                                 </div>
                                             </div>
                                         </div>

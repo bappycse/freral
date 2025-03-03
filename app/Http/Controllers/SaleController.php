@@ -73,6 +73,7 @@ class SaleController extends Controller
             ->withQueryString();
         return view('admin.pages.sales.index', compact('orders', 'warehouses', 'resellers','per_page', 'keyword'));
     }
+    
 	 public function getDataByReseller(Request $request, $reseller_id)
     {
         $warehouses = Warehouse::where('deleted_at',null)->get();
@@ -89,6 +90,8 @@ class SaleController extends Controller
             ->withQueryString();
         return view('admin.pages.sales.index', compact('orders', 'warehouses', 'resellers', 'per_page', 'keyword'));
     }
+    
+    
     public function create()
     {
         $billers = Auth::user();
@@ -196,17 +199,27 @@ class SaleController extends Controller
             // return $products;
             $product_items = [];
             foreach ($products as $product) {
-                if($product['adminsaleing_price'] > 0){
-                    $sales_price=$product['adminsaleing_price'];
-                }else{
-                    $sales_price=$product['sale_price'];
+                if ($product['warehouse_id'] == 2 || $product['warehouse_id'] == 3) {
+                    // For warehouse_id 2 or 3, set sale price to 0 and allow user input
+                    $sales_price = 0;
+                    $total_amount = 0; // Set total amount to 0
+                } else {
+                    // For other warehouses, set the sale price automatically
+                    if ($product['adminsaleing_price'] > 0) {
+                        $sales_price = $product['adminsaleing_price'];
+                    } else {
+                        $sales_price = $product['sale_price'];
+                    }
+                    $quantity = $product['sale_quantity'] == '' ? 1 : $product['sale_quantity'];
+                    $total_amount = $sales_price * $quantity;
                 }
-				
-				if($product['sale_quantity']==''){
-					$quantity=1;
-				}else{
-					$quantity=$product['sale_quantity'];
-				}
+            
+                if ($product['sale_quantity'] == '') {
+                    $quantity = 1;
+                } else {
+                    $quantity = $product['sale_quantity'];
+                }
+            
                 $product_item = [
                     'product_id' => $product['product_id'],
                     'warehouse_id' => intval($product['warehouse_id']),
@@ -218,18 +231,13 @@ class SaleController extends Controller
                     'product_size_id' => $product['product_size_id'],
                     'product_color_id' => $product['product_color_id'],
                     'unit_price' => $product['price'],
-                    // 'unit_discount' => $product['price'] - $product['offer_price'],
                     'price' => $sales_price,
                     'quantity' => $quantity,
                     'sale_quantity' => $quantity,
-                    // 'total_discount' => $request->discounts,
-                    // 'tax_rate_id' => $request->tax_rate_id,
-                    // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
-                    'total_amount' => $sales_price * $quantity,
+                    'total_amount' => $total_amount, // Use the calculated total amount
                     'product_type' => $product['product_type'],
                 ];
                 array_push($product_items, $product_item);
-				//$total_qty=+$quantity;
             }
 
             // if ($request->hasfile('attachment')) {
@@ -312,8 +320,8 @@ class SaleController extends Controller
 
             if ($checkQty == 1) {
 
-                $created_order = ProductOrder::create($product_order);
-                $created_order->order_items()->createMany($product_items);
+                  $created_order = ProductOrder::create($product_order);
+                    $created_order->order_items()->createMany($product_items);
 
                 $extrastr = $created_order->id;
                 if (strlen($created_order->id) < 6) {
@@ -391,6 +399,7 @@ class SaleController extends Controller
             return view('admin.pages.sales.details', compact('order_detail', 'sales_return'));
         }
     }
+    
     public function sales_modal(Request $request, $id)
     {
         $result = ProductOrder::with(['order_items' => function ($query) {
@@ -915,6 +924,7 @@ class SaleController extends Controller
             return response()->json($msg);
         }
     }
+    
 	/*public function update_search_product_details(Request $request)
 	{
 		// Extract inputs from the request
@@ -1033,7 +1043,7 @@ class SaleController extends Controller
 
     public function update_sales_get_total_amount_quantity(Request $request)
     {
-        $cart_list = $request->session()->get('update_cart_product_list');
+       return $cart_list = $request->session()->get('update_cart_product_list');
 		//return response()->json($cart_list);
         $data['sale_quantity'] = 0;
         $data['sale_amount'] = 0;
@@ -1049,6 +1059,7 @@ class SaleController extends Controller
         return response()->json($data);
         // return $amount;
     }
+    
     public function update_sales_cart_product_delete(Request $request)
     {
         $product_id = $request->product_id;
@@ -1394,49 +1405,49 @@ class SaleController extends Controller
         // return $amount;
     }*/
 
- public function sales_get_total_amount_quantity(Request $request)
-{
-    $cart_list = $request->session()->get('cart_product_list', []);
-	//return response()->json(['cart_list' => $cart_list]);
-    // Initialize data
-    $data = [
-        'sale_quantity' => 0,
-        'sale_amount' => 0,
-        'unit_price' => 0,
-        'offer_price' => 0,
-        'adminsaleing_price' => 0,
-        'discount' => 0,
-    ];
+    public function sales_get_total_amount_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('cart_product_list', []);
+        //return response()->json(['cart_list' => $cart_list]);
+        // Initialize data
+        $data = [
+            'sale_quantity' => 0,
+            'sale_amount' => 0,
+            'unit_price' => 0,
+            'offer_price' => 0,
+            'adminsaleing_price' => 0,
+            'discount' => 0,
+        ];
 
-    // Process each item in the cart
-    foreach ($cart_list as $item) {
-        $item_price = $item['price'] ?? 0;
-        $item_offer_price = $item['offer_price'] ?? 0;
-        $item_sale_quantity = $item['sale_quantity'] ?? 0;
-        $item_admin_price = $item['adminsaleing_price'] ?? 0;
+        // Process each item in the cart
+        foreach ($cart_list as $item) {
+            $item_price = $item['price'] ?? 0;
+            $item_offer_price = $item['offer_price'] ?? 0;
+            $item_sale_quantity = $item['sale_quantity'] ?? 0;
+            $item_admin_price = $item['adminsaleing_price'] ?? 0;
 
-        $data['unit_price'] += $item_price;
-        $data['offer_price'] += $item_offer_price;
-        $data['sale_quantity'] += $item_sale_quantity;
+            $data['unit_price'] += $item_price;
+            $data['offer_price'] += $item_offer_price;
+            $data['sale_quantity'] += $item_sale_quantity;
 
-        // Calculate discount
-        if ($item_offer_price > 0 && $item_admin_price == 0) {
-            $data['discount'] += ($item_price - $item_offer_price) * $item_sale_quantity;
+            // Calculate discount
+            if ($item_offer_price > 0 && $item_admin_price == 0) {
+                $data['discount'] += ($item_price - $item_offer_price) * $item_sale_quantity;
+            }
+
+            // Calculate sale amount
+            if ($item_admin_price > 0) {
+                $data['sale_amount'] += $item_sale_quantity * $item_admin_price;
+            } elseif ($item_offer_price > 0) {
+                $data['sale_amount'] += $item_sale_quantity * $item_offer_price;
+            } else {
+                $data['sale_amount'] += $item_sale_quantity * $item_price;
+            }
         }
 
-        // Calculate sale amount
-        if ($item_admin_price > 0) {
-            $data['sale_amount'] += $item_sale_quantity * $item_admin_price;
-        } elseif ($item_offer_price > 0) {
-            $data['sale_amount'] += $item_sale_quantity * $item_offer_price;
-        } else {
-            $data['sale_amount'] += $item_sale_quantity * $item_price;
-        }
+        // Return calculated data
+        return response()->json($data);
     }
-
-    // Return calculated data
-    return response()->json($data);
-}
 
 
 	public function sales_cart_product_delete(Request $request)
@@ -2015,4 +2026,6 @@ class SaleController extends Controller
         return redirect('admin/sales/list')->with('success', 'Order Info & Address Updated Successfully!!!');
         //}
     }
+
+    
 }

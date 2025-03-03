@@ -244,7 +244,7 @@
 														$warehouse_id = $warehouse['warehouse_id'];
 														if($warehouse_id==1){
                                                         $web_id = $warehouse['web_id'];
-                                                        @endphp
+                                                    @endphp
                                                     <label for="warehouse_id">Warehouse </label>
 
                                                     <select name="web_id" id="web_id" required="required"
@@ -377,7 +377,8 @@
                                                                     <input type="hidden" name="unit_price[]"
                                                                         value="{{ $product_price }}">
                                                                 </td>
-                                                                <td>
+
+                                                                {{-- <td>
                                                                     <input type="number"
                                                                         id="net_price_{{ $product_id }}"
                                                                         onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
@@ -385,7 +386,22 @@
                                                                         name="net_price[]" value="{{ $sale_price }}"
                                                                         onblur="checkPrice({{ $product_id }},{{ $cost_price }}, {{ $sale_price }},{{ $warehouse_id }})"
                                                                         class="form-control">
+                                                                </td> --}}
+
+                                                                <td>
+                                                                    <input type="number"
+                                                                           id="net_price_{{ $product_id }}"
+                                                                           name="net_price[]"
+                                                                           value="{{ $sale_price }}"
+                                                                           @if($warehouse_id == 2 || $warehouse_id == 3)
+                                                                               
+                                                                           @endif
+                                                                           class="form-control"
+                                                                           onKeyup="salePriceCheck({{ $product_id }}, {{ $warehouse_id }})"
+                                                                           onChange="salePriceCheck({{ $product_id }}, {{ $warehouse_id }})"
+                                                                           onblur="checkPrice({{ $product_id }}, {{ $cost_price }}, {{ $sale_price }}, {{ $warehouse_id }})">
                                                                 </td>
+
                                                                 <td>
                                                                     <input type="number" name="quantity"
                                                                         value="{{ $sale_quantity }}" min="0"
@@ -430,27 +446,21 @@
                                                     @endif
 
                                                 </tbody>
+
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
 
                                                         <th class="text-right" colspan="3">Total</th>
 
                                                         <th class="text-right">
-                                                            {{-- <input type="hidden" value="{{ $offer_pr }}" name="offer_pr" id="offer_pr"> --}}
+                                                           
                                                         </th>
                                                         <th class="text-left">&nbsp;&nbsp;&nbsp;
                                                             <strong id="total_sales_qty"> {{ $qty }} </strong>
                                                             <input type="hidden" name="quantity1" id="sales_total_qty"
                                                                 value="{{ $qty }}">
                                                         </th>
-                                                        {{-- <th class="text-right">
-                                                            <strong id="discounts">{{ $disc }}</strong>
-                                                            <input type="hidden" name="discounts" id="discounts_amount"
-                                                                value="{{ $disc }}">
-                                                        </th> --}}
-                                                        {{-- <th class="text-right">
-                                                            <input type="hidden" name="tax_s" value="{{ $total_tax }}">
-                                                        </th> --}}
+                                                       
                                                         <th class="text-right">
                                                             <strong id="total_sales_price">{{ $s_total }}</strong>
                                                             <input type="hidden" name="sub_total_amount"
@@ -465,6 +475,7 @@
                                                     </tr>
 
                                                 </tfoot>
+
                                             </table>
                                         </div>
                                     </div>
@@ -850,142 +861,79 @@
                             customer_id: customer_id,
                             type: 1
                         },
-                        success: function(response) {
-                            // console.log(response);
-                            $("#add_item").val('');
+						success: function(response) {
                             if (response.data == 0) {
                                 alert(response.msg);
                             } else {
-                                if (web_id == 2) {
-                                    $('#cart_quantity').val(1);
-                                    var unit_price = response.price_2;
-                                    var offer_price = response.offer_price_2;
-                                    var quantity = response.quantity;
-                                    // var tax_rate = response.tax_rate;
+                                var unit_price = response.price;
+                                var offer_price = response.offer_price;
+                                var quantity = response.quantity;
+                                var warehouse_id = response.warehouse_id;
 
-                                    var offer_start_date = Date.parse(response.offer_start_date_2);
-                                    var offer_end_date = Date.parse(response.offer_end_date_2);
-
-                                    if (offer_price > 0 && offer_start_date <= Date.now() &&
-                                        offer_end_date >= Date.now()) {
-                                        var discount = unit_price - offer_price;
-                                        var sale_price = offer_price;
-                                        // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
-                                        var sub_total = sale_price;
-                                    } else {
-                                        var sale_price = unit_price;
-                                        var discount = 0;
-                                        // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
-                                        var sub_total = sale_price;
-                                    }
-                                    // console.log(response.id);
-                                    var ckdup = $('#checkDuplicate_' + response.product_id + '')
-                                        .val();
-                                    if (ckdup) {
-                                        var oldQty = $('#quantity_' + response.product_id + '')
-                                            .val();
-                                        oldQty++;
-                                        var total_amount = sale_price * oldQty;
-                                        // alert(total_amount);
-                                        $('#subTotal_' + response.product_id + '').html(
-                                            total_amount);
-                                        $('#quantity_' + response.product_id + '').val(oldQty);
-                                        sales_get_total_amount_quantity();
-                                    } else {
-                                        $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
-                                        <td class="text-center">${response.last_sl+1}</td>
-                                        <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
-                                            ${response.sku} - ${response.name}
-                                            <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
-                                        </td>
-                                        <td class="text-center">${unit_price}</td>
-                                        <td>
-                                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"
-                                            onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})" onblur="checkPrice(${ response.product_id },${ response.cost_price },${sale_price},${response.warehouse_id})">
-                                        </td>
-                                        <td>
-                                            <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
-                                            onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
-                                        </td>
-                                        <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
-                                        <td style="width: 30px !important; text-align: center;">
-                                            <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
-                                        </td>
-                                    </tr>`);
-                                        var ntitems = titems + 1;
-                                        $('#titems').html(ntitems);
-                                        $('#titem').val(ntitems);
-
-                                        sales_get_total_amount_quantity();
-                                    }
+                                var sale_price;
+                                var total_amount;
+                                if (warehouse_id == 2 || warehouse_id == 3) {
+                                    // For warehouse_id 2 or 3, set sale price to 0 (but allow user input)
+                                    sale_price = 0;
+                                    total_amount = 0; // Set total amount to 0
                                 } else {
-                                    $('#cart_quantity').val(1);
-                                    var unit_price = response.price;
-                                    var offer_price = response.offer_price;
-                                    var quantity = response.quantity;
-                                    // var tax_rate = response.tax_rate;
-
-                                    var offer_start_date = Date.parse(response.offer_start_date);
-                                    var offer_end_date = Date.parse(response.offer_end_date);
-
-                                    if (offer_price > 0 && offer_start_date <= Date.now() &&
-                                        offer_end_date >= Date.now()) {
-                                        var discount = unit_price - offer_price;
-                                        var sale_price = offer_price;
-                                        // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
-                                        var sub_total = sale_price;
+                                    // For other warehouses, set sale price automatically
+                                    if (offer_price > 0 && Date.parse(response.offer_start_date) <= Date.now() && Date.parse(response.offer_end_date) >= Date.now()) {
+                                        sale_price = offer_price;
                                     } else {
-                                        var sale_price = unit_price;
-                                        var discount = 0;
-                                        // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
-                                        var sub_total = sale_price;
+                                        sale_price = unit_price;
                                     }
-                                    // console.log(response.id);
-                                    var ckdup = $('#checkDuplicate_' + response.product_id + '')
-                                        .val();
-                                    if (ckdup) {
-                                        var oldQty = $('#quantity_' + response.product_id + '')
-                                            .val();
-                                        oldQty++;
-                                        var total_amount = sale_price * oldQty;
-                                        // alert(total_amount);
-                                        $('#subTotal_' + response.product_id + '').html(
-                                            total_amount);
-                                        $('#quantity_' + response.product_id + '').val(oldQty);
-                                        sales_get_total_amount_quantity();
-                                    } else {
-                                        $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
-                                        <td class="text-center">${response.last_sl+1}</td>
-                                        <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
-                                            ${response.sku} - ${response.name}
-                                            <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
-                                        </td>
-                                        <td class="text-center">${unit_price}</td>
-                                        <td>
-                                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"
-                                            onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})" onblur="checkPrice(${ response.product_id },${ response.cost_price },${sale_price},${response.warehouse_id})">
-                                        </td>
-                                        <td>
-                                            <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
-                                            onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
-                                        </td>
-                                        <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
-                                        <td style="width: 30px !important; text-align: center;">
-                                            <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
-                                        </td>
-                                    </tr>`);
-                                        var ntitems = titems + 1;
-                                        $('#titems').html(ntitems);
-                                        $('#titem').val(ntitems);
-
-                                        sales_get_total_amount_quantity();
-                                    }
+                                    total_amount = sale_price; 
                                 }
 
+                                var ckdup = $('#checkDuplicate_' + response.product_id).val();
+                                if (ckdup) {
+                                    var oldQty = $('#quantity_' + response.product_id).val();
+                                    oldQty++;
+                                    var total_amount = sale_price * oldQty;
+                                    $('#subTotal_' + response.product_id).html(total_amount);
+                                    $('#quantity_' + response.product_id).val(oldQty);
+									if (warehouse_id != 2 || warehouse_id != 3) {
+										sales_get_total_amount_quantity();
+									}
+                                } else {
+                                    $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                        <td class="text-center">${response.last_sl + 1}</td>
+                                        <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                            ${response.sku} - ${response.name}
+                                            <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                        </td>
+                                        <td class="text-center">${unit_price}</td>
+                                        <td>
+                                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"
+                                                onKeyup="salePriceCheck(${response.product_id}, ${warehouse_id})"
+                                                onChange="salePriceCheck(${response.product_id}, ${warehouse_id})"
+                                                onblur="checkPrice(${response.product_id}, ${response.cost_price}, ${sale_price}, ${warehouse_id})">
+                                        </td>
+                                        <td>
+                                            <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${quantity}" class="form-control"
+                                                onKeyup="maxMumQuentityCheck(${response.product_id}, ${warehouse_id})"
+                                                onChange="maxMumQuentityCheck(${response.product_id}, ${warehouse_id})">
+                                        </td>
+                                        <td class="text-right" id="subTotal_${response.product_id}">${total_amount}</td>
+                                        <td style="width: 30px !important; text-align: center;">
+                                            <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"></i>
+                                        </td>
+                                    </tr>`);
+                                    var ntitems = titems + 1;
+                                    $('#titems').html(ntitems);
+                                    $('#titem').val(ntitems);
+                                    if (warehouse_id != 2 || warehouse_id != 3) {
+										sales_get_total_amount_quantity();
+									}
+                                }
                             }
-                            sales_get_total_amount_quantity();
+                            if (warehouse_id != 2 || warehouse_id != 3) {
+								sales_get_total_amount_quantity();
+							}
                             $(event.target).autocomplete("close");
                         },
+
                         dataType: 'json',
                         maxResults: 10,
                         delay: 100
@@ -1051,7 +999,9 @@
                                     // alert(total_amount);
                                     $('#subTotal_' + response.product_id + '').html(total_amount);
                                     $('#quantity_' + response.product_id + '').val(oldQty);
-                                    sales_get_total_amount_quantity();
+                                    if (warehouse_id != 2 || warehouse_id != 3) {
+										sales_get_total_amount_quantity();
+									}
                                 } else {
                                     $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
                                         <td class="text-center">${response.last_sl+1}</td>
@@ -1077,7 +1027,9 @@
                                     $('#titems').html(ntitems);
                                     $('#titem').val(ntitems);
 
-                                    sales_get_total_amount_quantity();
+                                    if (warehouse_id != 2 || warehouse_id != 3) {
+										sales_get_total_amount_quantity();
+									}
                                 }
 
                             } else {
@@ -1112,7 +1064,9 @@
                                     // alert(total_amount);
                                     $('#subTotal_' + response.product_id + '').html(total_amount);
                                     $('#quantity_' + response.product_id + '').val(oldQty);
-                                    sales_get_total_amount_quantity();
+                                    if (warehouse_id != 2 || warehouse_id != 3) {
+										sales_get_total_amount_quantity();
+									}
                                 } else {
                                     $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
                                     <td class="text-center">${response.last_sl+1}</td>
@@ -1138,14 +1092,18 @@
                                     $('#titems').html(ntitems);
                                     $('#titem').val(ntitems);
 
-                                    sales_get_total_amount_quantity();
+                                   if (warehouse_id != 2 || warehouse_id != 3) {
+										sales_get_total_amount_quantity();
+									}
                                 }
 
                             }
 
 
                         }
-                        sales_get_total_amount_quantity();
+                        if (warehouse_id != 2 || warehouse_id != 3) {
+							sales_get_total_amount_quantity();
+						}
                     },
                     dataType: 'json',
                     maxResults: 10,
@@ -1760,6 +1718,7 @@
 
         // }
     </script>
+    
     <script>
      //checkPrice
      function checkPrice(product_id, cost_price, sale_price, warehouse_id) {
@@ -1778,57 +1737,57 @@
 
      $("#add_customer").autocomplete({
 
-minLength: 2,
-source: function(request, response) {
-    $.ajax({
-        type: "get",
-        url: '{{ URL::route('admin.customer.search_product_for_people') }}',
-        data: {
-            term: request.term
+        minLength: 2,
+        source: function(request, response) {
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.customer.search_product_for_people') }}',
+                data: {
+                    term: request.term
+                },
+                success: response,
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+
         },
-        success: response,
-        dataType: 'json',
-        maxResults: 10,
-        delay: 100
-    });
 
-},
+        // response: function(event, ui){
+        // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+        // },
+        //minLength: 2,
+        autoFocus: true,
+        open: function(event) {},
+        close: function() {},
+        focus: function(event, ui) {
 
-// response: function(event, ui){
-// ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
-// },
-//minLength: 2,
-autoFocus: true,
-open: function(event) {},
-close: function() {},
-focus: function(event, ui) {
+        },
+        open: function() {
+            //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+        },
+        select: function(event, ui) {
+            var product_id = ui.item.data;
+            // console.log(product_id);
+            $("#customer_id").val(product_id);
+            // $.ajax({
+            //     type: "get",
+            //     url: '{{ URL::route('admin.report.report_by_product') }}',
+            //     data: {
+            //         product_id: product_id,
+            //     },
+            //     success: function(response) {
+            //         console.log(response.term);
+            //         // $("#add_item").val('');
+            //         $("#reportResult").html(response.html);
 
-},
-open: function() {
-    //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
-},
-select: function(event, ui) {
-    var product_id = ui.item.data;
-    // console.log(product_id);
-    $("#customer_id").val(product_id);
-    // $.ajax({
-    //     type: "get",
-    //     url: '{{ URL::route('admin.report.report_by_product') }}',
-    //     data: {
-    //         product_id: product_id,
-    //     },
-    //     success: function(response) {
-    //         console.log(response.term);
-    //         // $("#add_item").val('');
-    //         $("#reportResult").html(response.html);
+            //     },
+            //     dataType: 'json',
+            //     maxResults: 10,
+            //     delay: 100
+            // });
 
-    //     },
-    //     dataType: 'json',
-    //     maxResults: 10,
-    //     delay: 100
-    // });
-
-}
-});
- </script>
+        }
+        });
+    </script>
 @endpush
