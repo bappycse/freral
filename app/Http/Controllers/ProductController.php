@@ -1573,7 +1573,7 @@ class ProductController extends Controller
         $price = 0; 
         $sales_price = 0; 
         $offer_price = 0;
-        $last_cost_price = $product_details->last_cost_price;
+        $last_cost_price = $product_details->last_cost_price ? $product_details->last_cost_price : 0;
        } else {
         $sales_price = $type == 3 ? $sale_price : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
 
