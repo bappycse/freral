@@ -1108,7 +1108,7 @@
 
                                 $('#cart_quantity').val(1);
                                 var unit_price = response.unit_price;
-                                var unit_price = response.last_cost_price;
+                                var last_cost_price = response.last_cost_price;
                                 var mrp_price = response.price;
                                 var offer_price = response.offer_price;
                                 var quantity = response.quantity;
