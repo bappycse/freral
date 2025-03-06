@@ -1203,7 +1203,7 @@
                         $.each(response, function(key, value) {
                             $('#cart_quantity').val(1);
                             var unit_price = value.price;
-                            var unit_price = value.last_cost_price;
+                            var last_cost_price = value.last_cost_price;
                             var adminsaleing_price = value.adminsaleing_price;
                             var offer_price = value.offer_price;
                             var quantity = value.quantity;
