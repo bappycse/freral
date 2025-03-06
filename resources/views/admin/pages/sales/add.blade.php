@@ -1108,6 +1108,7 @@
 
                                 $('#cart_quantity').val(1);
                                 var unit_price = response.unit_price;
+                                var unit_price = response.last_cost_price;
                                 var mrp_price = response.price;
                                 var offer_price = response.offer_price;
                                 var quantity = response.quantity;
@@ -1145,6 +1146,7 @@
                                         ${response.sku} - ${response.name}
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
                                     </td>
+                                    <td class="text-center">${last_cost_price}</td>
                                     <td class="text-center">${unit_price}</td>
                                     <td>
                                         <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"
@@ -1201,6 +1203,7 @@
                         $.each(response, function(key, value) {
                             $('#cart_quantity').val(1);
                             var unit_price = value.price;
+                            var unit_price = value.last_cost_price;
                             var adminsaleing_price = value.adminsaleing_price;
                             var offer_price = value.offer_price;
                             var quantity = value.quantity;
@@ -1229,6 +1232,7 @@
                                 <td class="text-center">${key+1}</td>
                                 <td onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
                                     ${value.sku} - ${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
+                                <td class="text-center">${last_cost_price}</td>
                                 <td class="text-center">${unit_price}</td>
                                 <td>
                                     <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
