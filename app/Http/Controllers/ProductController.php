@@ -1538,7 +1538,7 @@ class ProductController extends Controller
 			// Add product to cart if not found
 			if (!$product_found) {
 				$product_details['last_sl'] = $cart_product_list ? count($cart_product_list) : 0;
-				$new_product['last_sl'] = $cart_product_list ? count($cart_product_list) : 0;
+				//$new_product['last_sl'] = $cart_product_list ? count($cart_product_list) : 0;
 				$order_warehouse_customer = $request->session()->get('order_warehouse_customer');
 				if (!$order_warehouse_customer) {
 					$order_warehouse_customers = array(
@@ -1607,6 +1607,7 @@ class ProductController extends Controller
 			"offer_start_date" => $is_web_2 ? $product_details->offer_start_date_2 : $product_details->offer_start_date,
 			"offer_end_date" => $is_web_2 ? $product_details->offer_end_date_2 : $product_details->offer_end_date,
 			"customer_id" => $customer_id,
+			"last_sl" => $product_details->last_sl,
 		];
 	}
 
