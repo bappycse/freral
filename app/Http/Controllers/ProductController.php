@@ -1546,27 +1546,42 @@ class ProductController extends Controller
 						"customer_id" => $customer_id,
 						"web_id" =>  $web_id ?? '',
 
-
 					);
 					$request->session()->put('order_warehouse_customer', $order_warehouse_customers);
 				}
-				$new_product = $this->prepareProductData($product_details, $sale_quantity, $sale_price, $web_id, $type, $customer_id);
+				$new_product = $this->prepareProductData($product_details, $sale_quantity, $sale_price, $web_id, $type, $customer_id, $warehouse_id);
 				$cart_product_list[] = $new_product;
-			}
+                
+                 $request->session()->put('cart_product_list', $cart_product_list);
+               return response()->json($new_product);
+			}else{
+            
+                $request->session()->put('cart_product_list', $cart_product_list);
+                return response()->json($item);
+                
+            }
 
-			$request->session()->put('cart_product_list', $cart_product_list);
-			return response()->json($product_details);
 		} else {
 			return response()->json(['msg' => "Quantity not found!", 'data' => 0]);
 		}
 	}
 
-	/**
-	 * Prepare product data for adding to the cart.
-	 */
-	private function prepareProductData($product_details, $sale_quantity, $sale_price, $web_id, $type, $customer_id)
+	private function prepareProductData($product_details, $sale_quantity, $sale_price, $web_id, $type, $customer_id, $warehouse_id)
 	{
 		$is_web_2 = ($web_id == 2);
+       if ($warehouse_id == 2 || $warehouse_id == 3) {
+        $price = 0; 
+        $sales_price = 0; 
+        $offer_price = 0;
+        $last_cost_price = $product_details->last_cost_price;
+       } else {
+        $sales_price = $type == 3 ? $sale_price : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
+
+        $offer_price = $type == 3 ? 0 : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
+        $price=$is_web_2 ? $product_details->price_2 : $product_details->price; 
+        
+       }
+       
 
 		return [
 			"product_id" => $product_details->product_id,
@@ -1578,10 +1593,12 @@ class ProductController extends Controller
 			"product_size_id" => $product_details->product_size_id,
 			"product_color_id" => $product_details->product_color_id,
 			"cost_price" => $product_details->cost_price,
-			"price" => $is_web_2 ? $product_details->price_2 : $product_details->price,
-			"sale_price" => $type == 3 ? $sale_price : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price),
+			"last_cost_price" => $last_cost_price,
+			"price" => $price,
+			"unit_price" => $is_web_2 ? $product_details->price_2 : $product_details->price,
+			"sale_price" => $sales_price,
 			"adminsaleing_price" => $type == 3 ? $sale_price : 0,
-			"offer_price" => $type == 3 ? 0 : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price),
+			"offer_price" => $offer_price,
 			"quantity" => $product_details->quantity,
 			"sale_quantity" => $sale_quantity,
 			"tax_rate" => $product_details->tax_rate,
@@ -1590,6 +1607,12 @@ class ProductController extends Controller
 			"customer_id" => $customer_id,
 		];
 	}
+
+
+
+
+
+
 
 	/**
 	 * Get tier price based on the quantity.
