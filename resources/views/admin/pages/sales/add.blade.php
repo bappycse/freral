@@ -282,7 +282,7 @@
                                                     <tr>
                                                         <th>SL</th>
                                                         <th style="width: 40%">Product (Code - Name)</th>
-                                                        <th style="width: 100px">L.&nbsp;Price</th>
+                                                        <th style="width: 100px">L.&nbsp;P.Price</th>
                                                         <th >Unit&nbsp;Price</th>
                                                         <th style="width: 120px">Sale Price</th>
                                                         <th>Quantity</th>
@@ -876,6 +876,7 @@
                                 if (web_id == 2) {
                                     $('#cart_quantity').val(1);
                                     var unit_price = response.price_2;
+                                    var last_cost_price = response.last_cost_price;
                                     var offer_price = response.offer_price_2;
                                     var quantity = response.quantity;
                                     // var tax_rate = response.tax_rate;
@@ -915,6 +916,7 @@
                                             ${response.sku} - ${response.name}
                                             <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
                                         </td>
+                                        <td class="text-center">${last_cost_price}</td>
                                         <td class="text-center">${unit_price}</td>
                                         <td>
                                             <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"
@@ -1043,6 +1045,7 @@
 
                                 $('#cart_quantity').val(1);
                                 var unit_price = response.price_2;
+                                var last_cost_price = response.last_cost_price;
                                 var offer_price = response.offer_price_2;
                                 var quantity = response.quantity;
                                 // var tax_rate = response.tax_rate;
@@ -1079,6 +1082,7 @@
                                         ${response.sku} - ${response.name}
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
                                     </td>
+                                    <td class="text-center">${last_cost_price}</td>
                                     <td class="text-center">${unit_price}</td>
                                     <td>
                                         <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"
