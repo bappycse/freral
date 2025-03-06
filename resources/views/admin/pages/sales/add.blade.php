@@ -281,10 +281,10 @@
                                                 <thead>
                                                     <tr>
                                                         <th>SL</th>
-                                                        <th style="width: 50%">Product (Code - Name)</th>
+                                                        <th style="width: 40%">Product (Code - Name)</th>
                                                         <th style="width: 100px">L.&nbsp;Price</th>
-                                                        <th style="width: 100px">Unit&nbsp;Price</th>
-                                                        <th>Sale Price</th>
+                                                        <th >Unit&nbsp;Price</th>
+                                                        <th style="width: 120px">Sale Price</th>
                                                         <th>Quantity</th>
                                                         <th>Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th>Action</th>
