@@ -3,30 +3,26 @@
     Customer Details
 @endsection
 @php
-	$total_payment_without_order_id =0;
+    $total_payment_without_order_id = 0;
 @endphp
 @forelse ($data['payment_without_order_id'] as $item)
-	
-			@php
-				$total_payment_without_order_id += $item->amount;
-			@endphp
-			{{ number_format($item->amount, 2) }}
-		
+    @php
+        $total_payment_without_order_id += $item->amount;
+    @endphp
+    {{ number_format($item->amount, 2) }}
+
 @empty
-	
 @endforelse
 @php
-	$total_return_without_order_id =0;
-@endphp	
+    $total_return_without_order_id = 0;
+@endphp
 @forelse ($data['return_without_order_id'] as $item)
-	
-			@php
-				$total_return_without_order_id += $item->total_amount;
-			@endphp
-			{{ number_format($item->total_amount, 2) }}
-		
+    @php
+        $total_return_without_order_id += $item->total_amount;
+    @endphp
+    {{ number_format($item->total_amount, 2) }}
+
 @empty
-	
 @endforelse
 @section('content')
     <div class="row">
@@ -50,7 +46,7 @@
                         <div class="col-sm-6">
                             <div class="small-box padding1010 col-sm-4 bblue">
                                 <h3>{{ number_format(intval($data['total_amount']), 2) }}</h3>
-                               
+
 
                                 <p>Net Sales Amount</p>
                             </div>
@@ -61,19 +57,25 @@
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
                                 <h3>
-								@php
-								
-									$total_due_amount=number_format(intval($data['total_amount']) - intval($data['total_payment_amount'])-$total_payment_without_order_id-$total_return_without_order_id, 2);
-								@endphp
-								{{ $total_due_amount }}
+                                    @php
+
+                                        $total_due_amount = number_format(
+                                            intval($data['total_amount']) -
+                                                intval($data['total_payment_amount']) -
+                                                $total_payment_without_order_id -
+                                                $total_return_without_order_id,
+                                            2,
+                                        );
+                                    @endphp
+                                    {{ $total_due_amount }}
                                 </h3>
 
-                                
-								@if($total_due_amount<0)
-										<p>Advance Paid</p>
-								@else
-										<p>Due Amount</p>
-								@endif
+
+                                @if ($total_due_amount < 0)
+                                    <p>Advance Paid</p>
+                                @else
+                                    <p>Due Amount</p>
+                                @endif
                             </div>
                         </div>
                         <div class="col-sm-6">
@@ -267,146 +269,166 @@
 
                                             <tbody>
                                                 @forelse ($data['sales'] as $item)
-													@if($item->order_status!=0)
-                                                    <tr>
-                                                        <td class="text-center">{{ $loop->iteration }}</td>
-                                                        <td class="text-center"
-                                                            onClick="saleDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">
-                                                            {{ $item->order_date }}</td>
-                                                        <td class="text-center" class="text-center"
-                                                            onClick="saleDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">
-                                                            @php
-                                                                $extrastr = $item->id;
-                                                                if (strlen($item->id) < 6) {
-                                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-                                                            } @endphp
-                                                            ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
-                                                        </td>
-                                                        <td class="text-center" class="text-center"
-                                                            onClick="saleDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">
-                                                            {{ $item->user ? ucfirst($item->user->name) : '' }}</td>
-                                                        <td class="text-center" class="text-center"
-                                                            onClick="saleDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">
-                                                            {{ $item->customer ? ucfirst($item->customer->name) : $item->name }}
-                                                        </td>
-                                                        <td class="text-center" class="text-center"
-                                                            onClick="saleDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">
-                                                            {{ ucfirst($item->warehouse->name) }}</td>
-                                                        <td class="text-right" class="text-center"
-                                                            onClick="saleDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">
-                                                            @php
-                                                                $grand_qty += $item->total_qty;
-                                                            @endphp
-                                                            <strong>{{ $item->total_qty }}</strong>
-                                                        </td>
-                                                        <td class="text-right" class="text-center"
-                                                            onClick="saleDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">
-                                                            @php
-                                                                $total += $item->grand_total;
-                                                            @endphp
-                                                            <strong>{{ $item->grand_total }}</strong>
-                                                        </td>
-                                                        <td class="text-right" class="text-center"
-                                                            onClick="saleDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">
-                                                            @php
-                                                                $total_paid += $item->paid;
-                                                            @endphp
-                                                            <strong>{{ $item->paid }}</strong>
-                                                        </td>
-                                                        <td class="text-right" class="text-center"
-                                                            onClick="saleDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">
-                                                            @php
-                                                                $total_due += $item->due;
-                                                            @endphp
-                                                            <strong>{{ $item->due }}</strong>
-                                                        </td>
-                                                        <td class="text-center" class="text-center"
-                                                            onClick="saleDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">
-                                                            <div class="text-center">
+                                                    @if ($item->order_status != 0)
+                                                        <tr>
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $item->order_date }}</td>
+                                                            <td class="text-center" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                @php
+                                                                    $extrastr = $item->id;
+                                                                    if (strlen($item->id) < 6) {
+                                                                        $extrastr = substr(
+                                                                            '000000',
+                                                                            0,
+                                                                            floor(6 - strlen($item->id)),
+                                                                        );
+                                                                } @endphp
+                                                                ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                                                            </td>
+                                                            <td class="text-center" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $item->user ? ucfirst($item->user->name) : '' }}</td>
+                                                            <td class="text-center" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $item->customer ? ucfirst($item->customer->name) : $item->name }}
+                                                            </td>
+                                                            <td class="text-center" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ ucfirst($item->warehouse->name) }}</td>
+                                                            <td class="text-right" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                @php
+                                                                    $grand_qty += $item->total_qty;
+                                                                @endphp
+                                                                <strong>{{ $item->total_qty }}</strong>
+                                                            </td>
+                                                            <td class="text-right" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                @php
+                                                                    $total += $item->grand_total;
+                                                                @endphp
+                                                                <strong>{{ $item->grand_total }}</strong>
+                                                            </td>
+                                                            <td class="text-right" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                @php
+                                                                    $total_paid += $item->paid;
+                                                                @endphp
+                                                                <strong>{{ $item->paid }}</strong>
+                                                            </td>
+                                                            <td class="text-right" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                @php
+                                                                    $total_due += $item->due;
+                                                                @endphp
+                                                                <strong>{{ $item->due }}</strong>
+                                                            </td>
+                                                            <td class="text-center" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                <div class="text-center">
 
-                                                                @if ($item->payment_status == 2)
-                                                                    <span class="label label-warning">
-                                                                        {{ 'Partial' }}</span>
-                                                                @elseif($item->payment_status == 0)
-                                                                    <span class="label label-danger">
-                                                                        {{ 'Due' }}</span>
-                                                                @elseif($item->payment_status == 1)
-                                                                    <span class="label label-success">
-                                                                        {{ 'Paid' }}</span>
-                                                                @endif
+                                                                    @if ($item->payment_status == 2)
+                                                                        <span class="label label-warning">
+                                                                            {{ 'Partial' }}</span>
+                                                                    @elseif($item->payment_status == 0)
+                                                                        <span class="label label-danger">
+                                                                            {{ 'Due' }}</span>
+                                                                    @elseif($item->payment_status == 1)
+                                                                        <span class="label label-success">
+                                                                            {{ 'Paid' }}</span>
+                                                                    @endif
 
-                                                            </div>
-                                                        </td>
-														<td>
-															<div class="text-center">
-																<div class="btn-group text-left">
-																	<button type="button"
-																		class="btn btn-default btn-xs btn-primary dropdown-toggle"
-																		data-toggle="dropdown">Actions <span
-																			class="caret"></span></button>
-																	<ul class="dropdown-menu pull-right" role="menu">
-																		<li>
-																			<a href="{{ route('admin.sales.view', $item->id) }}"><i
-																					class="fa fa-file-text-o"></i> Sale Details</a>
-																		</li>
-																		@if ($item->order_status == 0 || $item->order_status == 4 || $item->order_status == 5 || $item->order_status == 6)
-																		@else
-																			<li><a href="{{ route('admin.sales.edit', $item->id) }}"
-																					class="sledit"> <i class="fa fa-edit"></i>Edit
-																					Sale</a>
-																			</li>
-																			<li><a href="#" onClick="addressEdit({{ $item->id }})" data-toggle="modal" data-target="#modaladdressform"
-																					class="sledit"> <i class="fa fa-edit"></i>Edit
-																					Order Address</a>
-																			</li>
-																		@endif
-																		{{-- <li>
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                <div class="text-center">
+                                                                    <div class="btn-group text-left">
+                                                                        <button type="button"
+                                                                            class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                                            data-toggle="dropdown">Actions <span
+                                                                                class="caret"></span></button>
+                                                                        <ul class="dropdown-menu pull-right"
+                                                                            role="menu">
+                                                                            <li>
+                                                                                <a
+                                                                                    href="{{ route('admin.sales.view', $item->id) }}"><i
+                                                                                        class="fa fa-file-text-o"></i> Sale
+                                                                                    Details</a>
+                                                                            </li>
+                                                                            @if ($item->order_status == 0 || $item->order_status == 4 || $item->order_status == 5 || $item->order_status == 6)
+                                                                            @else
+                                                                                <li><a href="{{ route('admin.customer.customer_sales_edit', $item->id) }}"
+                                                                                        class="sledit"> <i
+                                                                                            class="fa fa-edit"></i>Edit
+                                                                                        Sale</a>
+                                                                                </li>
+                                                                                <li><a href="#"
+                                                                                        onClick="addressEdit({{ $item->id }})"
+                                                                                        data-toggle="modal"
+                                                                                        data-target="#modaladdressform"
+                                                                                        class="sledit"> <i
+                                                                                            class="fa fa-edit"></i>Edit
+                                                                                        Order Address</a>
+                                                                                </li>
+                                                                            @endif
+                                                                            {{-- <li>
 																			<a href=""><i class="fa fa-plus-circle"></i> Duplicate
 																				Sale</a>
 																		</li> --}}
-																		<li><a href=""
-																				onClick="paymentDetails({{ $item->id }})"
-																				data-toggle="modal" data-target="#payment"><i
-																					class="fa fa-money"></i> View Payments</a></li>
-																		@if ($item->payment_status == 1 || $item->order_status == 0)
-																		@else
-																			<li><a href="" data-toggle="modal"
-																					data-target="#addPaymentForm"
-																					onClick="addPayment({{ $item->id }})"><i
-																						class="fa fa-money"></i> Add Payment</a>
-																			</li>
-																		@endif
-																		<li><a href="{{ route('admin.sales.printInvoice', $item->id) }}"
-																				target="_blank"><i class="fa fa-print"></i> Print
-																				invoice</a>
-																		</li>
-																		<li><a href="" data-toggle="modal"
-																				data-target="#myModal"><i class="fa fa-envelope"></i>
-																				Email Sale </a>
-																		</li>
-																		@if ($item->order_status == 4 || $item->order_status == 5 || $item->order_status == 0 || $item->total_qty <= 0)
-																		@else
-																			<li><a href="{{ route('admin.sales.return', $item->id) }}">
-																					<i class="fa fa-angle-double-left"></i> Return Sale</a>
-																			</li>
-																		@endif
-																		
-																	</ul>
-																</div>
-															</div>
-														</td>
-                                                    </tr>
-													@endif
+                                                                            <li><a href=""
+                                                                                    onClick="paymentDetails({{ $item->id }})"
+                                                                                    data-toggle="modal"
+                                                                                    data-target="#payment"><i
+                                                                                        class="fa fa-money"></i> View
+                                                                                    Payments</a></li>
+                                                                            @if ($item->payment_status == 1 || $item->order_status == 0)
+                                                                            @else
+                                                                                <li><a href="" data-toggle="modal"
+                                                                                        data-target="#addPaymentForm"
+                                                                                        onClick="addPayment({{ $item->id }})"><i
+                                                                                            class="fa fa-money"></i> Add
+                                                                                        Payment</a>
+                                                                                </li>
+                                                                            @endif
+                                                                            <li><a href="{{ route('admin.sales.printInvoice', $item->id) }}"
+                                                                                    target="_blank"><i
+                                                                                        class="fa fa-print"></i> Print
+                                                                                    invoice</a>
+                                                                            </li>
+                                                                            <li><a href="" data-toggle="modal"
+                                                                                    data-target="#myModal"><i
+                                                                                        class="fa fa-envelope"></i>
+                                                                                    Email Sale </a>
+                                                                            </li>
+                                                                            @if ($item->order_status == 4 || $item->order_status == 5 || $item->order_status == 0 || $item->total_qty <= 0)
+                                                                            @else
+                                                                                <li><a
+                                                                                        href="{{ route('admin.sales.return', $item->id) }}">
+                                                                                        <i
+                                                                                            class="fa fa-angle-double-left"></i>
+                                                                                        Return Sale</a>
+                                                                                </li>
+                                                                            @endif
+
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    @endif
                                                 @empty
                                                     <tr>
                                                         <td colspan="11" class="text-center">No Data Found</td>
@@ -421,7 +443,7 @@
                                                     <th class="text-right">{{ number_format($total, 2) }}
                                                     </th>
                                                     <th class="text-right">{{ number_format($total_paid, 2) }}
-													</th>
+                                                    </th>
                                                     <th class="text-right">{{ number_format($total_due, 2) }}</th>
                                                     <th></th>
                                                     <th></th>
@@ -575,12 +597,29 @@
                                                                 if ($item->order) {
                                                                     $extrastr = $item->order->id;
                                                                     if (strlen($item->order->id) < 6) {
-                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
+                                                                        $extrastr = substr(
+                                                                            '000000',
+                                                                            0,
+                                                                            floor(6 - strlen($item->order->id)),
+                                                                        );
                                                                     }
-                                                                    $ordId = 'ORD-' . date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id;
-                                                                }else{
-																	$ordId = 'ORDWOID-' . date('Ymd', strtotime($item->return_date)) . '-' . $extrastr . $item->id;
-																}
+                                                                    $ordId =
+                                                                        'ORD-' .
+                                                                        date(
+                                                                            'Ymd',
+                                                                            strtotime($item->order->order_date),
+                                                                        ) .
+                                                                        '-' .
+                                                                        $extrastr .
+                                                                        $item->order->id;
+                                                                } else {
+                                                                    $ordId =
+                                                                        'ORDWOID-' .
+                                                                        date('Ymd', strtotime($item->return_date)) .
+                                                                        '-' .
+                                                                        $extrastr .
+                                                                        $item->id;
+                                                                }
                                                             @endphp
                                                             {{ $ordId }}
                                                         </td>
@@ -637,7 +676,7 @@
                             });
                         });
                     </script>
-					
+
                     <div class="box payments-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-money nb"></i>Customer Payments Report
@@ -743,72 +782,94 @@
                                             @endphp
                                             <tbody>
                                                 @forelse ($data['sales'] as $item)
-													@if($item->order_status!=0)
-														<tr>
-															<td class="text-center">{{ $loop->iteration }}</td>
-															<td class="text-center">{{ $item->order_date }}</td>
-															<td class="text-center">
-																@php
-																	$ordId = '';
-																	if ($item->id) {
-																		$extrastr = $item->id;
-																		if (strlen($item->id) < 6) {
-																			$extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-																		}
-																		$ordId = 'ORD-' . date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id;
-																	}else{
-																		$ordId = 'ORDWOID-' . date('Ymd', strtotime($item->return_date)) . '-' .$item->id;
-																	}
-																@endphp
-																{{ $ordId }}
-															</td>
-															<td class="text-right">
-																@php
-																	$order_return_amount = 0;
-																	if ($item->product_return) {
-																		$order_return_amount = $item->product_return->order_return_amount;
-																		
-																	}
-																	$item_order_amount = $item->grand_total + $order_return_amount;
-																	$total_order_amount += $item->grand_total + $order_return_amount;
-																@endphp
-																{{ number_format($item_order_amount, 2) }}
-															</td>
-															<td class="text-right">
-																@php
-																	if ($item->product_return) {
-																		$order_return_amount = $item->product_return->order_return_amount;
-																		$total_return_amount += $order_return_amount;
-																	}
-																@endphp
-																{{ number_format($order_return_amount, 2) }}
-															</td>
-															<td class="text-right">
-																@php
-																	$net_order_cost = intval($item_order_amount-$order_return_amount);
-																	$total_net_order_cost += $net_order_cost;
-																@endphp
-																{{ number_format($net_order_cost, 2) }}
-															</td>
-															<td class="text-right">
-																@php
-																	$order_payment_amount = 0;
-																	if ($item->customer_payment) {
-																		$order_payment_amount = $item->customer_payment->order_payment_amount;
-																		$total_payment_amount += $order_payment_amount;
-																	}
-																@endphp
-																{{ number_format($order_payment_amount, 2) }}
-															</td>
-															<td class="text-right">
-																@php
-																	$balance = intval($net_order_cost-$order_payment_amount);
-																	$total_blance += $balance;
-																@endphp
-																{{ number_format($balance, 2) }}
-															</td>
-														</tr>
-													@endif
+                                                    @if ($item->order_status != 0)
+                                                        <tr>
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td class="text-center">{{ $item->order_date }}</td>
+                                                            <td class="text-center">
+                                                                @php
+                                                                    $ordId = '';
+                                                                    if ($item->id) {
+                                                                        $extrastr = $item->id;
+                                                                        if (strlen($item->id) < 6) {
+                                                                            $extrastr = substr(
+                                                                                '000000',
+                                                                                0,
+                                                                                floor(6 - strlen($item->id)),
+                                                                            );
+                                                                        }
+                                                                        $ordId =
+                                                                            'ORD-' .
+                                                                            date('Ymd', strtotime($item->order_date)) .
+                                                                            '-' .
+                                                                            $extrastr .
+                                                                            $item->id;
+                                                                    } else {
+                                                                        $ordId =
+                                                                            'ORDWOID-' .
+                                                                            date('Ymd', strtotime($item->return_date)) .
+                                                                            '-' .
+                                                                            $item->id;
+                                                                    }
+                                                                @endphp
+                                                                {{ $ordId }}
+                                                            </td>
+                                                            <td class="text-right">
+                                                                @php
+                                                                    $order_return_amount = 0;
+                                                                    if ($item->product_return) {
+                                                                        $order_return_amount =
+                                                                            $item->product_return->order_return_amount;
+                                                                    }
+                                                                    $item_order_amount =
+                                                                        $item->grand_total + $order_return_amount;
+                                                                    $total_order_amount +=
+                                                                        $item->grand_total + $order_return_amount;
+                                                                @endphp
+                                                                {{ number_format($item_order_amount, 2) }}
+                                                            </td>
+                                                            <td class="text-right">
+                                                                @php
+                                                                    if ($item->product_return) {
+                                                                        $order_return_amount =
+                                                                            $item->product_return->order_return_amount;
+                                                                        $total_return_amount += $order_return_amount;
+                                                                    }
+                                                                @endphp
+                                                                {{ number_format($order_return_amount, 2) }}
+                                                            </td>
+                                                            <td class="text-right">
+                                                                @php
+                                                                    $net_order_cost = intval(
+                                                                        $item_order_amount - $order_return_amount,
+                                                                    );
+                                                                    $total_net_order_cost += $net_order_cost;
+                                                                @endphp
+                                                                {{ number_format($net_order_cost, 2) }}
+                                                            </td>
+                                                            <td class="text-right">
+                                                                @php
+                                                                    $order_payment_amount = 0;
+                                                                    if ($item->customer_payment) {
+                                                                        $order_payment_amount =
+                                                                            $item->customer_payment
+                                                                                ->order_payment_amount;
+                                                                        $total_payment_amount += $order_payment_amount;
+                                                                    }
+                                                                @endphp
+                                                                {{ number_format($order_payment_amount, 2) }}
+                                                            </td>
+                                                            <td class="text-right">
+                                                                @php
+                                                                    $balance = intval(
+                                                                        $net_order_cost - $order_payment_amount,
+                                                                    );
+                                                                    $total_blance += $balance;
+                                                                @endphp
+                                                                {{ number_format($balance, 2) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
                                                 @empty
                                                     <tr>
                                                         <td colspan="8" class="text-center">No Data Found</td>
@@ -836,21 +897,30 @@
                                                         <td class="text-center">{{ $loop->iteration }}</td>
                                                         <td class="text-center">{{ $item->return_date }}</td>
                                                         <td>
-														@php
-														$ordId='';
-															if ($item->id) {
-																$extrastr = $item->id;
-																if (strlen($item->id) < 6){
-																	$extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-																}
-																$ordId = 'ORDWOID-' . date('Ymd', strtotime($item->return_date)) . '-' . $extrastr . $item->id;
-															}
-														@endphp
-														{{ $ordId }}
-														</td>
+                                                            @php
+                                                                $ordId = '';
+                                                                if ($item->id) {
+                                                                    $extrastr = $item->id;
+                                                                    if (strlen($item->id) < 6) {
+                                                                        $extrastr = substr(
+                                                                            '000000',
+                                                                            0,
+                                                                            floor(6 - strlen($item->id)),
+                                                                        );
+                                                                    }
+                                                                    $ordId =
+                                                                        'ORDWOID-' .
+                                                                        date('Ymd', strtotime($item->return_date)) .
+                                                                        '-' .
+                                                                        $extrastr .
+                                                                        $item->id;
+                                                                }
+                                                            @endphp
+                                                            {{ $ordId }}
+                                                        </td>
                                                         <td></td>
                                                         <td class="text-right">
-                                                            
+
                                                             {{ number_format($item->total_amount, 2) }}
                                                         </td>
                                                         <td></td>
@@ -872,13 +942,13 @@
                                                         <td class="text-center">{{ $loop->iteration }}</td>
                                                         <td class="text-center">{{ $item->date }}</td>
                                                         <td>
-														
-														</td>
+
+                                                        </td>
                                                         <td></td>
                                                         <td></td>
                                                         <td></td>
                                                         <td class="text-right">
-                                                            
+
                                                             {{ number_format($item->amount, 2) }}
                                                         </td>
                                                         <td class="text-right">{{ number_format($item->amount, 2) }}
@@ -906,7 +976,7 @@
                                                         {{ number_format($total_payment_amount + $total_payment_without_order_id, 2) }}
                                                     </th>
                                                     <th class="text-right">
-                                                        {{ number_format($total_order_amount-$total_return_amount - $total_return_without_order_id - $total_payment_amount - $total_payment_without_order_id, 2) }}
+                                                        {{ number_format($total_order_amount - $total_return_amount - $total_return_without_order_id - $total_payment_amount - $total_payment_without_order_id, 2) }}
                                                     </th>
                                                 </tr>
                                             </tfoot>
@@ -1004,7 +1074,7 @@
             </div>
         </div>
     </div>
-{{-- Start Insert Modal --}}
+    {{-- Start Insert Modal --}}
 
     <div class="modal fade" id="addPaymentForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
@@ -1061,8 +1131,6 @@
                                                     <input type="hidden" id="customerId" name="customer_id"
                                                         value="">
                                                     <input type="hidden" id="sId" name="sales_id" value="">
-													
-                                                    <input type="hidden" id="backcustomer_details" name="backcustomer_details" value="1">
                                                 </div>
                                             </div>
                                         </div>
@@ -1109,8 +1177,7 @@
                             <label for="note">Note</label>
                             <div class="">
                                 <textarea name="note" cols="40" rows="10" class="form-control" id="note" dir="ltr"></textarea>
-								<input type="hidden" id="customerlist" name="customerlist"
-                                                        value="yes">
+                                <input type="hidden" id="customerlist" name="customerlist" value="yes">
                             </div>
                         </div>
                     </div>
@@ -1150,82 +1217,83 @@
         </div>
     </div>
     {{-- End Payment Details --}}
-@push('scripts')
-    <script>
-        function saleDetails(saletId) {
-            // console.log(saletId);
-            $.ajax({
-                    url: '{{ URL::route('admin.sales.modal', 'saletId') }}',
-                    type: 'GET',
-                    data: {
-                        id: saletId
-                    },
+    @push('scripts')
+        <script>
+            function saleDetails(saletId) {
+                // console.log(saletId);
+                $.ajax({
+                        url: '{{ URL::route('admin.sales.modal', 'saletId') }}',
+                        type: 'GET',
+                        data: {
+                            id: saletId
+                        },
 
-                })
+                    })
 
-                .done(function(data) {
+                    .done(function(data) {
 
-                    $("#details_content").html(data.html);
-                    // console.log(data);
+                        $("#details_content").html(data.html);
+                        // console.log(data);
 
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
-		
-		function addPayment(paymentId) {
-            // console.log(paymentId);
-            var paid_by = document.getElementById('paid_by').value;
-            $.ajax({
-                    url: '{{ URL::route('admin.sales.get', 'paymentId') }}',
-                    type: 'GET',
-                    data: {
-                        id: paymentId
-                    },
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+            }
 
-                })
+            function addPayment(paymentId) {
+                // console.log(paymentId);
+                var paid_by = document.getElementById('paid_by').value;
+                $.ajax({
+                        url: '{{ URL::route('admin.sales.get', 'paymentId') }}',
+                        type: 'GET',
+                        data: {
+                            id: paymentId
+                        },
 
-                .done(function(data) {
-                    $("#amount").val(data.due);
-                    $("#old_due_amount").val(data.due);
-                    $("#paid_amount").val(data.paid);
-                    $("#total_amount").val(data.total_amount);
-                    $("#customerId").val(data.customer_id);
-                    $("#sId").val(data.id);
-                    // console.log(data.id);
+                    })
 
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
-		function paymentDetails(salesId) {
-            // console.log(salesId);
-            $.ajax({
-                    url: '{{ URL::route('admin.sales.histroy', 'salesId') }}',
-                    type: 'GET',
-                    data: {
-                        id: salesId
-                    },
+                    .done(function(data) {
+                        $("#amount").val(data.due);
+                        $("#old_due_amount").val(data.due);
+                        $("#paid_amount").val(data.paid);
+                        $("#total_amount").val(data.total_amount);
+                        $("#customerId").val(data.customer_id);
+                        $("#sId").val(data.id);
+                        // console.log(data.id);
 
-                })
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+            }
 
-                .done(function(data) {
+            function paymentDetails(salesId) {
+                // console.log(salesId);
+                $.ajax({
+                        url: '{{ URL::route('admin.sales.histroy', 'salesId') }}',
+                        type: 'GET',
+                        data: {
+                            id: salesId
+                        },
 
-                    $("#payment_content").html(data.html);
-                    // console.log(data);
+                    })
 
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
-		
-		$(window).on('load', function() {
-			// Insert HTML content into a specific element
-			$('#yourElementId').html('<p>This is the new HTML content!</p>');
-		});
-    </script>
-@endpush
+                    .done(function(data) {
+
+                        $("#payment_content").html(data.html);
+                        // console.log(data);
+
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+            }
+
+            $(window).on('load', function() {
+                // Insert HTML content into a specific element
+                $('#yourElementId').html('<p>This is the new HTML content!</p>');
+            });
+        </script>
+    @endpush
 @endsection

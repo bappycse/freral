@@ -71,11 +71,19 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
         ->name('customer.edit_store_from_pos');
 
     Route::resource('customers-payment', CustomerPaymentController::class);
+    
     Route::get('customer/all-details/{id}', [CustomerController::class, 'getAllDetails'])
         ->name('customer.details');
         
-    Route::post('customer/sales_report', [CustomerController::class, 'salesReport'])
+    Route::get('customer/sales_report', [CustomerController::class, 'salesReport'])
         ->name('customer.sales_report');
+
+
+    Route::get('customer/edit-details/{id}', [CustomerController::class, 'editDetails'])
+        ->name('customer.customer_sales_edit');
+        
+    Route::patch('customer/update-details/{id}', [CustomerController::class, 'updateDetails'])
+        ->name('customer.customer_update_details');
 		
 	Route::get('/customer/sales-product-report/{id}', [CustomerController::class, 'getProductReport'])
         ->name('customer.sale_products_report');
