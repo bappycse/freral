@@ -1202,7 +1202,7 @@
                         // console.log(response);
                         $.each(response, function(key, value) {
                             $('#cart_quantity').val(1);
-                            var unit_price = value.price;
+                            var unit_price = value.unit_price;
                             var last_cost_price = value.last_cost_price;
                             var adminsaleing_price = value.adminsaleing_price;
                             var offer_price = value.offer_price;
@@ -1322,7 +1322,7 @@
                         }
                         // alert(sale_price);
 
-                        var unit_price = result.price;
+                        var unit_price = result.unit_price;
                         var discount_price = (quantity * unit_price) - (sale_price * quantity);
                         var total_product_price = sale_price * quantity;
                         // var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
@@ -1358,7 +1358,7 @@
                     success: function(result) {
                         var tax_rate = result.tax_rate;
                         var cost_price = result.cost_price;
-                        var unit_price = result.price;
+                        var unit_price = result.unit_price;
                         var discount_price = (quantity * unit_price) - (sale_price * quantity);
                         var total_product_price = sale_price * quantity;
                         var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
