@@ -210,7 +210,8 @@
                                                                 $product_name = $value['name'];
                                                                 $product_sku = $value['sku'];
 
-                                                                $product_price = $value['price'] ?? 0: $value['sale_price'];
+                                                                //$product_price = $value['price'] ?? 0: $value['sale_price'];
+																$product_price = isset($value['price']) ? $value['price'] : $value['sale_price'];
                                                                 $product_customer_price = $value['customer_price'] ?? 0;
                                                                 $customer_totla_price =
                                                                 $value['customer_total_amount'] ?? 0;
