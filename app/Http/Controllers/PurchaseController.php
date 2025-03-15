@@ -148,7 +148,8 @@ class PurchaseController extends Controller
 
     public function store(Request $request)
     {
-        // return $request->all();
+        return $request->all();
+        
         $total = $request->sub_total_amount;
         $supplier_id = $request->supplier_id;
         $supplier_id = $request->warehouse_id;
@@ -312,6 +313,7 @@ class PurchaseController extends Controller
         return view('admin.pages.purchases.details', compact('purchase_details', 'purchase_return'));
         // return 'opps';
     }
+    
     public function purchase_modal(Request $request, $id)
     {
         $result =  Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
@@ -329,6 +331,7 @@ class PurchaseController extends Controller
         $view = view('admin.pages.purchases.show-modal', compact('result', 'purchase_return'))->render();
         return response()->json(['html' => $view]);
     }
+    
     public function details(Request $request, $id)
     {
         $purchase_details = Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
@@ -386,6 +389,7 @@ class PurchaseController extends Controller
         return view('admin.pages.purchases.edit', compact('billers', 'warehouses', 'suppliers', 'product_details'));
     }
 
+    //last update
     public function update(Request $request, $id)
     {
         // return $request->all();
@@ -429,10 +433,31 @@ class PurchaseController extends Controller
             ];
             PurchaseItem::create($purchase_item);
         }
+        // $purchase = [
+        //     'reference_no' => $request->reference_no,
+        //     'biller_id' => Auth::user()->id,
+
+        //     'note' => $request->note,
+        //     'attachment' => 1,
+        //     'payment_term' => $request->payment_term,
+        //     'payment_gateway' => $request->payment_gateway,
+        //     'transaction_id' => $request->transaction_id,
+        //     'payment_status' => $request->payment_status,
+        //     'total_qty' => $request->purchase_total_qty,
+        //     'total_amount' => $request->purchase_total_amount,
+        //     'discount_amount' => $request->discount_amount,
+        //     'net_total_amount' => $request->net_total_amount,
+        //     'paid' => $request->paid,
+        //     'due' => $request->due,
+        //     'due_date' => $request->due_date,
+        //     'process_by' => Auth::user()->id,
+        //     'created_by' => Auth::user()->id,
+        //     'status' => $request->status,
+        // ];
+
         $purchase = [
             'reference_no' => $request->reference_no,
             'biller_id' => Auth::user()->id,
-
             'note' => $request->note,
             'attachment' => 1,
             'payment_term' => $request->payment_term,
@@ -450,8 +475,10 @@ class PurchaseController extends Controller
             'created_by' => Auth::user()->id,
             'status' => $request->status,
         ];
+        // return $purchase;
         Purchase::where('id', $id)->update($purchase);
 
+         // Calculate the total paid amount
         $total_paid_amount = SupplierPayment::where('purchase_id', $id)->sum('amount');
         $update_payment_amount = $request->paid - $total_paid_amount;
 
@@ -469,6 +496,28 @@ class PurchaseController extends Controller
             SupplierPayment::create($supplier_payment);
         }
 
+        // Update payment status based on the paid amount, due amount, and net total amount
+            $payment_status = 0; // Default to due
+            $net_total_amount = (float) $request->net_total_amount;
+            $paid = (float) $request->paid;
+            $due = (float) $request->due;
+
+            // Debug logs to verify values
+            \Log::info("Net Total Amount: $net_total_amount, Paid: $paid, Due: $due");
+
+            if ($due <= 0) {
+                $payment_status = 1; // Fully paid
+            } elseif ($paid > 0) {
+                $payment_status = 2; // Partially paid
+            }
+
+            // Debug log to verify payment status
+            \Log::info("Payment Status: $payment_status");
+
+        // Update the payment status in the purchase record
+        Purchase::where('id', $id)->update(['payment_status' => $payment_status]);
+        
+        // return $update_payment_amount;
         // if ($request->hasfile('attachment')) {
         //     $attachment = $request->file('attachment');
         //     $folder = 'files';
@@ -501,6 +550,11 @@ class PurchaseController extends Controller
             ->with('success', 'Purchase Update Successfully!!!');
     }
 
+
+ 
+
+
+    
     public function destroy($id)
     {
 
@@ -918,38 +972,96 @@ class PurchaseController extends Controller
         return response()->json(['html' => $view]);
     }
 
+    //last update
+    // public function purchase_payment(Request $request)
+    // {
+    //     // return $request->all();
+    //     $old_due_amount = $request->old_due_amount;
+    //     $amount = $request->amount;
+    //     $paid_amount = $request->paid_amount;
+    //     $total_amount = $request->total_amount;
+    //     $present_due = $old_due_amount - $amount;
+    //     $present_paid = $paid_amount + $amount;
+    //     $payment_status = '';
+
+    //     if ($request->total_amount == $present_paid) {
+    //         // Paid
+    //         $payment_status = 1;
+    //     } elseif ($request->total_amount == $present_due) {
+    //         // Due
+    //         $payment_status = 0;
+    //     } else {
+    //         // Partial
+    //         $payment_status = 2;
+    //     }
+
+    //     $purchase_payment = [
+    //         'due' => $present_due,
+    //         'paid' => $present_paid,
+    //         'payment_status' => $payment_status,
+    //         // 'id' =>$request->purchase_id,
+    //     ];
+    //     return $purchase_payment;
+
+
+    //     Purchase::where('id', $request->purchase_id)->update($purchase_payment);
+
+    //     $purchase_payment = [
+    //         'supplier_id' => $request->supplier_id,
+    //         'purchase_id' => $request->purchase_id,
+    //         'amount' => $request->amount,
+    //         'date' => $request->date,
+    //         'reference_no' => $request->reference_no,
+    //         'paid_by' => $request->paid_by,
+    //         'pcc_no' => $request->pcc_no,
+    //         'pcc_holder' => $request->pcc_holder,
+    //         'phone' => $request->phone,
+    //         'cheque_no' => $request->cheque_no,
+    //         'mobile_banking' => $request->mobile_banking,
+    //         'attachment' => $request->attachment,
+    //         'note' => $request->note,
+    //         'status' => 1,
+    //     ];
+    //     SupplierPayment::create($purchase_payment);
+    //     return redirect()->back()->with('success', 'Payment  successfully!');
+    // }
+
+
     public function purchase_payment(Request $request)
     {
-        // return $request->all();
-        $old_due_amount = $request->old_due_amount;
-        $amount = $request->amount;
-        $paid_amount = $request->paid_amount;
-        // $total_amount = $request->total_amount;
+
+        $old_due_amount = (float) $request->old_due_amount;
+        $amount = (float) $request->amount;
+        $paid_amount = (float) $request->paid_amount;
+        $total_amount = (float) $request->total_amount;
         $present_due = $old_due_amount - $amount;
         $present_paid = $paid_amount + $amount;
-        $payment_status = '';
 
-        if ($request->total_amount == $present_paid) {
-            // Paid
-            $payment_status = 1;
-        } elseif ($request->total_amount == $present_due) {
-            // Due
-            $payment_status = 0;
-        } else {
-            // Partial
-            $payment_status = 2;
+        // Determine the payment status
+        $payment_status = 0; // Default to due
+        $net_total_amount = (float) $request->net_total_amount;
+
+        // Debug logs to verify values
+        \Log::info("Net Total Amount: $net_total_amount, Present Paid: $present_paid, Present Due: $present_due");
+
+        if ($present_due <= 0) {
+            $payment_status = 1; // Fully paid
+        } elseif ($present_paid > 0) {
+            $payment_status = 2; // Partially paid
         }
 
+        // Update the purchase record
         $purchase_payment = [
             'due' => $present_due,
             'paid' => $present_paid,
             'payment_status' => $payment_status,
-            // 'id' =>$request->purchase_id,
         ];
 
+        // return $purchase_payment;
         Purchase::where('id', $request->purchase_id)->update($purchase_payment);
 
-        $purchase_payment = [
+        // Create the supplier payment record
+        $supplier_payment = [
             'supplier_id' => $request->supplier_id,
             'purchase_id' => $request->purchase_id,
             'amount' => $request->amount,
@@ -965,9 +1077,12 @@ class PurchaseController extends Controller
             'note' => $request->note,
             'status' => 1,
         ];
-        SupplierPayment::create($purchase_payment);
-        return redirect()->back()->with('success', 'Payment  successfully!');
+
+        SupplierPayment::create($supplier_payment);
+
+        return redirect()->back()->with('success', 'Payment successfully!');
     }
+    
 
     public function get_paymnent_histroy(Request $request, $id)
     {
