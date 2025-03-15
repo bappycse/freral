@@ -169,9 +169,9 @@
                                                 <thead>
                                                     <tr>
                                                         <th style="width: 50%">Product (Code - Name)</th>
-														@if($product_orders->warehouse_id==2 || $product_orders->warehouse_id==3)
+														{{--@if($product_orders->warehouse_id==2 || $product_orders->warehouse_id==3)
                                                         <th style="width: 100px">L.&nbsp;P.Price</th>
-														@endif
+														@endif--}}
                                                         <th style="width: 100px">Unit&nbsp;Price</th>
                                                         <th>Sale Price</th>
                                                         @if ($product_orders->reseller_id != null)
@@ -211,7 +211,8 @@
                                                                 $product_sku = $value['sku'];
 
                                                                 //$product_price = $value['price'] ?? 0: $value['sale_price'];
-																$product_price = isset($value['price']) ? $value['price'] : $value['sale_price'];
+																//$product_price = isset($value['price']) ? $value['price'] : $value['sale_price'];
+																$product_price = (isset($value['price']) && $value['price'] != 0) ? $value['price'] : $value['sale_price'];
                                                                 $product_customer_price = $value['customer_price'] ?? 0;
                                                                 $customer_totla_price =
                                                                 $value['customer_total_amount'] ?? 0;
@@ -247,10 +248,10 @@
                                                                             name="product_id[]">
                                                                     </th>
 																	@if($product_orders->warehouse_id==2 || $product_orders->warehouse_id==3)
-                                                                    <th class="text-center">
+																	{{-- <th class="text-center">
                                                                         {{ $last_cost_price }}
 
-                                                                    </th>
+                                                                    </th>--}}
 																	@endif
                                                                     <th class="text-center">
                                                                         {{ $product_price }}
