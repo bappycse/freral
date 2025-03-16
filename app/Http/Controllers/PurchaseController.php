@@ -148,7 +148,7 @@ class PurchaseController extends Controller
 
     public function store(Request $request)
     {
-        return $request->all();
+        //return $request->all();
         
         $total = $request->sub_total_amount;
         $supplier_id = $request->supplier_id;
