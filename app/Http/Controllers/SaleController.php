@@ -420,7 +420,7 @@ class SaleController extends Controller
         if (Session::has('update_cart_product_list')) {
             $request->session()->forget('update_cart_product_list');
         }
-        
+
 
         foreach ($product_orders->order_items as  $item) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
@@ -439,10 +439,7 @@ class SaleController extends Controller
 
                 "cost_price" => $item->cost_price,
                 "price" => $item->unit_price,
-                "last_cost_price" => $item->last_cost_price,
                 "sale_price" => $item->price,
-                "customer_price" => $item->customer_price ?? 0, 
-                "customer_total_amount" => $item->customer_total_amount ?? 0,
                 "unit_discount" =>  $item->unit_discount,
                 "offer_price" => $product_details->offer_price ? $product_details->offer_price : 0,
 
@@ -457,8 +454,6 @@ class SaleController extends Controller
                 "customer_id" => $product_orders->customer_id,
             );
 
-           // return $update_cart_product_list;
-            
             $request->session()->put('update_cart_product_list', $update_cart_product_list);
         }
         // return session()->get('update_cart_product_list');
@@ -557,10 +552,8 @@ class SaleController extends Controller
                     if (strtotime($product_details->offer_start_date_2)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date_2) >= strtotime(date('Y-m-d'))) {
                         $offer_price = $product_details->offer_price_2;
                         $sale_price = $product_details->offer_price_2;
-                        $customer_price = $product_details->customer_price;
                     } else {
                         $offer_price = 0;
-                        $customer_price = 0;
                         $sale_price = $product_details->price_2;
                     }
 
@@ -580,8 +573,6 @@ class SaleController extends Controller
                         "price" => $product_details->price_2,
                         "offer_price" => $offer_price,
                         "sale_price" => $sale_price,
-                        "customer_price" => $product_details->customer_price ?? 0, 
-                        "customer_total_amount" => $product_details->customer_total_amount,
                         "unit_discount" => $product_details->price_2 - $offer_price,
 
                         "available_quantity" => $product_details->quantity,
@@ -653,8 +644,7 @@ class SaleController extends Controller
                                 "offer_price" => $sale_price,
                                 "sale_price" => $sale_price,
                                 "unit_discount" => $product_details->price_2 - $sale_price,
-                                "customer_price" => $product_details->customer_price ?? 0, 
-                                "customer_total_amount" => $product_details->customer_total_amount ?? 0,
+
                                 "available_quantity" => $product_details->quantity,
                                 "quantity" => $sale_quantity,
                                 "sale_quantity" => $value['sale_quantity'],
@@ -686,8 +676,7 @@ class SaleController extends Controller
                                 "offer_price" => $value['offer_price'],
                                 "sale_price" => $value['sale_price'],
                                 "unit_discount" => $value['unit_discount'],
-                                "customer_price" => $value->customer_price ?? 0, 
-                                "customer_total_amount" => $value->customer_total_amount ?? 0,
+
                                 "available_quantity" => $value['available_quantity'],
                                 "quantity" => $value['quantity'],
                                 "sale_quantity" => $value['sale_quantity'],
@@ -752,8 +741,6 @@ class SaleController extends Controller
                             "quantity" => $sale_quantity,
                             "sale_quantity" => $sale_quantity,
 
-                            "customer_price" => $product_details->customer_price ?? 0, 
-                            "customer_total_amount" => $product_details->customer_total_amount ?? 0,
                             "tax_rate" => $product_details->tax_rate,
                             "offer_start_date" => $product_details->offer_start_date_2,
                             "offer_end_date" => $product_details->offer_end_date_2,
@@ -787,15 +774,12 @@ class SaleController extends Controller
                         "sku" => $product_details->sku,
                         "product_type" => $product_details->product_type,
 
-                        
                         "cost_price" => $product_details->cost_price,
                         "price" => $product_details->price,
                         "offer_price" => $offer_price,
                         "sale_price" => $sale_price,
                         "unit_discount" => $product_details->price - $offer_price,
 
-                        "customer_price" => $product_details->customer_price ?? 0, 
-                        "customer_total_amount" => $product_details->customer_total_amount ?? 0,
                         "available_quantity" => $product_details->quantity,
                         "quantity" => $sale_quantity,
                         "sale_quantity" => $sale_quantity,
@@ -866,8 +850,6 @@ class SaleController extends Controller
                                 "sale_price" => $sale_price,
                                 "unit_discount" => $product_details->price - $sale_price,
 
-                                "customer_price" => $product_details->customer_price ?? 0, 
-                                "customer_total_amount" => $product_details->customer_total_amount ?? 0,
                                 "available_quantity" => $product_details->quantity,
                                 "quantity" => $sale_quantity,
                                 "sale_quantity" => $value['sale_quantity'],
@@ -900,8 +882,6 @@ class SaleController extends Controller
                                 "sale_price" => $value['sale_price'],
                                 "unit_discount" => $value['unit_discount'],
 
-                                "customer_price" => $value->customer_price ?? 0, 
-                                "customer_total_amount" => $value->customer_total_amount ?? 0,
                                 "available_quantity" => $value['available_quantity'],
                                 "quantity" => $value['quantity'],
                                 "sale_quantity" => $value['sale_quantity'],
@@ -957,8 +937,6 @@ class SaleController extends Controller
                             "sku" => $product_details->sku,
                             "product_type" => $product_details->product_type,
 
-                            "customer_price" => $product_details->customer_price ?? 0, 
-                            "customer_total_amount" => $product_details->customer_total_amount ?? 0,
                             "cost_price" => $product_details->cost_price,
                             "price" => $product_details->price,
                             "offer_price" => $product_details->offer_price,
@@ -990,7 +968,6 @@ class SaleController extends Controller
             return response()->json($msg);
         }
     }
-    
 	/*public function update_search_product_details(Request $request)
 	{
 		// Extract inputs from the request
@@ -1179,7 +1156,7 @@ class SaleController extends Controller
 
     public function update(Request $request, $id)
     {
-        //return $request;
+        //print_r($request);exit;
         $total_qty = $request->quantity1;
         $sub_total = $request->sub_total_amount;
         $shipping = $request->shipping_charge ? $request->shipping_charge : 0;
@@ -1203,7 +1180,7 @@ class SaleController extends Controller
             $product_items = [];
             $total_price_value = 0;
             foreach ($products as $product) {
-                $product_item = [   
+                $product_item = [
                     'product_id' => $product['product_id'],
                     'warehouse_id' => $request->warehouse_id,
                     'customer_id' => $request->customer_id,
@@ -1219,8 +1196,6 @@ class SaleController extends Controller
                     'unit_price' => $product['price'],
                     // 'unit_discount' => $product['unit_discount'],
                     'price' => $product['sale_price'],
-                    "customer_price" => $product['customer_price'] , 
-                    "customer_total_amount" => $product['customer_total_amount'] ,
                     'quantity' => $product['quantity'],
                     'sale_quantity' => $product['quantity'],
                     'sale_quantity_main' => $product['sale_quantity'],
@@ -1231,7 +1206,6 @@ class SaleController extends Controller
 
                 ];
 
-                // return $product_item;
                 array_push($product_items, $product_item);
 
                 $unit_price += $product['price'];
@@ -2237,10 +2211,9 @@ class SaleController extends Controller
 
     public function get_sales_histroy(Request $request, $id)
     {
-      return  $result = ProductOrder::findOrFail($request->id);
+        $result = ProductOrder::findOrFail($request->id);
         return response()->json($result);
     }
-    
     public function sales_payment(Request $request)
     {
         //return $request->all();
@@ -2262,7 +2235,7 @@ class SaleController extends Controller
             // Partial
             $payment_status = 2;
         }
-		
+		///return $payment_status;
 
         $purchase_payment = [
             'due' => $present_due,
@@ -2270,8 +2243,9 @@ class SaleController extends Controller
             'payment_status' => $payment_status,
             // 'id' =>$request->customer_id,
         ];
-		// return $purchase_payment;
 		
+		
+		//return $payment_status;
         $order_details=ProductOrder::where('id', $request->sales_id)->update($purchase_payment);
 		//$result = ProductOrder::findOrFail($request->sales_id);
 		
