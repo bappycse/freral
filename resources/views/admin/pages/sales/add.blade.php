@@ -875,14 +875,14 @@
                             } else {
                                 if (web_id == 2) {
                                     $('#cart_quantity').val(1);
-                                    var unit_price = response.price_2;
+                                    var unit_price = response.price;
                                     var last_cost_price = response.last_cost_price;
-                                    var offer_price = response.offer_price_2;
+                                    var offer_price = response.offer_price;
                                     var quantity = response.quantity;
                                     // var tax_rate = response.tax_rate;
 
-                                    var offer_start_date = Date.parse(response.offer_start_date_2);
-                                    var offer_end_date = Date.parse(response.offer_end_date_2);
+                                    var offer_start_date = Date.parse(response.offer_start_date);
+                                    var offer_end_date = Date.parse(response.offer_end_date);
 
                                     if (offer_price > 0 && offer_start_date <= Date.now() &&
                                         offer_end_date >= Date.now()) {
@@ -1044,14 +1044,14 @@
                             if (web_id == 2) {
 
                                 $('#cart_quantity').val(1);
-                                var unit_price = response.price_2;
+                                var unit_price = response.price;
                                 var last_cost_price = response.last_cost_price;
-                                var offer_price = response.offer_price_2;
+                                var offer_price = response.offer_price;
                                 var quantity = response.quantity;
                                 // var tax_rate = response.tax_rate;
 
-                                var offer_start_date = Date.parse(response.offer_start_date_2);
-                                var offer_end_date = Date.parse(response.offer_end_date_2);
+                                var offer_start_date = Date.parse(response.offer_start_date);
+                                var offer_end_date = Date.parse(response.offer_end_date);
 
                                 if (offer_price > 0 && offer_start_date <= Date.now() &&
                                     offer_end_date >= Date.now()) {

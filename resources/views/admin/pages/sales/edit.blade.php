@@ -169,13 +169,18 @@
                                                 <thead>
                                                     <tr>
                                                         <th style="width: 50%">Product (Code - Name)</th>
+                                                        <th style="width: 100px">L.&nbsp;P.Price</th>
                                                         <th style="width: 100px">Unit&nbsp;Price</th>
                                                         <th>Sale Price</th>
+                                                        @if ($product_orders->reseller_id != null)
+                                                            <th>CUstomer Preice</th>
+                                                        @endif
                                                         <th>Quantity</th>
                                                         <th>Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th style="width: 20px">Action</th>
                                                     </tr>
                                                 </thead>
+
                                                 <tbody class="ui-sortable">
                                                     @php
 
@@ -204,6 +209,10 @@
                                                                 $product_sku = $value['sku'];
 
                                                                 $product_price = $value['price'];
+                                                                $product_customer_price = $value['customer_price'] ?? 0;
+                                                                $customer_totla_price =
+                                                                    $value['customer_total_amount'] ?? 0;
+                                                                $last_cost_price = $value['last_cost_price'] ?? 0;
                                                                 $sale_price = $value['sale_price'];
                                                                 $cost_price = $value['cost_price'];
                                                                 $product_tax_rate = $value['tax_rate'];
@@ -232,11 +241,16 @@
                                                                             value="{{ $product_id }}"
                                                                             name="product_id[]">
                                                                     </th>
+
+                                                                    <th class="text-center">
+                                                                        {{ $last_cost_price }}
+                                                                    </th>
                                                                     <th class="text-center">
                                                                         {{ $product_price }}
                                                                         <input type="hidden" name="unit_price[]"
                                                                             value="{{ $product_price }}">
                                                                     </th>
+
                                                                     <th>
                                                                         <input type="number"
                                                                             id="net_price_{{ $product_id }}"
@@ -247,8 +261,15 @@
                                                                             onblur="checkPrice({{ $product_id }},{{ $cost_price }}, {{ $sale_price }}, this.value,{{ $warehouse_id }})"
                                                                             class="form-control">
                                                                     </th>
+                                                                    @if ($product_orders->reseller_id != null)
+                                                                        <th class="text-center">
+                                                                            {{ $product_customer_price }}
+
+                                                                        </th>
+                                                                    @endif
                                                                     @php
-                                                                        $maxValue =$sale_quantity + $available_quantity;
+                                                                        $maxValue =
+                                                                            $sale_quantity + $available_quantity;
                                                                     @endphp
                                                                     <th>
                                                                         <input type="number" name="sale_quantity[]"
@@ -258,6 +279,9 @@
                                                                             onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                             id="quantity_{{ $product_id }}"
                                                                             class="form-control">
+
+                                                                        <input type="hidden" name="customer_price[]"
+                                                                            value="{{ $product_customer_price }}">
                                                                     </th>
                                                                     {{-- <th class="text-right"
                                                                     id="discount_{{ $product_id }}">
@@ -278,6 +302,9 @@
                                                                         {{ $sub_total }}
                                                                         <input type="hidden" name="sub_total"
                                                                             value="{{ $sub_total }}">
+                                                                        <input type="hidden"
+                                                                            name="customer_total_amount[]"
+                                                                            value="{{ $customer_totla_price }}">
                                                                     </th>
                                                                     <th style="text-align: center;">
                                                                         <i class="fa fa-trash-o"
@@ -301,11 +328,16 @@
                                                     @endif
 
                                                 </tbody>
+
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
                                                         <th class="text-right">Total</th>
                                                         <th class="text-center"></th>
                                                         <th class="text-right"></th>
+                                                        <th class="text-right"></th>
+                                                        @if ($product_orders->reseller_id != null)
+                                                            <th class="text-right"></th>
+                                                        @endif
                                                         <th class="">&nbsp;&nbsp;&nbsp;
                                                             <strong id="total_sales_qty">{{ $qty }}</strong>
                                                             <input type="hidden" name="quantity1" id="sales_total_qty"
@@ -405,13 +437,13 @@
                                         <label for="payment_status">Payment Status</label>
                                         <select name="payment_status" id="payment_status" class="form-control input-tip"
                                             required>
-											@if($product_orders->payment_status==0)
-												<option value="0">Due</option>
-											@elseif($product_orders->payment_status==1)
-												<option value="1">Paid</option>
-											@else
-												<option value="2">Partial</option>
-											@endif
+                                            @if ($product_orders->payment_status == 0)
+                                                <option value="0">Due</option>
+                                            @elseif($product_orders->payment_status == 1)
+                                                <option value="1">Paid</option>
+                                            @else
+                                                <option value="2">Partial</option>
+                                            @endif
                                         </select>
 
                                     </div>
@@ -743,6 +775,10 @@
 
                                     $('#cart_quantity').val(1);
                                     var unit_price = response.price_2;
+                                    var last_cost_price = response.last_cost_price;
+                                    @if ($product_orders->reseller_id != null)
+                                        var customer_price = response.price;
+                                    @endif
                                     var offer_price = response.offer_price_2;
                                     var quantity = response.quantity;
                                     var tax_rate = response.tax_rate;
@@ -783,12 +819,18 @@
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" 
                                         value="${response.product_id}">
                                     </th>
+                                    <td class="text-center">${last_cost_price}</td>
                                     <th class="text-center">${unit_price}</th>
                                     <th class="text-right">
                                         <input type="number" id="net_price_${response.product_id}" name="net_price" class="form-control"
                                         value="${sale_price}" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" 
                                         onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" >
                                     </th>
+                                     @if ($product_orders->reseller_id != null)
+                                    <th class="text-center" >
+                                    <input type ="hidden" name="customer_price[]" id="customer_price">${customer_price}
+                                    </th>
+                                    @endif
                                     <th class="text-right">
                                         <input type="number" name="sale_quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"  
                                         max="${response.quantity}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
@@ -809,6 +851,10 @@
 
                                     $('#cart_quantity').val(1);
                                     var unit_price = response.price;
+                                    var last_cost_price = response.last_cost_price;
+                                    @if ($product_orders->reseller_id != null)
+                                        var customer_price = response.price;
+                                    @endif
                                     var offer_price = response.offer_price;
                                     var quantity = response.quantity;
                                     var tax_rate = response.tax_rate;
@@ -849,12 +895,18 @@
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" 
                                         value="${response.product_id}">
                                     </th>
+                                    <td class="text-center">${last_cost_price}</td>
                                     <th class="text-center">${unit_price}</th>
                                     <th class="text-right">
                                         <input type="number" id="net_price_${response.product_id}" name="net_price" class="form-control"
                                         value="${sale_price}" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" 
                                         onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" >
                                     </th>
+                                    @if ($product_orders->reseller_id != null)
+                                    <th class="text-center" >
+                                    <input type ="hidden" name="customer_price[]" id="customer_price">${customer_price}
+                                    </th>
+                                    @endif
                                     <th class="text-right">
                                         <input type="number" name="sale_quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"  
                                         max="${response.quantity}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
@@ -877,6 +929,8 @@
                             calculateTaxShippingDiscount();
                             $(event.target).autocomplete("close");
                         },
+
+
                         dataType: 'json',
                         maxResults: 10,
                         delay: 100
@@ -914,6 +968,11 @@
 
                                 $('#cart_quantity').val(1);
                                 var unit_price = response.price_2;
+                                var last_cost_price = response.last_cost_price;
+
+                                @if ($product_orders->reseller_id != null)
+                                    var customer_price = response.price;
+                                @endif
                                 var offer_price = response.offer_price_2;
                                 var quantity = response.quantity;
                                 var tax_rate = response.tax_rate;
@@ -951,12 +1010,18 @@
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" 
                                         value="${response.product_id}">
                                     </th>
+                                    <td class="text-center">${last_cost_price}</td>
                                     <th class="text-center">${unit_price}</th>
                                     <th class="text-right">
                                         <input type="number" id="net_price_${response.product_id}" name="net_price" class="form-control"
                                         value="${sale_price}" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" 
                                         onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" >
                                     </th>
+                                     @if ($product_orders->reseller_id != null)
+                                    <th class="text-center" >
+                                    <input type ="hidden" name="customer_price[]" id="customer_price">${customer_price}
+                                    </th>
+                                    @endif
                                     <th class="text-right">
                                         <input type="number" name="sale_quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"  
                                         max="${response.quantity}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
@@ -977,6 +1042,11 @@
 
                                 $('#cart_quantity').val(1);
                                 var unit_price = response.price;
+                                var last_cost_price = response.last_cost_price;
+
+                                @if ($product_orders->reseller_id != null)
+                                    var customer_price = response.price;
+                                @endif
                                 var offer_price = response.offer_price;
                                 var quantity = response.quantity;
                                 var tax_rate = response.tax_rate;
@@ -1014,12 +1084,18 @@
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" 
                                         value="${response.product_id}">
                                     </th>
+                                    <td class="text-center">${last_cost_price}</td>
                                     <th class="text-center">${unit_price}</th>
                                     <th class="text-right">
                                         <input type="number" id="net_price_${response.product_id}" name="net_price" class="form-control"
                                         value="${sale_price}" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" 
                                         onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" >
                                     </th>
+                                    @if ($product_orders->reseller_id != null)
+                                    <th class="text-center" >
+                                    <input type ="hidden" name="customer_price[]" id="customer_price">${customer_price}
+                                    </th>
+                                    @endif
                                     <th class="text-right">
                                         <input type="number" name="sale_quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"  
                                         max="${response.quantity}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
@@ -1085,6 +1161,7 @@
                                     onkeyup="salePriceCheck(${ value.product_id },${value.warehouse_id})" value="${value.sale_price}"
                                     onchange="salePriceCheck(${ value.product_id },${value.warehouse_id})">
                                 </th>
+                                 <th class="text-center">${customer_price}</th>
                                 <th>
                                     <input type="number" name="sale_quantity" id="quantity_${value.product_id}"  min="0" max="${maxvalue}" 
                                     value="${value.quantity}" onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" 
@@ -1262,6 +1339,9 @@
             }, 2000);
         }
 
+
+
+
         function paidAmount() {
             var paid = parseInt($('#paid').val());
             if ($('#paid').val().length === 0) {
@@ -1430,7 +1510,7 @@
                 let confirmChange = confirm('Sale price is less than the cost price. Do you want to proceed?');
                 if (!confirmChange) {
                     document.getElementById('net_price_' + product_id).value = sale_price;
-                    salePriceCheck(product_id,warehouse_id);
+                    salePriceCheck(product_id, warehouse_id);
 
                 }
             }
