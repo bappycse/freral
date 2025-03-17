@@ -722,6 +722,7 @@
 
             minLength: 2,
             source: function(request, response) {
+
                 $.ajax({
                     type: "get",
                     url: '{{ URL::route('admin.product.search_product') }}',
@@ -1126,69 +1127,142 @@
             }
         });
 
+        // function removeRow(id) {
+        //     // console.log(id);
+        //     var titems = parseInt(0);
+        //     $.ajax({
+        //         type: "get",
+        //         url: '{{ URL::route('admin.update_sales_cart_product_delete') }}',
+        //         data: {
+        //             product_id: id,
+        //         },
+        //         success: function(response) {
+        //             // console.log(response);
+
+        //             $('.ui-sortable').html('');
+        //             var total_qty = 0;
+        //             var total_sales_price = 0;
+        //             if (response == 0) {
+        //                 alert('ok');
+        //             } else {
+
+        //                 // console.log(response);
+        //                 $.each(response, function(key, value) {
+        //                     var maxvalue = value.quantity + value.available_quantity;
+        //                     // console.log(value.product_id);
+        //                     $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
+    //                     <th onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
+    //                         ${value.sku} - ${value.name}
+    //                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" 
+    //                         value="${value.product_id}">
+    //                     </th>
+    //                     <th class="text-center">${value.price}</th>
+    //                     <th class="text-right">
+    //                         <input type="number" id="net_price_${value.product_id}" name="net_price" class="form-control"
+    //                         onkeyup="salePriceCheck(${ value.product_id },${value.warehouse_id})" value="${value.sale_price}"
+    //                         onchange="salePriceCheck(${ value.product_id },${value.warehouse_id})">
+    //                     </th>
+    //                      <th class="text-center">${customer_price}</th>
+    //                     <th>
+    //                         <input type="number" name="sale_quantity" id="quantity_${value.product_id}"  min="0" max="${maxvalue}" 
+    //                         value="${value.quantity}" onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" 
+    //                         onchange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" class="form-control">
+    //                     </th>
+    //                     <th class="text-right" id="subTotal_${value.product_id}">${value.sale_quantity * value.sale_price}</th>
+    //                     <th style="width: 30px !important; text-align: center;">
+    //                         <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="removeRow(${value.product_id})"><i>
+    //                     </th>
+    //                 </tr>`);
+        //                     var ntitems = titems + 1;
+        //                     $('#titems').html(ntitems);
+        //                     $('#titem').val(ntitems);
+        //                     // total_qty = total_qty + value.sale_quantity;
+        //                     // total_sales_price = total_sales_price + value.price;
+        //                 });
+        //                 // $("#total_sales_qty").html(total_qty);
+        //                 // $("#total_sales_price").html(total_sales_price);
+        //                 update_sales_get_total_amount_quantity();
+        //                 calculateTaxShippingDiscount();
+        //             }
+        //         },
+        //         dataType: 'json',
+        //         maxResults: 10,
+        //         delay: 100
+        //     });
+        // }
+
+
         function removeRow(id) {
-            // console.log(id);
-            var titems = parseInt(0);
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.update_sales_cart_product_delete') }}',
-                data: {
-                    product_id: id,
-                },
-                success: function(response) {
-                    // console.log(response);
+            if (confirm("Are you sure you want to remove this product?")) {
+                $.ajax({
+                    type: "GET",
+                    url: '{{ URL::route('admin.update_sales_cart_product_delete') }}',
+                    data: {
+                        product_id: id,
+                    },
+                    success: function(response) {
+                        // Clear the current table rows
+                        $('.ui-sortable').html('');
 
-                    $('.ui-sortable').html('');
-                    var total_qty = 0;
-                    var total_sales_price = 0;
-                    if (response == 0) {
-                        alert('ok');
-                    } else {
+                        // Check if the response is empty
+                        if (response.length === 0) {
+                            alert("No products left in the cart.");
+                            return;
+                        }
 
-                        // console.log(response);
+                        // Rebuild the table rows with the updated cart list
+                        var total_qty = 0;
+                        var total_sales_price = 0;
                         $.each(response, function(key, value) {
                             var maxvalue = value.quantity + value.available_quantity;
-                            // console.log(value.product_id);
-                            $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
+                            var row = `<tr id="rowId_${value.product_id}">
                                 <th onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
                                     ${value.sku} - ${value.name}
-                                    <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" 
-                                    value="${value.product_id}">
+                                    <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}">
                                 </th>
+                                
+                                <th class="text-center">${value.cost_price}</th>
                                 <th class="text-center">${value.price}</th>
                                 <th class="text-right">
                                     <input type="number" id="net_price_${value.product_id}" name="net_price" class="form-control"
-                                    onkeyup="salePriceCheck(${ value.product_id },${value.warehouse_id})" value="${value.sale_price}"
-                                    onchange="salePriceCheck(${ value.product_id },${value.warehouse_id})">
+                                        onkeyup="salePriceCheck(${value.product_id}, ${value.warehouse_id})" value="${value.sale_price}"
+                                        onchange="salePriceCheck(${value.product_id}, ${value.warehouse_id})">
                                 </th>
-                                 <th class="text-center">${customer_price}</th>
+                               @if ($product_orders->reseller_id != null)
+                                 <th class="text-center">${value.customer_price }</th>
+                                @endif
                                 <th>
-                                    <input type="number" name="sale_quantity" id="quantity_${value.product_id}"  min="0" max="${maxvalue}" 
-                                    value="${value.quantity}" onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" 
-                                    onchange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" class="form-control">
+                                    <input type="number" name="sale_quantity" id="quantity_${value.product_id}" min="0" max="${maxvalue}"
+                                        value="${value.quantity}" onKeyup="maxMumQuentityCheck(${value.product_id}, ${value.warehouse_id})"
+                                        onchange="maxMumQuentityCheck(${value.product_id}, ${value.warehouse_id})" class="form-control">
                                 </th>
                                 <th class="text-right" id="subTotal_${value.product_id}">${value.sale_quantity * value.sale_price}</th>
                                 <th style="width: 30px !important; text-align: center;">
-                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="removeRow(${value.product_id})"><i>
+                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="removeRow(${value.product_id})"></i>
                                 </th>
-                            </tr>`);
-                            var ntitems = titems + 1;
-                            $('#titems').html(ntitems);
-                            $('#titem').val(ntitems);
-                            // total_qty = total_qty + value.sale_quantity;
-                            // total_sales_price = total_sales_price + value.price;
+                            </tr>`;
+                            $('.ui-sortable').append(row);
+
+                            total_qty += value.quantity;
+                            total_sales_price += value.sale_price * value.quantity;
                         });
-                        // $("#total_sales_qty").html(total_qty);
-                        // $("#total_sales_price").html(total_sales_price);
+
+                        // Update the total quantity and sales price
+                        $("#total_sales_qty").html(total_qty);
+                        $("#total_sales_price").html(total_sales_price);
+
+                        // Recalculate totals
                         update_sales_get_total_amount_quantity();
                         calculateTaxShippingDiscount();
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error removing product: ", error);
+                        alert("An error occurred while removing the product.");
                     }
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
+                });
+            }
         }
+
 
         function maxMumQuentityCheck(id, warehouse_id) {
             var max = parseInt($("#quantity_" + id + "").attr('max'));

@@ -555,7 +555,7 @@ class SaleController extends Controller
 
         // Update the session with the new cart product list
         $request->session()->put('update_cart_product_list', $update_cart_product_list);
-       // return $update_cart_product_list;
+        // return $update_cart_product_list;
         return view('admin.pages.sales.edit', compact('product_orders', 'taxes', 'district', 'order_district_area'));
     }
     
@@ -810,6 +810,11 @@ class SaleController extends Controller
 
         if ($product_details) {
 
+            //if product quantity is less than sale quantity
+            if ($product_details->quantity <= 0) {
+                $msg = ['msg' => "Product out of stock!", 'data' => 0];
+                return response()->json($msg);
+            }
 
             $cart_list = $request->session()->get('update_cart_product_list');
             if ($web_id == 2) {
@@ -1243,8 +1248,6 @@ class SaleController extends Controller
                 }
             }
 
-
-
             return response()->json($product_details);
         } else {
             // $request->session()->forget('update_cart_product_list');
@@ -1253,14 +1256,12 @@ class SaleController extends Controller
             return response()->json($msg);
         }
     }
-
-
    
 
     public function update_sales_get_total_amount_quantity(Request $request)
     {
         $cart_list = $request->session()->get('update_cart_product_list');
-		//return response()->json($cart_list);
+		return response()->json($cart_list);
         $data['sale_quantity'] = 0;
         $data['sale_amount'] = 0;
         $data['unit_price'] = 0;
@@ -1276,56 +1277,82 @@ class SaleController extends Controller
         // return $amount;
     }
     
+    // public function update_sales_cart_product_delete(Request $request)
+    // {
+    //     $product_id = $request->product_id;
+    //     $customer_id = $request->customer_id;
+    //     $cart_list = $request->session()->get('update_cart_product_list');
+    //     if (!$cart_list) {
+    //         $request->session()->forget('update_cart_product_list');
+    //         return 0;
+    //     } else {
+    //         // $update_cart_product_list_pp = Session::get('update_cart_product_list');
+    //         foreach ($cart_list as $key => $value) {
+
+    //             if ($value['product_id'] == $product_id) {
+    //             } else {
+
+    //                 $update_cart_product_list_ar = array(
+    //                     "product_id" => $value['product_id'],
+    //                     "warehouse_id" => $value['warehouse_id'],
+    //                     "brand_id" => $value['brand_id'],
+    //                     "product_size_id" => $value['product_size_id'],
+    //                     "product_color_id" => $value['product_color_id'],
+
+    //                     "name" => $value['name'],
+    //                     "sku" => $value['sku'],
+    //                     "product_type" => $value['product_type'],
+
+    //                     "cost_price" => $value['cost_price'],
+    //                     "price" => $value['price'],
+    //                     "offer_price" => $value['offer_price'],
+    //                     "sale_price" => $value['sale_price'],
+    //                     "unit_discount" => $value['unit_discount'],
+
+    //                     "available_quantity" => $value['available_quantity'],
+    //                     "quantity" => $value['quantity'],
+    //                     "sale_quantity" => $value['sale_quantity'],
+
+    //                     "tax_rate" => $value['tax_rate'],
+    //                     "offer_start_date" => $value['offer_start_date'],
+    //                     "offer_end_date" => $value['offer_end_date'],
+
+    //                     "customer_id" => $customer_id,
+    //                 );
+    //                 $update_cart_product_list[] = $update_cart_product_list_ar;
+    //             }
+    //         }
+    //         $request->session()->forget('update_cart_product_list');
+
+    //         $request->session()->put('update_cart_product_list', $update_cart_product_list);
+    //         return response()->json($update_cart_product_list);
+    //     }
+    // }
+
+
     public function update_sales_cart_product_delete(Request $request)
     {
         $product_id = $request->product_id;
-        $customer_id = $request->customer_id;
         $cart_list = $request->session()->get('update_cart_product_list');
+
         if (!$cart_list) {
-            $request->session()->forget('update_cart_product_list');
-            return 0;
-        } else {
-            // $update_cart_product_list_pp = Session::get('update_cart_product_list');
-            foreach ($cart_list as $key => $value) {
-
-                if ($value['product_id'] == $product_id) {
-                } else {
-
-                    $update_cart_product_list_ar = array(
-                        "product_id" => $value['product_id'],
-                        "warehouse_id" => $value['warehouse_id'],
-                        "brand_id" => $value['brand_id'],
-                        "product_size_id" => $value['product_size_id'],
-                        "product_color_id" => $value['product_color_id'],
-
-                        "name" => $value['name'],
-                        "sku" => $value['sku'],
-                        "product_type" => $value['product_type'],
-
-                        "cost_price" => $value['cost_price'],
-                        "price" => $value['price'],
-                        "offer_price" => $value['offer_price'],
-                        "sale_price" => $value['sale_price'],
-                        "unit_discount" => $value['unit_discount'],
-
-                        "available_quantity" => $value['available_quantity'],
-                        "quantity" => $value['quantity'],
-                        "sale_quantity" => $value['sale_quantity'],
-
-                        "tax_rate" => $value['tax_rate'],
-                        "offer_start_date" => $value['offer_start_date'],
-                        "offer_end_date" => $value['offer_end_date'],
-
-                        "customer_id" => $customer_id,
-                    );
-                    $update_cart_product_list[] = $update_cart_product_list_ar;
-                }
-            }
-            $request->session()->forget('update_cart_product_list');
-
-            $request->session()->put('update_cart_product_list', $update_cart_product_list);
-            return response()->json($update_cart_product_list);
+            // If the cart is empty, return an empty response
+            return response()->json([]);
         }
+
+        // Filter out the product to be deleted
+        $updated_cart_list = array_filter($cart_list, function ($item) use ($product_id) {
+            return $item['product_id'] != $product_id;
+        });
+
+        // Re-index the array to avoid issues with JSON encoding
+        $updated_cart_list = array_values($updated_cart_list);
+
+        // Update the session with the new cart list
+        $request->session()->put('update_cart_product_list', $updated_cart_list);
+
+        // Return the updated cart list as JSON
+        return response()->json($updated_cart_list);
     }
 
     public function update(Request $request, $id)
