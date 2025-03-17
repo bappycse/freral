@@ -507,7 +507,8 @@ class SaleController extends Controller
             if (!$product_details) {
                 continue;
             }
-
+           
+           
             // Check if the product is newly added
             $is_new_product = !$request->session()->has('update_cart_product_list') ||
                 !collect($request->session()->get('update_cart_product_list'))->contains('product_id', $item->product_id);
@@ -843,10 +844,10 @@ class SaleController extends Controller
                         "product_type" => $product_details->product_type,
 
                         "cost_price" => $product_details->cost_price,
+                        "last_cost_price" => $product_details->last_cost_price ?? 0,
                         "price" => $product_details->price_2,
                         "offer_price" => $offer_price,
                         "sale_price" => $sale_price,
-                        "last_cost_price" => $product_details->last_cost_price,
                         "customer_price" => $product_details->customer_price ?? 0, 
                         "customer_total_amount" => $product_details->customer_total_amount,
                         "unit_discount" => $product_details->price_2 - $offer_price,
@@ -950,8 +951,8 @@ class SaleController extends Controller
                                 "product_type" => $value['product_type'],
 
                                 "cost_price" => $value['cost_price'],
+                                "last_cost_price" => $value['last_cost_price'],
                                 "price" => $value['price'],
-                                "last_cost_price" => $value['last_cost_price'] ?? 0,
                                 "offer_price" => $value['offer_price'],
                                 "sale_price" => $value['sale_price'],
                                 "unit_discount" => $value['unit_discount'],
@@ -1013,8 +1014,8 @@ class SaleController extends Controller
                             "product_type" => $product_details->product_type,
 
                             "cost_price" => $product_details->cost_price,
-                            "price" => $product_details->price_2,
                             "last_cost_price" => $product_details->last_cost_price ?? 0,
+                            "price" => $product_details->price_2,
                             "offer_price" => $product_details->offer_price_2,
                             "sale_price" => $sale_price,
                             "unit_discount" => $product_details->price - $sale_price,
@@ -1060,9 +1061,9 @@ class SaleController extends Controller
                         
                         "cost_price" => $product_details->cost_price,
                         "price" => $product_details->price,
-                        "last_cost_price" => $product_details->last_cost_price ?? 0,
                         "offer_price" => $offer_price,
                         "sale_price" => $sale_price,
+                        "last_cost_price" => $product_details->last_cost_price ?? 0,
                         "unit_discount" => $product_details->price - $offer_price,
 
                         "customer_price" => $product_details->customer_price ?? 0, 
@@ -1132,7 +1133,7 @@ class SaleController extends Controller
                                 "product_type" => $product_details->product_type,
 
                                 "cost_price" => $product_details->cost_price,
-								"last_cost_price" => $product_details->last_cost_price ?? 0,
+                                "last_cost_price" => $product_details->last_cost_price ?? 0,
                                 "price" => $product_details->price,
                                 "offer_price" => $sale_price,
                                 "sale_price" => $sale_price,
@@ -1167,7 +1168,7 @@ class SaleController extends Controller
                                 "product_type" => $value['product_type'],
 
                                 "cost_price" => $value['cost_price'],
-                                "last_cost_price" => $value['last_cost_price'] ?? 0,
+                                "last_cost_price" => $value['last_cost_price'],
                                 "price" => $value['price'],
                                 "offer_price" => $value['offer_price'],
                                 "sale_price" => $value['sale_price'],
@@ -1264,77 +1265,32 @@ class SaleController extends Controller
     }
    
 
+
     public function update_sales_get_total_amount_quantity(Request $request)
     {
         $cart_list = $request->session()->get('update_cart_product_list');
-		return response()->json($cart_list);
-        $data['sale_quantity'] = 0;
-        $data['sale_amount'] = 0;
-        $data['unit_price'] = 0;
-        $data['total_discount'] = 0;
-        foreach ($cart_list as $key => $value) {
 
-            $data['unit_price'] +=  $value['price'];
-            $data['total_discount'] += $value['unit_discount'] * $value['quantity'];
-            $data['sale_quantity'] +=  $value['quantity'];
-            $data['sale_amount'] +=  $value['quantity'] * $value['sale_price'];
+        $data = [
+            'sale_quantity' => 0,
+            'sale_amount' => 0,
+            'unit_price' => 0,
+            'total_discount' => 0,
+        ];
+
+        if ($cart_list) {
+            foreach ($cart_list as $key => $value) {
+                $data['unit_price'] += $value['price'];
+                $data['total_discount'] += $value['unit_discount'] * $value['quantity'];
+                $data['sale_quantity'] += $value['quantity'];
+                $data['sale_amount'] += $value['quantity'] * $value['sale_price'];
+            }
         }
+
         return response()->json($data);
-        // return $amount;
     }
-    
-    // public function update_sales_cart_product_delete(Request $request)
-    // {
-    //     $product_id = $request->product_id;
-    //     $customer_id = $request->customer_id;
-    //     $cart_list = $request->session()->get('update_cart_product_list');
-    //     if (!$cart_list) {
-    //         $request->session()->forget('update_cart_product_list');
-    //         return 0;
-    //     } else {
-    //         // $update_cart_product_list_pp = Session::get('update_cart_product_list');
-    //         foreach ($cart_list as $key => $value) {
 
-    //             if ($value['product_id'] == $product_id) {
-    //             } else {
 
-    //                 $update_cart_product_list_ar = array(
-    //                     "product_id" => $value['product_id'],
-    //                     "warehouse_id" => $value['warehouse_id'],
-    //                     "brand_id" => $value['brand_id'],
-    //                     "product_size_id" => $value['product_size_id'],
-    //                     "product_color_id" => $value['product_color_id'],
-
-    //                     "name" => $value['name'],
-    //                     "sku" => $value['sku'],
-    //                     "product_type" => $value['product_type'],
-
-    //                     "cost_price" => $value['cost_price'],
-    //                     "price" => $value['price'],
-    //                     "offer_price" => $value['offer_price'],
-    //                     "sale_price" => $value['sale_price'],
-    //                     "unit_discount" => $value['unit_discount'],
-
-    //                     "available_quantity" => $value['available_quantity'],
-    //                     "quantity" => $value['quantity'],
-    //                     "sale_quantity" => $value['sale_quantity'],
-
-    //                     "tax_rate" => $value['tax_rate'],
-    //                     "offer_start_date" => $value['offer_start_date'],
-    //                     "offer_end_date" => $value['offer_end_date'],
-
-    //                     "customer_id" => $customer_id,
-    //                 );
-    //                 $update_cart_product_list[] = $update_cart_product_list_ar;
-    //             }
-    //         }
-    //         $request->session()->forget('update_cart_product_list');
-
-    //         $request->session()->put('update_cart_product_list', $update_cart_product_list);
-    //         return response()->json($update_cart_product_list);
-    //     }
-    // }
-
+ 
 
     public function update_sales_cart_product_delete(Request $request)
     {
