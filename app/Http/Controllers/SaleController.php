@@ -916,6 +916,7 @@ class SaleController extends Controller
                                 "product_type" => $product_details->product_type,
 
                                 "cost_price" => $product_details->cost_price,
+                                "last_cost_price" => $product_details->last_cost_price ?? 0,
                                 "price" => $product_details->price_2,
                                 "offer_price" => $sale_price,
                                 "sale_price" => $sale_price,
@@ -950,6 +951,7 @@ class SaleController extends Controller
 
                                 "cost_price" => $value['cost_price'],
                                 "price" => $value['price'],
+                                "last_cost_price" => $value['last_cost_price'] ?? 0,
                                 "offer_price" => $value['offer_price'],
                                 "sale_price" => $value['sale_price'],
                                 "unit_discount" => $value['unit_discount'],
@@ -1012,6 +1014,7 @@ class SaleController extends Controller
 
                             "cost_price" => $product_details->cost_price,
                             "price" => $product_details->price_2,
+                            "last_cost_price" => $product_details->last_cost_price ?? 0,
                             "offer_price" => $product_details->offer_price_2,
                             "sale_price" => $sale_price,
                             "unit_discount" => $product_details->price - $sale_price,
@@ -1057,9 +1060,9 @@ class SaleController extends Controller
                         
                         "cost_price" => $product_details->cost_price,
                         "price" => $product_details->price,
+                        "last_cost_price" => $product_details->last_cost_price ?? 0,
                         "offer_price" => $offer_price,
                         "sale_price" => $sale_price,
-                        "last_cost_price" => $product_details->last_cost_price,
                         "unit_discount" => $product_details->price - $offer_price,
 
                         "customer_price" => $product_details->customer_price ?? 0, 
@@ -1129,6 +1132,7 @@ class SaleController extends Controller
                                 "product_type" => $product_details->product_type,
 
                                 "cost_price" => $product_details->cost_price,
+								"last_cost_price" => $product_details->last_cost_price ?? 0,
                                 "price" => $product_details->price,
                                 "offer_price" => $sale_price,
                                 "sale_price" => $sale_price,
@@ -1163,6 +1167,7 @@ class SaleController extends Controller
                                 "product_type" => $value['product_type'],
 
                                 "cost_price" => $value['cost_price'],
+                                "last_cost_price" => $value['last_cost_price'] ?? 0,
                                 "price" => $value['price'],
                                 "offer_price" => $value['offer_price'],
                                 "sale_price" => $value['sale_price'],
@@ -1228,6 +1233,7 @@ class SaleController extends Controller
                             "customer_price" => $product_details->customer_price ?? 0, 
                             "customer_total_amount" => $product_details->customer_total_amount ?? 0,
                             "cost_price" => $product_details->cost_price,
+                            "last_cost_price" => $product_details->last_cost_price ?? 0,
                             "price" => $product_details->price,
                             "offer_price" => $product_details->offer_price,
                             "sale_price" => $sale_price,

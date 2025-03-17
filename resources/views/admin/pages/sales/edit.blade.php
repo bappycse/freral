@@ -1221,7 +1221,7 @@
                                     <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}">
                                 </th>
                                 
-                                <th class="text-center">${value.cost_price}</th>
+                                <th class="text-center">${value.last_cost_price}</th>
                                 <th class="text-center">${value.price}</th>
                                 <th class="text-right">
                                     <input type="number" id="net_price_${value.product_id}" name="net_price" class="form-control"
