@@ -173,7 +173,7 @@
                                                         <th style="width: 100px">Unit&nbsp;Price</th>
                                                         <th>Sale Price</th>
                                                         @if ($product_orders->reseller_id != null)
-                                                            <th>CUstomer Preice</th>
+                                                            <th>Customer Preice</th>
                                                         @endif
                                                         <th>Quantity</th>
                                                         <th>Subtotal (<span class="currency">BDT</span>) </th>
@@ -264,7 +264,6 @@
                                                                     @if ($product_orders->reseller_id != null)
                                                                         <th class="text-center">
                                                                             {{ $product_customer_price }}
-
                                                                         </th>
                                                                     @endif
                                                                     @php
@@ -767,6 +766,11 @@
                         success: function(response) {
                             // console.log(response);
 
+                            if (response.quantity <= 0) {
+                                alert("Product out of stock!");
+                                return;
+                            }
+
                             $("#add_item").val('');
                             if (response.data == 0) {
                                 alert(response.msg);
@@ -960,6 +964,10 @@
                     },
                     success: function(response) {
                         // console.log(response);
+                        if (response.quantity <= 0) {
+                                alert("Product out of stock!");
+                                return;
+                        }
                         $("#add_item").val('');
                         if (response.data == 0) {
                             alert(response.msg);
@@ -1150,7 +1158,9 @@
                         var total_qty = 0;
                         var total_sales_price = 0;
                         $.each(response, function(key, value) {
-                            if (value.quantity == null || value.quantity == 0) {} else {
+                            if (value.quantity == null || value.quantity == 0) {
+                                // Do nothing
+                            } else {
 
                                 var maxvalue = value.quantity + value.available_quantity;
                                 var row = `<tr id="rowId_${value.product_id}">
@@ -1178,7 +1188,7 @@
                                 <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="removeRow(${value.product_id})"></i>
                                 </th>
-                            </tr>`;
+                                </tr>`;
                                 $('.ui-sortable').append(row);
 
                                 total_qty += value.quantity;

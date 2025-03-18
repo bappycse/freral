@@ -812,10 +812,10 @@ class SaleController extends Controller
         if ($product_details) {
 
             //if product quantity is less than sale quantity
-            if ($product_details->quantity <= 0) {
-                $msg = ['msg' => "Product out of stock!", 'data' => 0];
-                return response()->json($msg);
-            }
+            // if ($product_details->quantity <= 0) {
+            //     $msg = ['msg' => "Product out of stock!", 'data' => 0];
+            //     return response()->json($msg);
+            // }
 
             $cart_list = $request->session()->get('update_cart_product_list');
             if ($web_id == 2) {
@@ -1265,7 +1265,6 @@ class SaleController extends Controller
     }
    
 
-
     public function update_sales_get_total_amount_quantity(Request $request)
     {
         $cart_list = $request->session()->get('update_cart_product_list');
@@ -1289,8 +1288,6 @@ class SaleController extends Controller
         return response()->json($data);
     }
 
-
- 
 
     public function update_sales_cart_product_delete(Request $request)
     {
@@ -1319,7 +1316,8 @@ class SaleController extends Controller
 
     public function update(Request $request, $id)
     {
-        //return $request;
+        // return $request->all();
+        
         $total_qty = $request->quantity1;
         $sub_total = $request->sub_total_amount;
         $shipping = $request->shipping_charge ? $request->shipping_charge : 0;
