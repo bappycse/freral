@@ -216,11 +216,11 @@
                                                                         {{ 'Paid' }}
                                                                         <style>
                                                                             #list_table {
-                                                                                background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat;
+                                                                                background: url("https://suadmin.savershall.com/images/paid_trans.png") no-repeat;
                                                                             }
 																			@media print {
                                                                                 #list_table {
-                                                                                    background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat !important;
+                                                                                    background: url("https://suadmin.savershall.com/images/paid_trans.png") no-repeat !important;
                                                                                     -webkit-print-color-adjust: exact;
                                                                                     /* For webkit browsers */
                                                                                     print-color-adjust: exact;
@@ -714,14 +714,14 @@
                                                                         {{ 'Paid' }}
                                                                         <style>
                                                                             #list_table {
-                                                                                background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat;
+                                                                                background: url("https://suadmin.savershall.com/images/paid_trans.png") no-repeat;
 																				background-position-y: center;
 																				backgorund-size:contain;
 																				background-color: transparent;
 																			}
 																			@media print {
                                                                                 #list_table {
-                                                                                    background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat !important;
+                                                                                    background: url("https://suadmin.savershall.com/images/paid_trans.png") no-repeat !important;
                                                                                     -webkit-print-color-adjust: exact;
                                                                                     /* For webkit browsers */
                                                                                     print-color-adjust: exact;
@@ -1032,14 +1032,14 @@
                                         <span class="payment_status label label-success">{{ 'Paid' }}</span>
 										<style>
 											#paid_image {
-												background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat;
+												background: url("https://suadmin.savershall.com/images/paid_trans.png") no-repeat;
 												background-position-y: center;
 												backgorund-size:contain;
 												background-color: transparent;
 											}
 											@media print {
 												#paid_image {
-													background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat !important;
+													background: url("https://suadmin.savershall.com/images/paid_trans.png") no-repeat !important;
 													-webkit-print-color-adjust: exact;
 													backgorund-size:contain;
 													/* For webkit browsers */
@@ -1462,14 +1462,14 @@
                                     <span class="payment_status label label-success">{{ 'Paid' }}</span>
 									<style>
 										#paid_image {
-											background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat;
+											background: url("https://suadmin.savershall.com/images/paid_trans.png") no-repeat;
 											background-position-y: center;
 											backgorund-size:contain;
 											background-color: transparent;
 										}
 										@media print {
 												#paid_image {
-													background: url("https://www.savershall.com/suadmin/images/paid_trans.png") no-repeat !important;
+													background: url("https://suadmin.savershall.com/images/paid_trans.png") no-repeat !important;
 													-webkit-print-color-adjust: exact;
 													backgorund-size:contain;
 													/* For webkit browsers */
