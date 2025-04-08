@@ -72,7 +72,7 @@ class RedxController extends Controller
         return $response;
     }
 
-    public function getAreasByDistrict($districtName)
+   /* public function getAreasByDistrict($districtName)
     {
         // return  RedxCourier::area()->listByDistrict($districtName)->areas;
         $areasObject = RedxCourier::area()->listByDistrict($districtName)->areas;
@@ -84,5 +84,19 @@ class RedxController extends Controller
         $sortedAreas = collect($areasArray)->sortBy('name')->values()->all();
     
         return $sortedAreas;
-    }
+    }*/
+	public function getAreasByDistrict($districtName)
+	{
+		$areas = RedxCourier::area()->list()->areas;
+
+		$filteredAreas = collect($areas)
+			->filter(function ($area) use ($districtName) {
+				return strtolower($area->district_name) === strtolower($districtName);
+			})
+			->sortBy('name')
+			->values()
+			->all();
+
+		return $filteredAreas;
+	}
 }
