@@ -534,7 +534,7 @@ class ProductController extends Controller
         //print_r($product_model);exit;
 
         $data = $sdata;
-        if($sdata['nameeditcheck']==1 && $sdata['nameeditcheck']!=''){
+        if(isset($sdata['nameeditcheck']) && $sdata['nameeditcheck']==1 && $sdata['nameeditcheck']!=''){
 			$data['name'] = $sdata['name'];
 		}else{
 			$data['name'] = $product_model->name;
