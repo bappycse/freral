@@ -540,7 +540,7 @@ class ProductController extends Controller
 			$data['name'] = $product_model->name;
 		}
 
-		if($sdata['skueditcheck']==1 && $sdata['skueditcheck']!=''){
+		if(isset($sdata['skueditcheck']) && $sdata['skueditcheck']==1 && $sdata['skueditcheck']!=''){
 			$data['sku'] = $sdata['sku'];
 		}else{
 			$data['sku'] = $product_model->sku;
