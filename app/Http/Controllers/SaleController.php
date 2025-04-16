@@ -42,7 +42,8 @@ class SaleController extends Controller
     public function index(Request $request)
     {
         $warehouses = Warehouse::where('deleted_at',null)->get();
-        $resellers = Reseller::with('resellerStores')->where('deleted_at',null)->get();
+        $resellers = Reseller::with('resellerStores')->whereNull('deleted_at')->get();
+        $ResellerStore = ResellerStore::whereNull('deleted_at')->get();
         $per_page = \Request::get('per_page') ?: 20;
         $keyword = $request->keyword;
         $orders = ProductOrder::orderBy('id', 'DESC')
