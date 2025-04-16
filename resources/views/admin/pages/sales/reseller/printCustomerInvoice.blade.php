@@ -247,10 +247,10 @@
 									<tbody>
 										@php
 											$sub_total = 0;
+											$customer_grand_total_amount=0;
 										@endphp
-
-
 										@forelse ($data->order_items as $item)
+										
 											@if ($item->quantity > 0)
 												<tr>
 													<td style='text-align:center;' width="10%"
@@ -273,6 +273,9 @@
 													<td style='text-align:center;'
 														class="borderLt borderRb borderR padding15x10">
 														{{ $item->customer_total_amount ? $item->customer_total_amount : $item->reseller_total_price }}৳</td>
+														@php 
+															$customer_grand_total_amount += $item->customer_total_amount ?? $item->reseller_total_price;
+														@endphp
 												</tr>
 											@endif
 										@empty
@@ -397,7 +400,7 @@
 													style="text-size:16px;">ORDER TOTAL</b></td>
 											<td class="borderLt borderRb padding15x10"
 												style="text-align:center;">
-												<b style="text-size:16px;">{{ $data->customer_total_price }} ৳</b>
+												<b style="text-size:16px;">{{ ($data->customer_total_price ?? 0) + ($data->shipping_charge ?? 0) - ($data->coupon_discount?? 0)}} ৳</b>
 											</td>
 										</tr>
 										<tr>
