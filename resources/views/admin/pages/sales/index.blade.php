@@ -82,8 +82,11 @@
 							<div id="resellerList">
 								@foreach ($resellers as $item)
 									<li class="reseller-item">
-										<a href="{{ route('admin.sale.by_reseller', $item->id) }}">
+										<!--a href="{{ route('admin.sale.by_reseller', $item->id) }}">
 											<i class="fa fa-building"></i>{{ ucfirst($item->resellerStores->store_name) }}({{ $item->name}})
+										</a-->
+										<a href="{{ route('admin.sale.by_reseller', $item->id) }}">
+											<i class="fa fa-building"></i>{{ ucfirst($store->store_name) }} ({{ $item->name }})
 										</a>
 									</li>
 								@endforeach
