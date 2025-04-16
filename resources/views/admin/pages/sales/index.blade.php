@@ -80,7 +80,7 @@
 							<li><a href="{{ route('admin.sales.index') }}"><i class="fa fa-building-o"></i> All Reseller</a></li>
 							<li class="divider"></li>
 							<div id="resellerList">
-								@foreach ($ResellerStore as $item)
+								@foreach ($resellerstore as $item)
 									<li class="reseller-item">
 										<a href="{{ route('admin.sale.by_reseller', $item->reseller_id) }}">
 											<i class="fa fa-building"></i>{{ ucfirst($item->store_name) }}

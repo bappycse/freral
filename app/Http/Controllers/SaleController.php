@@ -44,7 +44,7 @@ class SaleController extends Controller
     {
         $warehouses = Warehouse::where('deleted_at',null)->get();
         $resellers = Reseller::with('resellerStores')->whereNull('deleted_at')->get();
-        $ResellerStore = ResellerStore::whereNull('deleted_at')->get();
+        $resellerstore = ResellerStore::whereNull('deleted_at')->get();
         $per_page = \Request::get('per_page') ?: 20;
         $keyword = $request->keyword;
         $orders = ProductOrder::orderBy('id', 'DESC')
@@ -55,7 +55,7 @@ class SaleController extends Controller
             ->paginate($per_page)
             ->withQueryString();
 		//return $orders;
-        return view('admin.pages.sales.index', compact('orders', 'warehouses', 'resellers', 'per_page', 'keyword'));
+        return view('admin.pages.sales.index', compact('orders', 'warehouses', 'resellers', 'resellerstore','per_page', 'keyword'));
     }
 
     public function getDataByWarehouse(Request $request, $warehouse_id)
