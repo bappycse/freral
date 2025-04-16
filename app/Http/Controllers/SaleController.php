@@ -22,6 +22,7 @@ use App\Models\User;
 use App\Models\Warehouse;
 use App\Models\Coupon;
 use App\Models\Reseller;
+use App\Models\ResellerStore;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
