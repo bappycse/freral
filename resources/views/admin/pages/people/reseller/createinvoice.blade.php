@@ -195,10 +195,9 @@
                                                             </td>
                                                             {{-- <td class="text-right" class="text-center">
                                                                 @php
-                                                                    $total_profit +=
-                                                                        $item->customer_sub_total - $item->sub_total;
+                                                                    $total_profit +=($item->customer_sub_total ?? $item->sub_total) - $item->sub_total;
                                                                 @endphp
-                                                                {{ $item->customer_sub_total - $item->sub_total }}
+                                                                {{ ($item->customer_sub_total ?? $item->sub_total) - $item->sub_total }}
                                                                 <input type="hidden" name="profit[{{ $item->id }}]"
                                                                     value="{{ $item->customer_sub_total - $item->sub_total }}">
                                                             </td> --}}
