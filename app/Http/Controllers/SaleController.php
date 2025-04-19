@@ -2629,67 +2629,72 @@ class SaleController extends Controller
     public function sales_payment(Request $request)
     {
         //return $request->all();
-        $old_due_amount = $request->old_due_amount;
-        $amount = $request->amount;
-        $paid_amount = $request->paid_amount;
-        $total_amount = $request->total_amount;
-        $present_due = $old_due_amount - $amount;
-        $present_paid = $paid_amount + $amount;
-        $payment_status = '';
+		$result = ProductOrder::findOrFail($request->sales_id);
+		if($result->due>0){
+			$old_due_amount = $request->old_due_amount;
+			$amount = $request->amount;
+			$paid_amount = $request->paid_amount;
+			$total_amount = $request->total_amount;
+			$present_due = $old_due_amount - $amount;
+			$present_paid = $paid_amount + $amount;
+			$payment_status = '';
 
-        if ($request->total_amount == $present_paid) {
-            // Paid
-            $payment_status = 1;
-        } elseif ($request->total_amount == $present_due) {
-            // Due
-            $payment_status = 0;
-        } else {
-            // Partial
-            $payment_status = 2;
-        }
-		
+			if ($request->total_amount == $present_paid) {
+				// Paid
+				$payment_status = 1;
+			} elseif ($request->total_amount == $present_due) {
+				// Due
+				$payment_status = 0;
+			} else {
+				// Partial
+				$payment_status = 2;
+			}
+			
 
-        $purchase_payment = [
-            'due' => $present_due,
-            'paid' => $present_paid,
-            'payment_status' => $payment_status,
-            // 'id' =>$request->customer_id,
-        ];
-		// return $purchase_payment;
-		
-        $order_details=ProductOrder::where('id', $request->sales_id)->update($purchase_payment);
-		//$result = ProductOrder::findOrFail($request->sales_id);
-		
-		// if($result->reseller_id!=''){
+			$purchase_payment = [
+				'due' => $present_due,
+				'paid' => $present_paid,
+				'payment_status' => $payment_status,
+				// 'id' =>$request->customer_id,
+			];
+			// return $purchase_payment;
 			
-		// }else{
+			$order_details=ProductOrder::where('id', $request->sales_id)->update($purchase_payment);
+			//$result = ProductOrder::findOrFail($request->sales_id);
 			
-		// }
-		
-        $customer_payment = [
-            'customer_id' => $request->customer_id,
-            'sales_id' => $request->sales_id,
-            'amount' => $request->amount,
-            'date' => $request->date,
-            'reference_no' => $request->reference_no,
-            'paid_by' => $request->paid_by,
-            'pcc_no' => $request->pcc_no,
-            'pcc_holder' => $request->pcc_holder,
-            'phone' => $request->phone,
-            'cheque_no' => $request->cheque_no,
-            'mobile_banking' => $request->mobile_banking,
-            'attachment' => $request->attachment,
-            'note' => $request->note,
-            'status' => 1,
-        ];
-		
-        CustomerPayment::create($customer_payment);
-		
-		// if(isset($request->backcustomer_details) && $request->backcustomer_details==1){
+			// if($result->reseller_id!=''){
+				
+			// }else{
+				
+			// }
 			
-		// }
-		
-        return redirect()->back()->with('success', 'Payment  successfully!');
+			$customer_payment = [
+				'customer_id' => $request->customer_id,
+				'sales_id' => $request->sales_id,
+				'amount' => $request->amount,
+				'date' => $request->date,
+				'reference_no' => $request->reference_no,
+				'paid_by' => $request->paid_by,
+				'pcc_no' => $request->pcc_no,
+				'pcc_holder' => $request->pcc_holder,
+				'phone' => $request->phone,
+				'cheque_no' => $request->cheque_no,
+				'mobile_banking' => $request->mobile_banking,
+				'attachment' => $request->attachment,
+				'note' => $request->note,
+				'status' => 1,
+			];
+			
+			CustomerPayment::create($customer_payment);
+			
+			// if(isset($request->backcustomer_details) && $request->backcustomer_details==1){
+				
+			// }
+			
+			return redirect()->back()->with('success', 'Payment  successfully!');
+		}else{
+			return redirect()->back()->with('error', 'Sometingh error retry payment!');
+		}
     }
 
     public function sales_histroy(Request $request)

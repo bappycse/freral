@@ -528,7 +528,7 @@
                                                     <label for="amount">Amount *</label>
                                                     <input name="amount" type="number" id="amount" value=""
                                                         class="form-control" onClick="amount_null()"
-                                                        onkeyup="maxValue()">
+                                                        onkeyup="maxValue()" >
                                                     <input type="hidden" id="old_due_amount" name="old_due_amount"
                                                         value="">
                                                     <input type="hidden" id="paid_amount" name="paid_amount"
@@ -733,12 +733,14 @@
 
                 .done(function(data) {
                     $("#amount").val(data.due);
+					 $("#amount").attr("max", data.due); // Set the max value here
                     $("#old_due_amount").val(data.due);
                     $("#paid_amount").val(data.paid);
                     $("#total_amount").val(data.grand_total);
                     $("#customerId").val(data.customer_id);
                     $("#sId").val(data.id);
                     // console.log(data.id);
+					maxValue(data.due);
 
                 })
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
@@ -837,7 +839,17 @@
                     alert("server not responding....");
                 })
         }
+		
+		function maxValue() {
+			const amountInput = document.getElementById('amount');
+			const max = parseFloat(amountInput.max);
+			const value = parseFloat(amountInput.value);
 
+			if (value > max) {
+				amountInput.value = max;
+				alert("Amount cannot exceed the due amount: " + max);
+			}
+		}
         function changeOrderStatus(orderId) {
             var order_status = $(`#order_status_${orderId} option:selected`).val();
             // alert(orderId);
