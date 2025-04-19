@@ -733,7 +733,7 @@
 
                 .done(function(data) {
                     $("#amount").val(data.due);
-					 $("#amount").attr("max", data.due); // Set the max value here
+					$("#amount").attr("max", data.due); // Set the max value here
                     $("#old_due_amount").val(data.due);
                     $("#paid_amount").val(data.paid);
                     $("#total_amount").val(data.grand_total);

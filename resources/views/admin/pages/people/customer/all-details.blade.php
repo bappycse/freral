@@ -1255,12 +1255,14 @@
 
                     .done(function(data) {
                         $("#amount").val(data.due);
+						$("#amount").attr("max", data.due); // Set the max value here
                         $("#old_due_amount").val(data.due);
                         $("#paid_amount").val(data.paid);
                         $("#total_amount").val(data.total_amount);
                         $("#customerId").val(data.customer_id);
                         $("#sId").val(data.id);
                         // console.log(data.id);
+						maxValue(data.due);
 
                     })
                     .fail(function(jqXHR, ajaxOptions, thrownError) {
@@ -1294,6 +1296,16 @@
                 // Insert HTML content into a specific element
                 $('#yourElementId').html('<p>This is the new HTML content!</p>');
             });
+			function maxValue() {
+				const amountInput = document.getElementById('amount');
+				const max = parseFloat(amountInput.max);
+				const value = parseFloat(amountInput.value);
+
+				if (value > max) {
+					amountInput.value = max;
+					alert("Amount cannot exceed the due amount: " + max);
+				}
+			}
         </script>
     @endpush
 @endsection
