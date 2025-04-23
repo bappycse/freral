@@ -265,7 +265,7 @@
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
-														{{ $item->customer_price ?? $item->reseller_price ?? $item->price }}৳</td>
+														{{ $item->customer_price ? $item->customer_price : ($item->reseller_price ? $item->reseller_price : $item->price) }}৳</td>
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
