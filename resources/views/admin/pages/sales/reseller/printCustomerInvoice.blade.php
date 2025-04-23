@@ -314,7 +314,7 @@
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
-														{{ $item->customer_price ? $item->customer_price : $item->reseller_price }}৳</td>
+														{{ $item->customer_price != 0 ? $item->customer_price : ($item->reseller_price != 0 ? $item->reseller_price : $item->price) }}৳</td>
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
@@ -351,7 +351,7 @@
 												Total
 											</td>
 											@php
-												$sub_total += $data->customer_total_amount;
+												$sub_total += $customer_grand_total_amount;
 											@endphp
 											<td class="borderLt borderR padding15x10 tableText"
 												style="text-align:center;">
@@ -400,7 +400,7 @@
 													style="text-size:16px;">ORDER TOTAL</b></td>
 											<td class="borderLt borderRb padding15x10"
 												style="text-align:center;">
-												<b style="text-size:16px;">{{ ($data->customer_total_price ?? 0) + ($data->shipping_charge ?? 0) - ($data->coupon_discount?? 0)}} ৳</b>
+												<b style="text-size:16px;">{{ ($customer_grand_total_amount ?? 0) + ($data->shipping_charge ?? 0) - ($data->coupon_discount?? 0)}} ৳</b>
 											</td>
 										</tr>
 										<tr>
