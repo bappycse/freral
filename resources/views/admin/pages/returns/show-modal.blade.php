@@ -225,7 +225,7 @@
                     <tr>
                         <th>No.</th>
                         <th>Description</th>
-                        <th>Unit Price</th>
+                        {{-- <th>Unit Price</th> --}}
                         <th>Sale Price</th>
                         <th>Quantity</th>
                         <th>Subtotal</th>
@@ -242,7 +242,7 @@
                                 data-toggle="modal" data-target="#modalDetails">
                                 {{ $item->product_sku }} - {{ $item->product->name }}
                             </td>
-                            <td class="text-center">{{ $item->unit_price }}</td>
+                            {{-- <td class="text-center">{{ $item->unit_price }}</td> --}}
                             <td class="text-center">{{ $item->price }}</td>
                             <td class="text-right">{{ $item->quantity }}</td>
                             <td class="text-right">{{ number_format($item->total_amount, 2) }}</td>
@@ -257,7 +257,7 @@
                 <tfoot>
                     <tr>
                         <td> </td>
-                        <td colspan="3" style="text-align:right; font-weight:bold;">Total:</td>
+                        <td colspan="2" style="text-align:right; font-weight:bold;">Total:</td>
                         <td style="text-align:right; font-weight:bold;">{{ number_format($totalItemQuantity, 2) }}
                         </td>
                         <td style="text-align:right; font-weight:bold;">

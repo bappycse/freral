@@ -14,6 +14,7 @@
             </ul>
         </div>
     </div>
+
     <div class="box">
         <div class="box-content">
             <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
@@ -29,22 +30,32 @@
                         Date: {{ $return_details->return_date }}
                         <br>Reference: {{ $return_details->reference_no }}
                         @php
-						if($return_details->order_id){
-                            $extrastr = $return_details->order_id;
-                            if (strlen($return_details->order_id) < 6) {
-                                $extrastr = substr('000000', 0, floor(6 - strlen($return_details->order_id)));
+                            if ($return_details->order_id) {
+                                $extrastr = $return_details->order_id;
+                                if (strlen($return_details->order_id) < 6) {
+                                    $extrastr = substr('000000', 0, floor(6 - strlen($return_details->order_id)));
+                                }
+                                $order_id =
+                                    'ORD-' .
+                                    date('Ymd', strtotime($return_details ? $return_details->return_date : '')) .
+                                    '-' .
+                                    $extrastr .
+                                    $return_details->order_id;
+                            } else {
+                                $extrastr = $return_details->id;
+                                if (strlen($return_details->order_id) < 6) {
+                                    $extrastr = substr('000000', 0, floor(6 - strlen($return_details->id)));
+                                }
+                                $order_id =
+                                    'ORDWOID-' .
+                                    date('Ymd', strtotime($return_details ? $return_details->return_date : '')) .
+                                    '-' .
+                                    $extrastr .
+                                    $return_details->id;
                             }
-							$order_id='ORD-'.date('Ymd', strtotime($return_details ? $return_details->return_date : '')) . '-' . $extrastr . $return_details->order_id;
-						}else{
-							$extrastr = $return_details->id;
-                            if (strlen($return_details->order_id) < 6) {
-                                $extrastr = substr('000000', 0, floor(6 - strlen($return_details->id)));
-                            }
-							$order_id='ORDWOID-'.date('Ymd', strtotime($return_details ? $return_details->return_date : '')) . '-' . $extrastr . $return_details->id;
-						}
                         @endphp
                         <br>Order ID: {{ $order_id }}
-                        
+
 
                     </div>
                     <div class="col-xs-6 pull-right text-right order_barcodes">
@@ -52,13 +63,17 @@
                             $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                         @endphp
 
-                        {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($return_details->created_at)) . '-' . $return_details->id, $generator::TYPE_CODE_128) !!}
+                        {!! $generator->getBarcode(
+                            'ORD-' . date('Ymd', strtotime($return_details->created_at)) . '-' . $return_details->id,
+                            $generator::TYPE_CODE_128,
+                        ) !!}
                         {!! QrCode::size(100)->generate(route('admin.returns.show', $return_details->id)) !!}
                     </div>
                     <div class="clearfix"></div>
                 </div>
                 <div class="clearfix"></div>
             </div>
+            <h3 class="text-center" style="font-weight: bold">Return Products Details</h3>
             <div class="row">
                 <div class="col-xs-6">
                     <h3 style="margin-top:10px;">{{ ucfirst($return_details->warehouse->name) }} </h3>
@@ -73,7 +88,7 @@
                         <tr>
                             <th>No.</th>
                             <th>Description</th>
-                            <th>Unit Price</th>
+                            {{-- <th>Unit Price</th> --}}
                             <th>Sale Price</th>
                             <th>Quantity</th>
                             <th>Subtotal</th>
@@ -90,7 +105,7 @@
                                     data-toggle="modal" data-target="#modalDetails">
                                     {{ $item->product_sku }} - {{ $item->product->name }}
                                 </td>
-                                <td class="text-center">{{ $item->unit_price }}</td>
+                                {{-- <td class="text-center">{{ $item->unit_price }}</td> --}}
                                 <td class="text-center">{{ $item->price }}</td>
                                 <td class="text-right">{{ $item->quantity }}</td>
                                 <td class="text-right">{{ number_format($item->total_amount, 2) }}</td>
@@ -103,7 +118,8 @@
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="4" style="text-align:right; font-weight:bold;">Total: </td>
+                            <td> </td>
+                            <td colspan="2" style="text-align:right; font-weight:bold;">Total:</td>
                             <td style="text-align:right; font-weight:bold;">{{ number_format($totalItemQuantity, 2) }}
                             </td>
                             <td style="text-align:right; font-weight:bold;">
@@ -116,8 +132,8 @@
                 <div class="col-xs-12">
                 </div>
                 <div class="col-xs-4 pull-left">
-                    <p>Created by: Jasim Uddin </p>
-                    <p>Updated by: Jasim Uddin </p>
+                    <p>Created by: {{ $return_details->user?->name }} </p>
+                    <p>Updated by: {{ $return_details->user?->name }} </p>
                     <p>&nbsp;</p>
                     <hr>
                     <p>Stamp &amp; Signature</p>
@@ -168,6 +184,7 @@
             </div>
         </div>
     </div>
+
     @include('admin.pages.product.product_details_modal')
 @endsection
 @push('scripts')
