@@ -235,7 +235,7 @@
 											<!--td width="13%" style="font-weight:bold;text-align:center;"
 												class="borderLt borderRb padding15x10 tableText">Unit Price</td-->
 											<td width="13%" style="font-weight:bold;text-align:center;"
-												class="borderLt borderRb padding15x10 tableText">Reseller Price</td>
+												class="borderLt borderRb padding15x10 tableText">Sale Price</td>
 											<td width="8%" style="font-weight:bold;text-align:center;"
 												class="borderLt borderRb padding15x10 tableText">Quantity</td>
 											<td width="13%" style="font-weight:bold;text-align:center;"
@@ -265,16 +265,16 @@
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
-														{{ $item->customer_price ? $item->customer_price : ($item->reseller_price ? $item->reseller_price : $item->price) }}৳</td>
+														{{ $item->customer_price ?? $item->reseller_price ?? $item->price }}৳</td>
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
 														{{ $item->quantity }}</td>
 													<td style='text-align:center;'
 														class="borderLt borderRb borderR padding15x10">
-														{{ $item->customer_total_amount ? $item->customer_total_amount : ($item->reseller_total_price ? $item->reseller_total_price : $item->price) }}৳</td>
+														{{ $item->customer_total_amount ?? $item->reseller_total_price ?? $item->total_amount }}৳</td>
 														@php 
-															$customer_grand_total_amount += $item->customer_total_amount ?? ($item->reseller_total_price ?? $item->price);
+															$customer_grand_total_amount += $item->customer_total_amount ?? $item->reseller_total_price ?? $item->total_amount;
 														@endphp
 												</tr>
 											@endif
