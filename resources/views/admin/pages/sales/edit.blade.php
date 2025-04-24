@@ -263,7 +263,9 @@
                                                                     </th>
                                                                     @if ($product_orders->reseller_id != null)
                                                                         <th class="text-center">
-                                                                            {{ $product_customer_price }}
+                                                                            {{-- $product_customer_price --}}
+																			<input type="text" name="customer_price[]"
+                                                                            value="{{ $product_customer_price }}">
                                                                         </th>
                                                                     @endif
                                                                     @php
@@ -278,10 +280,10 @@
                                                                             onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                             id="quantity_{{ $product_id }}"
                                                                             class="form-control">
-
-                                                                        <input type="hidden" name="customer_price[]"
-                                                                            value="{{ $product_customer_price }}">
-                                                                    </th>
+																			@if ($product_orders->reseller_id == null || $product_orders->reseller_id == 0 )
+																				<input type="hidden" name="customer_price[]" value="0">
+																			@endif
+																	</th>
                                                                     {{-- <th class="text-right"
                                                                     id="discount_{{ $product_id }}">
                                                                     {{ $discount }}
