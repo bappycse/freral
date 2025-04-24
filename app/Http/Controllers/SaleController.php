@@ -793,6 +793,7 @@ class SaleController extends Controller
         $sale_quantity = $request->sale_quantity;
         $customer_id = $request->customer_id;
         $sale_price = $request->sale_price;
+        $customer_price = $request->customer_price;
         $type = $request->type;
         // if (5>3) {
 
@@ -1362,8 +1363,8 @@ class SaleController extends Controller
                     // 'unit_discount' => $product['unit_discount'],
                     'price' => $product['sale_price'],
                     'last_cost_price' => $product['last_cost_price'] ?? 0 ,
-                    "customer_price" => $product['customer_price'] !=0 ? $product['customer_price'] : $product['sale_price'], 
-                    "customer_total_amount" => $product['customer_total_amount'] ,
+                    //"customer_price" => $product['customer_price'] !=0 ? $product['customer_price'] : $product['sale_price'], 
+                    //"customer_total_amount" => $product['customer_total_amount'] ,
                     'quantity' => $product['quantity'],
                     'sale_quantity' => $product['quantity'],
                     'sale_quantity_main' => $product['sale_quantity'],

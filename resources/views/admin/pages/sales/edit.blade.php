@@ -263,8 +263,8 @@
                                                                     </th>
                                                                     @if ($product_orders->reseller_id != null)
                                                                         <th class="text-center">
-                                                                            {{-- $product_customer_price --}}
-																			<input type="text" name="customer_price[]"
+                                                                            {{ $product_customer_price }}
+																			<input type="hidden" name="customer_price[]"
                                                                             value="{{ $product_customer_price }}" style="width:55px;">
                                                                         </th>
                                                                     @endif
