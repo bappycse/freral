@@ -209,7 +209,7 @@
                                                                 $product_sku = $value['sku'];
 
                                                                 $product_price = $value['price'];
-                                                                $product_customer_price = $value['customer_price'] ?? 0;
+                                                                $product_customer_price = $value['customer_price'] !=0 ? $value['customer_price'] : $value['sale_price'];
                                                                 $customer_totla_price =
                                                                     $value['customer_total_amount'] ?? 0;
                                                                 $last_cost_price = $value['last_cost_price'] ?? 0;
