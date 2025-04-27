@@ -475,10 +475,11 @@ class PurchaseReturnController extends Controller
         // } else {
             $product_purchases = Purchase::select("id")
                 ->where('id', 'LIKE', "%$search_result%")
+                ->where('payment_status', '!=', 1)
                 ->get();
 
             if ($product_purchases->isEmpty()) {
-                $purchase = "Order Not Found";
+                $purchase = "Order Not Found or Already paid.Contact with admin";
                 $results[] = array('value' =>  $purchase, 'data' => 0);
                 return response()->json($results);
             } else {

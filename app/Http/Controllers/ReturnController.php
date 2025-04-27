@@ -394,7 +394,7 @@ class ReturnController extends Controller
         // $search_result = ltrim($search_result,'0'); //it's also working
         $search_result = intval($result[2]);
 
-        $product_return = ProductReturn::where('order_id', $search_result)->first();
+        //$product_return = ProductReturn::where('order_id', $search_result)->first();
 
         // if ($product_return) {
             // $order = "Already added this order";
@@ -403,6 +403,7 @@ class ReturnController extends Controller
         // } else {
             $product_orders = ProductOrder::select("id")
                 ->where('id', 'LIKE', "%$search_result%")
+                ->where('payment_status', '!=', 1)
                 ->get();
 
             if ($product_orders->isEmpty()) {
