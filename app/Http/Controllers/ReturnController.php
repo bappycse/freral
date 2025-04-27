@@ -407,7 +407,7 @@ class ReturnController extends Controller
                 ->get();
 
             if ($product_orders->isEmpty()) {
-                $order = "Order Not Found";
+                $order = "Order Not Found or Already payment status paid.Contact with admin";
                 $results[] = array('value' =>  $order, 'data' => 0);
                 return response()->json($results);
             } else {
