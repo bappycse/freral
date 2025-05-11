@@ -282,6 +282,7 @@
                                                     <tr>
                                                         <th>SL</th>
                                                         <th style="width: 40%">Product (Code - Name)</th>
+                                                     
                                                         <th style="width: 100px">L.&nbsp;P.Price</th>
                                                         <th >Unit&nbsp;Price</th>
                                                         <th style="width: 120px">Sale Price</th>
@@ -574,6 +575,7 @@
 
                                     </div>
                                 </div>
+
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="attachment">Attach Document</label>
@@ -585,6 +587,21 @@
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>
+
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="reseller_package_price">Select Packet</label>
+
+                                        <select name="reseller_package_price" class="form-control input-tip">
+                                            <option value=""> ==== Select One ==== </option>
+                                            <option value="5">Small Packet</option>
+                                            <option value="10">Medium Packet</option>
+                                            <option value="15">Large Packet</option>
+                                            <option value="20">Extra Packet</option>
+                                        </select>
+
+                                    </div>
+                                </div>
 
                                 <div class="row" id="bt">
                                     <div class="col-md-12">
@@ -813,6 +830,9 @@
 
 @push('scripts')
     <script>
+        
+
+
         $("#add_item").autocomplete({
 
             minLength: 5,
@@ -875,14 +895,14 @@
                             } else {
                                 if (web_id == 2) {
                                     $('#cart_quantity').val(1);
-                                    var unit_price = response.price;
+                                    var unit_price = response.price_2;
                                     var last_cost_price = response.last_cost_price;
-                                    var offer_price = response.offer_price;
+                                    var offer_price = response.offer_price_2;
                                     var quantity = response.quantity;
                                     // var tax_rate = response.tax_rate;
 
-                                    var offer_start_date = Date.parse(response.offer_start_date);
-                                    var offer_end_date = Date.parse(response.offer_end_date);
+                                    var offer_start_date = Date.parse(response.offer_start_date_2);
+                                    var offer_end_date = Date.parse(response.offer_end_date_2);
 
                                     if (offer_price > 0 && offer_start_date <= Date.now() &&
                                         offer_end_date >= Date.now()) {
@@ -1044,14 +1064,14 @@
                             if (web_id == 2) {
 
                                 $('#cart_quantity').val(1);
-                                var unit_price = response.price;
+                                var unit_price = response.price_2;
                                 var last_cost_price = response.last_cost_price;
-                                var offer_price = response.offer_price;
+                                var offer_price = response.offer_price_2;
                                 var quantity = response.quantity;
                                 // var tax_rate = response.tax_rate;
 
-                                var offer_start_date = Date.parse(response.offer_start_date);
-                                var offer_end_date = Date.parse(response.offer_end_date);
+                                var offer_start_date = Date.parse(response.offer_start_date_2);
+                                var offer_end_date = Date.parse(response.offer_end_date_2);
 
                                 if (offer_price > 0 && offer_start_date <= Date.now() &&
                                     offer_end_date >= Date.now()) {
@@ -1181,6 +1201,7 @@
 
             }
         });
+
 
         function removeRow(id) {
             // console.log(id);

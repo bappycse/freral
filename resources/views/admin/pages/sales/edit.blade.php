@@ -266,11 +266,12 @@
                                                                     </th>
                                                                     @if ($product_orders->reseller_id != null)
                                                                         <th class="text-center">
-
-                                                                            <input type="number" name="customer_price[]"
+                                                                            <input type="number"
+                                                                                name="customer_price[{{ $key }}]"
                                                                                 id="customer_price_{{ $product_id }}"
                                                                                 value="{{ $product_customer_price }}"
-                                                                                class="form-control" style="width:80px;">
+                                                                                class="form-control" style="width:80px;"
+                                                                                onchange="updateCustomerPrice({{ $product_id }}, {{ $warehouse_id }}, this.value, {{ $key }})">
                                                                         </th>
                                                                     @endif
                                                                     @php
@@ -533,8 +534,7 @@
                                     <div class="form-group">
                                         <label for="reseller_package_price">Select Packet</label>
 
-                                        <select name="reseller_package_price" required="required"
-                                            class="form-control input-tip">
+                                        <select name="reseller_package_price" class="form-control input-tip">
                                             <option value=""> ==== Select One ==== </option>
                                             <option value="5"
                                                 {{ old('reseller_package_price', $product_orders->reseller_package_price) == 5 ? 'selected' : '' }}>
@@ -1596,5 +1596,7 @@
             }
 
         }
+
+        
     </script>
 @endpush
