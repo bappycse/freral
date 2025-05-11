@@ -311,7 +311,7 @@ class ResellerController extends Controller
 		$reseller = Reseller::findOrFail($id);
 
 		// Load only necessary order info
-		$sales = ProductOrder::with(['warehouse:id,name', 'user:id,name'])
+		$sales = ProductOrder::with(['warehouse', 'user'])
 			->where('reseller_id', $id)
 			->where('order_status', '!=', 0)
 			->select('id', 'reseller_id', 'grand_total', 'order_status', 'warehouse_id', 'user_id')
