@@ -247,7 +247,7 @@ class ResellerController extends Controller
             ->with('info', 'Reseller Status change successfully');
     }
     
-    public function getAllDetails(Request $request, $id)
+    /*public function getAllDetails(Request $request, $id)
     {
         $reseller = Reseller::find($id);
 
@@ -304,7 +304,103 @@ class ResellerController extends Controller
        
             
         return view('admin.pages.people.reseller.all-details', compact('data', 'reseller'));
-    }
+    }*/
+	
+	public function getAllDetails(Request $request, $id)
+	{
+		$reseller = Reseller::findOrFail($id);
+
+		// Load only necessary order info
+		$sales = ProductOrder::with(['warehouse:id,name', 'user:id,name'])
+			->where('reseller_id', $id)
+			->where('order_status', '!=', 0)
+			->select('id', 'reseller_id', 'grand_total', 'order_status', 'warehouse_id', 'user_id')
+			->get();
+
+		$saleIds = $sales->pluck('id');
+
+		// Order return summary grouped by order
+		$orderReturnSummary = ProductReturn::whereIn('order_id', $saleIds)
+			->groupBy('order_id')
+			->selectRaw('order_id, SUM(total_amount) as order_return_amount')
+			->get()
+			->keyBy('order_id');
+
+		// Reseller payment summary grouped by sales
+		$orderPaymentSummary = ResellerPayment::whereIn('sales_id', $saleIds)
+			->groupBy('sales_id')
+			->selectRaw('sales_id, SUM(amount) as order_payment_amount')
+			->get()
+			->keyBy('sales_id');
+
+		// Attach summaries to sales
+		foreach ($sales as $sale) {
+			$sale->order_return_amount = $orderReturnSummary[$sale->id]->order_return_amount ?? 0;
+			$sale->order_payment_amount = $orderPaymentSummary[$sale->id]->order_payment_amount ?? 0;
+		}
+
+		// General return and payment without order_id
+		$returnWithoutOrder = ProductReturn::with('product_return_item')
+			->where('customer_id', $id)
+			->whereNull('order_id')
+			->get();
+
+		$paymentWithoutOrder = ResellerPayment::where('reseller_id', $id)
+			->whereNull('sales_id')
+			->get();
+
+		// Aggregates
+		$totalReturnAmount = ProductReturn::where('reseller_id', $id)->sum('total_amount');
+		$totalPaymentAmount = ResellerPayment::where('reseller_id', $id)->sum('amount');
+		$totalReturnCount = ProductReturn::where('customer_id', $id)->count();
+
+		// Sale totals
+		$totalAmount = $sales->sum('grand_total');
+		$totalSales = $sales->count();
+
+		// Aggregated product order data
+		$dataAll = DB::table('product_order_items')
+			->join('product_orders', 'product_orders.id', '=', 'product_order_items.product_order_id')
+			->where('product_orders.reseller_id', $id)
+			->where('product_orders.order_status', '!=', 0)
+			->selectRaw('
+				SUM(product_order_items.quantity) as total_sale_qty,
+				SUM(product_order_items.return_quantity) as total_return_qty,
+				SUM(product_order_items.return_quantity * product_order_items.customer_price) as total_return_price,
+				SUM(product_order_items.quantity * product_order_items.cost_price) as total_cost_price,
+				SUM(product_order_items.quantity * product_order_items.price) as total_reseller_price,
+				SUM(product_order_items.quantity * product_order_items.customer_price) as total_sale_price
+			')
+			->first();
+
+		$totalProfit = ($dataAll->total_sale_price ?? 0) - ($dataAll->total_reseller_price ?? 0);
+
+		// Returns with order/warehouse info
+		$returns = ProductReturn::where('reseller_id', $id)
+			->with(['order:id,invoice_no', 'warehouse:id,name'])
+			->get();
+
+		// Warehouse list (can be cached if needed)
+		$warehouses = Warehouse::orderBy('id', 'DESC')->get();
+
+		return view('admin.pages.people.reseller.all-details', [
+			'data' => [
+				'sales' => $sales,
+				'return_without_order_id' => $returnWithoutOrder,
+				'payment_without_order_id' => $paymentWithoutOrder,
+				'total_return_amount' => $totalReturnAmount,
+				'total_payment_amount' => $totalPaymentAmount,
+				'total_return' => $totalReturnCount,
+				'total_amount' => $totalAmount,
+				'total_sales' => $totalSales,
+				'total_profit' => $totalProfit,
+				'return' => $returns,
+				'warehouse' => $warehouses,
+			],
+			'reseller' => $reseller
+		]);
+	}
+
 
     // public function salesReport(Request $request)
     // {
