@@ -41,8 +41,8 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
-                                        <input type="text" name="reference_no" value="" class="form-control input-tip"
-                                            id="reference_no">
+                                        <input type="text" name="reference_no" value=""
+                                            class="form-control input-tip" id="reference_no">
                                         @error('reference_no')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -64,16 +64,16 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
-                                                    <input type="text" class="form-control" id="warehouseID" value=""
-                                                        readonly>
+                                                    <input type="text" class="form-control" id="warehouseID"
+                                                        value="" readonly>
 
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="">Customer </label>
-                                                    <input type="text" class="form-control" id="customerID" value=""
-                                                        readonly>
+                                                    <input type="text" class="form-control" id="customerID"
+                                                        value="" readonly>
 
                                                     @error('customer_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -100,13 +100,15 @@
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
                                                         data-original-title="Add Product Manually" tabindex="-1"> <i
-                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="sellGiftCard" class="tip" title=""
                                                         data-original-title="Sell Gift Card" tabindex="-1"> <i
-                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                             </div>
                                         </div>
@@ -139,7 +141,7 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="3">Total</th>
+                                                        <th colspan="4">Total</th>
                                                         <th class="text-right">&nbsp;&nbsp;&nbsp;
                                                             <strong id="totalReturnQuantity"></strong>
                                                             <input type="hidden" name="totalQuantity"
@@ -165,17 +167,25 @@
 
                                 <div class="clearfix"></div>
 
-                                <input type="hidden" name="total_items" value="" id="total_items" required="required"
-                                    data-bv-field="total_items">
-								<div class="row ">
+
+                                <div class="col-md-12">
+                                    <div id="payment-history-container" style="margin-top: 20px; display: none;">
+                                        <!-- Payment history will be loaded here -->
+                                    </div>
+                                </div>
+
+                                <input type="hidden" name="total_items" value="" id="total_items"
+                                    required="required" data-bv-field="total_items">
+                                <div class="row ">
                                     <div class="col-md-12 ">
                                         <div style="margin-left: 15px">
-                                            <input type="checkbox" class="form-control" value="1" name="deleveryChearge"
-                                                id="deleveryChearge">
-                                            <label for="deleveryChearge" class="form-label">With Delevery Chearge</label>
+                                            <input type="checkbox" class="form-control" value="1"
+                                                name="deleveryChearge" id="deleveryChearge">
+                                            <label for="deleveryChearge" class="form-label">With Delevery
+                                                Chearge</label>
                                         </div>
                                     </div>
-                                </div>
+                                </div>
 
                                 <div class="row" id="bt">
                                     <div class="col-md-12">
@@ -192,8 +202,8 @@
                                             <div class="form-group">
                                                 <label for="return_note">Reson for cancellation</label>
                                                 <div>
-                                                    <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control" id="reson_for_cancellation"
-                                                        dir="ltr"></textarea>
+                                                    <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control"
+                                                        id="reson_for_cancellation" dir="ltr"></textarea>
                                                 </div>
 
                                             </div>
@@ -202,10 +212,10 @@
                                 </div>
                                 <div class="col-md-12">
                                     <div class="fprom-group">
-                                        <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
-                                            style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.returns.create') }}" class="btn btn-danger" id="reset"
-                                            tabindex="-1">Reset</a>
+                                        <input type="submit" name="add_sale" value="Submit" id=""
+                                            class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
+                                        <a href="{{ route('admin.returns.create') }}" class="btn btn-danger"
+                                            id="reset" tabindex="-1">Reset</a>
                                     </div>
                                 </div>
                             </div>
@@ -222,68 +232,129 @@
     <script>
         $("#customer_id").select2();
 
-        $("#add_item").autocomplete({
+        // $("#add_item").autocomplete({
 
+        //     minLength: 19,
+        //     source: function(request, response) {
+        //         $.ajax({
+        //             type: "get",
+        //             url: '{{ URL::route('admin.product.return_order') }}',
+        //             data: {
+        //                 term: request.term
+        //             },
+        //             success: response,
+        //             dataType: 'json',
+        //             maxResults: 10,
+        //             delay: 100
+        //         });
+
+
+        //     },
+
+        //     // response: function(event, ui){
+        //     // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+        //     // },
+        //     //minLength: 2,
+        //     autoFocus: true,
+        //     open: function(event) {},
+        //     close: function() {},
+        //     focus: function(event, ui) {
+
+        //     },
+        //     open: function() {
+        //         //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+        //     },
+        //     select: function(event, ui) {
+        //         var order_id = ui.item.data;
+        //         // var warehouse_id = $('#warehouse_id').val();
+        //         // var customer_id = $('#customer_id').val();
+        //         $.ajax({
+        //             type: "get",
+        //             url: '{{ URL::route('admin.product.return_order_details') }}',
+        //             data: {
+        //                 id: order_id,
+        //             },
+        //             success: function(response) {
+        //                 console.log(response);
+        //                 if (response == 0) {
+        //                     alert('Server Not Responding!');
+        //                 } else {
+        //                     $('#tbody').html(response.html);
+        //                     $('#warehouseID').val(response.data.warehouseName);
+        //                     $('#customerID').val(response.data.customerName);
+
+        //                     get_return_total_amount_quantity();
+
+        //                 }
+        //             },
+        //             dataType: 'json',
+        //             maxResults: 10,
+        //             delay: 100
+        //         });
+
+        //     }
+        // });
+
+
+
+        $("#add_item").autocomplete({
             minLength: 19,
             source: function(request, response) {
                 $.ajax({
-                    type: "get",
-                    url: '{{ URL::route('admin.product.return_order') }}',
+                    url: '{{ route('admin.product.return_order') }}',
                     data: {
                         term: request.term
                     },
-                    success: response,
-                    dataType: 'json',
-                    maxResults: 10,
-                    delay: 100
+                    success: function(data) {
+                        response(data);
+                    },
+                    dataType: 'json'
                 });
-
-
-            },
-
-            // response: function(event, ui){
-            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
-            // },
-            //minLength: 2,
-            autoFocus: true,
-            open: function(event) {},
-            close: function() {},
-            focus: function(event, ui) {
-
-            },
-            open: function() {
-                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
             },
             select: function(event, ui) {
-                var order_id = ui.item.data;
-                // var warehouse_id = $('#warehouse_id').val();
-                // var customer_id = $('#customer_id').val();
-                $.ajax({
-                    type: "get",
-                    url: '{{ URL::route('admin.product.return_order_details') }}',
-                    data: {
-                        id: order_id,
-                    },
-                    success: function(response) {
-                        console.log(response);
-                        if (response == 0) {
-                            alert('Server Not Responding!');
-                        } else {
-                            $('#tbody').html(response.html);
-                            $('#warehouseID').val(response.data.warehouseName);
-                            $('#customerID').val(response.data.customerName);
-
-                            get_return_total_amount_quantity();
-
-                        }
-                    },
-                    dataType: 'json',
-                    maxResults: 10,
-                    delay: 100
-                });
-
+                if (ui.item.needs_confirmation) {
+                    if (confirm(ui.item.value)) {
+                        loadOrderDetails(ui.item.data); // Use ui.item.data which contains the order_id
+                    }
+                    return false;
+                } else {
+                    loadOrderDetails(ui.item.data);
+                }
             }
         });
+
+        function loadOrderDetails(purchaseId) {
+            $.ajax({
+                url: '{{ route('admin.product.return_order_details') }}',
+                data: {
+                    id: purchaseId
+                },
+                success: function(response) {
+                    console.log('Response Data:', response.data);
+                    console.log('Payment History:', response.payment_html);
+
+                    // Update order items
+                    $('#tbody').html(response.html);
+                    $('#warehouseID').val(response.data.warehouseName || '');
+                    $('#customerID').val(response.data.customerName || '');
+
+                    // Handle payment history
+                    if (response.data.edit_status == 1) {
+                        // Show payment history
+                        $('#payment-history-container').html(response.payment_html).show();
+                    } else {
+                        // Hide the container if not edit_status == 1
+                        $('#payment-history-container').empty().hide();
+                    }
+
+                    get_return_total_amount_quantity();
+                },
+                error: function(xhr) {
+                    console.error('Error:', xhr.responseText);
+                    alert('Error loading order details');
+                }
+            });
+        }
 
 
         function get_return_total_amount_quantity() {
@@ -329,10 +400,11 @@
                 });
             }, 2000);
         }
+
         function add_is_checked(id) {
 
             // console.log(55);
-            
+
             setTimeout(() => {
                 $.ajax({
                     type: "get",
@@ -372,6 +444,7 @@
             });
 
         }
+
         function checkValue() {
             var cart_quantity = $('#total_return_quantity').val();
             if (cart_quantity == 0) {
@@ -385,4 +458,3 @@
         }
     </script>
 @endpush
-

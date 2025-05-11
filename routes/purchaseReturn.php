@@ -45,4 +45,13 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::post('return-purchase-product-store', [PurchaseReturnController::class, 'returnProductstore'])
         ->name('return_purchase_product_store');
+
+
+
+
+    // Supplier Payments
+    Route::post('supplier-payments/update', [PurchaseReturnController::class, 'updateSupplierPayment'])
+    ->name('supplier_payments.update');
+    Route::post('supplier-payments/delete', [PurchaseReturnController::class, 'deleteSupplierPayment'])
+    ->name('supplier_payments.delete');
 });

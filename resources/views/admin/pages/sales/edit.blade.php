@@ -209,7 +209,10 @@
                                                                 $product_sku = $value['sku'];
 
                                                                 $product_price = $value['price'];
-                                                                $product_customer_price = $value['customer_price'] !=0 ? $value['customer_price'] : $value['sale_price'];
+                                                                $product_customer_price =
+                                                                    $value['customer_price'] != 0
+                                                                        ? $value['customer_price']
+                                                                        : $value['sale_price'];
                                                                 $customer_totla_price =
                                                                     $value['customer_total_amount'] ?? 0;
                                                                 $last_cost_price = $value['last_cost_price'] ?? 0;
@@ -259,13 +262,15 @@
                                                                             onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                             onchange="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                             onblur="checkPrice({{ $product_id }},{{ $cost_price }}, {{ $sale_price }}, this.value,{{ $warehouse_id }})"
-                                                                            class="form-control">
+                                                                            class="form-control" style="width: 80px;">
                                                                     </th>
                                                                     @if ($product_orders->reseller_id != null)
                                                                         <th class="text-center">
-                                                                            {{ $product_customer_price }}
-																			<input type="hidden" name="customer_price[]"
-                                                                            value="{{ $product_customer_price }}" style="width:55px;">
+
+                                                                            <input type="number" name="customer_price[]"
+                                                                                id="customer_price_{{ $product_id }}"
+                                                                                value="{{ $product_customer_price }}"
+                                                                                class="form-control" style="width:80px;">
                                                                         </th>
                                                                     @endif
                                                                     @php
@@ -280,10 +285,11 @@
                                                                             onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                             id="quantity_{{ $product_id }}"
                                                                             class="form-control">
-																			@if ($product_orders->reseller_id == null || $product_orders->reseller_id == 0 )
-																				<input type="hidden" name="customer_price[]" value="0">
-																			@endif
-																	</th>
+                                                                        @if ($product_orders->reseller_id == null || $product_orders->reseller_id == 0)
+                                                                            <input type="hidden" name="customer_price[]"
+                                                                                value="0">
+                                                                        @endif
+                                                                    </th>
                                                                     {{-- <th class="text-right"
                                                                     id="discount_{{ $product_id }}">
                                                                     {{ $discount }}
@@ -369,7 +375,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="taxes_id">Order Tax </label>
@@ -523,6 +528,30 @@
                                 </div>
 
                                 <div class="clearfix"></div>
+
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="reseller_package_price">Select Packet</label>
+
+                                        <select name="reseller_package_price" required="required"
+                                            class="form-control input-tip">
+                                            <option value=""> ==== Select One ==== </option>
+                                            <option value="5"
+                                                {{ old('reseller_package_price', $product_orders->reseller_package_price) == 5 ? 'selected' : '' }}>
+                                                Small Packet</option>
+                                            <option value="10"
+                                                {{ old('reseller_package_price', $product_orders->reseller_package_price) == 10 ? 'selected' : '' }}>
+                                                Medium Packet</option>
+                                            <option value="15"
+                                                {{ old('reseller_package_price', $product_orders->reseller_package_price) == 15 ? 'selected' : '' }}>
+                                                Large Packet</option>
+                                            <option value="20"
+                                                {{ old('reseller_package_price', $product_orders->reseller_package_price) == 20 ? 'selected' : '' }}>
+                                                Extra Packet</option>
+                                        </select>
+
+                                    </div>
+                                </div>
 
 
                                 <input type="hidden" name="total_items" value="" id="total_items"
@@ -784,7 +813,7 @@
                                     var unit_price = response.price_2;
                                     var last_cost_price = response.last_cost_price;
                                     @if ($product_orders->reseller_id != null)
-                                        var customer_price = response.price;
+                                        var customer_price = response.offer_price;
                                     @endif
                                     var offer_price = response.offer_price_2;
                                     var quantity = response.quantity;
@@ -833,10 +862,12 @@
                                         value="${sale_price}" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" 
                                         onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" >
                                     </th>
-                                     @if ($product_orders->reseller_id != null)
-                                    <th class="text-center" >
-                                    <input type ="hidden" name="customer_price[]" id="customer_price">${customer_price}
-                                    </th>
+                                    @if ($product_orders->reseller_id != null)
+                                        <th class="text-center">
+                                            <input type="number" class="form-control" name="customer_price[]" id="customer_price_${response.product_id}" 
+                                                value="${customer_price}">
+                                           
+                                        </th>
                                     @endif
                                     <th class="text-right">
                                         <input type="number" name="sale_quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"  
@@ -860,7 +891,7 @@
                                     var unit_price = response.price;
                                     var last_cost_price = response.last_cost_price;
                                     @if ($product_orders->reseller_id != null)
-                                        var customer_price = response.price;
+                                        var customer_price = response.offer_price;
                                     @endif
                                     var offer_price = response.offer_price;
                                     var quantity = response.quantity;
@@ -910,9 +941,11 @@
                                         onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" >
                                     </th>
                                     @if ($product_orders->reseller_id != null)
-                                    <th class="text-center" >
-                                    <input type ="hidden" name="customer_price[]" id="customer_price">${customer_price}
-                                    </th>
+                                        <th class="text-center">
+                                            <input type="number" class="form-control" name="customer_price[]" id="customer_price_${response.product_id}" 
+                                                value="${customer_price}">
+                                           
+                                        </th>
                                     @endif
                                     <th class="text-right">
                                         <input type="number" name="sale_quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"  
@@ -967,8 +1000,8 @@
                     success: function(response) {
                         // console.log(response);
                         if (response.quantity <= 0) {
-                                alert("Product out of stock!");
-                                return;
+                            alert("Product out of stock!");
+                            return;
                         }
                         $("#add_item").val('');
                         if (response.data == 0) {
@@ -982,7 +1015,7 @@
                                 var last_cost_price = response.last_cost_price;
 
                                 @if ($product_orders->reseller_id != null)
-                                    var customer_price = response.price;
+                                    var customer_price = response.offer_price;
                                 @endif
                                 var offer_price = response.offer_price_2;
                                 var quantity = response.quantity;
@@ -1028,10 +1061,12 @@
                                         value="${sale_price}" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" 
                                         onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" >
                                     </th>
-                                     @if ($product_orders->reseller_id != null)
-                                    <th class="text-center" >
-                                    <input type ="hidden" name="customer_price[]" id="customer_price">${customer_price}
-                                    </th>
+                                    @if ($product_orders->reseller_id != null)
+                                        <th class="text-center">
+                                            <input type="number" class="form-control" name="customer_price[]" id="customer_price_${response.product_id}" 
+                                                value="${customer_price}">
+                                            
+                                        </th>
                                     @endif
                                     <th class="text-right">
                                         <input type="number" name="sale_quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"  
@@ -1056,7 +1091,7 @@
                                 var last_cost_price = response.last_cost_price;
 
                                 @if ($product_orders->reseller_id != null)
-                                    var customer_price = response.price;
+                                    var customer_price = response.offer_price;
                                 @endif
                                 var offer_price = response.offer_price;
                                 var quantity = response.quantity;
@@ -1103,9 +1138,11 @@
                                         onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" >
                                     </th>
                                     @if ($product_orders->reseller_id != null)
-                                    <th class="text-center" >
-                                    <input type ="hidden" name="customer_price[]" id="customer_price">${customer_price}
-                                    </th>
+                                        <th class="text-center">
+                                            <input type="number" class="form-control" name="customer_price[]" id="customer_price_${response.product_id}" 
+                                                value="${customer_price}">
+                                            
+                                        </th>
                                     @endif
                                     <th class="text-right">
                                         <input type="number" name="sale_quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"  
@@ -1372,6 +1409,7 @@
 
 
 
+
         function paidAmount() {
             var paid = parseInt($('#paid').val());
             if ($('#paid').val().length === 0) {
@@ -1457,6 +1495,9 @@
                 $("#payment_status").html('<option value="2">Partial</option>');
             }
         }
+
+
+
 
 
         function shippingNull() {

@@ -8,11 +8,13 @@ use App\Models\Purchase;
 use App\Models\PurchaseItem;
 use App\Models\PurchaseReturn;
 use App\Models\Supplier;
+use App\Models\SupplierPayment;
 use App\Models\Warehouse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
 
 
 class PurchaseReturnController extends Controller
@@ -53,10 +55,14 @@ class PurchaseReturnController extends Controller
     public function create(Request $request)
     {
 
+        // $purchase_id = $request->id;
+        // $purchase = Purchase::where('id', $purchase_id)
+        // ->where('edit_status', 1)
+        // ->first();
+        // $supplier_payments = SupplierPayment::where('status', 1)->get(); 
+        
         $request->session()->forget('return_purchase_data');
-
         $billers = Auth::user();
-
         return view('admin.pages.purchase_return.add', compact('billers'));
     }
     public function add_purchase_return_by_single_product(Request $request)
@@ -124,119 +130,303 @@ class PurchaseReturnController extends Controller
         return view('admin.pages.purchase_return.add_by_prs_id', compact('purchase_details', 'data', 'billers'));
     }
 
-	public function store(Request $request)
-	{
-		// Validate incoming data
-		$request->validate([
-			'delete_check' => 'required|array',
-			'product_id' => 'required|array',
-			'purchase_return_date' => 'required|date',
-			'biller_id' => 'required|integer',
-			'quantity' => 'required|array',
-			'quantity.*' => 'numeric|min:0', // Ensure quantities are non-negative
-		]);
+	// public function store(Request $request)
+	// {
+    //     // return $request->all();
+	// 	// Validate incoming data
+	//     $dada =	$request->validate([
+	// 		'delete_check' => 'required|array',
+	// 		'product_id' => 'required|array',
+	// 		'purchase_return_date' => 'required|date',
+	// 		'biller_id' => 'required|integer',
+	// 		'quantity' => 'required|array',
+	// 		'quantity.*' => 'numeric|min:0', // Ensure quantities are non-negative
+            
+    //         'amount' => 'nullable|array',
+    //         'amount.*' => 'numeric|min:0',
+    //         'purchase_id' => 'nullable|array',
+    //         'purchase_id.*' => 'integer',
+	// 	]);
+    //     // return $dada;
+        
+	// 	// Retrieve session data
+	// 	$return_purchase_data = $request->session()->get('return_purchase_data');
+	// 	if (!$return_purchase_data || !isset($return_purchase_data[0])) {
+	// 		return redirect()->route('admin.purchase.index')->with('error', 'Invalid session data.');
+	// 	}
 
-		// Retrieve session data
-		$return_purchase_data = $request->session()->get('return_purchase_data');
-		if (!$return_purchase_data || !isset($return_purchase_data[0])) {
-			return redirect()->route('admin.purchase.index')->with('error', 'Invalid session data.');
-		}
+	// 	// Process selected items
+	// 	$return_items = [];
+	// 	foreach ($request->delete_check as $delete_product_id) {
+	// 		// Match product ID in the list and ensure it's valid
+	// 		$key = array_search($delete_product_id, $request->product_id);
+	// 		if ($key !== false && $request->quantity[$key] > 0) {
+	// 			// Check available stock
+	// 			$available_quantity = ProductPrice::where('product_id', $delete_product_id)
+	// 				->where('warehouse_id', $return_purchase_data[0]['warehouse_id'])
+	// 				->value('quantity');
 
-		// Process selected items
-		$return_items = [];
-		foreach ($request->delete_check as $delete_product_id) {
-			// Match product ID in the list and ensure it's valid
-			$key = array_search($delete_product_id, $request->product_id);
-			if ($key !== false && $request->quantity[$key] > 0) {
-				// Check available stock
-				$available_quantity = ProductPrice::where('product_id', $delete_product_id)
-					->where('warehouse_id', $return_purchase_data[0]['warehouse_id'])
-					->value('quantity');
+	// 			if ($request->quantity[$key] > $available_quantity) {
+	// 				return redirect()->back()->with('error', 'Quantity exceeds available stock for product ID: ' . $delete_product_id);
+	// 			}
 
-				if ($request->quantity[$key] > $available_quantity) {
-					return redirect()->back()->with('error', 'Quantity exceeds available stock for product ID: ' . $delete_product_id);
-				}
+	// 			// Add the item for return
+	// 			$return_items[] = [
+	// 				'warehouse_id' => $return_purchase_data[0]['warehouse_id'],
+	// 				'supplier_id' => $return_purchase_data[0]['supplier_id'],
+	// 				'product_id' => $delete_product_id,
+	// 				'purchase_id' => $request->purchase_id[$key],
+	// 				'previous_average_cost' => $request->previous_average_cost[$key],
+	// 				'purchase_cost' => $request->purchase_cost[$key],
+	// 				'expire_date' => $request->expire_date[$key] ?? null,
+	// 				'purchase_date' => $request->purchase_date[$key],
+	// 				'quantity' => $request->quantity[$key],
+	// 				'amount' => $request->amount[$key],// this amount & purchase_id update in supplier_payments table
+	// 				'total_cost' => $request->total_cost[$key],
+	// 			];
+                
+	// 		}
+	// 	}
 
-				// Add the item for return
-				$return_items[] = [
-					'warehouse_id' => $return_purchase_data[0]['warehouse_id'],
-					'supplier_id' => $return_purchase_data[0]['supplier_id'],
-					'product_id' => $delete_product_id,
-					'previous_average_cost' => $request->previous_average_cost[$key],
-					'purchase_cost' => $request->purchase_cost[$key],
-					'expire_date' => $request->expire_date[$key] ?? null,
-					'purchase_date' => $request->purchase_date[$key],
-					'quantity' => $request->quantity[$key],
-					'total_cost' => $request->total_cost[$key],
-				];
-			}
-		}
+	// 	if (empty($return_items)) {
+	// 		return redirect()->route('admin.purchase.index')->with('error', 'No valid products for return.');
+	// 	}
 
-		if (empty($return_items)) {
-			return redirect()->route('admin.purchase.index')->with('error', 'No valid products for return.');
-		}
+	// 	// Create the purchase return record
+	// 	$purchase_return = [
+	// 		'purchase_id' => $return_purchase_data[0]['purchase_id'],
+	// 		'biller_id' => $request->biller_id,
+	// 		'warehouse_id' => $return_purchase_data[0]['warehouse_id'],
+	// 		'supplier_id' => $return_purchase_data[0]['supplier_id'],
+	// 		'purchase_return_date' => $request->purchase_return_date,
+	// 		'reference_no' => $request->reference_no,
+	// 		'purchase_id' => $request->purchase_id,
+	// 		'amount' => $request->amount, // this amount & purchase_id update in supplier_payments table
+	// 		'purchase_return_note' => $request->purchase_return_note,
+	// 		'total_qty' => array_sum(array_column($return_items, 'quantity')),
+	// 		'total_amount' => array_sum(array_column($return_items, 'total_cost')),
+	// 		'created_by' => Auth::user()->id,
+            
+	// 	];
 
-		// Create the purchase return record
-		$purchase_return = [
-			'purchase_id' => $return_purchase_data[0]['purchase_id'],
-			'biller_id' => $request->biller_id,
-			'warehouse_id' => $return_purchase_data[0]['warehouse_id'],
-			'supplier_id' => $return_purchase_data[0]['supplier_id'],
-			'purchase_return_date' => $request->purchase_return_date,
-			'reference_no' => $request->reference_no,
-			'purchase_return_note' => $request->purchase_return_note,
-			'total_qty' => array_sum(array_column($return_items, 'quantity')),
-			'total_amount' => array_sum(array_column($return_items, 'total_cost')),
-			'created_by' => Auth::user()->id,
-		];
+	// 	$created_PurchaseReturn = PurchaseReturn::create($purchase_return);
+	// 	$created_PurchaseReturn->purchase_return_item()->createMany($return_items);
 
-		$created_PurchaseReturn = PurchaseReturn::create($purchase_return);
-		$created_PurchaseReturn->purchase_return_item()->createMany($return_items);
+	// 	// Update inventory and purchase items for each returned product
+	// 	foreach ($return_items as $item) {
+	// 		// Decrement inventory
+	// 		ProductPrice::where('product_id', $item['product_id'])
+	// 			->where('warehouse_id', $item['warehouse_id'])
+	// 			->decrement('quantity', $item['quantity']);
 
-		// Update inventory and purchase items for each returned product
-		foreach ($return_items as $item) {
-			// Decrement inventory
-			ProductPrice::where('product_id', $item['product_id'])
-				->where('warehouse_id', $item['warehouse_id'])
-				->decrement('quantity', $item['quantity']);
+	// 		// Update purchase item
+	// 		$purchase_item = PurchaseItem::where('purchase_id', $purchase_return['purchase_id'])
+	// 			->where('product_id', $item['product_id'])
+	// 			->first();
 
-			// Update purchase item
-			$purchase_item = PurchaseItem::where('purchase_id', $purchase_return['purchase_id'])
-				->where('product_id', $item['product_id'])
-				->first();
+	// 		$purchase_item->decrement('quantity', $item['quantity']);
+	// 		$purchase_item->decrement('total_cost', $item['total_cost']);
+	// 		$purchase_item->increment('return_quantity', $item['quantity']);
 
-			$purchase_item->decrement('quantity', $item['quantity']);
-			$purchase_item->decrement('total_cost', $item['total_cost']);
-			$purchase_item->increment('return_quantity', $item['quantity']);
+	// 		// Update status dynamically
+	// 		if ($purchase_item->quantity == 0) {
+	// 			$purchase_item->update(['status' => 0]); // Fully returned
+	// 		} elseif ($purchase_item->quantity < $purchase_item->old_qty) {
+	// 			$purchase_item->update(['status' => 2]); // Partially returned
+	// 		}
+	// 	}
 
-			// Update status dynamically
-			if ($purchase_item->quantity == 0) {
-				$purchase_item->update(['status' => 0]); // Fully returned
-			} elseif ($purchase_item->quantity < $purchase_item->old_qty) {
-				$purchase_item->update(['status' => 2]); // Partially returned
-			}
-		}
+	// 	// Update purchase totals and status
+	// 	$purchase = Purchase::find($purchase_return['purchase_id']);
+	// 	if ($purchase) {
+	// 		$purchase->decrement('total_qty', $purchase_return['total_qty']);
+	// 		$purchase->decrement('total_amount', $purchase_return['total_amount']);
+	// 		$purchase->decrement('due', $purchase_return['total_amount']);
 
-		// Update purchase totals and status
-		$purchase = Purchase::find($purchase_return['purchase_id']);
-		if ($purchase) {
-			$purchase->decrement('total_qty', $purchase_return['total_qty']);
-			$purchase->decrement('total_amount', $purchase_return['total_amount']);
-			$purchase->decrement('due', $purchase_return['total_amount']);
+	// 		if ($purchase->total_qty == 0) {
+	// 			$purchase->update(['status' => 0]); // Fully returned
+	// 		} elseif ($purchase->total_qty < $purchase->old_qty) {
+	// 			$purchase->update(['status' => 2]); // Partially returned
+	// 		}
+	// 	}
 
-			if ($purchase->total_qty == 0) {
-				$purchase->update(['status' => 0]); // Fully returned
-			} elseif ($purchase->total_qty < $purchase->old_qty) {
-				$purchase->update(['status' => 2]); // Partially returned
-			}
-		}
+	// 	// Clear session data
+	// 	$request->session()->forget('return_purchase_data');
 
-		// Clear session data
-		$request->session()->forget('return_purchase_data');
+	// 	return redirect()->route('admin.purchase.index')->with('success', 'Purchase Return Successfully Processed!');
+	// }   
 
-		return redirect()->route('admin.purchase.index')->with('success', 'Purchase Return Successfully Processed!');
-	}
 
+
+    public function store(Request $request)
+    {
+        // Validate incoming data
+        $validatedData = $request->validate([
+            'delete_check' => 'required|array',
+            'product_id' => 'required|array',
+            'purchase_return_date' => 'required|date',
+            'biller_id' => 'required|integer',
+            'quantity' => 'required|array',
+            'quantity.*' => 'numeric|min:1', // Changed from min:0 to min:1 since 0 quantity doesn't make sense for returns
+            'amount' => 'nullable|array',
+            'amount.*' => 'numeric|min:0',
+            'purchase_id' => 'nullable|array',
+            'purchase_id.*' => 'integer',
+        ]);
+        // return  $validatedData;
+        
+        // Retrieve session data
+        $return_purchase_data = $request->session()->get('return_purchase_data');
+        if (!$return_purchase_data || !isset($return_purchase_data[0])) {
+            return redirect()->route('admin.purchase.index')->with('error', 'Invalid session data.');
+        }
+
+        // Process selected items
+        $return_items = [];
+        $total_qty = 0;
+        $total_amount = 0;
+
+        DB::beginTransaction();
+        try {
+            foreach ($request->delete_check as $delete_product_id) {
+                $key = array_search($delete_product_id, $request->product_id);
+                if ($key === false || $request->quantity[$key] <= 0) {
+                    continue;
+                }
+
+                // Check available stock
+                $available_quantity = ProductPrice::where('product_id', $delete_product_id)
+                    ->where('warehouse_id', $return_purchase_data[0]['warehouse_id'])
+                    ->value('quantity');
+
+                if ($request->quantity[$key] > $available_quantity) {
+                    throw new \Exception('Quantity exceeds available stock for product ID: ' . $delete_product_id);
+                }
+
+                // Calculate item totals
+                $item_qty = $request->quantity[$key];
+                $item_total = $request->amount[$key] ?? ($request->purchase_cost[$key] * $item_qty);
+                $return_items[] = [
+                    'warehouse_id' => $return_purchase_data[0]['warehouse_id'],
+                    'supplier_id' => $return_purchase_data[0]['supplier_id'],
+                    'product_id' => $delete_product_id,
+                    // 'purchase_return_id' => $request->purchase_return_id,
+                    'previous_average_cost' => $request->previous_average_cost[$key] ?? null,
+                    'purchase_cost' => $request->purchase_cost[$key] ?? null,
+                    'expire_date' => $request->expire_date[$key] ?? null,
+                    'purchase_date' => $request->purchase_date[$key] ?? null,
+                    'quantity' => $item_qty,
+                    // 'amount' => $request->amount[$key] ?? null,
+                    'total_cost' => $item_total,
+                ];
+
+                $total_qty += $item_qty;
+                $total_amount += $item_total;
+            }
+
+            if (empty($return_items)) {
+                throw new \Exception('No valid products for return.');
+            }
+
+            // Create the purchase return record
+            $purchase_return = PurchaseReturn::create([
+                'purchase_id' => $return_purchase_data[0]['purchase_id'],
+                'biller_id' => $request->biller_id,
+                'warehouse_id' => $return_purchase_data[0]['warehouse_id'],
+                'supplier_id' => $return_purchase_data[0]['supplier_id'],
+                'purchase_return_date' => $request->purchase_return_date,
+                'reference_no' => $request->reference_no ?? $this->generateReferenceNo(),
+                'purchase_return_note' => $request->purchase_return_note,
+                'total_qty' => $total_qty,
+                'total_amount' => $total_amount,
+                'created_by' => Auth::id(),
+            ]);
+
+            // Create return items
+            $purchase_return->purchase_return_item()->createMany($return_items);
+
+            // Update inventory and purchase items
+            foreach ($return_items as $item) {
+                // Update inventory
+                ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->decrement('quantity', $item['quantity']);
+
+                // Update purchase item
+                $purchase_item = PurchaseItem::where('purchase_id', $return_purchase_data[0]['purchase_id'])
+                    ->where('product_id', $item['product_id'])
+                    ->firstOrFail();
+
+                $purchase_item->decrement('quantity', $item['quantity']);
+                $purchase_item->decrement('total_cost', $item['total_cost']);
+                $purchase_item->increment('return_quantity', $item['quantity']);
+
+                // Update status
+                $status = ($purchase_item->quantity == 0) ? 0 : 2;
+                $purchase_item->update(['status' => $status]);
+            }
+
+
+            
+            // Update purchase totals
+            $purchase = Purchase::findOrFail($return_purchase_data[0]['purchase_id']);
+            $purchase->decrement('total_qty', $total_qty);
+            $purchase->decrement('total_amount', $total_amount);
+            $purchase->decrement('due', $total_amount);
+
+            // Update purchase edit status
+            $status = ($purchase->total_qty == 0) ? 0 : 2;
+            $purchase->update(['status' => $status]);
+
+         
+
+            
+            // Update supplier payment if amount is returned
+            if ($total_amount > 0) {
+                $supplierPayment = SupplierPayment::where('purchase_id', $return_purchase_data[0]['purchase_id'])->first();
+                if ($supplierPayment) {
+                    $supplierPayment->update([
+                        'amount' => $supplierPayment->amount - $total_amount, 
+                        'note' => 'Updated payment for purchase return',
+                    ]);
+
+                    // edit_status 0 if SupplierPayment is updated
+                    $purchase->update(['edit_status' => 0]);
+                } else {
+                    SupplierPayment::create([
+                        'supplier_id' => $return_purchase_data[0]['supplier_id'],
+                        'amount' => -$total_amount, // Negative amount to indicate a return
+                        'date' => $request->purchase_return_date,
+                        'paid_by' => $request->paid_by ?? 'system', // Default to 'system' if not provided
+                        'purchase_id' => $return_purchase_data[0]['purchase_id'],
+                        'note' => 'Payment return for purchase return',
+                    ]);
+                    $purchase->update(['edit_status' => 0]);
+                    
+                }
+                
+            }
+
+            DB::commit();
+
+            // Clear session data
+            $request->session()->forget('return_purchase_data');
+
+            return redirect()->route('admin.purchase.index')->with('success', 'Purchase Return Successfully Processed!');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('error', $e->getMessage());
+        }
+    }
+
+    // Helper function to generate reference number
+    private function generateReferenceNo()
+    {
+        return 'PR-' . date('Ymd') . '-' . strtoupper(Str::random(4));
+    }
+
+    
 
     /*public function store(Request $request)
     {
@@ -456,106 +646,247 @@ class PurchaseReturnController extends Controller
         return redirect()->back()->with('error', 'Purchase Return Deleted successfully!');
     }
 
+    //old code for search purchase for return
+    // public function search_purchase_for_return(Request $request)
+    // {
+    //     $product_purchases = [];
+    //     $search_result = $request->term;
+    //     if ($search_result != "") {
+    //         $result =  explode('-', $search_result);
+    //     }
+    //     // $search_result = ltrim($search_result,'0'); //it's also working
+    //     $search_result = intval($result[2]);
+
+    //     // Check if a purchase return exists for the given purchase ID
+    //     if (PurchaseReturn::where('purchase_id', $search_result)->exists()) {
+    //         $purchase = "Already added this purchase";
+    //         $results[] = array('value' => $purchase, 'data' => 0);
+    //         return response()->json($results);
+    //     }
+
+    //     // if ($product_return) {
+    //         // $purchase = "Already added this purchase";
+    //         // $results[] = array('value' =>  $purchase, 'data' => 0);
+    //         // return response()->json($results);
+    //     // } else {
+    //         $product_purchases = Purchase::select("id")
+    //             ->where('id', 'LIKE', "%$search_result%")
+    //             ->where('payment_status', '!=', 1)
+    //             ->get();
+                
+    //         if ($product_purchases->isEmpty() && $product_purchases->edit_status == 1) {
+    //             $purchase = "Order Not Found or Already paid.Contact with admin";
+    //             $results[] = array('value' =>  $purchase, 'data' => 0);
+    //             return response()->json($results);
+    //         } else {
+    //             foreach ($product_purchases as $item) {
+    //                 $extrastr = $item->id;
+
+    //                 if (strlen($item->id) < 6) {
+    //                     $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+    //                 }
+
+    //                 $purchase =  'PRC' . '-' . date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id;
+    //                 $results[] = array('value' =>  $purchase, 'data' => $item->id);
+    //             }
+    //             return  response()->json($results);
+    //         //}
+    //     }
+    // }
+
+    
+    // public function return_purchase_details(Request $request)
+    // {
+    //     if ($request->id != 0) {
+    //         $purchase_details = Purchase::with(['warehouse', 'supplier', 'purchase_items' => function ($q) {
+    //             $q->with(['product']);
+    //         }])->find($request->id);
+
+
+    //         foreach ($purchase_details->purchase_items as $item) {
+
+    //             $productPrice = ProductPrice::where('product_id', $item->product_id)
+    //                 ->where('warehouse_id', $item->warehouse_id)->first();
+
+    //             if ($productPrice->quantity < $item->quantity) {
+    //                 $max_qty = $productPrice->quantity;
+    //             } else {
+    //                 $max_qty = $item->quantity;
+    //             }
+
+    //             $return_item_list[] = array(
+    //                 "purchase_id" => $purchase_details->id,
+    //                 "warehouse_id" => $item->warehouse_id,
+    //                 "supplier_id" => $purchase_details->supplier_id,
+
+    //                 "product_id" => $item->product_id,
+    //                 "product_name" => $item->product->name,
+    //                 "product_sku" => $item->product->sku,
+
+    //                 "previous_average_cost" => $item->previous_average_cost,
+    //                 "purchase_cost" => $item->purchase_cost,
+
+    //                 "expire_date" => $item->expire_date,
+    //                 "purchase_date" => $item->purchase_date,
+
+    //                 "max_qty" => $max_qty,
+    //                 "old_qty" => $item->quantity,
+    //                 "quantity" => $item->quantity,
+    //                 "total_cost" => $item->total_cost,
+    //             );
+    //         }
+
+    //         $data['warehouseId'] = $purchase_details->warehouse_id;
+    //         $data['warehouseName'] = $purchase_details->warehouse->name;
+    //         $data['supplierId'] = $purchase_details->supplier_id;
+    //         $data['supplierName'] = $purchase_details->supplier->name;
+
+    //         $request->session()->put('return_purchase_data', $return_item_list);
+    //         // return $purchase_details;
+
+    //         $purchase_details =  $request->session()->get('return_purchase_data');
+
+
+
+    //         $view = view('admin.pages.purchase_return.return-list', compact('purchase_details'))->render();
+    //         return response()->json(['html' => $view, 'data' => $data]);
+    //     } else {
+    //         return 'Order Not Found!!!';
+    //     }
+    // }
+
+    
     public function search_purchase_for_return(Request $request)
     {
-        $product_purchases = [];
         $search_result = $request->term;
+        
         if ($search_result != "") {
-            $result =  explode('-', $search_result);
+            $result = explode('-', $search_result);
+            $purchase_id = intval(end($result));
         }
-        // $search_result = ltrim($search_result,'0'); //it's also working
-        $search_result = intval($result[2]);
 
-        $product_return = PurchaseReturn::where('purchase_id', $search_result)->first();
+        // Check if already returned
+        if (PurchaseReturn::where('purchase_id', $purchase_id)->exists()) {
+            return response()->json([['value' => "Already added this purchase", 'data' => 0]]);
+        }
 
-        // if ($product_return) {
-            // $purchase = "Already added this purchase";
-            // $results[] = array('value' =>  $purchase, 'data' => 0);
-            // return response()->json($results);
-        // } else {
-            $product_purchases = Purchase::select("id")
-                ->where('id', 'LIKE', "%$search_result%")
+        // Get the purchase
+        $purchase = Purchase::where('id', $purchase_id)
                 ->where('payment_status', '!=', 1)
-                ->get();
+                ->first();
 
-            if ($product_purchases->isEmpty()) {
-                $purchase = "Order Not Found or Already paid.Contact with admin";
-                $results[] = array('value' =>  $purchase, 'data' => 0);
-                return response()->json($results);
+        if (!$purchase) {
+            $checkPurchase = Purchase::where('id', $purchase_id)->first();
+                
+            if ($checkPurchase && $checkPurchase->edit_status == 1) {
+                return response()->json([[
+                    'value' => "This order needs editing. Do you want to proceed?",
+                    'needs_confirmation' => true,
+                    'purchase_id' => $purchase_id,
+                    'has_edit_status' => true 
+                ]]);
             } else {
-                foreach ($product_purchases as $item) {
-                    $extrastr = $item->id;
-
-                    if (strlen($item->id) < 6) {
-                        $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-                    }
-
-                    $purchase =  'PRC' . '-' . date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id;
-                    $results[] = array('value' =>  $purchase, 'data' => $item->id);
-                }
-                return  response()->json($results);
-            //}
+                return response()->json([['value' => "Order Not Found or Already paid. Contact with admin", 'data' => 0]]);
+            }
         }
-    }
 
+        // Format normal response
+        return response()->json([[
+            'value' => 'PRC-' . date('Ymd', strtotime($purchase->purchase_date)) . '-' . str_pad($purchase->id, 6, '0', STR_PAD_LEFT),
+            'data' => $purchase->id,
+            'needs_confirmation' => false
+        ]]);
+    }
+    
     public function return_purchase_details(Request $request)
     {
+        $billers = Auth::user();
+
         if ($request->id != 0) {
-            $purchase_details = Purchase::with(['warehouse', 'supplier', 'purchase_items' => function ($q) {
-                $q->with(['product']);
-            }])->find($request->id);
+            $purchase = Purchase::with(['warehouse', 'supplier_payment', 'purchase_items.product'])
+                ->find($request->id);
 
+            if (!$purchase) {
+                return response()->json(['error' => 'Order Not Found!!!']);
+            }
 
-            foreach ($purchase_details->purchase_items as $item) {
+            // Get supplier payments if edit_status is 1
+            $supplier_payments = [];
+            $payment_view = '';
+            $supplier_payments_view = '';
+            
+            if ($purchase->edit_status == 1) {
+                // Get payments for this specific purchase
+                $supplier_payments = SupplierPayment::where('purchase_id', $request->id)
+                    ->orderBy('created_at', 'desc')
+                    ->get();
+                    
+                $payment_view = view('admin.pages.purchase_return.supplier-payments', [
+                    'supplier_payments' => $supplier_payments,
+                    'billers' => $billers,
+                    'title' => 'Payments for this Purchase'
+                ])->render();
 
+                // Get all payments for this supplier
+                $supplier_payments = SupplierPayment::where('purchase_id', $request->id)
+                    ->get();
+                $supplier_payments_view = view('admin.pages.purchase_return.supplier-payments', [
+                    'supplier_payments' => $supplier_payments,
+                    'billers' => $billers,
+                    'title' => 'All Payments History for this Supplier'
+                ])->render();
+            }
+
+            // Prepare items data
+            $items = [];
+            foreach ($purchase->purchase_items as $item) {
                 $productPrice = ProductPrice::where('product_id', $item->product_id)
-                    ->where('warehouse_id', $item->warehouse_id)->first();
+                    ->where('warehouse_id', $item->warehouse_id)
+                    ->first();
 
-                if ($productPrice->quantity < $item->quantity) {
-                    $max_qty = $productPrice->quantity;
-                } else {
-                    $max_qty = $item->quantity;
-                }
+                $max_qty = ($productPrice && $productPrice->quantity < $item->quantity) 
+                    ? $productPrice->quantity 
+                    : $item->quantity;
 
-                $return_item_list[] = array(
-                    "purchase_id" => $purchase_details->id,
+                $items[] = [
+                    "purchase_id" => $purchase->id,
                     "warehouse_id" => $item->warehouse_id,
-                    "supplier_id" => $purchase_details->supplier_id,
-
+                    "supplier_id" => $purchase->supplier_id,
                     "product_id" => $item->product_id,
-                    "product_name" => $item->product->name,
-                    "product_sku" => $item->product->sku,
-
+                    "product_name" => $item->product->name ?? '',
+                    "product_sku" => $item->product->sku ?? '',
                     "previous_average_cost" => $item->previous_average_cost,
                     "purchase_cost" => $item->purchase_cost,
-
                     "expire_date" => $item->expire_date,
                     "purchase_date" => $item->purchase_date,
-
                     "max_qty" => $max_qty,
                     "old_qty" => $item->quantity,
                     "quantity" => $item->quantity,
                     "total_cost" => $item->total_cost,
-                );
+                ];
             }
 
-            $data['warehouseId'] = $purchase_details->warehouse_id;
-            $data['warehouseName'] = $purchase_details->warehouse->name;
-            $data['supplierId'] = $purchase_details->supplier_id;
-            $data['supplierName'] = $purchase_details->supplier->name;
+            $request->session()->put('return_purchase_data', $items);
 
-            $request->session()->put('return_purchase_data', $return_item_list);
-            // return $purchase_details;
-
-            $purchase_details =  $request->session()->get('return_purchase_data');
-
-
-
-            $view = view('admin.pages.purchase_return.return-list', compact('purchase_details'))->render();
-            return response()->json(['html' => $view, 'data' => $data]);
-        } else {
-            return 'Order Not Found!!!';
+            return response()->json([
+                'html' => view('admin.pages.purchase_return.return-list', [
+                    'purchase_details' => $items,
+                    'purchase' => $purchase
+                ])->render(),
+                'supplier_payments_html' => $supplier_payments_view,
+                'data' => [
+                    'warehouseId' => $purchase->warehouse_id,
+                    "purchase_id" => $purchase->id,
+                    'warehouseName' => $purchase->warehouse->name ?? '',
+                    'supplierId' => $purchase->supplier_id,
+                    'supplierName' => $purchase->supplier->name ?? '',
+                    'supplierPayment' => $purchase->supplier_payment->amount ?? '',
+                    'edit_status' => $purchase->edit_status
+                ],
+                'edit_status' => $purchase->edit_status
+            ]);
         }
+        return response()->json(['error' => 'Order Not Found!!!']);
     }
 
     public function purchaseReturnTotalAmount(Request $request)
@@ -620,7 +951,45 @@ class PurchaseReturnController extends Controller
 		}
 	}
 
+    
+    //update supplier payment
+    public function updateSupplierPayment(Request $request) 
+    {
+        $request->validate([
+            'purchase_id' => 'required|exists:purchase_id',
+            'amount' => 'required|numeric|min:0'
+        ]);
 
+        $payment = SupplierPayment::find($request->id);
+        
+        if ($payment) {
+            $payment->update([
+                'amount' => $request->amount
+            ]);
+            return response()->json([
+                'success' => true,
+                'message' => 'Payment updated successfully'
+            ]);
+        }
+        
+        return response()->json([
+            'success' => false, 
+            'message' => 'Payment not found'
+        ]);
+    }
+    
+    //delete supplier payment
+    public function deleteSupplierPayment(Request $request) 
+    {
+        $payment = SupplierPayment::find($request->id);
+        
+        if ($payment) {
+            $payment->delete();
+            return response()->json(['success' => true]);
+        }
+        
+        return response()->json(['success' => false, 'message' => 'Payment not found']);
+    }
 
    /* function return_purchase_details_updated(Request $request)
     {
