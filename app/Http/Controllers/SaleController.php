@@ -370,8 +370,7 @@ class SaleController extends Controller
 
                 $request->session()->forget('cart_product_list');
                 $request->session()->forget('order_warehouse_customer');
-                return redirect()->route('admin.sales.index')
-                    ->with('success', 'Product Sale Successfully!!!');
+                return redirect()->route('admin.sales.index') ->with('success', 'Product Sale Successfully!!!');
             } else {
                 return redirect()->route('admin.sales.add')->with("error", "sku $sku_list Out of Stock recently!!!");
             }
@@ -1712,7 +1711,7 @@ class SaleController extends Controller
 
     public function update(Request $request, $id)
     {
-       return $request->all();
+       //return $request->all();
         
         // return response()->json($request->session()->get('update_cart_product_list'));
 

@@ -291,7 +291,7 @@
                                                                                 value="0">
                                                                         @endif
                                                                     </th>
-                                                                    {{-- <th class="text-right"
+                                                                {{-- <th class="text-right"
                                                                     id="discount_{{ $product_id }}">
                                                                     {{ $discount }}
                                                                     <input type="hidden" name="discount"
