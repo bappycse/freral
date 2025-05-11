@@ -295,24 +295,37 @@ class ReturnController extends Controller
 
     public function store(Request $request)
     {
-        // return $request->all();
+       // return $request->all();
         try {
             DB::beginTransaction();
     
             // Validate the request data
-            $validated = $request->validate([
-                'product_id' => 'required|array',
-                'product_id.*' => 'required|integer',
-                'quantity' => 'required|array',
-                'quantity.*' => 'required|integer|min:1',
-                'amount' => 'required|array',
-                'amount.*' => 'numeric|min:0',
-                'return_date' => 'required|date',
-                'biller_id' => 'required|integer',
-                'payment_ids'=> 'required|array',
-                'payment_ids.*' => 'required|integer',
+            // $validated = $request->validate([
+                // 'product_id' => 'required|array',
+                // 'product_id.*' => 'required|integer',
+                // 'quantity' => 'required|array',
+                // 'quantity.*' => 'required|integer|min:1',
+                // 'amount' => 'required|array',
+                // 'amount.*' => 'numeric|min:0',
+                // 'return_date' => 'required|date',
+                // 'biller_id' => 'required|integer',
+                // 'payment_ids'=> 'required|array',
+                // 'payment_ids.*' => 'required|integer',
 
-            ]);
+            // ]);
+			
+			$validated = $request->validate([
+				'product_id' => 'required|array',
+				'product_id.*' => 'required|numeric',
+				'quantity' => 'required|array',
+				'quantity.*' => 'required|numeric|min:1',
+				'unit_price' => 'required|array',
+				'unit_price.*' => 'required|numeric|min:0',
+				'price' => 'required|array',
+				'price.*' => 'required|numeric|min:0',
+				'return_date' => 'required|date',
+				'biller_id' => 'required|numeric',
+			]);
             // return $validated;
 
             $product_order_data = $request->session()->get('product_order_data');
@@ -336,7 +349,8 @@ class ReturnController extends Controller
     
                 $quantity = $request->quantity[$key];
                 $unit_price = $request->unit_price[$key];
-                $total_amount = $quantity * $unit_price;
+                $sale_price = $request->price[$key];
+                $total_amount = $quantity * $sale_price;
     
                 $return_items[] = [
                     'warehouse_id' => $product_order_data[0]['warehouse_id'],
@@ -349,7 +363,7 @@ class ReturnController extends Controller
                     'product_size_id' => $request->product_size_id[$key],
                     'product_color_id' => $request->product_color_id[$key],
                     'unit_price' => $unit_price,
-                    'price' => $unit_price, // Assuming price is same as unit_price
+                    'price' => $sale_price, // Assuming price is same as unit_price
                     'quantity' => $quantity,
                     'total_amount' => $total_amount,
                 ];
@@ -473,10 +487,13 @@ class ReturnController extends Controller
             $request->session()->forget('product_order_data');
             return redirect()->route('admin.sales.index')->with('success', 'Product Return Processed Successfully!');
     
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return back()->withInput()->with('error', 'Error processing return: ' . $e->getMessage());
-        }
+        } catch (\Illuminate\Validation\ValidationException $e) {
+			DB::rollBack();
+			return back()->withErrors($e->validator)->withInput();
+		} catch (\Exception $e) {
+			DB::rollBack();
+			return back()->withInput()->with('error', 'Error processing return: ' . $e->getMessage());
+		}
     }
 
     
