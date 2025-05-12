@@ -1142,7 +1142,7 @@ class ReturnController extends Controller
         
         $return_details = ProductReturn::with(['product_return_item' => function ($query) {
             $query->with('product');
-        }, 'warehouse'])->findOrFail($request->id);
+        }, 'warehouse','customer'])->findOrFail($request->id);
 
         $view = view('admin.pages.returns.show-modal', compact('return_details'))->render();
         return response()->json(['html' => $view]);
