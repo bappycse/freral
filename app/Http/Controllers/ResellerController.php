@@ -310,96 +310,71 @@ class ResellerController extends Controller
 	{
 		$reseller = Reseller::findOrFail($id);
 
-		// Load only necessary order info
-		$sales = ProductOrder::with(['warehouse:id,name', 'user:id,name'])
-			->where('reseller_id', $id)
+		// Summary data
+		$summary = [];
+
+		$summary['total_return_amount'] = ProductReturn::where('reseller_id', $id)->sum('total_amount');
+		$summary['total_payment_amount'] = ResellerPayment::where('reseller_id', $id)->sum('amount');
+		$summary['total_return'] = ProductReturn::where('customer_id', $id)->count('customer_id');
+
+		$summary['total_order'] = ProductOrder::where('reseller_id', $id)
 			->where('order_status', '!=', 0)
-			->select('id', 'reseller_id', 'grand_total', 'order_status', 'warehouse_id',)
-			->get();
+			->count();
 
-		$saleIds = $sales->pluck('id');
+		$summary['total_amount'] = ProductOrder::where('reseller_id', $id)
+			->where('order_status', '!=', 0)
+			->sum('grand_total');
 
-		// Order return summary grouped by order
-		$orderReturnSummary = ProductReturn::whereIn('order_id', $saleIds)
-			->groupBy('order_id')
-			->selectRaw('order_id, SUM(total_amount) as order_return_amount')
-			->get()
-			->keyBy('order_id');
+		$summary['warehouse'] = Warehouse::orderByDesc('id')->get();
 
-		// Reseller payment summary grouped by sales
-		$orderPaymentSummary = ResellerPayment::whereIn('sales_id', $saleIds)
-			->groupBy('sales_id')
-			->selectRaw('sales_id, SUM(amount) as order_payment_amount')
-			->get()
-			->keyBy('sales_id');
+		$data_all = DB::table('product_order_items')
+			->join('product_orders', 'product_orders.id', '=', 'product_order_items.product_order_id')
+			->select(
+				DB::raw('SUM(product_order_items.quantity * product_order_items.customer_price) as total_sale_price'),
+				DB::raw('SUM(product_order_items.quantity * product_order_items.price) as total_reseller_price')
+			)
+			->where('product_orders.reseller_id', $id)
+			->where('product_orders.order_status', '!=', 0)
+			->first();
 
-		// Attach summaries to sales
-		foreach ($sales as $sale) {
-			$sale->order_return_amount = $orderReturnSummary[$sale->id]->order_return_amount ?? 0;
-			$sale->order_payment_amount = $orderPaymentSummary[$sale->id]->order_payment_amount ?? 0;
-		}
+		$summary['total_profit'] = ($data_all->total_sale_price ?? 0) - ($data_all->total_reseller_price ?? 0);
 
-		// General return and payment without order_id
-		$returnWithoutOrder = ProductReturn::with('product_return_item')
+		// Paginated data
+		$sales = ProductOrder::where('reseller_id', $id)
+			->with(['warehouse', 'user'])
+			->orderByDesc('id')
+			->paginate(100, ['*'], 'sales_page');
+
+		$returns = ProductReturn::where('reseller_id', $id)
+			->with(['order', 'warehouse'])
+			->orderByDesc('id')
+			->paginate(100, ['*'], 'returns_page');
+
+		$balance_payments = ResellerPayment::where('reseller_id', $id)
+			->whereNull('sales_id')
+			->orderByDesc('id')
+			->paginate(100, ['*'], 'payments_page');
+
+		$return_without_order_id = ProductReturn::with('product_return_item')
 			->where('customer_id', $id)
 			->whereNull('order_id')
 			->get();
 
-		$paymentWithoutOrder = ResellerPayment::where('reseller_id', $id)
+		$payment_without_order_id = ResellerPayment::where('reseller_id', $id)
 			->whereNull('sales_id')
 			->get();
 
-		// Aggregates
-		$totalReturnAmount = ProductReturn::where('reseller_id', $id)->sum('total_amount');
-		$totalPaymentAmount = ResellerPayment::where('reseller_id', $id)->sum('amount');
-		$totalReturnCount = ProductReturn::where('customer_id', $id)->count();
-
-		// Sale totals
-		$totalAmount = $sales->sum('grand_total');
-		$totalSales = $sales->count();
-
-		// Aggregated product order data
-		$dataAll = DB::table('product_order_items')
-			->join('product_orders', 'product_orders.id', '=', 'product_order_items.product_order_id')
-			->where('product_orders.reseller_id', $id)
-			->where('product_orders.order_status', '!=', 0)
-			->selectRaw('
-				SUM(product_order_items.quantity) as total_sale_qty,
-				SUM(product_order_items.return_quantity) as total_return_qty,
-				SUM(product_order_items.return_quantity * product_order_items.customer_price) as total_return_price,
-				SUM(product_order_items.quantity * product_order_items.cost_price) as total_cost_price,
-				SUM(product_order_items.quantity * product_order_items.price) as total_reseller_price,
-				SUM(product_order_items.quantity * product_order_items.customer_price) as total_sale_price
-			')
-			->first();
-
-		$totalProfit = ($dataAll->total_sale_price ?? 0) - ($dataAll->total_reseller_price ?? 0);
-
-		// Returns with order/warehouse info
-		$returns = ProductReturn::where('reseller_id', $id)
-			->with(['order:id,invoice_no', 'warehouse:id,name'])
-			->get();
-
-		// Warehouse list (can be cached if needed)
-		$warehouses = Warehouse::orderBy('id', 'DESC')->get();
-
-		return view('admin.pages.people.reseller.all-details', [
-			'data' => [
-				'sales' => $sales,
-				'return_without_order_id' => $returnWithoutOrder,
-				'payment_without_order_id' => $paymentWithoutOrder,
-				'total_return_amount' => $totalReturnAmount,
-				'total_payment_amount' => $totalPaymentAmount,
-				'total_return' => $totalReturnCount,
-				'total_amount' => $totalAmount,
-				'total_sales' => $totalSales,
-				'total_profit' => $totalProfit,
-				'return' => $returns,
-				'warehouse' => $warehouses,
-			],
-			'reseller' => $reseller
-		]);
+		return view('admin.pages.people.reseller.all-details', compact(
+			'reseller',
+			'summary',
+			'sales',
+			'returns',
+			'balance_payments',
+			'return_without_order_id',
+			'payment_without_order_id'
+		));
 	}
+
 
 
     // public function salesReport(Request $request)

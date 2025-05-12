@@ -5,7 +5,7 @@
 @php
     $total_payment_without_order_id = 0;
 @endphp
-@forelse ($data['payment_without_order_id'] as $item)
+@forelse ($payment_without_order_id as $item)
     @php
         $total_payment_without_order_id += $item->amount;
     @endphp
@@ -16,7 +16,7 @@
 @php
     $total_return_without_order_id = 0;
 @endphp
-@forelse ($data['return_without_order_id'] as $item)
+@forelse ($return_without_order_id as $item)
     @php
         $total_return_without_order_id += $item->total_amount;
     @endphp
@@ -45,13 +45,13 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="small-box padding1010 col-sm-4 bblue">
-                                <h3>{{ number_format(intval($data['total_amount']), 2) }}</h3>
+                                <h3>{{ number_format(intval($summary['total_amount']), 2) }}</h3>
 
 
                                 <p>Net Sales Amount</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 bdarkGreen">
-                                <h3>{{ number_format(intval($data['total_payment_amount']), 2) }}</h3>
+                                <h3>{{ number_format(intval($summary['total_payment_amount']), 2) }}</h3>
 
                                 <p>Total Payment</p>
                             </div>
@@ -59,8 +59,8 @@
                                 <h3>
                                     @php
                                         $total_due_amount = number_format(
-                                            intval($data['total_amount']) -
-                                                intval($data['total_payment_amount']) -
+                                            intval($summary['total_amount']) -
+                                                intval($summary['total_payment_amount']) -
                                                 $total_payment_without_order_id -
                                                 $total_return_without_order_id,
                                             2,
@@ -83,7 +83,7 @@
                                     <div class="small-box padding1010 bblue">
                                         <div class="inner clearfix">
                                             <a>
-                                                <h3>{{ $data['total_sales'] }}</h3>
+                                                <h3>{{ $summary['total_order'] }}</h3>
 
                                                 <p>Total Sales</p>
                                             </a>
@@ -91,14 +91,14 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
-                                    @if ($data['total_profit'] > 0)
+                                    @if ($summary['total_profit'] > 0)
                                         <div class="small-box padding1010 bmGreen">
                                         @else
                                             <div class="small-box padding1010 bred">
                                     @endif
                                     <div class="inner clearfix">
                                         <a>
-                                            <h3>{{ $data['total_profit'] }}</h3>
+                                            <h3>{{ $summary['total_profit'] }}</h3>
 
                                             <p>Total Profit/Loss</p>
                                         </a>
@@ -109,7 +109,7 @@
                                 <div class="small-box padding1010 borange">
                                     <div class="inner clearfix">
                                         <a>
-                                            <h3>{{ $data['total_return'] }}</h3>
+                                            <h3>{{ $summary['total_return'] }}</h3>
 
                                             <p>Total Returns</p>
                                         </a>
@@ -208,7 +208,7 @@
                                                         tabindex="-1" title="Warehouse">
                                                         <option value="" selected="selected">Select Warehouse
                                                         </option>
-                                                        @forelse ($data['warehouse'] as $item)
+                                                        @forelse ($summary['warehouse'] as $item)
                                                             <option value="{{ $item->id }}">
                                                                 {{ ucfirst($item->name) }}</option>
                                                         @empty
@@ -270,7 +270,7 @@
                                         @endphp
 
                                         <tbody>
-                                            @forelse ($data['sales'] as $item)
+                                            @forelse ($sales as $item)
                                                 @if ($item->order_status != 0)
                                                     <tr>
                                                         <td class="text-center">{{ $loop->iteration }}</td>
@@ -450,6 +450,7 @@
                                             </tr>
                                         </tfoot>
                                     </table>
+									{{ $sales->links() }}
                                 </div>
 
                             </div>
@@ -534,7 +535,7 @@
                                                         title="Warehouse">
                                                         <option value="" selected="selected">Select Warehouse
                                                         </option>
-                                                        @forelse ($data['warehouse'] as $item)
+                                                        @forelse ($summary['warehouse'] as $item)
                                                             <option value="{{ $item->id }}">
                                                                 {{ ucfirst($item->name) }}</option>
                                                         @empty
@@ -587,7 +588,7 @@
                                                 $total_return_qty = 0;
                                                 $total_return_amnt = 0;
                                             @endphp
-                                            @forelse ($data['return'] as $item)
+                                            @forelse ($returns as $item)
                                                 <tr>
                                                     <td class="text-center">{{ $loop->iteration }}</td>
                                                     <td class="text-center">{{ $item->return_date }}</td>
@@ -645,6 +646,7 @@
                                             </tr>
                                         </tfoot>
                                     </table>
+									{{ $returns->links() }}
                                 </div>
                             </div>
                         </div>
@@ -770,7 +772,7 @@
                                             $total_blance = 0;
                                         @endphp
                                         <tbody>
-                                            @forelse ($data['sales'] as $item)
+                                            @forelse ($sales as $item)
                                                 @if ($item->order_status != 0)
                                                     <tr>
                                                         <td class="text-center">{{ $loop->iteration }}</td>
@@ -874,7 +876,7 @@
                                             <tr>
                                                 <th colspan="8">Following the return value without order id</th>
                                             </tr>
-                                            @forelse ($data['return_without_order_id'] as $item)
+                                            @forelse ($return_without_order_id as $item)
                                                 <tr>
                                                     <td class="text-center">{{ $loop->iteration }}</td>
                                                     <td class="text-center">{{ $item->return_date }}</td>
@@ -898,7 +900,7 @@
                                             <tr>
                                                 <th colspan="8">Following the customer payment without order id</th>
                                             </tr>
-                                            @forelse ($data['payment_without_order_id'] as $item)
+                                            @forelse ($payment_without_order_id as $item)
                                                 <tr>
                                                     <td class="text-center">{{ $loop->iteration }}</td>
                                                     <td class="text-center">{{ $item->date }}</td>
