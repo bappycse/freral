@@ -142,7 +142,7 @@
             {{-- {{ $item->order . 'dgdfgdg' }} --}}
             <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td>{{ $item->order->order_date }}</td>
+                <td>{{ $item->order->order_date ?? date('Y-m-d') }}</td>
                 <td>
                     @php
                         $extrastr = $item->order->id;
