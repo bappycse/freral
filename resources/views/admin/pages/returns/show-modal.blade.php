@@ -52,6 +52,12 @@
         <p>Tel: {{ $return_details->warehouse->phone }}</p>
         <p>Address: {{ $return_details->warehouse->address }}&nbsp;</p>
     </div>
+	<div class="col-xs-6">
+        <b>Name:</b><h3 style="margin-top:10px;">{{ ucfirst($return_details->customer->name) }}</h3>
+        <p>Email: {{ $return_details->customer->email }}</p>
+        <p>Tel: {{ $return_details->customer->phone }}</p>
+        <p>Address: {{ $return_details->warehouse->address }}&nbsp;</p>
+    </div>
 </div>
 <div class="table-responsive">
     <table class="table table-bordered table-hover table-striped order-table">
