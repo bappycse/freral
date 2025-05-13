@@ -51,7 +51,7 @@
                                 <p>Net Sales Amount</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 bdarkGreen">
-                                <h3>{{ number_format(intval($summary['total_payment_amount']), 2) }}</h3>
+                                <h3>{{ number_format(intval($summary['total_paid_amount']), 2) }}</h3>
 
                                 <p>Total Payment</p>
                             </div>
@@ -59,10 +59,7 @@
                                 <h3>
                                     @php
                                         $total_due_amount = number_format(
-                                            intval($summary['total_amount']) -
-                                                intval($summary['total_payment_amount']) -
-                                                $total_payment_without_order_id -
-                                                $total_return_without_order_id,
+                                            intval($summary['total_due_amount']),
                                             2,
                                         );
                                     @endphp

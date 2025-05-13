@@ -324,18 +324,36 @@ class ResellerController extends Controller
 		$summary['total_amount'] = ProductOrder::where('reseller_id', $id)
 			->where('order_status', '!=', 0)
 			->sum('grand_total');
+		
+		$summary['total_paid_amount'] = ProductOrder::where('reseller_id', $id)
+			->where('order_status', '!=', 0)
+			->sum('paid');
+			
+		$summary['total_due_amount'] = ProductOrder::where('reseller_id', $id)
+			->where('order_status', '!=', 0)
+			->sum('due');
 
 		$summary['warehouse'] = Warehouse::orderByDesc('id')->get();
 
+		// $data_all = DB::table('product_order_items')
+			// ->join('product_orders', 'product_orders.id', '=', 'product_order_items.product_order_id')
+			// ->select(
+				// DB::raw('SUM(product_order_items.quantity * product_order_items.customer_price) as total_sale_price'),
+				// DB::raw('SUM(product_order_items.quantity * product_order_items.price) as total_reseller_price')
+			// )
+			// ->where('product_orders.reseller_id', $id)
+			// ->where('product_orders.order_status', '!=', 0)
+			// ->first();
+			
 		$data_all = DB::table('product_order_items')
-			->join('product_orders', 'product_orders.id', '=', 'product_order_items.product_order_id')
-			->select(
-				DB::raw('SUM(product_order_items.quantity * product_order_items.customer_price) as total_sale_price'),
-				DB::raw('SUM(product_order_items.quantity * product_order_items.price) as total_reseller_price')
-			)
-			->where('product_orders.reseller_id', $id)
-			->where('product_orders.order_status', '!=', 0)
-			->first();
+		->join('product_orders', 'product_orders.id', '=', 'product_order_items.product_order_id')
+		->select(
+			DB::raw('SUM(product_order_items.quantity * CASE WHEN product_order_items.customer_price = 0 THEN product_order_items.price ELSE product_order_items.customer_price END) as total_sale_price'),
+			DB::raw('SUM(product_order_items.quantity * product_order_items.price) as total_reseller_price')
+		)
+		->where('product_orders.reseller_id', $id)
+		->where('product_orders.order_status', '!=', 0)
+		->first();
 
 		$summary['total_profit'] = ($data_all->total_sale_price ?? 0) - ($data_all->total_reseller_price ?? 0);
 
@@ -744,21 +762,17 @@ class ResellerController extends Controller
     public function search_people_for_people(Request $request)
     {
         $peoples = [];
-        return $search_result = $request->term;
+		$search_result = $request->term;
 
 
         $peoples = Reseller::select("id", "name", 'phone')
             ->where('status', 1)
-            // ->where(function ($query) {
-            //     $query->where('product_type', 1)
-            //         ->orWhere('product_type', 3);
-            // })
             ->where('name', 'LIKE', "%" . $search_result . "%")
             ->orWhere('phone', 'LIKE', "%" . $search_result . "%")
             ->take(20)
             ->get();
 
-        // return ($peoples);
+         return ($peoples);
         if (!$peoples->isEmpty()) {
             $total_items = count($peoples);
             foreach ($peoples as $product) {
