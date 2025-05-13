@@ -390,20 +390,10 @@ class PurchaseReturnController extends Controller
                         'note' => 'Updated payment for purchase return',
                     ]);
 
-                    // edit_status 0 if SupplierPayment is updated
-                    $purchase->update(['edit_status' => 0]);
-                } else {
-                    SupplierPayment::create([
-                        'supplier_id' => $return_purchase_data[0]['supplier_id'],
-                        'amount' => -$total_amount, // Negative amount to indicate a return
-                        'date' => $request->purchase_return_date,
-                        'paid_by' => $request->paid_by ?? 'system', // Default to 'system' if not provided
-                        'purchase_id' => $return_purchase_data[0]['purchase_id'],
-                        'note' => 'Payment return for purchase return',
-                    ]);
-                    $purchase->update(['edit_status' => 0]);
-                    
-                }
+                     $purchase->decrement('paid');
+                     $purchase->increment('due');
+                     $purchase->update(['edit_status' => 0]);
+                } 
                 
             }
 
