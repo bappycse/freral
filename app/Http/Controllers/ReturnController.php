@@ -1049,12 +1049,10 @@ class ReturnController extends Controller
     function total_return_update_add_is_checked(Request $request)
     {
         // return response()->json($request->session()->get('product_order_data'));
-        
 		
         $product_id = $request->product_id;
         $quantity = $request->return_quantity;
         
-
         $order_details =  $request->session()->get('product_order_data');
 
         foreach ($order_details as $key => $returnItem) {
