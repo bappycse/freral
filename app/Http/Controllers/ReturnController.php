@@ -326,7 +326,7 @@ class ReturnController extends Controller
 				'return_date' => 'required|date',
 				'biller_id' => 'required|numeric',
 			]);
-            return $request;
+            //return $request;
 
             $product_order_data = $request->session()->get('product_order_data');
             
