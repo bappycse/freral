@@ -326,7 +326,7 @@ class ReturnController extends Controller
 				'return_date' => 'required|date',
 				'biller_id' => 'required|numeric',
 			]);
-            //return $request;
+            // return $validated;
 
             $product_order_data = $request->session()->get('product_order_data');
             
@@ -860,7 +860,7 @@ class ReturnController extends Controller
                     "quantity" => $item->quantity,
                     "old_quantity" => $item->quantity,
                     "total_discount" => $item->total_discount,
-                   "sub_total" => $sub_total,
+                    "sub_total" => $sub_total,
                     "total_amount" => $total_amount,
                     "customer_total_amount" => $item->customer_total_amount,
                     "is_checked" => 0,
@@ -1048,11 +1048,12 @@ class ReturnController extends Controller
 
     function total_return_update_add_is_checked(Request $request)
     {
-        // return response()->json($request->session()->get('product_order_data'));
-		
+        return response()->json($request->session()->get('product_order_data'));
+        
         $product_id = $request->product_id;
         $quantity = $request->return_quantity;
         
+
         $order_details =  $request->session()->get('product_order_data');
 
         foreach ($order_details as $key => $returnItem) {
@@ -1064,6 +1065,7 @@ class ReturnController extends Controller
 				}else{
 					$checked_product=1;
 				}
+				
                 $cart_return_list = array(
                     "product_order_id" => $returnItem['product_order_id'],
                     "warehouse_id" => $returnItem['warehouse_id'],
@@ -1124,7 +1126,7 @@ class ReturnController extends Controller
         $request->session()->forget('product_order_data');
         $request->session()->put('product_order_data', $cart_return_lists);
         $order_details = $request->session()->get('product_order_data');
-
+        
         if ($order_details) {
 
             $view = view('admin.pages.returns.return-list', compact('order_details'))->render();
