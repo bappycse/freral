@@ -1048,7 +1048,7 @@ class ReturnController extends Controller
 
     function total_return_update_add_is_checked(Request $request)
     {
-         return response()->json($request->session()->get('product_order_data'));
+        // return response()->json($request->session()->get('product_order_data'));
 		
         $product_id = $request->product_id;
         $quantity = $request->return_quantity;
@@ -1059,7 +1059,11 @@ class ReturnController extends Controller
             if ($returnItem['product_id'] == $product_id) {
                 $return_customer_total_amount = $quantity * $returnItem['customer_price'] ?? 0;
 
-
+				if($returnItem['is_checked']==1){
+					$checked_product=0;
+				}else{
+					$checked_product=1;
+				}
                 $cart_return_list = array(
                     "product_order_id" => $returnItem['product_order_id'],
                     "warehouse_id" => $returnItem['warehouse_id'],
