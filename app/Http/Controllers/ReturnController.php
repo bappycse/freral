@@ -1088,7 +1088,7 @@ class ReturnController extends Controller
                     "old_quantity" => $returnItem['old_quantity'],
                     "total_discount" => $returnItem['total_discount'],
                     "total_amount" => $returnItem['total_amount'],
-                    "is_checked" => 1,
+                    "is_checked" => $checked_product,
                 );
                 $cart_return_lists[] = $cart_return_list;
             } else {
