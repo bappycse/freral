@@ -1050,6 +1050,7 @@ class ReturnController extends Controller
     {
         // return response()->json($request->session()->get('product_order_data'));
         
+		
         $product_id = $request->product_id;
         $quantity = $request->return_quantity;
         
