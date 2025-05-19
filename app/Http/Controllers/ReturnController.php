@@ -375,7 +375,7 @@ class ReturnController extends Controller
             }
     
             if (empty($return_items)) {
-                throw new \Exception('No items selected for return.');
+                throw new \Exception('Please select product for reurn,No Products selected for return.');
             }
     
             // Create the product return record
