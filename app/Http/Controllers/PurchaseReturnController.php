@@ -390,9 +390,12 @@ class PurchaseReturnController extends Controller
                         'note' => 'Updated payment for purchase return',
                     ]);
 
-                     $purchase->decrement('paid');
-                     $purchase->increment('due');
-                     $purchase->update(['edit_status' => 0]);
+                    // $purchase->decrement('paid');
+                     //$purchase->increment('due');
+					$purchase->paid = max(0, $purchase->paid - $total_amount);
+					$purchase->due = max(0, $purchase->due + $total_amount);
+					$purchase->save();
+                    $purchase->update(['edit_status' => 0]);
                 } 
                 
             }
