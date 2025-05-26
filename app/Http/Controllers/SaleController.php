@@ -3406,8 +3406,8 @@ class SaleController extends Controller
     {
         $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user', 'tax_rate')->findOrFail($id);
         // return view('admin.pages.sales.myPDF',compact('data'));
-        view()->share('order_detail', $data);
-        $pdf = PDF::loadView('admin.pages.sales.myPDF', $data);
+        //view()->share('order_detail', $data);
+        $pdf = PDF::loadView('admin.pages.sales.myPDF', ['order_detail' => $data]);
 
         return $pdf->download('Order-' . $data->order_date . '-' . $data->id . '.pdf');
     }
@@ -3503,8 +3503,8 @@ class SaleController extends Controller
     public function salesSerachPdf(Request $request)
     {
         $data = $request->session()->get('product_sales_data');
-        view()->share('data', $data);
-        $pdf = PDF::loadView('admin.pages.product.sales-search-pdf', $data);
+        //view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.sales-search-pdf', ['data'=> $data]);
         return $pdf->download($data['product']->sku . '.pdf');
     }
 
@@ -3552,8 +3552,8 @@ class SaleController extends Controller
     public function salesDetailsPdf(Request $request)
     {
         $data = $request->session()->get('sales_details_data');
-        view()->share('data', $data);
-        $pdf = PDF::loadView('admin.pages.product.sales-details-pdf', $data);
+       // view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.sales-details-pdf', ['data'=> $data]);
         return $pdf->download($data['product']->sku . '.pdf');
     }
 
