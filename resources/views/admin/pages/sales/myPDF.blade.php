@@ -4,7 +4,7 @@
     <div class="row">
         <div class="col-lg-12">
             <div class="text-center" style="margin-bottom:20px;">
-                @if ($order_detail->warehouse==1)
+                @if ($order_detail->warehouse->id==1)
 					@if($order_detail->web_id==2)
 						<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/0178349b40.png' }}"
                         alt="Eurasia Supplies">
