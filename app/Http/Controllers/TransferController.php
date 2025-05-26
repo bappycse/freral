@@ -705,13 +705,23 @@ class TransferController extends Controller
         return response()->json(['html' => $view]);
     }
 
-    public function generatePDF($id)
-    {
-        $transfer_details = Transfer::with(['transfer_items' => function ($query) {
-            $query->with('product');
-        }, 'warehouse', 'toWarehouse', 'biller'])->findOrFail($id);
-        view()->share('transfer_details', $transfer_details);
-        $pdf = PDF::loadView('admin.pages.transfers.myPDF', $transfer_details);
-        return $pdf->download('Transfer-' . $transfer_details->date . '-' . $transfer_details->id . '.pdf');
-    }
+    // public function generatePDF($id)
+    // {
+        // $transfer_details = Transfer::with(['transfer_items' => function ($query) {
+            // $query->with('product');
+        // }, 'warehouse', 'toWarehouse', 'biller'])->findOrFail($id);
+        // view()->share('transfer_details', $transfer_details);
+        // $pdf = PDF::loadView('admin.pages.transfers.myPDF', $transfer_details);
+        // return $pdf->download('Transfer-' . $transfer_details->date . '-' . $transfer_details->id . '.pdf');
+    // }
+	public function generatePDF($id)
+	{
+		$transfer_details = Transfer::with(['transfer_items' => function ($query) {
+			$query->with('product');
+		}, 'warehouse', 'toWarehouse', 'biller'])->findOrFail($id);
+
+		$pdf = PDF::loadView('admin.pages.transfers.myPDF', ['transfer_details' => $transfer_details]);
+
+		return $pdf->download('Transfer-' . $transfer_details->date . '-' . $transfer_details->id . '.pdf');
+	}
 }
