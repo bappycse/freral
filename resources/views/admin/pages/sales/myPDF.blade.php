@@ -50,7 +50,7 @@
             <div class="clearfix"></div>
             <div class="padding10">
                 <div class="col-xs-5">
-                    @if ($order_detail->warehouse==1)
+                    @if ($order_detail->warehouse->id==1)
 						@if($order_detail->web_id==2)
 							<div class="col-xs-10">
 								<h2 class="">Eurasia Supplies</h2>
