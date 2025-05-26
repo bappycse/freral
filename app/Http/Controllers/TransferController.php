@@ -719,7 +719,9 @@ class TransferController extends Controller
 		$transfer_details = Transfer::with(['transfer_items' => function ($query) {
 			$query->with('product');
 		}, 'warehouse', 'toWarehouse', 'biller'])->findOrFail($id);
+		
 		return $transfer_details;
+		
 		//$pdf = PDF::loadView('admin.pages.transfers.myPDF', ['transfer_details' => $transfer_details]);
 
 		//return $pdf->download('Transfer-' . $transfer_details->date . '-' . $transfer_details->id . '.pdf');
