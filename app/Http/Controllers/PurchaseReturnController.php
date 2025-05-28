@@ -274,6 +274,8 @@ class PurchaseReturnController extends Controller
             'amount.*' => 'numeric',
             'purchase_id' => 'nullable|array',
             'purchase_id.*' => 'integer',
+            'payment_id' => 'nullable|array',
+            'payment_id.*' => 'integer',
         ]);
         // return  $validatedData;
         
@@ -382,17 +384,18 @@ class PurchaseReturnController extends Controller
             $purchase->update(['status' => $status]);
 
             
-            // return $request->amount;
             // Update supplier payment if amount is returned
             // if ($total_amount > 0) {
             //     $supplierPayment = SupplierPayment::where('purchase_id', $return_purchase_data[0]['purchase_id'])->get();
             //     if ($supplierPayment) {
+            //         // 
             //         $supplierPayment->update([
             //             // 'amount' => $supplierPayment->amount - $total_amount, 
             //             'amount' => $request->amount, 
             //             'note' => 'Updated payment for purchase return',
             //         ]);
                     
+            //         return $supplierPayment;
             //          $purchase->decrement('paid');
             //          $purchase->increment('due');
             //          $purchase->update(['edit_status' => 0]);
@@ -400,37 +403,42 @@ class PurchaseReturnController extends Controller
             // }
 
 
-             if ($total_amount > 0) {
+            // return $request->payment_id;
+            
+            if ($total_amount > 0) {
                 $updatedPayments = []; // To track updated payments
                 
-                if ($request->has('payment_ids') && is_array($request->payment_ids) && 
+                if ($request->has('payment_id') && is_array($request->payment_id) && 
                     $request->has('amount') && is_array($request->amount)) {
                     
-                    foreach ($request->payment_ids as $paymentId) {
-                        if (isset($request->amount[$paymentId])) {
+                        foreach ($request->payment_id as $index => $paymentId) {
+                        // return $request->payment_id;
+
+                        if (isset($request->amount[$index])) {
+                            //  return $request->amount;
                             $supplierPayment = SupplierPayment::find($paymentId);
                             if ($supplierPayment) {
-                                $originalAmount = $supplierPayment->amount; 
-                                $newAmount = $request->amount[$paymentId];
-                                
+                                $originalAmount = $supplierPayment->amount;
+                                $newAmount = $request->amount[$index];
+
                                 $supplierPayment->update([
                                     'amount' => $newAmount,
                                     'note' => $request->note,
                                 ]);
-                                
+
+                                // return $supplierPayment;
                                 $amountDifference = $originalAmount - $newAmount;
-                                
-                                // Adjust the order's paid and due amounts
+
+                                // Adjust the purchase's paid and due amounts
                                 $purchase->decrement('paid', $amountDifference);
                                 $purchase->increment('due', $amountDifference);
-                                
+
                                 $updatedPayments[] = $supplierPayment;
                             }
-                   
                         }
                     }
                 }
-                // return $supplierPayment;
+                
                 $purchase->update(['edit_status' => 0]);
             }
 
