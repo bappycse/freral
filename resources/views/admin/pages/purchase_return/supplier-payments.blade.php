@@ -11,7 +11,7 @@
                 {{-- {{ $item['purchase_id'] }} --}}
             </td>
             <td>
-                <input type="number" step="0.01" name="amount[]" id="amount_{{ $item['id'] }}"
+                <input type="number" step="0.01" name="amount[{{ $item['id'] }}]" id="amount_{{ $item['id'] }}"
                     value="{{ $item['amount'] }}" class="form-control payment-amount"
                     data-payment-id="{{ $item['id'] }}" style="width: 100px;">
             </td>

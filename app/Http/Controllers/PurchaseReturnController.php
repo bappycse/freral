@@ -65,6 +65,7 @@ class PurchaseReturnController extends Controller
         $billers = Auth::user();
         return view('admin.pages.purchase_return.add', compact('billers'));
     }
+    
     public function add_purchase_return_by_single_product(Request $request)
     {
         // $request->session()->forget('purchase_product_return_list');
@@ -260,6 +261,7 @@ class PurchaseReturnController extends Controller
 
     public function store(Request $request)
     {
+        // return $request->all();
         // Validate incoming data
         $validatedData = $request->validate([
             'delete_check' => 'required|array',
@@ -267,9 +269,9 @@ class PurchaseReturnController extends Controller
             'purchase_return_date' => 'required|date',
             'biller_id' => 'required|integer',
             'quantity' => 'required|array',
-            'quantity.*' => 'numeric|min:1', // Changed from min:0 to min:1 since 0 quantity doesn't make sense for returns
+            'quantity.*' => 'numeric|min:1',
             'amount' => 'nullable|array',
-            'amount.*' => 'numeric|min:0',
+            'amount.*' => 'numeric',
             'purchase_id' => 'nullable|array',
             'purchase_id.*' => 'integer',
         ]);
@@ -305,7 +307,7 @@ class PurchaseReturnController extends Controller
 
                 // Calculate item totals
                 $item_qty = $request->quantity[$key];
-                $item_total = $request->amount[$key] ?? ($request->purchase_cost[$key] * $item_qty);
+                $item_total =  ($request->purchase_cost[$key] * $item_qty);
                 $return_items[] = [
                     'warehouse_id' => $return_purchase_data[0]['warehouse_id'],
                     'supplier_id' => $return_purchase_data[0]['supplier_id'],
@@ -324,6 +326,7 @@ class PurchaseReturnController extends Controller
                 $total_amount += $item_total;
             }
 
+            // return  $return_items;
             if (empty($return_items)) {
                 throw new \Exception('No valid products for return.');
             }
@@ -366,7 +369,7 @@ class PurchaseReturnController extends Controller
                 $purchase_item->update(['status' => $status]);
             }
 
-
+            // return $return_items;
             
             // Update purchase totals
             $purchase = Purchase::findOrFail($return_purchase_data[0]['purchase_id']);
@@ -378,27 +381,61 @@ class PurchaseReturnController extends Controller
             $status = ($purchase->total_qty == 0) ? 0 : 2;
             $purchase->update(['status' => $status]);
 
-         
+            
+            // return $request->amount;
+            // Update supplier payment if amount is returned
+            // if ($total_amount > 0) {
+            //     $supplierPayment = SupplierPayment::where('purchase_id', $return_purchase_data[0]['purchase_id'])->get();
+            //     if ($supplierPayment) {
+            //         $supplierPayment->update([
+            //             // 'amount' => $supplierPayment->amount - $total_amount, 
+            //             'amount' => $request->amount, 
+            //             'note' => 'Updated payment for purchase return',
+            //         ]);
+                    
+            //          $purchase->decrement('paid');
+            //          $purchase->increment('due');
+            //          $purchase->update(['edit_status' => 0]);
+            //     } 
+            // }
+
+
+             if ($total_amount > 0) {
+                $updatedPayments = []; // To track updated payments
+                
+                if ($request->has('payment_ids') && is_array($request->payment_ids) && 
+                    $request->has('amount') && is_array($request->amount)) {
+                    
+                    foreach ($request->payment_ids as $paymentId) {
+                        if (isset($request->amount[$paymentId])) {
+                            $supplierPayment = SupplierPayment::find($paymentId);
+                            if ($supplierPayment) {
+                                $originalAmount = $supplierPayment->amount; 
+                                $newAmount = $request->amount[$paymentId];
+                                
+                                $supplierPayment->update([
+                                    'amount' => $newAmount,
+                                    'note' => $request->note,
+                                ]);
+                                
+                                $amountDifference = $originalAmount - $newAmount;
+                                
+                                // Adjust the order's paid and due amounts
+                                $purchase->decrement('paid', $amountDifference);
+                                $purchase->increment('due', $amountDifference);
+                                
+                                $updatedPayments[] = $supplierPayment;
+                            }
+                   
+                        }
+                    }
+                }
+                // return $supplierPayment;
+                $purchase->update(['edit_status' => 0]);
+            }
 
             
-            // Update supplier payment if amount is returned
-            if ($total_amount > 0) {
-                $supplierPayment = SupplierPayment::where('purchase_id', $return_purchase_data[0]['purchase_id'])->first();
-                if ($supplierPayment) {
-                    $supplierPayment->update([
-                        'amount' => $supplierPayment->amount - $total_amount, 
-                        'note' => 'Updated payment for purchase return',
-                    ]);
-
-                    // $purchase->decrement('paid');
-                     //$purchase->increment('due');
-					$purchase->paid = max(0, $purchase->paid - $total_amount);
-					$purchase->due = max(0, $purchase->due + $total_amount);
-					$purchase->save();
-                    $purchase->update(['edit_status' => 0]);
-                } 
-                
-            }
+            // return $supplierPayment;
 
             DB::commit();
 
@@ -759,9 +796,9 @@ class PurchaseReturnController extends Controller
         }
 
         // Check if already returned
-        if (PurchaseReturn::where('purchase_id', $purchase_id)->exists()) {
-            return response()->json([['value' => "Already added this purchase", 'data' => 0]]);
-        }
+        // if (PurchaseReturn::where('purchase_id', $purchase_id)->exists()) {
+        //     return response()->json([['value' => "Already added this purchase", 'data' => 0]]);
+        // }
 
         // Get the purchase
         $purchase = Purchase::where('id', $purchase_id)
