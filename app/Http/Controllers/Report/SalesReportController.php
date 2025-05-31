@@ -183,6 +183,9 @@ class SalesReportController extends Controller
         $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
             $q->with('productPrices');
         }])
+		->whereHas('order', function ($q) {
+			$q->where('order_status', '!=', 0);
+		})
             // ->withFilters(
             //     $request->start_date,
             //     $request->end_date,
