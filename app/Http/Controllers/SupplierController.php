@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use App\Models\Supplier;
 use App\Models\SupplierPayment;
 use App\Models\Warehouse;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use PDF;
 
@@ -464,4 +465,115 @@ class SupplierController extends Controller
             return response()->json($results);
         }
     }
+
+
+    public function editPayments(Request $request, $supplier)
+    {
+        
+        if ($request->ajax()) {
+            $supplier = Supplier::findOrFail($supplier);
+            
+            $payments = collect(); 
+            
+            $purchase = Purchase::where('supplier_id', $supplier->id)
+                ->orderBy('id', 'desc')
+                ->first();
+          
+            $payments = SupplierPayment::where('purchase_id', $purchase->id)
+                    ->where('supplier_id', $supplier->id)
+                    ->orderBy('id', 'desc')
+                    ->get();
+            
+            return response()->json([
+                'html' => view('admin.pages.people.supplier.updateSupplierPaymentform', compact('supplier', 'payments'))->render()
+            ]);
+        }
+    }
+
+   public function updatePayments(Request $request, )
+    {
+        // return $request->all();
+        
+        // Validate the request data
+        $validated = $request->validate([
+            'supplier_id' => 'required|exists:suppliers,id',
+            'payments' => 'required|array',
+            'payments.*.date' => 'required|date',
+            'payments.*.amount' => 'required|numeric',
+        ]);
+        
+        // return $validated;
+
+        $supplierId = $request->supplier_id;
+        $paymentsData = $request->payments;
+        
+        $supplier = Supplier::findOrFail($supplierId);
+        $purchase = Purchase::where('supplier_id', $supplier->id)
+                ->orderBy('id', 'desc')
+                ->first();
+
+        DB::beginTransaction();
+        try {
+            $totalAdjustment = 0;
+            $deletedPaymentsTotal = 0;
+
+            foreach ($paymentsData as $paymentId => $payment) {
+                $originalPayment = SupplierPayment::find($paymentId);
+                
+                if (isset($payment['delete']) && $payment['delete'] == 1) {
+                    $deletedPaymentsTotal += $originalPayment->amount;
+                    $originalPayment->delete();
+                } else {
+                    $amountDifference = $payment['amount'] - $originalPayment->amount;
+                    $totalAdjustment += $amountDifference;
+                    
+                    $originalPayment->update([
+                        'amount' => $payment['amount'],
+                        'date' => $payment['date'],
+                    ]);
+                }
+            }
+
+            $netChange = $totalAdjustment - $deletedPaymentsTotal;
+            $purchase->paid += $netChange;
+            
+            if ($purchase->paid < 0) {
+                $purchase->paid = 0;
+            }
+            
+            $purchase->due = $purchase->total - $purchase->paid;
+            
+            if ($purchase->paid > $purchase->total) {
+                $purchase->due = $purchase->total - $purchase->paid;
+            }
+            
+            $purchase->save();
+            DB::commit();
+
+            // Check if the request is AJAX
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Payments updated successfully!',
+                    'redirect' => url()->previous() // Optional: return redirect URL
+                ]);
+            }
+
+            return redirect()->back()->with('success', 'Payments updated successfully!');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            
+            if ($request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error updating payments: ' . $e->getMessage()
+                ], 500);
+            }
+
+            return redirect()->back()->with('error', 'Error updating payments: ' . $e->getMessage());
+        }
+    }
+    
+
 }

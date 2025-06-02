@@ -183,6 +183,25 @@
                                                                 class="fa fa-edit"> Edit Supplier</i></a>
                                                     </li>
 
+                                                    {{-- <li>
+                                                        <a href=""
+                                                            onclick="editSupplierPayment({{ $supplier->id }})"
+                                                            data-toggle="modal" data-target="#modalEditSupplierPayment"
+                                                            class="tip" data-original-title="Supplier payment">
+                                                            <i class="fa fa-edit"> Edit Supplier Payment</i>
+                                                        </a>
+                                                    </li> --}}
+
+
+                                                    <li>
+                                                        <a href="#"
+                                                            onclick="editSupplierPayment({{ $supplier->id }})"
+                                                            data-toggle="modal" data-target="#modalEditSupplierPayment"
+                                                            class="tip" data-original-title="Supplier payment">
+                                                            <i class="fa fa-edit"></i>Edit Supplier Payment
+                                                        </a>
+                                                    </li>
+
                                                     <li>
                                                         <a class="" href="#"
                                                             onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $supplier->id }}').submit();}">
@@ -232,9 +251,9 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <!--div class="md-form mb-4">
-                                            <label data-error="wrong" data-success="right" for="company">Company</label>
-                                            <input type="text" id="company" name="company" class="form-control">
-                                        </div-->
+                                                                                                                    <label data-error="wrong" data-success="right" for="company">Company</label>
+                                                                                                                    <input type="text" id="company" name="company" class="form-control">
+                                                                                                                </div-->
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="name">Name/Company</label>
                                     <input type="text" name="name" id="name" class="form-control validate"
@@ -325,6 +344,28 @@
                 </div>
 
                 <div id="UpdateSupplierFormModal">
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {{-- Start Edit Supplier payment Modal --}}
+    <div class="modal fade" id="modalEditSupplierPayment" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Edit Supplier Payments</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div id="editPayments">
 
                 </div>
 
@@ -449,6 +490,36 @@
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
+        }
+
+        //Edit Supplier Payment
+        function editSupplierPayment(supplier_id) {
+            console.log('Supplier ID:', supplier_id);
+
+            // Correct way to generate the URL
+            let url = '{{ route('admin.supplier.edit_payments', ':id') }}';
+            url = url.replace(':id', supplier_id);
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                data: {
+                    _token: '{{ csrf_token() }}' // Always include CSRF token
+                },
+                beforeSend: function() {
+                    // Show loading indicator
+                    $("#editPayments").html(
+                        '<div class="text-center py-4"><i class="fa fa-spinner fa-spin"></i> Loading...</div>'
+                        );
+                },
+                success: function(data) {
+                    $("#editPayments").html(data.html);
+                },
+                error: function(xhr, status, error) {
+                    console.error("AJAX Error:", xhr.responseText);
+                    $("#editPayments").html('<div class="alert alert-danger">Error loading payments</div>');
+                }
+            });
         }
 
         function showSupplierModal(supplierId) {

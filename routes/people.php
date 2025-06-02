@@ -30,6 +30,7 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
         ->name('supplier.status');
 
     Route::resource('supplier-payment', SupplierPaymentController::class);
+    
     Route::get('supplier/all-details/{id}', [SupplierController::class, 'getAllDetails'])
         ->name('supplier.details');
     Route::post('supplier/purchase-report', [SupplierController::class, 'purchaseReport'])
@@ -51,6 +52,15 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
         ->name('supplier_balance_report_pdf.returnPDF');
     Route::get('supplier/balance_report_xlxs/{id}', [SupplierController::class, 'balanceXLXS'])
         ->name('supplier_balance_report_xlxs.balanceXLXS');
+
+    // Supplier Payments edit and update 
+   Route::get('suppliers/{supplier}/edit-payments', [SupplierController::class, 'editPayments'])
+     ->name('supplier.edit_payments');
+     
+    Route::post('suppliers/update-payments', [SupplierController::class, 'updatePayments'])
+     ->name('suppliers.update_payments');
+     
+  
 
     Route::resource('customers', CustomerController::class);
     Route::get('customer-points', [CustomerController::class, 'getAllCustomersPoints'])
