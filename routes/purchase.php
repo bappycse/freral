@@ -44,4 +44,12 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 	Route::get('print-purchase/{id}', [PurchaseController::class, 'printPurchase'])
         ->name('purchase.printInvoice');
 
+
+
+    Route::get('purchase/{purchase}/edit-payments', [PurchaseController::class, 'editPayments'])
+    ->name('purchase.edit_payments');
+     
+    Route::post('purchase/update-payments', [PurchaseController::class, 'updatePayments'])
+     ->name('purchase.update_payments');
+
 });

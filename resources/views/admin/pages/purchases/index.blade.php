@@ -77,10 +77,10 @@
                         the table as excel and pdf.
                     </p>
                     @include('admin.alert_message')
-                    <div class="">
+                    <div class="mobile-responsive-table">
                         <form id="filter-form" action="{{ route('admin.purchase.index') }}" method="GET">
                             <table class="table">
-                                <th style="width: 15%">
+                                <th style="width: 15%; min-width: 100px">
                                     <select name="per_page" id="per_page" class="form-control"
                                         onchange="getProductsByFilter()">
                                         <option value="">Select One</option>
@@ -92,7 +92,7 @@
                                     </select>
                                 </th>
                                 <th> </th>
-                                <th style="width: 15%">
+                                <th style="width: 15%; min-width: 150px">
                                     <select name="warehouse_id" id="warehouse_id" onchange="getProductsByFilter()"
                                         class="form-control">
                                         <option value="">Select Warehouse</option>
@@ -107,7 +107,7 @@
                                         </option>
                                     </select>
                                 </th>
-                                <th style="width: 15%">
+                                <th style="width: 15%;  min-width: 150px">
                                     <select name="supplier_id" id="supplier_id" onchange="getProductsByFilter()"
                                         class="form-control">
                                         <option value="">Select Supplier</option>
@@ -135,12 +135,13 @@
                                         value="{{ request()->end_date != null ? request()->end_date : date('Y-m-d') }}"
                                         onchange="getProductsByFilter()">
                                 </th>
-                                <th style="width: 20%">
+                                <th style="width: 20%; min-width: 150px">
                                     <input type="text" id="keyword" name="keyword" class="form-control"
                                         placeholder="Search" onkeyup="getProductsByFilter()" value="{{ @$keyword }}">
                                 </th>
                             </table>
                         </form>
+
                         <table id="examplee"
                             class="table table-bordered table-hover table-striped reports-table table-condensed">
                             <thead>
@@ -334,6 +335,20 @@
                                                                 </a>
                                                             </li>
                                                         @endif
+
+                                                        @php
+                                                            $supplier = $purchase->supplier;
+                                                        @endphp
+                                                        <li>
+                                                            <a href="#"
+                                                                onclick="editSupplierPayment({{ $purchase->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#modalEditSupplierPayment" class="tip"
+                                                                data-original-title="Supplier payment">
+                                                                <i class="fa fa-edit"></i>Edit Supplier Payment
+                                                            </a>
+                                                        </li>
+
                                                         <li>
                                                             <a
                                                                 href="{{ route('admin.purchase.generatePDF', $purchase->id) }}">
@@ -624,9 +639,52 @@
         </div>
     </div>
     {{-- End Payment Details --}}
+
+
+    <!-- Start Edit Supplier payment Modal -->
+    <div class="modal fade" id="modalEditSupplierPayment" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Edit Supplier Payments</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div id="editPayments">
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
 @endsection
 @push('scripts')
     <script>
+        //Edit Supplier Payment
+        function editSupplierPayment(purchase_id) {
+            $.ajax({
+                url: `/admin/purchase/${purchase_id}/edit-payments`,
+                type: "GET",
+                data: {
+                    ajax: true
+                },
+                success: function(response) {
+                    $('#editPayments').html(response.html);
+                    $('#modalEditSupplierPayment').modal('show');
+                },
+                error: function(xhr) {
+                    toastr.error(xhr.responseJSON?.error || 'Error loading payments');
+                }
+            });
+        }
+
         function getProductsByFilter() {
             $('#filter-form').submit();
         }
