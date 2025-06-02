@@ -768,7 +768,7 @@
                                                                 
                                                                 $purchase_total_amount += $item->total_amount;
                                                             @endphp
-                                                            {{ number_format($item->total_amount ,2) }}
+                                                            {{ number_format(($item->total_amount-- $item->discount_amount) ,2) }}
                                                         </td>
                                                         <td class="text-right">
                                                             @php
@@ -783,7 +783,7 @@
                                                         <td class="">
                                                             <div class="text-right">
                                                                 @php
-                                                                    $balance = intval($supplier_payment_amount) - intval($net_purchase_amount);
+                                                                    $balance = intval($supplier_payment_amount) - intval($net_purchase_amount) - $item->discount_amount;
                                                                     $balance_amount += $balance;
                                                                 @endphp
                                                                 {{ number_format($balance, 2) }}
