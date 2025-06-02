@@ -768,7 +768,7 @@
                                                                 
                                                                 $purchase_total_amount += $item->total_amount;
                                                             @endphp
-                                                            {{ number_format(($item->total_amount-- $item->discount_amount) ,2) }}
+                                                            {{ number_format(($item->total_amount - $item->discount_amount) ,2) }}
                                                         </td>
                                                         <td class="text-right">
                                                             @php
