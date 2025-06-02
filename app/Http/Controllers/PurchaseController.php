@@ -146,7 +146,7 @@ class PurchaseController extends Controller
         return view('admin.pages.purchases.add_purchases_by_quotation', compact('quotation_details', 'warehouses', 'suppliers', 'taxes', 'billers'));
     }
 
-    public function store(Request $request)
+    /*public function store(Request $request) Old version
     {
         //return $request->all();
         
@@ -294,7 +294,134 @@ class PurchaseController extends Controller
 
             return redirect()->back()->with('error', 'Plese add minimum one items !!!');
         }
-    }
+    }*/
+	public function store(Request $request)
+	{
+		$total = $request->sub_total_amount;
+
+		if (Session::has('cart_purchase_list')) {
+			$products = Session::get('cart_purchase_list');
+			$purchase_items = [];
+
+			foreach ($products as $product) {
+				$product_item = [
+					'product_id' => $product['product_id'],
+					'brand_id' => $product['brand_id'],
+					'warehouse_id' => $request->warehouse_id,
+					'supplier_id' => $request->supplier_id,
+					'purchase_date' => $request->purchase_date,
+					'purchase_cost' => $product['price'],
+					'expire_date' => $product['product_exp_date'],
+					'previous_average_cost' => $product['ave_cost_price'],
+					'quantity' => intval($product['quantity']),
+					'quantity_received' => intval($product['quantity']),
+					'total_cost' => ($product['price']) * $product['quantity'],
+					'created_by' => Auth::user()->id,
+					'status' => 3,
+				];
+
+				array_push($purchase_items, $product_item);
+
+				$data['product'] = Product::with([
+					'brand',
+					'unit',
+					'categories' => function ($query) {
+						$query->with('parent');
+					},
+					'productPrices' => function ($query2) {
+						$query2->with('warehouse');
+					},
+					'purchase_item' => function ($query2) {
+						$query2->where('created_at', '>', '2023-09-20 10:28:13');
+					}
+				])->find($product['product_id']);
+
+				if ($data['product']->purchase_item->sum('quantity') > 0) {
+					$product_total_cost = $data['product']->purchase_item->sum('total_cost') + $product_item['total_cost'];
+					$product_total_quantity = $data['product']->purchase_item->sum('quantity') + $product_item['quantity'];
+					$product_avg_cost = ceil($product_total_cost / $product_total_quantity);
+				} else {
+					$product_avg_cost = ceil($product_item['total_cost'] / $product_item['quantity']);
+				}
+
+				Product::find($product['product_id'])->update([
+					'cost_price' => $product_avg_cost
+				]);
+			}
+
+			$product_purchase = [
+				'supplier_id' => $request->supplier_id,
+				'warehouse_id' => $request->warehouse_id,
+				'biller_id' => Auth::user()->id,
+				'purchase_date' => $request->purchase_date,
+				'purchase_order_publish' => 1,
+				'reference_no' => $request->reference_no,
+				'note' => $request->note,
+				'attachment' => 1,
+				'payment_term' => $request->payment_term,
+				'payment_gateway' => $request->payment_gateway,
+				'transaction_id' => $request->transaction_id,
+				'status' => $request->status,
+				'payment_status' => $request->payment_status,
+				'total_qty' => $request->purchase_total_qty,
+				'total_amount' => $request->purchase_total_amount,
+				'discount_amount' => $request->discount_amount,
+				'net_total_amount' => $request->net_total_amount,
+				'paid' => $request->paid,
+				'due' => $request->due,
+				'due_date' => $request->due_date,
+				'process_by' => Auth::user()->id,
+				'created_by' => Auth::user()->id,
+			];
+
+			$created_purchase = Purchase::create($product_purchase);
+			$created_purchase->purchase_items()->createMany($purchase_items);
+
+			$extrastr = strlen($created_purchase->id) < 6
+				? substr('000000', 0, 6 - strlen($created_purchase->id))
+				: '';
+			$prsId = 'PRS-' . date('Ymd', strtotime($request->purchase_date)) . '-' . $extrastr . $created_purchase->id;
+
+			if ($request->paid > 0) {
+				SupplierPayment::create([
+					'supplier_id' => $request->supplier_id,
+					'purchase_id' => $created_purchase->id,
+					'amount' => $request->paid,
+					'paid_by' => $request->payment_gateway,
+					'mobile_banking' => $request->transaction_id,
+					'note' => "This payment on Purchase <strong> $prsId </strong>",
+					'date' => now(),
+					'status' => 1,
+				]);
+			}
+
+			foreach ($purchase_items as $item) {
+				// SAFELY update or create ProductPrice record
+				$productPrice = ProductPrice::firstOrNew([
+					'product_id' => $item['product_id'],
+					'warehouse_id' => $item['warehouse_id']
+				]);
+
+				$productPrice->quantity = ($productPrice->quantity ?? 0) + $item['quantity'];
+				$productPrice->save();
+
+				Product::where('id', $item['product_id'])->update([
+					'last_cost_price' => $item['purchase_cost']
+				]);
+			}
+
+			// Clear session
+			$request->session()->forget('cart_purchase_list');
+			$request->session()->forget('purchase_warehouse_supplier');
+
+			return redirect()->route('admin.purchase.index')->with('success', 'Purchase Successfully!!!');
+		} else {
+			$request->session()->forget('cart_purchase_list');
+			$request->session()->forget('purchase_warehouse_supplier');
+
+			return redirect()->back()->with('error', 'Please add at least one item!');
+		}
+	}
 
     public function show($id)
     {
