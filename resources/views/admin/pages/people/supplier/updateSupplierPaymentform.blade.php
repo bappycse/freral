@@ -147,38 +147,7 @@
                 });
             });
 
-            // Handle payment deletion
-            // $(document).on('click', '.delete-payment', function() {
-                // const paymentId = $(this).data('id');
-                // const $row = $(this).closest('tr');
-
-                // if (confirm('Are you sure you want to delete this payment?')) {
-                    // $.ajax({
-                        // url: "{{ route('admin.suppliers.delete_payment', '') }}/" +
-                            // paymentId,
-                        // method: 'DELETE',
-                        // data: {
-                            // _token: "{{ csrf_token() }}"
-                        // },
-                        // success: function(response) {
-                            // if (response.success) {
-                                // $row.remove();
-                                // toastr.success(response.message);
-
-                                Hide section if no payments left
-                                // if ($('#paymentTableBody tr').not(
-                                        // '.no-payments-row').length === 0) {
-                                    // $('#paymentResultsSection').hide();
-                                // }
-                            // }
-                        // },
-                        // error: function(xhr) {
-                            // toastr.error(xhr.responseJSON?.message ||
-                                // 'Error deleting payment');
-                        // }
-                    // });
-                // }
-            // });
+           
         });
     });
 </script>
