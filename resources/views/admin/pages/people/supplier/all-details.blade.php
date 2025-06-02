@@ -34,7 +34,7 @@
                                 <p>Total Payment</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>{{ number_format(intval($data['total_amount']) - (intval($data['total_payment_amount']+intval($data['purchase_return_without_purchase_id_sum'])+intval($data['payment_without_purchase_id_sum']))), 2) }}
+                                <h3>{{ number_format(intval($data['total_amount']-$data['discount_amount']) - (intval($data['total_payment_amount']+intval($data['purchase_return_without_purchase_id_sum'])+intval($data['payment_without_purchase_id_sum']))), 2) }}
                                 </h3>
 
                                 <p>Due Amount</p>

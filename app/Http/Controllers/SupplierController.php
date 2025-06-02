@@ -175,6 +175,7 @@ class SupplierController extends Controller
             ->where('purchase_id', NULL)->sum('amount');
 
         $data['total_amount'] = Purchase::where('supplier_id', $id)->sum('total_amount');
+        $data['discount_amount'] = Purchase::where('supplier_id', $id)->sum('discount_amount');
         $data['total_purchase_return_amount'] = PurchaseReturn::where('supplier_id', $id)->sum('total_amount');
         $data['total_payment_amount'] = SupplierPayment::where('supplier_id', $id)->sum('amount');
 
