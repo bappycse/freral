@@ -1826,7 +1826,7 @@ class ProductController extends Controller
 			->where('deleted_at', NULL)
 			->paginate(50, ['*'], 'sales');
 
-		$data['purchase'] = PurchaseItem::orderBy('id', 'DESC')
+		$data['purchase'] = PurchaseItem::orderBy('purchase_id', 'DESC')
 			->with('purchase', 'warehouse')
 			->where('product_id', $id)
 			->where('deleted_at', NULL)
