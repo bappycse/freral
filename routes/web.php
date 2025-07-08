@@ -217,6 +217,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('productsize', ProductSizeController::class);
         Route::get('productsize-status/{id}', [ProductSizeController::class, 'status'])->name('productsize.status');
 
+
+		//Packte Size route
+        Route::resource('packetsize', PacketSizeController::class);
+        Route::get('packetsize-status/{id}', [PacketSizeController::class, 'status'])->name('packetsize.status');
         
     });
 

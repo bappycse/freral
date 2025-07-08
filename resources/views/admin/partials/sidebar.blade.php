@@ -1084,6 +1084,12 @@
                                         class="text">Units</span> </a>
                             </li>
                         @endcan
+						
+						<li id="" class="{{ request()->is('admin/settings/packetsize') ? 'active' : '' }}">
+                            <a href="{{ route('admin.packetsize.index') }}"> <i class="fa fa-expand"></i><span
+                                    class="text">Packet Size</span> </a>
+                        </li>
+
 
                         {{-- <li id="system_settings_variants">
                             <a href="admin/system_settings/variants"> <i class="fa fa-tags"></i><span

@@ -534,7 +534,7 @@
                                     <div class="form-group">
                                         <label for="reseller_package_price">Select Packet</label>
 
-                                        <select name="reseller_package_price" class="form-control input-tip">
+                                        {{-- <select name="reseller_package_price" class="form-control input-tip">
                                             <option value=""> ==== Select One ==== </option>
                                             <option value="5"
                                                 {{ old('reseller_package_price', $product_orders->reseller_package_price) == 5 ? 'selected' : '' }}>
@@ -548,11 +548,48 @@
                                             <option value="20"
                                                 {{ old('reseller_package_price', $product_orders->reseller_package_price) == 20 ? 'selected' : '' }}>
                                                 Extra Packet</option>
+                                        </select> --}}
+
+                                        <select name="reseller_package_type" class="form-control input-tip" id="reseller_package_type_select">
+                                            <option value="">==== Select One ====</option>
+                                            @foreach ($packetsize as $item)
+                                                <option value="{{ $item->id }}" data-price="{{ $item->price }}"
+                                                    {{ old('reseller_package_type', $product_orders->reseller_package_type) == $item->id ? 'selected' : '' }}>
+                                                    {{ $item->name }}
+                                                </option>
+                                            @endforeach
                                         </select>
 
                                     </div>
                                 </div>
 
+                                 <div class="col-sm-4" id="packet_price_wrapper" style="display: ;">
+                                <div class="form-group">
+                                    <label for="reseller_package_price">Packet Price</label>
+                                   <input type="text" id="reseller_package_price" name="reseller_package_price" class="form-control" placeholder="Selected Packet Price" value="{{old('reseller_package_price',$product_orders->reseller_package_price)}}" />
+                                </div>
+                            </div>
+
+                           <script>
+                                document.addEventListener('DOMContentLoaded', function () {
+                                    const select = document.getElementById('reseller_package_type_select');
+                                    const input = document.getElementById('reseller_package_price');
+                                    const wrapper = document.getElementById('packet_price_wrapper');
+
+                                    select.addEventListener('change', function () {
+                                        const selectedOption = select.options[select.selectedIndex];
+                                        const price = selectedOption.getAttribute('data-price');
+
+                                        if (select.value) {
+                                            input.value = price || '';
+                                            wrapper.style.display = 'block';
+                                        } else {
+                                            input.value = '';
+                                            wrapper.style.display = 'none';
+                                        }
+                                    });
+                                });
+                            </script>
 
                                 <input type="hidden" name="total_items" value="" id="total_items"
                                     required="required" data-bv-field="total_items">

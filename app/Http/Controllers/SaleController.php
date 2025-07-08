@@ -21,6 +21,7 @@ use App\Models\TaxRate;
 use App\Models\User;
 use App\Models\Warehouse;
 use App\Models\Coupon;
+use App\Models\PacketSize;
 use App\Models\Reseller;
 use App\Models\ResellerStore;
 use Illuminate\Http\Request;
@@ -102,7 +103,8 @@ class SaleController extends Controller
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
         $districts = District::orderBy('district_name', 'ASC')->get();
-        return view('admin.pages.sales.add', compact('billers', 'warehouses', 'products', 'taxes', 'districts'));
+        $packetsize = PacketSize::orderBy('id', 'ASC')->get();
+        return view('admin.pages.sales.add', compact('billers', 'warehouses', 'products', 'taxes', 'districts', 'packetsize'));
     }
 
 
@@ -164,7 +166,6 @@ class SaleController extends Controller
                 "quantity" => $product_details->quantity,
                 "sale_quantity" => $item->quantity,
                 "sale_quantity_main" => $item->quantity,
-
                 "tax_rate" => $item->tax_rate,
                 "offer_start_date" => $product_details->offer_start_date,
                 "offer_end_date" => $product_details->offer_end_date,
@@ -233,6 +234,7 @@ class SaleController extends Controller
                     // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
                     'total_amount' => $sales_price * $quantity,
                     'product_type' => $product['product_type'],
+                    'reseller_package_type' => $request->reseller_package_type,
                     'reseller_package_price' => $request->reseller_package_price,
                 ];
                 array_push($product_items, $product_item);
@@ -300,6 +302,7 @@ class SaleController extends Controller
                 'order_date' => $request->order_date,
                 'sale_note' => $request->sale_note,
                 'staff_note' => $request->staff_note,
+                'reseller_package_type' => $request->reseller_package_type,
                 'reseller_package_price' => $request->reseller_package_price,
                 // 'product_items' => $product_items
 
@@ -495,6 +498,8 @@ class SaleController extends Controller
         }, 'user', 'area', 'district', 'warehouse', 'customer'])->findOrFail($request->id);
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
         $district = District::orderBy('id', 'ASC')->get();
+        $packetsize = PacketSize::orderBy('id', 'ASC')->get();
+
         $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
         $order_district_area = Area::where('district_id', $order_district_id)->orderBy('name', 'ASC')->get();
 
@@ -562,6 +567,7 @@ class SaleController extends Controller
                 "offer_end_date" => $item->offer_end_date,
                 "customer_id" => $product_orders->customer_id,
                 "sub_total" => $sub_total, // Set sub_total
+                'reseller_package_type' => $request->reseller_package_type,
                 'reseller_package_price' => $product_orders->reseller_package_price,
             ];
 
@@ -571,7 +577,7 @@ class SaleController extends Controller
         // Update the session with the new cart product list
         $request->session()->put('update_cart_product_list', $update_cart_product_list);
         // return $update_cart_product_list;
-        return view('admin.pages.sales.edit', compact('product_orders', 'taxes', 'district', 'order_district_area'));
+        return view('admin.pages.sales.edit', compact('product_orders', 'taxes', 'district', 'order_district_area', 'packetsize'));
     }
     
     public function editDetails(Request $request, $id)
@@ -2443,6 +2449,7 @@ class SaleController extends Controller
                     'sale_quantity_main' => $product['sale_quantity'],
                     'discount' => $request->discounts,
                     'total_amount' => $product['sale_price'] * $product['quantity'],
+                    'reseller_package_type' => $request->reseller_package_type,
                     'reseller_package_price' => $request->reseller_package_price,
                 ];
                 // return $product_item;
@@ -2484,6 +2491,7 @@ class SaleController extends Controller
                 'grand_total' => $sub_total + $shipping - $order_discount,
                 'paid' => $request->paid,
                 'due' => $due_total,
+                'reseller_package_type' => $request->reseller_package_type,
                 'reseller_package_price' => $request->reseller_package_price,
                 'order_status' => $request->order_status,
                 'reson_for_cancellation' => $request->reson_for_cancellation ? $request->reson_for_cancellation : NULL,
@@ -3450,14 +3458,15 @@ class SaleController extends Controller
 
         $productOrder = ProductOrder::findOrFail($id);
         $productOrder->update($product_order);
+        $packetsize = PacketSize::orderBy('id', 'ASC')->get();
 
-        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
+        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user','packetsize')->findOrFail($id);
         $sales_return = ProductReturn::with(['customer', 'user', 'warehouse', 'product_return_item' => function ($q) {
             $q->with(['product' => function ($q) {
                 $q->with('brand');
             }]);
         }])->where('order_id', $id)->get();
-        return view('admin.pages.sales.reseller.printResellerInvoice', compact('data', 'sales_return'));
+        return view('admin.pages.sales.reseller.printResellerInvoice', compact('data', 'sales_return', 'packetsize'));
     }
 	
 	 public function printCustomerInvoice($id)

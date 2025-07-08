@@ -387,7 +387,12 @@
 										@if($data->reseller_package_price>0)
 										<tr>
 											<td colspan="3"> </td>
-											<td colspan="1" class="borderLt padding15x10 tableText">Packet
+											@php
+												$packetName = optional($packetsize->firstWhere('id', $data->reseller_package_type))->name;
+											@endphp
+
+											<td colspan="1" class="borderLt padding15x10 tableText">
+												Package: {{ $packetName ?? 'N/A' }}
 											</td>
 											<td class="borderLt borderR padding15x10"
 												style="text-align:center;">
