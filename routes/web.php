@@ -31,6 +31,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductSizeController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\FacebookController;
+use App\Http\Controllers\PacketSizeController;
 use App\Http\Controllers\RedxController;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
