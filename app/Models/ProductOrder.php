@@ -109,6 +109,11 @@ class ProductOrder extends Model
     {
         return $this->hasOne(ProductDelivery::class);
     }
+	
+	public function packetsize(): BelongsTo
+    {
+        return $this->belongsTo(PacketSize::class, 'packet_size_id');
+    }
 
     public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $order_status)
     {
