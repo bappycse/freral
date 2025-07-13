@@ -259,7 +259,7 @@ class PurchaseReturnController extends Controller
 
 
 
-    public function store(Request $request)
+    /*public function store(Request $request)
     {
         // return $request->all();
         // Validate incoming data
@@ -472,7 +472,188 @@ class PurchaseReturnController extends Controller
             DB::rollBack();
             return redirect()->back()->with('error', $e->getMessage());
         }
-    }
+    }*/
+	
+	public function store(Request $request)
+	{
+		// ────────────────────────────────
+		// 1. Validate all incoming fields
+		// ────────────────────────────────
+		$validated = $request->validate([
+			'delete_check'         => ['required', 'array'],
+			'product_id'           => ['required', 'array', 'same_array_size:delete_check'],
+			'quantity'             => ['required', 'array', 'same_array_size:delete_check'],
+			'quantity.*'           => ['numeric', 'min:1'],
+			'purchase_cost'        => ['required', 'array', 'same_array_size:delete_check'],
+			'purchase_cost.*'      => ['numeric', 'min:0'],
+			'previous_average_cost'=> ['nullable', 'array'],
+			'previous_average_cost.*'=>['numeric', 'min:0'],
+			'expire_date'          => ['nullable', 'array'],
+			'expire_date.*'        => ['date'],
+			'purchase_date'        => ['nullable', 'array'],
+			'purchase_date.*'      => ['date'],
+			'purchase_return_date' => ['required', 'date'],
+			'biller_id'            => ['required', 'integer', 'exists:billers,id'],
+			'reference_no'         => ['nullable', 'string'],
+			'purchase_return_note' => ['nullable', 'string'],
+			'payment_id'           => ['nullable', 'array'],
+			'payment_id.*'         => ['integer', 'exists:supplier_payments,id'],
+			'amount'               => ['nullable', 'array'],
+			'amount.*'             => ['numeric', 'min:0'],
+		]);
+
+		// Ensure we still have the session blob
+		$session = $request->session()->get('return_purchase_data')[0] ?? null;
+		abort_unless($session,  redirect()->route('admin.purchase.index')
+										  ->with('error', 'Invalid session data.'));
+
+		// ────────────────────────────────
+		// 2. Process inside a single Tx
+		// ────────────────────────────────
+		DB::transaction(function () use ($validated, $session, $request) {
+
+			$returnItems   = [];
+			$totalQty      = 0;
+			$totalAmount   = 0;
+
+			// Build a keyed map once to avoid repetitive searches
+			$idxByProduct = array_flip($validated['product_id']);
+
+			foreach ($validated['delete_check'] as $productId) {
+
+				if (!isset($idxByProduct[$productId])) {
+					throw new \Exception("Product id {$productId} is not in the request payload.");
+				}
+
+				$i       = $idxByProduct[$productId];
+				$qty     = (int)  $validated['quantity'][$i];
+				$cost    = (float)$validated['purchase_cost'][$i];
+				$subtotal= bcmul($cost, $qty, 2);        // precise money math
+
+				// Check stock
+				$available = ProductPrice::where('product_id', $productId)
+							 ->where('warehouse_id', $session['warehouse_id'])
+							 ->lockForUpdate()
+							 ->value('quantity');
+
+				if ($qty > $available) {
+					throw new \Exception("Quantity exceeds available stock for product #{$productId}");
+				}
+
+				// Queue the item (don’t write yet)
+				$returnItems[] = [
+					'warehouse_id'          => $session['warehouse_id'],
+					'supplier_id'           => $session['supplier_id'],
+					'product_id'            => $productId,
+					'previous_average_cost' => $validated['previous_average_cost'][$i]   ?? null,
+					'purchase_cost'         => $cost,
+					'expire_date'           => $validated['expire_date'][$i]             ?? null,
+					'purchase_date'         => $validated['purchase_date'][$i]           ?? null,
+					'quantity'              => $qty,
+					'total_cost'            => $subtotal,
+				];
+
+				$totalQty    = bcadd($totalQty,    $qty, 0);
+				$totalAmount = bcadd($totalAmount, $subtotal, 2);
+			}
+
+			// Guard
+			if (!$returnItems) {
+				throw new \Exception('No valid products selected for return.');
+			}
+
+			// ────────────────────────────────
+			// 3. Create master + detail rows
+			// ────────────────────────────────
+			$purchaseReturn = PurchaseReturn::create([
+				'purchase_id'         => $session['purchase_id'],
+				'biller_id'           => $validated['biller_id'],
+				'warehouse_id'        => $session['warehouse_id'],
+				'supplier_id'         => $session['supplier_id'],
+				'purchase_return_date'=> $validated['purchase_return_date'],
+				'reference_no'        => $validated['reference_no'] ?: $this->generateReferenceNo(),
+				'purchase_return_note'=> $validated['purchase_return_note'],
+				'total_qty'           => $totalQty,
+				'total_amount'        => $totalAmount,
+				'created_by'          => Auth::id(),
+			]);
+
+			$purchaseReturn->items()->createMany($returnItems);   // changed relation name to plural
+
+			// ────────────────────────────────
+			// 4. Inventory + purchase item sync
+			// ────────────────────────────────
+			foreach ($returnItems as $item) {
+				ProductPrice::where('product_id', $item['product_id'])
+							->where('warehouse_id', $item['warehouse_id'])
+							->decrement('quantity', $item['quantity']);
+
+				$purchaseItem = PurchaseItem::where('purchase_id', $session['purchase_id'])
+											->where('product_id',  $item['product_id'])
+											->lockForUpdate()
+											->firstOrFail();
+
+				$purchaseItem->update([
+					'quantity'       => $purchaseItem->quantity - $item['quantity'],
+					'total_cost'     => bcsub($purchaseItem->total_cost, $item['total_cost'], 2),
+					'return_quantity'=> $purchaseItem->return_quantity + $item['quantity'],
+					'status'         => $purchaseItem->quantity - $item['quantity'] <= 0
+									   ? PurchaseItem::STATUS_RETURNED
+									   : PurchaseItem::STATUS_PARTIAL,
+				]);
+			}
+
+			// ────────────────────────────────
+			// 5. Update purchase header
+			// ────────────────────────────────
+			$purchase = Purchase::lockForUpdate()->findOrFail($session['purchase_id']);
+
+			$purchase->update([
+				'total_qty' => $purchase->total_qty - $totalQty,
+				'total_amount' => bcsub($purchase->total_amount, $totalAmount, 2),
+				'due' => bcsub($purchase->due, $totalAmount, 2),
+				'status' => $purchase->total_qty - $totalQty <= 0
+							? Purchase::STATUS_CLOSED
+							: Purchase::STATUS_PARTIAL,
+			]);
+
+			// ────────────────────────────────
+			// 6. Adjust supplier payments
+			// ────────────────────────────────
+			if ($totalAmount > 0 && !empty($validated['payment_id'])) {
+
+				$totalAdjustment = '0';
+
+				foreach ($validated['payment_id'] as $i => $payId) {
+
+					$payment = SupplierPayment::lockForUpdate()->find($payId);
+					if (!$payment) { continue; }
+
+					$newAmt   = (float)($validated['amount'][$i] ?? $payment->amount);
+					$delta    = bcsub($payment->amount, $newAmt, 2);
+					$totalAdjustment = bcadd($totalAdjustment, $delta, 2);
+
+					$payment->update([
+						'amount' => $newAmt,
+						'note'   => $request->note ?: 'Adjusted for purchase return',
+					]);
+				}
+
+				$purchase->update([
+					'paid' => bcsub($purchase->paid, $totalAdjustment, 2),
+					'due'  => bcsub($purchase->due,  $totalAdjustment, 2),
+				]);
+			}
+
+		}); // DB::transaction
+
+		$request->session()->forget('return_purchase_data');
+
+		return redirect()
+			   ->route('admin.purchase.index')
+			   ->with('success', 'Purchase return successfully processed.');
+	}
+
 
     // Helper function to generate reference number
     private function generateReferenceNo()
