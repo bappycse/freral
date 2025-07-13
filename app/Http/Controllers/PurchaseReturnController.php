@@ -481,10 +481,10 @@ class PurchaseReturnController extends Controller
 		// ────────────────────────────────
 		$validated = $request->validate([
 			'delete_check'         => ['required', 'array'],
-			'product_id'           => ['required', 'array', 'same_array_size:delete_check'],
-			'quantity'             => ['required', 'array', 'same_array_size:delete_check'],
+			'product_id'           => ['required', 'array',],
+			'quantity'             => ['required', 'array',],
 			'quantity.*'           => ['numeric', 'min:1'],
-			'purchase_cost'        => ['required', 'array', 'same_array_size:delete_check'],
+			'purchase_cost'        => ['required', 'array',],
 			'purchase_cost.*'      => ['numeric', 'min:0'],
 			'previous_average_cost'=> ['nullable', 'array'],
 			'previous_average_cost.*'=>['numeric', 'min:0'],
