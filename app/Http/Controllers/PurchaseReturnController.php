@@ -671,7 +671,7 @@ class PurchaseReturnController extends Controller
 				is_array($request->payment_id)
 			) {
 				$totalAdjustment = 0;
-
+			return $request->payment_id;
 				foreach ($request->payment_id as $idx => $paymentId) {
 					$newAmount = $request->amount[$paymentId];
 					if ($newAmount === null) {
