@@ -642,7 +642,7 @@ class PurchaseReturnController extends Controller
 				$totalAdjustment = 0;
 
 				foreach ($request->payment_id as $idx => $paymentId) {
-					$newAmount = $request->amount[$idx] ?? null;
+					$newAmount = $request->amount[$paymentId] ?? null;
 					if ($newAmount === null) {
 						continue;   // nothing to adjust for this row
 					}
