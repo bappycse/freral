@@ -180,6 +180,7 @@ class ProductOrder extends Model
                     $query->where("name", 'LIKE', "%$keyword%");
                     $query->orWhere("phone", 'LIKE', "%$keyword%");
                     $query->orWhere("reference_no", 'LIKE', "%$keyword%");
+                    $query->orWhere("reseller_order_id", 'LIKE', "%$keyword%");
                 });
             }
         }

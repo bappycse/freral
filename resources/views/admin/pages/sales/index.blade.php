@@ -174,6 +174,9 @@
                                                     $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
                                             } @endphp
                                             ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+											@if($item->reseller_order_id)
+												Reseller Order Id:{{$item->reseller_order_id}}
+											@endif
                                         </td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">{{ $item->reference_no }}</td>
