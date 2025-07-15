@@ -291,6 +291,8 @@ class PurchaseReturnController extends Controller
         $total_amount = 0;
 
         DB::beginTransaction();
+		
+		return $request->delete_check;
         try {
             foreach ($request->delete_check as $delete_product_id) {
                 $key = array_search($delete_product_id, $request->product_id);
@@ -383,72 +385,6 @@ class PurchaseReturnController extends Controller
             $status = ($purchase->total_qty == 0) ? 0 : 2;
             $purchase->update(['status' => $status]);
 
-            
-            // Update supplier payment if amount is returned
-           
-            // return $request->payment_id;
-        
-            // if ($total_amount > 0 && $request->has('payment_id') && is_array($request->payment_id)) {
-            //     $totalPaymentAdjustment = 0;
-            //     $paymentDetails = [];
-                
-            //     foreach ($request->payment_id as $index => $paymentId) {
-            //         if (!isset($request->amount[$index])) {
-            //             continue;
-            //         }
-
-            //         $supplierPayment = SupplierPayment::find($paymentId);
-            //         if (!$supplierPayment) {
-            //             continue;
-            //         }
-
-            //         $originalAmount = $supplierPayment->amount;
-            //         $newAmount = $request->amount[$index];
-            //         $amountDifference = $originalAmount - $newAmount;
-
-            //         // Update the payment record
-            //         $supplierPayment->amount = $newAmount;
-            //         if ($request->has('note')) {
-            //             $supplierPayment->note = $request->note;
-            //         }
-
-                    
-                    
-            //         $supplierPayment->save();
-
-            //         $totalPaymentAdjustment += $amountDifference;
-            //         $paymentDetails[] = [
-            //             'payment_id' => $paymentId,
-            //             'original_amount' => $originalAmount,
-            //             'new_amount' => $newAmount,
-            //             'difference' => $amountDifference
-            //         ];
-            //     }
-            //     // return $supplierPayment;
-
-            //     // Calculate new paid and due amounts
-            //     $newPaid = $purchase->paid - $totalPaymentAdjustment;
-            //     $newDue = $purchase->grand_total - $newPaid;
-
-            //     // Update purchase amounts
-            //     $purchase->update([
-            //         'paid' => $newPaid,
-            //         'due' => $newDue,
-            //         'edit_status' => 0
-            //     ]);
-
-            //     return $purchase;
-            //     // If there's an overpayment (negative due), you can handle it here
-            //     if ($newDue < 0) {
-            //         // Option 1: Keep negative due (will show as -5000)
-            //         // Option 2: Create credit note for the overpayment amount
-            //         // $overpaymentAmount = abs($newDue);
-            //         // CreditNote::create([...]);
-            //     }
-            // }
-
-
-
             if ($total_amount > 0 && $request->has('payment_id') && is_array($request->payment_id)) {
                 $totalPaymentAdjustment = 0;
                 
@@ -487,9 +423,7 @@ class PurchaseReturnController extends Controller
                     'edit_status' => 0
                 ]);
             }
-
-
-            
+  
             // return $supplierPayment;
 
             DB::commit();
