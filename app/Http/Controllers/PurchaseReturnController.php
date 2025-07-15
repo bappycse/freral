@@ -292,7 +292,7 @@ class PurchaseReturnController extends Controller
 
         DB::beginTransaction();
 		
-		return $request->delete_check;
+		//return $request->delete_check;
         try {
             foreach ($request->delete_check as $delete_product_id) {
                 $key = array_search($delete_product_id, $request->product_id);
@@ -373,7 +373,7 @@ class PurchaseReturnController extends Controller
                 $purchase_item->update(['status' => $status]);
             }
 
-            // return $return_items;
+             return $return_items;
             
             // Update purchase totals
             $purchase = Purchase::findOrFail($return_purchase_data[0]['purchase_id']);
