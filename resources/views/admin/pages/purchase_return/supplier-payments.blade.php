@@ -7,9 +7,13 @@
             <td>
                 <input type="hidden" name="purchase_id[]" id="purchase_id_{{ $item['purchase_id'] }}"
                     value="{{ $item['purchase_id'] }}">
+
+
                 {{ $item['purchase_id'] }}
-                {{-- {{ $item['purchase_id'] }} --}}
+				
+				<input type="hidden" name="payment_id[]" id="payment_id_{{ $item['id'] }}" value="{{ $item['id'] }}">
             </td>
+                
             <td>
                 <input type="number" step="0.01" name="amount[{{ $item['id'] }}]" id="amount_{{ $item['id'] }}"
                     value="{{ $item['amount'] }}" class="form-control payment-amount"
