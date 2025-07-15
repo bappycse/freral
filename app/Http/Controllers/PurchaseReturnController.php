@@ -373,7 +373,7 @@ class PurchaseReturnController extends Controller
                 $purchase_item->update(['status' => $status]);
             }
 
-             return $return_items;
+            return $return_purchase_data;
             
             // Update purchase totals
             $purchase = Purchase::findOrFail($return_purchase_data[0]['purchase_id']);
