@@ -182,6 +182,7 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                     <th>Grand Total</th>
                                                     <th>Paid</th>
                                                     <th>Due</th>
+                                                    <th>Delivery.Charge</th>
                                                     <th>Payment Status</th>
                                                     <th>Profit</th>
                                                 </tr>
@@ -263,6 +264,14 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                                 @endphp
                                                                 <strong>{{ $item->due }}</strong>
                                                             </td>
+															<td class="text-right" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                @php
+                                                                    $total_shipping_charge += $item->shipping_charge;
+                                                                @endphp
+                                                                <strong>{{ $item->shipping_charge }}</strong>
+                                                            </td>
                                                             <td class="text-center" class="text-center"
                                                                 onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
@@ -284,11 +293,11 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                             <td class="text-right" class="text-center">
                                                                 @php
                                                                     $total_profit +=
-                                                                        $item->customer_sub_total - $item->sub_total;
+                                                                        $item->customer_sub_total - $item->total_amount;
                                                                 @endphp
-                                                                {{ $item->customer_sub_total - $item->sub_total }}
+                                                                {{ $item->customer_sub_total - $item->total_amount }}
                                                                 <input type="hidden" name="profit[{{ $item->id }}]"
-                                                                    value="{{ $item->customer_sub_total - $item->sub_total }}">
+                                                                    value="{{ $item->customer_sub_total - $item->total_amount }}">
                                                             </td>
 
                                                         </tr>
