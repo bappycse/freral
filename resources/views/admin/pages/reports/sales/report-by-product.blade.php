@@ -140,7 +140,7 @@
     <tbody>
         @foreach ($data as $item)
             {{-- {{ $item->order . 'dgdfgdg' }} --}}
-			@if($item->order->id!='')
+			@if($item->order)
 				<tr>
 					<td>{{ $loop->iteration }}</td>
 					<td>{{ $item->order->order_date ?? date('Y-m-d') }}</td>

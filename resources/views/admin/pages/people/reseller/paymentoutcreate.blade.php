@@ -193,6 +193,7 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                 $total_paid = 0;
                                                 $total_due = 0;
                                                 $total_profit = 0;
+												$total_shipping_charge=0;
                                             @endphp
 
                                             <tbody>
