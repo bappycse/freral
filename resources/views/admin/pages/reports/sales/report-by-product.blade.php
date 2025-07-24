@@ -140,60 +140,61 @@
     <tbody>
         @foreach ($data as $item)
             {{-- {{ $item->order . 'dgdfgdg' }} --}}
-            <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $item->order->order_date ?? date('Y-m-d') }}</td>
-                <td>
-                    @php
-                        $extrastr = $item->order->id;
-                        if (strlen($item->order->id) < 6) {
-                            $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
-                    } @endphp
-                    ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
-                </td>
-                <td>{{ $item->product_sku }}--{{ $item->product_name }}</td>
-                <td>{{ $item->order->name }}</td>
-                <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                @if ($item?->product?->product_type == 3)
-                    @php
-                        $cost_price = 0;
+			@if($item->order->id!='')
+				<tr>
+					<td>{{ $loop->iteration }}</td>
+					<td>{{ $item->order->order_date ?? date('Y-m-d') }}</td>
+					<td>
+						@php
+							$extrastr = $item->order->id;
+							if (strlen($item->order->id) < 6) {
+								$extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
+						} @endphp
+						ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
+					</td>
+					<td>{{ $item->product_sku }}--{{ $item->product_name }}</td>
+					<td>{{ $item->order->name }}</td>
+					<td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+					@if ($item?->product?->product_type == 3)
+						@php
+							$cost_price = 0;
 
-                        foreach ($item?->product?->comboProducts as $item2) {
-                            $price = $item2->product->cost_price;
-                            $cost_price += $price;
-                        }
+							foreach ($item?->product?->comboProducts as $item2) {
+								$price = $item2->product->cost_price;
+								$cost_price += $price;
+							}
 
-                    @endphp
-                    <td class="text-right">{{ $cost_price }}</td>
-                @else
-                    <td class="text-right">{{ $item->product ? $item->product->cost_price : 0 }}</td>
-                @endif
-                <td class="text-right">{{ $item->price }}</td>
-                <td class="text-right">{{ $item->quantity }}</td>
-                <td class="text-right">
-                    @php
-                        $lineTotal = 0;
-                        if ($item->order->coupon_code && $item->order->coupon_type == 'percentage') {
-                            $coupon = Coupon::where('coupon_code', $item->order->coupon_code)->first();
+						@endphp
+						<td class="text-right">{{ $cost_price }}</td>
+					@else
+						<td class="text-right">{{ $item->product ? $item->product->cost_price : 0 }}</td>
+					@endif
+					<td class="text-right">{{ $item->price }}</td>
+					<td class="text-right">{{ $item->quantity }}</td>
+					<td class="text-right">
+						@php
+							$lineTotal = 0;
+							if ($item->order->coupon_code && $item->order->coupon_type == 'percentage') {
+								$coupon = Coupon::where('coupon_code', $item->order->coupon_code)->first();
 
-                            if ($coupon) {
-                                $value = $coupon->value;
-                                $preLineTotal = $item->price * $item->quantity;
-                                $discount = ($preLineTotal * $value) / 100;
-                                $lineTotal = $preLineTotal - $discount;
-                            }
-                        } else {
-                            // Calculate line total without coupon
-                            $lineTotal = $item->price * $item->quantity;
-                        }
-                    @endphp
-                    {{ number_format($lineTotal, 2) }}
-                    {{-- {{ $coupon }} --}}
-                </td>
+								if ($coupon) {
+									$value = $coupon->value;
+									$preLineTotal = $item->price * $item->quantity;
+									$discount = ($preLineTotal * $value) / 100;
+									$lineTotal = $preLineTotal - $discount;
+								}
+							} else {
+								// Calculate line total without coupon
+								$lineTotal = $item->price * $item->quantity;
+							}
+						@endphp
+						{{ number_format($lineTotal, 2) }}
+						{{-- {{ $coupon }} --}}
+					</td>
 
-                <input type="hidden" name="" value="{{ $item->product?->id }}" id="product_id">
-            </tr>
-
+					<input type="hidden" name="" value="{{ $item->product?->id }}" id="product_id">
+				</tr>
+			@endif
             @php
                 $total_quantity += $item->quantity;
                 $total_price += $lineTotal;
