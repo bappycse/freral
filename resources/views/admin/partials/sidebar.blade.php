@@ -1543,6 +1543,10 @@
                                             By Item</span>
                                     </a>
                                 </li>
+								<li class="{{ request()->is('admin/report/product-report') ? 'active' : '' }}">
+									<a href="{{ route('admin.report.product_report') }}"> <i class="fa fa-barcode"></i>
+										<span class="text">Products Report</span> </a>
+								</li>
                             </ul>
                         </li>
                 {{-- <li id="reports_index">
@@ -1582,6 +1586,7 @@
                             <a href="{{ route('admin.report.brand_report') }}"> <i class="fa fa-cubes"></i>
                                 <span class="text">Brands Report</span> </a>
                         </li> --}}
+						
 
                 {{-- <li id="reports_daily_sales">
                             <a href="admin/reports/daily_sales"> <i class="fa fa-calendar"></i><span
