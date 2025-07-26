@@ -182,6 +182,7 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                     <th>Grand Total</th>
                                                     <th>Paid</th>
                                                     <th>Due</th>
+                                                    <th>Packet.Price</th>
                                                     <th>Delivery.Charge</th>
                                                     <th>Payment Status</th>
                                                     <th>Profit</th>
@@ -264,6 +265,12 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                                     $total_due += $item->due;
                                                                 @endphp
                                                                 <strong>{{ $item->due }}</strong>
+                                                            </td>
+															<td class="text-right" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+															
+															<strong>{{ $item->reseller_package_price }}</strong>
                                                             </td>
 															<td class="text-right" class="text-center"
                                                                 onClick="saleDetails({{ $item->id }})"
