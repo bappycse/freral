@@ -91,6 +91,9 @@ require __DIR__ . '/people.php';
 //Delivery
 require __DIR__ . '/delivery.php';
 
+//Review
+require __DIR__ . '/review.php';
+
 
 
 // TestRoute
@@ -158,20 +161,20 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         //promo category
          Route::get('/category/promo-list', [CategoryController::class, 'promrList'])->name('category.promo_list');
-  
+
         Route::post('/category/promo-store', [CategoryController::class, 'promoStore'])->name('category.promo_store');
-        
-        Route::get('/category/promo-edit/{id}', [CategoryController::class, 'promoEdit'])->name('category.promo_edit'); 
+
+        Route::get('/category/promo-edit/{id}', [CategoryController::class, 'promoEdit'])->name('category.promo_edit');
 
         Route::put('/category/promo-update/{id}', [CategoryController::class, 'promoUpdate'])->name('category.promo_update');
-        
+
         Route::get('/category/promo-delete/{id}', [CategoryController::class, 'promoDelete'])->name('category.promo_delete');
-        
+
         Route::get('/category/promo-publish/{id}', [CategoryController::class, 'promoPublish'])->name('category.promo_publish');
-        
+
         Route::get('/category/promo-un-publish/{id}', [CategoryController::class, 'promoUnPublish'])->name('category.promo_unpublish');
 
-        
+
         Route::get('/category-publish/{id}', [CategoryController::class, 'Publish'])->name('category.publish');
         Route::get('/category-un-publish/{id}', [CategoryController::class, 'UnPublish'])->name('category.unpublish');
         Route::get('/category-publish-eurasia/{id}', [CategoryController::class, 'PublishForEurasia'])->name('category.publish.eurasia');
@@ -179,7 +182,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
 
         Route::post('/category-home-menu-order-update', [CategoryController::class, 'topMenuOrderUpdate'])->name('category.topMenuOrderUpdate');
-        
+
         Route::resource('warehouses', WarehouseController::class);
         Route::post('/warehouses-status', [WarehouseController::class, 'activeInactive'])
             ->name('warehouse.status');
@@ -222,7 +225,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 		//Packte Size route
         Route::resource('packetsize', PacketSizeController::class);
         Route::get('packetsize-status/{id}', [PacketSizeController::class, 'status'])->name('packetsize.status');
-        
+
     });
 
     // Frontend
@@ -256,11 +259,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     // Notifications
     Route::resource('notifications', NotificationController::class);
-	
+
 	//redx api
     Route::get('redx/api/{districtName}', [RedxController::class, 'getAreasByDistrict'])->name('getAreasByDistrict');
     Route::post('redx/parcel_store', [RedxController::class, 'parcel_store'])->name('parcel_store');
-    
+
 });
 Route::controller(FacebookController::class)->group(function(){
 
