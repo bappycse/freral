@@ -300,12 +300,11 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                             </td>
                                                             <td class="text-right" class="text-center">
                                                                 @php
-                                                                    $total_profit +=
-                                                                        $item->customer_sub_total - $item->total_amount - $item->reseller_package_price;
+                                                                    $total_profit +=($item->customer_sub_total - $item->total_amount) - $item->reseller_package_price;
                                                                 @endphp
-                                                                {{ $item->customer_sub_total - $item->total_amount }}
+                                                                {{ ($item->customer_sub_total - $item->total_amount) - $item->reseller_package_price}}
                                                                 <input type="hidden" name="profit[{{ $item->id }}]"
-                                                                    value="{{ $item->customer_sub_total - $item->total_amount }}">
+                                                                    value="{{ ($item->customer_sub_total - $item->total_amount) - $item->reseller_package_price }}">
                                                             </td>
 
                                                         </tr>
