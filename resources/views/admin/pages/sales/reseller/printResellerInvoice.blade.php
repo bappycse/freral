@@ -350,10 +350,10 @@
 										@endif
 
 										<tr>
-											<td colspan="4" class="borderLt  padding15x10"
+											<td colspan="3" class="borderLt  padding15x10"
 												style="border-left:none;">
 												&nbsp;</td>
-											<td colspan="1" class="borderLt padding15x10 tableText">
+											<td colspan="2" class="borderLt padding15x10 tableText">
 											Customer Sales Total
 											</td>
 											@php
@@ -364,10 +364,10 @@
 												{{ $cus_sub_total }} ৳</td>
 										</tr>
 										<tr>
-											<td colspan="4" class="borderLt  padding15x10"
+											<td colspan="3" class="borderLt  padding15x10"
 												style="border-left:none;">
 												&nbsp;</td>
-											<td colspan="1" class="borderLt padding15x10 tableText">
+											<td colspan="2" class="borderLt padding15x10 tableText">
 												T.P Sub Total
 											</td>
 											@php
@@ -378,10 +378,10 @@
 												{{ $sub_total }} ৳</td>
 										</tr>
 										<tr>
-											<td colspan="4" class="borderLt  padding15x10"
+											<td colspan="3" class="borderLt  padding15x10"
 												style="border-left:none;">
 												&nbsp;</td>
-											<td colspan="1" class="borderLt padding15x10 tableText">Coupon
+											<td colspan="2" class="borderLt padding15x10 tableText">Coupon
 												Discount</td>
 
 											<td class="borderLt borderR padding15x10 tableText"
@@ -389,10 +389,10 @@
 												{{ $data->coupon_discount ? $data->coupon_discount : 0 }}৳</td>
 										</tr>
 										<tr>
-											<td colspan="4">
+											<td colspan="3">
 												This order is PROUDLY processed by
 											</td>
-											<td colspan="1" class="borderLt padding15x10 tableText">
+											<td colspan="2" class="borderLt padding15x10 tableText">
 												Shipping &
 												Handling
 											</td>
@@ -402,8 +402,8 @@
 											</td>
 										</tr>
 										<tr>
-											<td colspan="4"> </td>
-											<td colspan="1" class="borderLt padding15x10 tableText">Tax
+											<td colspan="3"> </td>
+											<td colspan="2" class="borderLt padding15x10 tableText">Tax
 											</td>
 											<td class="borderLt borderR padding15x10"
 												style="text-align:center;">
@@ -412,12 +412,12 @@
 										</tr>
 										@if($data->reseller_package_price>0)
 										<tr>
-											<td colspan="4"> </td>
+											<td colspan="3"> </td>
 											@php
 												$packetName = optional($packetsize->firstWhere('id', $data->reseller_package_type))->name;
 											@endphp
 
-											<td colspan="1" class="borderLt padding15x10 tableText">
+											<td colspan="2" class="borderLt padding15x10 tableText">
 												Package: {{ $packetName ?? 'N/A' }}
 											</td>
 											<td class="borderLt borderR padding15x10"
@@ -427,10 +427,10 @@
 										</tr>
 										@endif
 										<tr>
-											<td colspan="4">
+											<td colspan="3">
 												<b>-----------------------------------</b>
 											</td>
-											<td colspan="1"
+											<td colspan="2"
 												class="borderLt borderB padding15x10 tableText"><b
 													style="text-size:16px;">ORDER TOTAL</b></td>
 											<td class="borderLt borderRb padding15x10"
