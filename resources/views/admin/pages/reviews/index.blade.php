@@ -315,10 +315,9 @@
                             </div>
                         </div>
                         <div class="modal-footer d-flex justify-content-center">
-                            <button class="btn btn-primary">Add Review</button>
+                            <button class="btn btn-primary">Update Review</button>
                         </div>
                     </form>
-                    how to send in update from modal and show modal in edit modal from action button edit click
                 </div>
 
 
@@ -443,17 +442,14 @@
 
         function editReview(id) {
             $.ajax({
-                url: '/admin/reviews/' + id + '/edit',
+                url: '/admin/reviews/edit/' + id,
                 type: 'GET',
                 success: function (data) {
-                    // Populate form fields
                     $('#modalEditReviewForm select[name="product_id"]').val(data.product_id);
                     $('#modalEditReviewForm select[name="customer_id"]').val(data.customer_id);
                     $('#modalEditReviewForm input[name="customer_name"]').val(data.customer_name);
                     $('#modalEditReviewForm textarea[name="description"]').val(data.description);
                     $('#modalEditReviewForm input[name="rating"]').val(data.rating);
-
-                    // Set stars
                     let stars = $('#modalEditReviewForm #rating-stars .fa');
                     stars.removeClass('selected');
                     stars.each(function (i) {
@@ -462,8 +458,7 @@
                         }
                     });
 
-                    // Set the form action dynamically
-                    $('#modalEditReviewForm form').attr('action', '/admin/reviews/' + id);
+                    $('#modalEditReviewForm form').attr('action', '/admin/reviews/update/' + id);
                 }
             });
         }
