@@ -224,7 +224,9 @@
 											{{--<td width="13%" style="font-weight:bold;text-align:center;"
 												class="borderLt borderRb padding15x10 tableText">Unit Price</td>--}}
 											<td width="13%" style="font-weight:bold;text-align:center;"
-												class="borderLt borderRb padding15x10 tableText">Sell Price</td>
+												class="borderLt borderRb padding15x10 tableText">Who/Tre. Price</td>
+												<td width="13%" style="font-weight:bold;text-align:center;"
+												class="borderLt borderRb padding15x10 tableText">Cus.Sale Price</td>
 											<td width="8%" style="font-weight:bold;text-align:center;"
 												class="borderLt borderRb padding15x10 tableText">Quantity</td>
 											<td width="13%" style="font-weight:bold;text-align:center;"
@@ -236,6 +238,7 @@
 									<tbody>
 										@php
 											$sub_total = 0;
+											$cus_sub_total = 0;
 										@endphp
 
 
@@ -259,6 +262,10 @@
 														class="borderLt borderRb padding15x10"
 														valign="middle">
 														{{ $item->price }}৳</td>
+													<td style='text-align:center;'
+														class="borderLt borderRb padding15x10"
+														valign="middle">
+														{{ $item->customer_price }}৳</td>
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
@@ -312,6 +319,11 @@
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
+														{{ $item->customer_price }}৳</td>
+														
+													<td style='text-align:center;'
+														class="borderLt borderRb padding15x10"
+														valign="middle">
 														{{ $item->quantity }}</td>
 
 													<td style='text-align:center;'
@@ -341,8 +353,22 @@
 											<td colspan="3" class="borderLt  padding15x10"
 												style="border-left:none;">
 												&nbsp;</td>
-											<td colspan="1" class="borderLt padding15x10 tableText">Sub
-												Total
+											<td colspan="1" class="borderLt padding15x10 tableText">
+											Customer Sales Total
+											</td>
+											@php
+												$cus_sub_total += $data->customer_total_amount;
+											@endphp
+											<td class="borderLt borderR padding15x10 tableText"
+												style="text-align:center;">
+												{{ $cus_sub_total }} ৳</td>
+										</tr>
+										<tr>
+											<td colspan="3" class="borderLt  padding15x10"
+												style="border-left:none;">
+												&nbsp;</td>
+											<td colspan="1" class="borderLt padding15x10 tableText">
+												T.P Sub Total
 											</td>
 											@php
 												$sub_total += $data->total_amount;
@@ -427,12 +453,12 @@
 											<td align="right" valign="middle" colspan="3">
 												<div class="discount_div">
 													@php
-														$save_amout = $item->unit_price * $item->quantity - $item->total_amount + $data->coupon_discount;
+														$reseller_profit = ($cus_sub_total - $sub_total) - $data->reseller_package_price;
 													@endphp
 													<b
-														style="font-size:12px;position:relative;top:40px; color: red">You
-														saved
-														{{ $save_amout }} ৳ with this order!; </b>
+														style="font-size:12px;position:relative;top:40px; color: red">Your
+														Profit 
+														{{ $reseller_profit }} ৳ with this order!; </b>
 												</div>
 											</td>
 										</tr>

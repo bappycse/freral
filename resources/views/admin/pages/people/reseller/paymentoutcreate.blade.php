@@ -294,7 +294,7 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                             <td class="text-right" class="text-center">
                                                                 @php
                                                                     $total_profit +=
-                                                                        $item->customer_sub_total - $item->total_amount;
+                                                                        $item->customer_sub_total - $item->total_amount - $item->reseller_package_price;
                                                                 @endphp
                                                                 {{ $item->customer_sub_total - $item->total_amount }}
                                                                 <input type="hidden" name="profit[{{ $item->id }}]"
