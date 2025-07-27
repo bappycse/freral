@@ -8,7 +8,7 @@ Route::group(['prefix' => 'admin/reviews', 'as' => 'admin.', 'middleware' => ['a
     Route::get('create', [ReviewController::class, 'create'])->name('reviews.create');
     Route::post('store', [ReviewController::class, 'store'])->name('reviews.store');
     Route::get('edit/{id}', [ReviewController::class, 'edit'])->name('reviews.edit');
-    Route::post('update/{id}', [ReviewController::class, 'update'])->name('reviews.update');
+    Route::put('update/{id}', [ReviewController::class, 'update'])->name('reviews.update');
     Route::delete('delete/{id}', [ReviewController::class, 'destroy'])->name('reviews.delete');
 });
 

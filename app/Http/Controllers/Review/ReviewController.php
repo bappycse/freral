@@ -43,7 +43,7 @@ class ReviewController extends Controller {
             'description',
             'rating',
         ]);
-
+        $data['description'] = strip_tags($data['description']);
         $data['review_date'] = now();
         $data['status'] = 'Approved';
 
@@ -54,7 +54,14 @@ class ReviewController extends Controller {
     public function edit(int $id)
     {
         $review = Review::with('product')->findOrFail($id);
-        return response()->json($review);
+        return response()->json([
+            'id' => $review->id,
+            'product_id' => $review->product_id,
+            'customer_id' => $review->customer_id,
+            'customer_name' => $review->customer_name,
+            'description' => strip_tags($review->description), // 👈 Optional safety
+            'rating' => $review->rating,
+        ]);
     }
 
     public function update(Request $request, int $id)
@@ -64,7 +71,7 @@ class ReviewController extends Controller {
             'product_id' => 'required|integer|exists:products,id',
             'customer_id' => 'required|integer|exists:customers,id',
             'customer_name' => 'required|string|max:255',
-            'description' => 'required|string',
+                                    'description' => 'required|string',
             'rating' => 'required|integer|min:1|max:5',
         ]);
 

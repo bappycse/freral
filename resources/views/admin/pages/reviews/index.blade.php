@@ -198,30 +198,32 @@
     </div>
 
     {{-- Start Insert Modal --}}
-    <div class="modal fade" id="addBrandModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    {{-- Shared Modal for Add/Edit --}}
+    <div class="modal fade" id="reviewModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Review</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-
-                <form action="{{ route('admin.reviews.store') }}" id="review_form" method="POST">
+                <form id="review_form" method="POST">
                     @csrf
+                    <input type="hidden" name="_method" value="POST" id="form_method">
+                    <input type="hidden" name="review_id" id="review_id">
+                    <div class="modal-header">
+                        <h4 class="modal-title w-100 font-weight-bold" id="reviewModalTitle">Add Review</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span>&times;</span>
+                        </button>
+                    </div>
                     <div class="modal-body mx-3">
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="type">Select Product</label>
-                            <select name="product_id" id="type" class="form-control">
+                            <label for="type">Select Product</label>
+                            <select name="product_id" id="product_id" class="form-control">
                                 @foreach($products as $item)
                                     <option value="{{$item->id}}">{{$item->name}}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="type">Select Customer</label>
+                            <label for="customer_select">Select Customer</label>
                             <select name="customer_id" id="customer_select" class="form-control">
                                 @foreach($customers as $item)
                                     <option value="{{ $item->id }}" data-name="{{ $item->name }}">{{ $item->name }}</option>
@@ -229,15 +231,19 @@
                             </select>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="customer_name">Customer Name</label>
-                            <input type="text" name="customer_name" id="customer_name" class="form-control validate"
-                                   required>
-                            <div class="error-msg" id="customer_name_error"></div>
+                            <label for="customer_name">Customer Name</label>
+                            <input type="text" name="customer_name" id="customer_name" class="form-control validate" required>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="description">Description</label>
-                            <textarea name="description" id="description" cols="30" rows="10"
-                                      style="width: 565px; height:148px;"></textarea>
+                            <label for="description">Description</label>
+
+                            {{-- Editable textarea for Add mode --}}
+                            <textarea name="description" id="description_textarea"
+                                      class="form-control" rows="5" style="display: none;"></textarea>
+
+                            {{-- Read-only text for Edit mode --}}
+                            <div id="description_plain" class="form-control"
+                                 style="min-height:100px; display: none; white-space: pre-wrap; background: #f9f9f9;"></div>
                         </div>
                         <div class="md-form mb-4">
                             <label for="rating">Rating</label>
@@ -252,145 +258,13 @@
                         </div>
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
-                        <button class="btn btn-primary">Add Review</button>
+                        <button class="btn btn-primary" id="submitBtn">Submit</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
-    {{-- End Insert Modal --}}
 
-    {{-- Start Edit Modal --}}
-    <div class="modal fade" id="modalEditReviewForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-         aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Edit Brand</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body mx-6">
-                    <form action="{{ route('admin.reviews.update', $item->id) }}" id="review_form" method="POST">
-                        @csrf
-                        <div class="modal-body mx-3">
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="type">Select Product</label>
-                                <select name="product_id" id="type" class="form-control">
-                                    @foreach($products as $item)
-                                        <option value="{{$item->id}}">{{$item->name}}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="type">Select Customer</label>
-                                <select name="customer_id" id="customer_select" class="form-control">
-                                    @foreach($customers as $item)
-                                        <option value="{{ $item->id }}" data-name="{{ $item->name }}">{{ $item->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="customer_name">Customer Name</label>
-                                <input type="text" name="customer_name" id="customer_name" class="form-control validate"
-                                       required>
-                                <div class="error-msg" id="customer_name_error"></div>
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="description">Description</label>
-                                <textarea name="description" id="description" cols="30" rows="10"
-                                          style="width: 565px; height:148px;"></textarea>
-                            </div>
-                            <div class="md-form mb-4">
-                                <label for="rating">Rating</label>
-                                <div id="rating-stars" class="star-rating">
-                                    <span class="fa fa-star-o" data-value="1"></span>
-                                    <span class="fa fa-star-o" data-value="2"></span>
-                                    <span class="fa fa-star-o" data-value="3"></span>
-                                    <span class="fa fa-star-o" data-value="4"></span>
-                                    <span class="fa fa-star-o" data-value="5"></span>
-                                </div>
-                                <input type="hidden" name="rating" id="rating" value="">
-                            </div>
-                        </div>
-                        <div class="modal-footer d-flex justify-content-center">
-                            <button class="btn btn-primary">Update Review</button>
-                        </div>
-                    </form>
-                </div>
-
-
-                {{-- Start Update Modal --}}
-                <div id="UpdateBrandFormModal">
-
-                </div>
-
-                {{-- End Update Modal --}}
-            </div>
-        </div>
-    </div>
-    {{-- End Edit Modal --}}
-    <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
-         aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                {{-- Start  Deactive --}}
-                <form action="{{ route('admin.brand.status') }}" method="post">
-                    @csrf
-                    <input type="hidden" name="brand_id" id="deactive_brand_id" value="">
-                    <div class="modal-body">
-                        <p>Are you sure to deactivate the brand?</p>
-                        <div class="form-group">
-                            <label class="checkbox" for="status">
-                                <input type="checkbox" name="status" value="0" checked> Yes
-                            </label>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <input type="submit" value="Deactivate" class="btn btn-primary">
-                    </div>
-                </form>
-                {{-- End  Deactive --}}
-            </div>
-        </div>
-    </div>
-    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
-         aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                {{-- Start  Deactive --}}
-                <form action="{{ route('admin.brand.status') }}" method="post">
-                    @csrf
-                    <input type="hidden" name="brand_id" id="active_brand_id" value="">
-                    <div class="modal-body">
-                        <p>Are you sure to activate the brand?</p>
-                        <div class="form-group">
-                            <label class="checkbox" for="status">
-                                <input type="checkbox" name="status" value="1" checked> Yes
-                            </label>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <input type="submit" value="Activate" class="btn btn-primary">
-                    </div>
-                </form>
-                {{-- End  Deactive --}}
-            </div>
-        </div>
-    </div>
 @endsection
 
 <style>
@@ -407,36 +281,39 @@
     }
 </style>
 @push('scripts')
-    <script  type="text/javascript">
+    <script>
         $(document).ready(function () {
             $('#customer_select').on('change', function () {
                 let name = $(this).find('option:selected').data('name') || '';
                 $('#customer_name').val(name);
             });
 
-            let $stars = $('#rating-stars .fa');
-
+            const $stars = $('#rating-stars .fa');
             $stars.on('mouseover', function () {
                 let index = $(this).data('value');
                 $stars.each(function (i) {
                     $(this).toggleClass('hover', i < index);
                 });
-            });
-
-            $stars.on('mouseout', function () {
+            }).on('mouseout', function () {
                 $stars.removeClass('hover');
-            });
-
-            $stars.on('click', function () {
+            }).on('click', function () {
                 let selected = $(this).data('value');
-                $('#rating').val(selected); // set hidden input
-
+                $('#rating').val(selected);
                 $stars.removeClass('selected');
                 $stars.each(function (i) {
-                    if (i < selected) {
-                        $(this).addClass('selected');
-                    }
+                    if (i < selected) $(this).addClass('selected');
                 });
+            });
+
+            // Open Add Modal
+            $('[data-target="#addBrandModalForm"]').on('click', function () {
+                $('#review_form')[0].reset();
+                $('#review_id').val('');
+                $('#form_method').val('POST');
+                $('#review_form').attr('action', "{{ route('admin.reviews.store') }}");
+                $('#rating-stars .fa').removeClass('selected');
+                $('#reviewModalTitle').text('Add Review');
+                $('#reviewModalForm').modal('show');
             });
         });
 
@@ -445,24 +322,34 @@
                 url: '/admin/reviews/edit/' + id,
                 type: 'GET',
                 success: function (data) {
-                    $('#modalEditReviewForm select[name="product_id"]').val(data.product_id);
-                    $('#modalEditReviewForm select[name="customer_id"]').val(data.customer_id);
-                    $('#modalEditReviewForm input[name="customer_name"]').val(data.customer_name);
-                    $('#modalEditReviewForm textarea[name="description"]').val(data.description);
-                    $('#modalEditReviewForm input[name="rating"]').val(data.rating);
-                    let stars = $('#modalEditReviewForm #rating-stars .fa');
+                    console.log(data); // 👈 Inspect in browser
+
+                    $('#product_id').val(data.product_id);
+                    $('#customer_select').val(data.customer_id).trigger('change');
+                    $('#customer_name').val(data.customer_name);
+                    $('#description').val(data.description);
+
+                    $('#rating').val(data.rating);
+                    $('#review_id').val(data.id);
+                    $('#form_method').val('PUT');
+                    $('#review_form').attr('action', '/admin/reviews/update/' + id);
+                    $('#reviewModalTitle').text('Edit Review');
+
+                    let stars = $('#rating-stars .fa');
                     stars.removeClass('selected');
                     stars.each(function (i) {
-                        if (i < data.rating) {
-                            $(this).addClass('selected');
-                        }
+                        if (i < data.rating) $(this).addClass('selected');
                     });
 
-                    $('#modalEditReviewForm form').attr('action', '/admin/reviews/update/' + id);
+                    $('#reviewModalForm').modal('show');
+                },
+                error: function () {
+                    alert('Could not load review. Try again.');
                 }
             });
         }
     </script>
 @endpush
+
 
 
