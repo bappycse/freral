@@ -13,6 +13,6 @@ Route::group(['prefix' => 'admin/reviews', 'as' => 'admin.', 'middleware' => ['a
     Route::delete('delete/{id}', [ReviewController::class, 'destroy'])->name('reviews.delete');
 });
 
-//./vendor/bin/sail php artisan migrate --path=/database/migrations/2025_07_26_115702_create_reviews_table.ph
-////./vendor/bin/sail php artisan migrate:refresh  --path=/database/migrations/2025_07_26_115702_create_reviews_table.php
+//./vendor/bin/sail php artisan migrate --path=/database/migrations/2025_07_26_115702_create_reviews_table.php
+//./vendor/bin/sail php artisan migrate:refresh  --path=/database/migrations/2025_07_26_115702_create_reviews_table.php
 //./vendor/bin/sail php artisan migrate:rollback  --path=/database/migrations/2025_07_26_115702_create_reviews_table.php

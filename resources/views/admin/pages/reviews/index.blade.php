@@ -1,9 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
     Reviw List
-    @php
-        //dd($products);
-    @endphp
 @endsection
 @section('content')
     <div class="row">
@@ -12,8 +9,6 @@
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Review</a></li>
                 <li class="active">Reviews</li>
-                <li class="right_log hidden-xs">
-                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
         </div>
     </div>
@@ -32,22 +27,6 @@
                                 <a href="#" data-toggle="modal" data-target="#addBrandModalForm">
                                     <i class="fa fa-plus"></i> Add reviews</a>
                             </li>
-                            <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to
-                                    Excel file </a>
-                            </li>
-                            <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-pdf-o"></i> Download to
-                                    Pdf file </a>
-                            </li>
-                            <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    reviews</a>
-                            </li>
                         </ul>
                     </li>
                 </ul>
@@ -56,13 +35,8 @@
         <div class="box-content">
             <div class="row">
                 <div class="col-lg-12">
-                    <p class="introtext">Please use the table below to navigate
-                        or filter the results. You can download the table as
-                        excel and pdf.
-                    </p>
                     @include('admin.alert_message')
-                    <form id="filter-form" action="{{ route('admin.brands.index') }}" method="GET">
-
+                    <form id="filter-form" action="{{ route('admin.reviews.index') }}" method="GET">
                         <table class="table">
                             <tr>
                                 <th style="width: 255px">
@@ -90,13 +64,12 @@
                                         <label data-error="wrong" data-success="right" for="start_date">Search </label>
                                         <input type="text" name="keyword" value="{{ request()->keyword }}"
                                                onkeyup="getProductsByFilter()" id="keyword"
-                                               class="form-control ui-autocomplete-input" placeholder="Search By name or slug"
+                                               class="form-control ui-autocomplete-input" placeholder="Search By product name"
                                                autocomplete="on">
                                     </div>
                                 </th>
                             </tr>
                         </table>
-
                     </form>
                     <div class="">
                         <table id="examplee" class="table table-bordered table-hover table-striped reports-table">
@@ -124,8 +97,8 @@
                                     <tr>
                                         <td>{{ $key + 1 }}</td>
                                         <td>{{ $item->customer_name }}</td>
-                                        <td>{{ $item->product->name ?? 'N/A' }}</td> {{-- show product name --}}
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                <td>{{ $item->web_id == 1 ? 'Eurasia' : 'Savers' }}</td>
+                                        <td>{{ $item->product->name ?? 'N/A' }}</td>
+                                        <td>{{ $item->web_id == 1 ? 'Eurasia' : 'Savers' }}</td>
                                         <td>{{ $item->description }}</td>
                                         <td>{{ $item->rating }}</td>
                                         <td>{{ $item->review_date }}</td>
@@ -159,7 +132,7 @@
                                                         <li>
                                                             <a class="" href="#"
                                                                onclick="var result = confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $item->id }}').submit();}">
-                                                                <i class="fa fa-trash-o"></i>Delete Brand</a>
+                                                                <i class="fa fa-trash-o"></i>Delete Review</a>
                                                                 <form method="POST" id="delete-form-{{ $item->id }}"
                                                                       action="{{ route('admin.reviews.delete', [$item->id]) }}">
                                                                     {{ csrf_field() }}
@@ -183,8 +156,6 @@
             </div>
         </div>
     </div>
-
-    {{-- Start Insert Modal --}}
     {{-- Shared Modal for Add/Edit --}}
     <div class="modal fade" id="reviewModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
@@ -203,7 +174,8 @@
                     <div class="modal-body mx-3">
                         <div class="md-form mb-4">
                             <label for="type">Select Product</label>
-                            <select name="product_id" id="product_id" class="form-control">
+                            <select name="product_id" id="product_id" class="form-control" required>
+                                <option value="">Please select product</option>
                                 @foreach($products as $item)
                                     <option value="{{$item->id}}">{{$item->name}}</option>
                                 @endforeach
@@ -211,7 +183,8 @@
                         </div>
                         <div class="md-form mb-4">
                             <label for="customer_select">Select Customer</label>
-                            <select name="customer_id" id="customer_select" class="form-control">
+                            <select name="customer_id" id="customer_select" class="form-control" required>
+                                <option value="">Please select customer</option>
                                 @foreach($customers as $item)
                                     <option value="{{ $item->id }}" data-name="{{ $item->name }}">{{ $item->name }}</option>
                                 @endforeach
@@ -223,25 +196,23 @@
                         </div>
                         <div class="md-form mb-4">
                             <label for="">Select Web Site</label>
-                            <select name="web_id" id="web_id" class="form-control">
+                            <select name="web_id" id="web_id" class="form-control" required>
+                                <option value="">Please select Web Site</option>
                                 <option value="1" data-name="">Eurasia</option>
-                                <option value="2" data-name="">Savershall</option>
+                                <option value="2" data-name="">Savers Hall</option>
 
                             </select>
                         </div>
                         <div class="md-form mb-4">
                             <label for="description">Description</label>
 
-                            {{-- Editable textarea for Add mode --}}
                             <textarea name="description" id="description_textarea"
                                       class="form-control" rows="5" style="display: none;"></textarea>
-
-                            {{-- Read-only text for Edit mode --}}
                             <div id="description_plain" class="form-control"
                                  style="min-height:100px; display: none; white-space: pre-wrap; background: #f9f9f9;"></div>
                         </div>
                         <div class="md-form mb-4">
-                            <label for="rating">Rating</label>
+                            <label for="rating">Rating *</label>
                             <div id="rating-stars" class="star-rating">
                                 <span class="fa fa-star-o" data-value="1"></span>
                                 <span class="fa fa-star-o" data-value="2"></span>
