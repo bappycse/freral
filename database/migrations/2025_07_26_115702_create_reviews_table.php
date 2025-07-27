@@ -21,7 +21,7 @@ class CreateReviewsTable extends Migration
             $table->string('customer_name');
             $table->text('description');
             $table->tinyInteger('rating');
-            $table->boolean('status')->default(true);
+            $table->boolean('status')->default(false);
             $table->date('review_date');
             $table->timestamps();
         });
