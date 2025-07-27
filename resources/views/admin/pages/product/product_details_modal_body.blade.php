@@ -7,8 +7,8 @@
         @endif
         <div id="multiimages" class="padding10">
             @forelse ($result->productImages as $item)
-                <a href="{{ @App::make('url')->to('/') . $item->image }}" data-toggle="lightbox">
-                    <img src="{{ @App::make('url')->to('/') . $item->image }}" alt=""
+                <a href="{{ @App::make('url')->to('/') . '/' .$item->image }}" data-toggle="lightbox">
+                    <img src="{{ @App::make('url')->to('/') . '/' .$item->image }}" alt=""
                         style="width:50px; height:50px;">
                 </a>
             @empty
