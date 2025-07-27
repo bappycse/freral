@@ -17,11 +17,11 @@ class CreateReviewsTable extends Migration
             $table->id();
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('customer_id');
-            $table->integer('web_id');
+            $table->integer('web_id')->comment('Only allowed values: 1 or 2');
             $table->string('customer_name');
             $table->text('description');
             $table->tinyInteger('rating');
-            $table->string('status')->default('Pending');
+            $table->boolean('status')->default(true);
             $table->date('review_date');
             $table->timestamps();
         });

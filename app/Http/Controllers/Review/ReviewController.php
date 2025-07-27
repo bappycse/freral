@@ -22,8 +22,9 @@ class ReviewController extends Controller {
             'product_id' => 'required|integer',
             'customer_id' => 'required|integer',
             'customer_name' => 'required|string',
+            'web_id' => 'required|integer',
             'description' => 'required|string',
-            'rating' => 'required|integer',
+            'rating' =>'required|integer',
         ]);
 
         $existingReview = Review::where('product_id', $request->product_id)
@@ -40,12 +41,13 @@ class ReviewController extends Controller {
             'product_id',
             'customer_id',
             'customer_name',
+            'web_id',
             'description',
             'rating',
         ]);
         $data['description'] = strip_tags($data['description']);
         $data['review_date'] = now();
-        $data['status'] = 'Approved';
+        $data['status'] = true;
 
         Review::create($data);
         return redirect()->back()->with('success', 'Review submitted successfully.');
@@ -59,26 +61,25 @@ class ReviewController extends Controller {
             'product_id' => $review->product_id,
             'customer_id' => $review->customer_id,
             'customer_name' => $review->customer_name,
-            'description' => strip_tags($review->description), // 👈 Optional safety
+            'web_id' => $review->web_id,
+            'description' => strip_tags($review->description),
             'rating' => $review->rating,
         ]);
     }
 
     public function update(Request $request, int $id)
     {
-        // Validate input
         $request->validate([
-            'product_id' => 'required|integer|exists:products,id',
-            'customer_id' => 'required|integer|exists:customers,id',
-            'customer_name' => 'required|string|max:255',
-                                    'description' => 'required|string',
-            'rating' => 'required|integer|min:1|max:5',
+            'product_id' => 'required|integer',
+            'customer_id' => 'required|integer',
+            'customer_name' => 'required|string',
+            'web_id' => 'required|integer',
+            'description' => 'required|string',
+            'rating' => 'required|integer',
         ]);
 
-        // Check if review exists
         $review = Review::findOrFail($id);
 
-        // Check for duplicate (optional: skip if updating same customer/product)
         $duplicate = Review::where('product_id', $request->product_id)
             ->where('customer_id', $request->customer_id)
             ->where('id', '!=', $id)
@@ -88,20 +89,26 @@ class ReviewController extends Controller {
             return back()->withErrors(['duplicate' => 'This customer has already reviewed this product.']);
         }
 
-        // Update review
         $review->update([
             'product_id'    => $request->product_id,
             'customer_id'   => $request->customer_id,
             'customer_name' => $request->customer_name,
-            'description'   => $request->description,
+            'web_id' =>        $request->web_id,
+            'description' => strip_tags($review->description),
             'rating'        => $request->rating,
-            'status'        => 'Approved',               // Auto-approve
             'review_date'   => now()->toDateString(),    // Set current date
         ]);
 
         return redirect()->route('admin.reviews.index')->with('success', 'Review updated successfully.');
     }
 
+    public function statusChange(int $id)
+    {
+        $review = Review::findOrFail($id);
+        $review->status = !$review->status; // toggle: 1 -> 0, 0 -> 1
+        $review->save();
+        return back()->with('success', 'Review status updated successfully.');
+    }
 
     public function destroy($id)
     {

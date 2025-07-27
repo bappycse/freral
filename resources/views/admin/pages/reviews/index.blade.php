@@ -111,6 +111,7 @@
                                 <th>
                                     Product Name
                                 </th>
+                                <th>Web</th>
                                 <th>Description</th>
                                 <th>Rating</th>
                                 <th>Review Date</th>
@@ -124,10 +125,11 @@
                                         <td>{{ $key + 1 }}</td>
                                         <td>{{ $item->customer_name }}</td>
                                         <td>{{ $item->product->name ?? 'N/A' }}</td> {{-- show product name --}}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                <td>{{ $item->web_id == 1 ? 'Eurasia' : 'Savers' }}</td>
                                         <td>{{ $item->description }}</td>
                                         <td>{{ $item->rating }}</td>
                                         <td>{{ $item->review_date }}</td>
-                                        <td>{{ $item->status }}</td>
+                                        <td>{{ $item->status ? 'Published' : 'Unpublished' }}</td>
                                         <td class="">
                                             <div class="text-center">
                                                 <div class="btn-group text-left">
@@ -136,28 +138,13 @@
                                                             data-toggle="dropdown">Actions <span class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
                                                         <li>
-                                                            @if ($item->status == '')
-                                                                <a href="">
+                                                            @if (!$item->status)
+                                                                <a href="{{ route('admin.reviews.status-change', $item->id) }}">
                                                                     <i class="fa fa-toggle-off"></i> Publish
                                                                 </a>
                                                             @else
-                                                                <a href="">
+                                                                <a href="{{ route('admin.reviews.status-change', $item->id) }}">
                                                                     <i class="fa fa-toggle-on"></i> UnPublish
-                                                                </a>
-                                                            @endif
-                                                        </li>
-                                                        <li>
-                                                            @if ($item->status == '')
-                                                                <a
-                                                                    href="">
-                                                                    <i class="fa fa-toggle-off"></i>
-                                                                    Publish<small>(Eurasia)</small>
-                                                                </a>
-                                                            @else
-                                                                <a
-                                                                    href="">
-                                                                    <i class="fa fa-toggle-on"></i>
-                                                                    UnPublish<small>(Eurasia)</small>
                                                                 </a>
                                                             @endif
                                                         </li>
@@ -233,6 +220,14 @@
                         <div class="md-form mb-4">
                             <label for="customer_name">Customer Name</label>
                             <input type="text" name="customer_name" id="customer_name" class="form-control validate" required>
+                        </div>
+                        <div class="md-form mb-4">
+                            <label for="">Select Web Site</label>
+                            <select name="web_id" id="web_id" class="form-control">
+                                <option value="1" data-name="">Eurasia</option>
+                                <option value="2" data-name="">Savershall</option>
+
+                            </select>
                         </div>
                         <div class="md-form mb-4">
                             <label for="description">Description</label>

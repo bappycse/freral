@@ -14,6 +14,7 @@ class Review extends Model
         'product_id',
         'customer_id',
         'customer_name',
+        'web_id',
         'description',
         'review_date',
         'rating',

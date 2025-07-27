@@ -9,9 +9,10 @@ Route::group(['prefix' => 'admin/reviews', 'as' => 'admin.', 'middleware' => ['a
     Route::post('store', [ReviewController::class, 'store'])->name('reviews.store');
     Route::get('edit/{id}', [ReviewController::class, 'edit'])->name('reviews.edit');
     Route::put('update/{id}', [ReviewController::class, 'update'])->name('reviews.update');
+    Route::get('status-change/{id}', [ReviewController::class, 'statusChange'])->name('reviews.status-change');
     Route::delete('delete/{id}', [ReviewController::class, 'destroy'])->name('reviews.delete');
 });
 
-//./vendor/bin/sail php artisan migrate --path=/database/migrations/2025_07_26_115702_create_reviews_table.php
-//./vendor/bin/sail php artisan migrate:refresh  --path=/database/migrations/2025_07_26_115702_create_reviews_table.php
+//./vendor/bin/sail php artisan migrate --path=/database/migrations/2025_07_26_115702_create_reviews_table.ph
+////./vendor/bin/sail php artisan migrate:refresh  --path=/database/migrations/2025_07_26_115702_create_reviews_table.php
 //./vendor/bin/sail php artisan migrate:rollback  --path=/database/migrations/2025_07_26_115702_create_reviews_table.php
