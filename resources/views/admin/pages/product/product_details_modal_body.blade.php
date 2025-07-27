@@ -2,7 +2,7 @@
 <div class="row">
     <div class="col-xs-5">
         @if ($result->productImages->isNotEmpty())
-            <img id="pr-image" src="{{ @App::make('url')->to('/') . $result->productImages[0]->image }}"
+            <img id="pr-image" src="{{ @App::make('url')->to('/') . '/' .$result->productImages[0]->image }}"
                 alt="Product-Image" class="img-responsive img-thumbnail">
         @endif
         <div id="multiimages" class="padding10">
