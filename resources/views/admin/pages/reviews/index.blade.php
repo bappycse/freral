@@ -200,16 +200,12 @@
                                 <option value="">Please select Web Site</option>
                                 <option value="1" data-name="">Eurasia</option>
                                 <option value="2" data-name="">Savers Hall</option>
-
                             </select>
                         </div>
                         <div class="md-form mb-4">
-                            <label for="description">Description</label>
-
+                            <label for="description_textarea">Description</label>
                             <textarea name="description" id="description_textarea"
-                                      class="form-control" rows="5" style="display: none;"></textarea>
-                            <div id="description_plain" class="form-control"
-                                 style="min-height:100px; display: none; white-space: pre-wrap; background: #f9f9f9;"></div>
+                                      class="form-control skip" rows="5"></textarea>
                         </div>
                         <div class="md-form mb-4">
                             <label for="rating">Rating *</label>
@@ -240,7 +236,6 @@
         cursor: pointer;
         transition: color 0.2s ease-in-out;
     }
-
     .star-rating .fa.hover,
     .star-rating .fa.selected {
         color: #ffcc00;
@@ -271,7 +266,6 @@
                 });
             });
 
-            // Open Add Modal
             $('[data-target="#addBrandModalForm"]').on('click', function () {
                 $('#review_form')[0].reset();
                 $('#review_id').val('');
@@ -288,13 +282,11 @@
                 url: '/admin/reviews/edit/' + id,
                 type: 'GET',
                 success: function (data) {
-                    console.log(data); // 👈 Inspect in browser
-
                     $('#product_id').val(data.product_id);
                     $('#customer_select').val(data.customer_id).trigger('change');
                     $('#customer_name').val(data.customer_name);
-                    $('#description').val(data.description);
-
+                    $('#web_id').val(data.web_id);
+                    $('#description_textarea').val(data.description);
                     $('#rating').val(data.rating);
                     $('#review_id').val(data.id);
                     $('#form_method').val('PUT');
