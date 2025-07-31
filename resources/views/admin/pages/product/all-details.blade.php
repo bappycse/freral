@@ -80,14 +80,14 @@
                                         <div class="col-xs-5">
                                             @if ($data['product']->productImages->isNotEmpty())
                                                 <img id="pr-image"
-                                                    src="{{ @App::make('url')->to('/') . $data['product']->productImages[0]->image }}"
+                                                    src="{{ @App::make('url')->to('/') . '/' .$data['product']->productImages[0]->image }}"
                                                     alt="Product-Image" class="img-responsive img-thumbnail">
                                             @endif
                                             <div id="multiimages" class="padding10">
                                                 @forelse ($data['product']->productImages as $item)
-                                                    <a href="{{ @App::make('url')->to('/') . $item->image }}"
+                                                    <a href="{{ @App::make('url')->to('/') . '/' . $item->image }}"
                                                         data-toggle="lightbox">
-                                                        <img src="{{ @App::make('url')->to('/') . $item->image }}"
+                                                        <img src="{{ @App::make('url')->to('/') . '/' .$item->image }}"
                                                             alt="" style="width:50px; height:50px;">
                                                     </a>
                                                 @empty

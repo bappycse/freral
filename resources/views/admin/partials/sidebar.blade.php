@@ -1543,8 +1543,13 @@
                                             By Item</span>
                                     </a>
                                 </li>
+								
                             </ul>
                         </li>
+						<li>
+							<a href="{{ route('admin.report.product_report') }}"> <i class="fa fa-barcode"></i>
+								<span class="text">Products Report</span> </a>
+						</li>
                 {{-- <li id="reports_index">
                             <a href="#"> <i class="fa fa-bars"></i><span class="text"> Overview Chart</span>
                             </a>
@@ -1582,6 +1587,7 @@
                             <a href="{{ route('admin.report.brand_report') }}"> <i class="fa fa-cubes"></i>
                                 <span class="text">Brands Report</span> </a>
                         </li> --}}
+						
 
                 {{-- <li id="reports_daily_sales">
                             <a href="admin/reports/daily_sales"> <i class="fa fa-calendar"></i><span

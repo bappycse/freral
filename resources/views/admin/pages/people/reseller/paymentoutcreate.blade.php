@@ -182,6 +182,8 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                     <th>Grand Total</th>
                                                     <th>Paid</th>
                                                     <th>Due</th>
+                                                    <th>Packet.Price</th>
+                                                    <th>Delivery.Charge</th>
                                                     <th>Payment Status</th>
                                                     <th>Profit</th>
                                                 </tr>
@@ -192,6 +194,7 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                 $total_paid = 0;
                                                 $total_due = 0;
                                                 $total_profit = 0;
+												$total_shipping_charge=0;
                                             @endphp
 
                                             <tbody>
@@ -263,6 +266,20 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                                 @endphp
                                                                 <strong>{{ $item->due }}</strong>
                                                             </td>
+															<td class="text-right" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+															
+															<strong>{{ $item->reseller_package_price }}</strong>
+                                                            </td>
+															<td class="text-right" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                @php
+                                                                    $total_shipping_charge += $item->shipping_charge;
+                                                                @endphp
+                                                                <strong>{{ $item->shipping_charge }}</strong>
+                                                            </td>
                                                             <td class="text-center" class="text-center"
                                                                 onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
@@ -283,12 +300,11 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                             </td>
                                                             <td class="text-right" class="text-center">
                                                                 @php
-                                                                    $total_profit +=
-                                                                        $item->customer_sub_total - $item->sub_total;
+                                                                    $total_profit +=($item->customer_sub_total - $item->total_amount) - $item->reseller_package_price;
                                                                 @endphp
-                                                                {{ $item->customer_sub_total - $item->sub_total }}
+                                                                {{ ($item->customer_sub_total - $item->total_amount) - $item->reseller_package_price}}
                                                                 <input type="hidden" name="profit[{{ $item->id }}]"
-                                                                    value="{{ $item->customer_sub_total - $item->sub_total }}">
+                                                                    value="{{ ($item->customer_sub_total - $item->total_amount) - $item->reseller_package_price }}">
                                                             </td>
 
                                                         </tr>
@@ -310,6 +326,8 @@ Bank Name: {{ $reseller_payment_info?->bank_name }}<br>
                                                     <th class="text-right">{{ number_format($total_paid, 2) }}
                                                     </th>
                                                     <th class="text-right">{{ number_format($total_due, 2) }}</th>
+                                                    <th></th>
+                                                    <th></th>
                                                     <th></th>
 
                                                     <th class="text-right">{{ number_format($total_profit, 2) }}</th>

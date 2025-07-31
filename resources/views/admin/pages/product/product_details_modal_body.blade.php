@@ -2,13 +2,13 @@
 <div class="row">
     <div class="col-xs-5">
         @if ($result->productImages->isNotEmpty())
-            <img id="pr-image" src="{{ @App::make('url')->to('/') . $result->productImages[0]->image }}"
+            <img id="pr-image" src="{{ @App::make('url')->to('/') . '/' .$result->productImages[0]->image }}"
                 alt="Product-Image" class="img-responsive img-thumbnail">
         @endif
         <div id="multiimages" class="padding10">
             @forelse ($result->productImages as $item)
-                <a href="{{ @App::make('url')->to('/') . $item->image }}" data-toggle="lightbox">
-                    <img src="{{ @App::make('url')->to('/') . $item->image }}" alt=""
+                <a href="{{ @App::make('url')->to('/') . '/' .$item->image }}" data-toggle="lightbox">
+                    <img src="{{ @App::make('url')->to('/') . '/' .$item->image }}" alt=""
                         style="width:50px; height:50px;">
                 </a>
             @empty
