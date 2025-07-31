@@ -60,7 +60,7 @@ class Product extends Model
   {
     return $this->hasMany(ProductPrice::class);
   }
-  
+
   public function productPrice(): HasOne
   {
     return $this->hasOne(ProductPrice::class);
@@ -85,7 +85,7 @@ class Product extends Model
   {
     return $this->hasMany(GroupProduct::class, 'group_product_id');
   }
-  
+
   public function comboProducts(): HasMany
   {
     return $this->hasMany(ComboProduct::class, 'combo_product_id');
@@ -133,7 +133,7 @@ class Product extends Model
   {
     return $this->hasOne(ProductOrderItem::class);
   }
- 
+
   public function return_items(): HasMany
  {
     return $this->hasMany(ProductReturnItem::class);
@@ -151,7 +151,7 @@ class Product extends Model
         ->orWhere('name', 'LIKE', "%$keyword%");
     });
   }
-  
+
   public function scopeWithProductFilters($query,$product_id,$brand_id)
   {
       // \Log::info($price);
@@ -165,4 +165,10 @@ class Product extends Model
             $query->where('brand_id', $brand_id);
         });
   }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
 }

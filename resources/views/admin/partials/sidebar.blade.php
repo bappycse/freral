@@ -1088,7 +1088,7 @@
                                         class="text">Units</span> </a>
                             </li>
                         @endcan
-						
+
 						<li id="" class="{{ request()->is('admin/settings/packetsize') ? 'active' : '' }}">
                             <a href="{{ route('admin.packetsize.index') }}"> <i class="fa fa-expand"></i><span
                                     class="text">Packet Size</span> </a>
@@ -1764,6 +1764,11 @@
                 <li class="{{ request()->is('admin/search-history') ? 'active' : '' }}">
                     <a href="{{ route('admin.search.history') }}"> <i class="fa fa-history"></i>
                         <span class="text">Search History</span> </a>
+
+                </li>
+                <li class="">
+                    <a href="{{ route('admin.reviews.index') }}"> <i class="fa fa-history"></i>
+                        <span class="text">Reviews</span> </a>
 
                 </li>
             @else
