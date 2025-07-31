@@ -7,6 +7,8 @@ use App\Models\Customer;
 use App\Models\Product;
 use App\Models\Review;
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 class ReviewController extends Controller {
     public function index()
     {
@@ -16,7 +18,7 @@ class ReviewController extends Controller {
         return view('admin.pages.reviews.index', $data);
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $request->validate([
             'product_id' => 'required|integer',
@@ -31,11 +33,11 @@ class ReviewController extends Controller {
             ->where('customer_id', $request->customer_id)
             ->first();
 
-        if ($existingReview) {
+       /* if ($existingReview) {
             return redirect()->back()->withErrors([
                 'error' => 'You have already submitted a review for this product.',
             ]);
-        }
+        }*/
 
         $data = $request->only([
             'product_id',
@@ -53,7 +55,7 @@ class ReviewController extends Controller {
         return redirect()->back()->with('success', 'Review submitted successfully.');
     }
 
-    public function edit(int $id)
+    public function edit(int $id): JsonResponse
     {
         $review = Review::with('product')->findOrFail($id);
         return response()->json([
@@ -67,7 +69,7 @@ class ReviewController extends Controller {
         ]);
     }
 
-    public function update(Request $request, int $id)
+    public function update(Request $request, int $id): RedirectResponse
     {
         $request->validate([
             'product_id' => 'required|integer',
@@ -94,15 +96,15 @@ class ReviewController extends Controller {
             'customer_id'   => $request->customer_id,
             'customer_name' => $request->customer_name,
             'web_id' =>        $request->web_id,
-            'description' => strip_tags($review->description),
+            'description' =>   $request->description,
             'rating'        => $request->rating,
-            'review_date'   => now()->toDateString(),    // Set current date
+            'review_date'   => now()->toDateString(),
         ]);
 
         return redirect()->route('admin.reviews.index')->with('success', 'Review updated successfully.');
     }
 
-    public function statusChange(int $id)
+    public function statusChange(int $id): RedirectResponse
     {
         $review = Review::findOrFail($id);
         $review->status = !$review->status; // toggle: 1 -> 0, 0 -> 1
@@ -110,7 +112,7 @@ class ReviewController extends Controller {
         return back()->with('success', 'Review status updated successfully.');
     }
 
-    public function destroy($id)
+    public function destroy($id): RedirectResponse
     {
         Review::destroy($id);
         return redirect()->route('admin.reviews.index')->with('success', 'Review deleted successfully.');
