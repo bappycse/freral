@@ -56,7 +56,6 @@
                                         </select>
                                     </div>
                                 </th>
-
                                 <th style="width: 300px"></th>
                                 <th style="width: 300px"></th>
                                 <th style="width: 300px">
@@ -71,26 +70,26 @@
                             </tr>
                         </table>
                     </form>
-                    <div class="">
-                        <table id="examplee" class="table table-bordered table-hover table-striped reports-table">
+                    <div>
+                        <table class="table table-bordered table-hover table-striped reports-table">
                             <thead>
-                            <tr>
-                                <th style="min-width:30px; width: 30px; text-align: center;">
-                                    SL
-                                </th>
-                                <th>
-                                    Reviewer Name
-                                </th>
-                                <th>
-                                    Product Name
-                                </th>
-                                <th>Web</th>
-                                <th>Description</th>
-                                <th>Rating</th>
-                                <th>Review Date</th>
-                                <th>Status</th>
-                                <th style="width:100px;">Actions</th>
-                            </tr>
+                                <tr>
+                                    <th style="min-width:30px; width: 30px; text-align: center;">
+                                        SL
+                                    </th>
+                                    <th>
+                                        Reviewer Name
+                                    </th>
+                                    <th>
+                                        Product Name
+                                    </th>
+                                    <th>Web</th>
+                                    <th>Description</th>
+                                    <th>Rating</th>
+                                    <th>Review Date</th>
+                                    <th>Status</th>
+                                    <th style="width:100px;">Actions</th>
+                                </tr>
                             </thead>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @foreach($reviews as $key=> $item)
@@ -175,14 +174,14 @@
                         <div class="md-form mb-4">
                             <label for="type">Select Product</label>
                             <select name="product_id" id="product_id" class="form-control" required>
-                                <option value="">Please select product</option>
+                                <option value="">Please select product *</option>
                                 @foreach($products as $item)
                                     <option value="{{$item->id}}">{{$item->name}}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="md-form mb-4">
-                            <label for="customer_select">Select Customer</label>
+                            <label for="customer_select">Select Customer *</label>
                             <select name="customer_id" id="customer_select" class="form-control" required>
                                 <option value="">Please select customer</option>
                                 @foreach($customers as $item)
@@ -191,11 +190,11 @@
                             </select>
                         </div>
                         <div class="md-form mb-4">
-                            <label for="customer_name">Customer Name</label>
+                            <label for="customer_name">Customer Name *</label>
                             <input type="text" name="customer_name" id="customer_name" class="form-control validate" required>
                         </div>
                         <div class="md-form mb-4">
-                            <label for="">Select Web Site</label>
+                            <label for="">Select Web Site *</label>
                             <select name="web_id" id="web_id" class="form-control" required>
                                 <option value="">Please select Web Site</option>
                                 <option value="1" data-name="">Eurasia</option>
@@ -203,7 +202,7 @@
                             </select>
                         </div>
                         <div class="md-form mb-4">
-                            <label for="description_textarea">Description</label>
+                            <label for="description_textarea">Description *</label>
                             <textarea name="description" id="description_textarea"
                                       class="form-control skip" rows="5"></textarea>
                         </div>
