@@ -2,6 +2,9 @@
 @section('title')
     Reviw List
 @endsection
+@push('styles')
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+@endpush
 @section('content')
     <div class="row">
         <div class="col-sm-12 col-md-12">
@@ -173,21 +176,11 @@
                     <div class="modal-body mx-3">
                         <div class="md-form mb-4">
                             <label for="type">Select Product</label>
-                            <select name="product_id" id="product_id" class="form-control" required>
-                                <option value="">Please select product *</option>
-                                @foreach($products as $item)
-                                    <option value="{{$item->id}}">{{$item->name}}</option>
-                                @endforeach
-                            </select>
+                            <select id="product_id" name="product_id" class="form-control"></select>
                         </div>
                         <div class="md-form mb-4">
                             <label for="customer_select">Select Customer *</label>
-                            <select name="customer_id" id="customer_select" class="form-control" required>
-                                <option value="">Please select customer</option>
-                                @foreach($customers as $item)
-                                    <option value="{{ $item->id }}" data-name="{{ $item->name }}">{{ $item->name }}</option>
-                                @endforeach
-                            </select>
+                            <select id="customer_id" name="customer_id" class="form-control"></select>
                         </div>
                         <div class="md-form mb-4">
                             <label for="customer_name">Customer Name *</label>
@@ -243,11 +236,55 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
-            $('#customer_select').on('change', function () {
-                let name = $(this).find('option:selected').data('name') || '';
-                $('#customer_name').val(name);
+            $('#reviewModalForm').on('shown.bs.modal', function () {
+                $('#product_id').select2({
+                    dropdownParent: $('#reviewModalForm'),
+                    placeholder: "Search for a product",
+                    allowClear: true,
+                    ajax: {
+                        url: '{{ route('admin.reviews.product-search') }}',
+                        dataType: 'json',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term
+                            };
+                        },
+                        processResults: function (data) {
+                            return {
+                                results: data
+                            };
+                        },
+                        cache: true
+                    }
+                });
+                $('#customer_id').select2({
+                    dropdownParent: $('#reviewModalForm'),
+                    placeholder: "Search for a customer",
+                    allowClear: true,
+                    ajax: {
+                        url: '{{ route('admin.reviews.customer-search') }}',
+                        dataType: 'json',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term
+                            };
+                        },
+                        processResults: function (data) {
+                            $('#customer_name').val(data.name);
+                            return {
+                                results: data
+                            };
+                        },
+                        cache: true
+                    }
+                });
             });
 
+        });
+
+        $(document).ready(function () {
             const $stars = $('#rating-stars .fa');
             $stars.on('mouseover', function () {
                 let index = $(this).data('value');
@@ -281,9 +318,20 @@
                 url: '/admin/reviews/edit/' + id,
                 type: 'GET',
                 success: function (data) {
-                    $('#product_id').val(data.product_id);
-                    $('#customer_select').val(data.customer_id).trigger('change');
-                    $('#customer_name').val(data.customer_name);
+                    if (data.product_id && data.product_name) {
+                        let option = new Option(data.product_name, data.product_id, true, true);
+                        $('#product_id').append(option).trigger('change');
+                    }
+
+                    if (data.customer_id && data.customer_name) {
+                        let option = new Option(data.customer_name, data.customer_id, true, true);
+                        $('#customer_id').append(option).trigger('change');
+                        $('#customer_name').val(data.customer_name);
+                    }
+                    $('#customer_id').on('select2:select', function (e) {
+                        let data = e.params.data;
+                        $('#customer_name').val(data.customer_name); // or data.name, depending on your response
+                    });
                     $('#web_id').val(data.web_id);
                     $('#description_textarea').val(data.description);
                     $('#rating').val(data.rating);
