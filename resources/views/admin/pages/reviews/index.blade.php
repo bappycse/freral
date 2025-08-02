@@ -281,7 +281,10 @@
                     }
                 });
             });
-
+            $('#customer_id').on('select2:select', function (e) {
+                const selectedData = e.params.data;
+                $('#customer_name').val(selectedData.text); // or selectedData.name if you're returning that
+            });
         });
 
         $(document).ready(function () {
@@ -328,10 +331,6 @@
                         $('#customer_id').append(option).trigger('change');
                         $('#customer_name').val(data.customer_name);
                     }
-                    $('#customer_id').on('select2:select', function (e) {
-                        let data = e.params.data;
-                        $('#customer_name').val(data.customer_name); // or data.name, depending on your response
-                    });
                     $('#web_id').val(data.web_id);
                     $('#description_textarea').val(data.description);
                     $('#rating').val(data.rating);
