@@ -62,13 +62,6 @@
                                 <th style="width: 300px"></th>
                                 <th style="width: 300px"></th>
                                 <th style="width: 300px">
-                                    <div class="form-group">
-                                        <label data-error="wrong" data-success="right" for="start_date">Search </label>
-                                        <input type="text" name="keyword" value="{{ request()->keyword }}"
-                                               onkeyup="getProductsByFilter()" id="keyword"
-                                               class="form-control ui-autocomplete-input" placeholder="Search By product name"
-                                               autocomplete="on">
-                                    </div>
                                 </th>
                             </tr>
                         </table>
@@ -175,7 +168,7 @@
                     </div>
                     <div class="modal-body mx-3">
                         <div class="md-form mb-4">
-                            <label for="type">Select Product</label>
+                            <label for="type">Select Product *</label>
                             <select id="product_id" name="product_id" class="form-control"></select>
                         </div>
                         <div class="md-form mb-4">
@@ -183,13 +176,13 @@
                             <select id="customer_id" name="customer_id" class="form-control"></select>
                         </div>
                         <div class="md-form mb-4">
-                            <label for="customer_name">Customer Name *</label>
+                            <label for="customer_name">Customer Name </label>
                             <input type="text" name="customer_name" id="customer_name" class="form-control validate" required>
                         </div>
                         <div class="md-form mb-4">
                             <label for="">Select Web Site *</label>
                             <select name="web_id" id="web_id" class="form-control" required>
-                                <option value="">Please select Web Site</option>
+                                <option value="">Please select Web Site *</option>
                                 <option value="1" data-name="">Eurasia</option>
                                 <option value="2" data-name="">Savers Hall</option>
                             </select>
