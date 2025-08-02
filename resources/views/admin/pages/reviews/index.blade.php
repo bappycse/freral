@@ -211,9 +211,7 @@
             </div>
         </div>
     </div>
-
 @endsection
-
 <style>
     .star-rating .fa {
         font-size: 24px;
