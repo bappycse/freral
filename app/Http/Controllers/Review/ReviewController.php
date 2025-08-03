@@ -13,8 +13,8 @@ class ReviewController extends Controller {
     public function index()
     {
         $data['reviews'] = Review::with('product')->get();
-        $data['products'] = Product::limit(100)->get();
-        $data['customers'] = Customer::limit(100)->get();
+        $data['products'] = Product::limit(20)->get();
+        $data['customers'] = Customer::limit(20)->get();
         return view('admin.pages.reviews.index', $data);
     }
 
@@ -61,6 +61,7 @@ class ReviewController extends Controller {
         return response()->json([
             'id' => $review->id,
             'product_id' => $review->product_id,
+            'product_name' => $review->product->name ?? '',
             'customer_id' => $review->customer_id,
             'customer_name' => $review->customer_name,
             'web_id' => $review->web_id,
@@ -117,4 +118,32 @@ class ReviewController extends Controller {
         Review::destroy($id);
         return redirect()->route('admin.reviews.index')->with('success', 'Review deleted successfully.');
     }
+    public function productSearch(Request $request): JsonResponse
+    {
+        $search = $request->q;
+        $products = Product::where(function ($query) use ($search) {
+                $query->where('name', 'like', '%' . $search . '%')
+                    ->orWhere('sku', 'like', '%' . $search . '%');
+            })
+            ->select('id', 'name')
+            ->limit(20)
+            ->get();
+
+        return response()->json($products->map(function ($product) {
+            return ['id' => $product->id, 'text' => $product->name];
+        }));
+    }
+    public function customerSearch(Request $request): JsonResponse
+    {
+        $search = $request->q;
+        $customers = Customer::where('name', 'like', '%' . $search . '%')
+            ->select('id', 'name')
+            ->limit(20)
+            ->get();
+
+        return response()->json($customers->map(function ($customer) {
+            return ['id' => $customer->id, 'text' => $customer->name];
+        }));
+    }
+
 }

@@ -1543,7 +1543,7 @@
                                             By Item</span>
                                     </a>
                                 </li>
-								
+
                             </ul>
                         </li>
 						<li>
@@ -1587,7 +1587,7 @@
                             <a href="{{ route('admin.report.brand_report') }}"> <i class="fa fa-cubes"></i>
                                 <span class="text">Brands Report</span> </a>
                         </li> --}}
-						
+
 
                 {{-- <li id="reports_daily_sales">
                             <a href="admin/reports/daily_sales"> <i class="fa fa-calendar"></i><span
@@ -1767,7 +1767,7 @@
 
                 </li>
                 <li class="">
-                    <a href="{{ route('admin.reviews.index') }}"> <i class="fa fa-history"></i>
+                    <a href="{{ route('admin.reviews.index') }}"><i class="fa fa-comments-o" aria-hidden="true"></i>
                         <span class="text">Reviews</span> </a>
 
                 </li>
