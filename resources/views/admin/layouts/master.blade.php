@@ -66,7 +66,7 @@
 				</table>
 			</div>
 		</div>
-		
+
 {{-- Start Insert Modal --}}
 	<div class="modal fade" id="modalmenuCustomerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
 		aria-hidden="true">
@@ -356,19 +356,19 @@
                 });
 
 	       function getDistrict_bymenu() {
-            
+
             $.ajax({
                 type: "get",
                 url: "{{ route('admin.people.getallDistrict') }}",
                 data: {
-                    
+
                 },
                 dataType: "json",
                 success: function(response) {
                     var ht = '<option value="">Selecet District</option>';
                     $.each(response.districts, function(key, value) {
                         ht += '<option value="'+value.id+'">'+value.district_name+'</option>';
-                        
+
                     });
                     $('#district_id_memu').html(ht);
 
@@ -449,7 +449,11 @@
 	<script type="text/javascript" src="{{ asset('admin') }}/js/bootstrapValidator.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/custom.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.calculator.min.js"></script>
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+    @if (Route::is('admin.reviews.index'))
+        <script type="text/javascript" src="{{ asset('admin') }}/js/select2.update.min.js"></script>
+    @else
+        <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+    @endif
 	<script type="text/javascript" src="{{ asset('admin') }}/js/core.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/perfect-scrollbar.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/assets/custom/custom.js"></script>
