@@ -121,7 +121,10 @@ class ReviewController extends Controller {
     public function productSearch(Request $request): JsonResponse
     {
         $search = $request->q;
-        $products = Product::where('name', 'like', '%' . $search . '%')
+        $products = Product::where(function ($query) use ($search) {
+                $query->where('name', 'like', '%' . $search . '%')
+                    ->orWhere('sku', 'like', '%' . $search . '%');
+            })
             ->select('id', 'name')
             ->limit(20)
             ->get();
