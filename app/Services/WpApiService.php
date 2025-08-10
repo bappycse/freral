@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Services;
+
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+
+class WpApiService
+{
+    protected string $baseUrl;
+    protected string $apiKey;
+    protected string $apiSecret;
+
+    public function __construct()
+    {
+        $this->baseUrl = config('services.wp.production_url');
+        $this->apiKey = config('services.wp.api_key');
+        $this->apiSecret = config('services.wp.secret_Key');
+    }
+
+    /**
+     * @throws ConnectionException
+     * @throws \Exception
+     */
+    public function updateProductStock(array $data)
+    {
+        $response = [];
+
+        if ($data){
+            foreach ($data as $item){
+                $response = Http::withHeaders([
+                    'Accept' => 'application/json',
+                    'X-API-KEY' =>  $this->apiSecret
+                ])->post($this->baseUrl . '/wp-json/custom-api/v3/update-stock', $item);
+            }
+        }
+
+
+        if ($response->failed()) {
+            throw new \Exception("Failed to response from this api" . $response->body());
+        }
+
+        return $response->json();
+    }
+}

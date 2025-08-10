@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\UpdateRokomariStock;
+use App\Jobs\UpdateWpStock;
 use App\Models\Product;
 use App\Models\ProductPrice;
 use App\Models\Purchase;
@@ -149,7 +151,7 @@ class PurchaseController extends Controller
     /*public function store(Request $request) Old version
     {
         //return $request->all();
-        
+
         $total = $request->sub_total_amount;
         $supplier_id = $request->supplier_id;
         $supplier_id = $request->warehouse_id;
@@ -175,7 +177,7 @@ class PurchaseController extends Controller
                     'status' => 3,
                 ];
                 array_push($purchase_items, $product_item);
-				
+
 				$data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
 					$query->with('parent');
 				}, 'productPrices' => function ($query2) {
@@ -234,7 +236,7 @@ class PurchaseController extends Controller
                 'process_by' => Auth::user()->id,
                 'created_by' => Auth::user()->id,
 
-                //'product_items' =>$purchase_items 
+                //'product_items' =>$purchase_items
 
             ];
 
@@ -302,7 +304,7 @@ class PurchaseController extends Controller
 		if (Session::has('cart_purchase_list')) {
 			$products = Session::get('cart_purchase_list');
 			$purchase_items = [];
-
+            $update_stocks = [];
 			foreach ($products as $product) {
 				$product_item = [
 					'product_id' => $product['product_id'],
@@ -396,6 +398,8 @@ class PurchaseController extends Controller
 			}
 
 			foreach ($purchase_items as $item) {
+
+
 				// SAFELY update or create ProductPrice record
 				$productPrice = ProductPrice::firstOrNew([
 					'product_id' => $item['product_id'],
@@ -404,6 +408,20 @@ class PurchaseController extends Controller
 
 				$productPrice->quantity = ($productPrice->quantity ?? 0) + $item['quantity'];
 				$productPrice->save();
+
+                $product = Product::find($item['product_id']);
+
+                $update_stocks[] = [
+                    "sku" => $product->sku ?? '',
+                    "supplier" => 'AzanWholeSale',
+                    "name" => $product->name ?? '',
+                    "price" => $product->price_2 ?? '',
+                    "wholesale_price" => $product->wholesale_price ?? '',
+                    "stock" => $productPrice->quantity ?? '',
+                ];
+
+                UpdateRokomariStock::dispatch($update_stocks);
+                UpdateWpStock::dispatch($update_stocks);
 
 				Product::where('id', $item['product_id'])->update([
 					'last_cost_price' => $item['purchase_cost']
@@ -440,7 +458,7 @@ class PurchaseController extends Controller
         return view('admin.pages.purchases.details', compact('purchase_details', 'purchase_return'));
         // return 'opps';
     }
-    
+
     public function purchase_modal(Request $request, $id)
     {
         $result =  Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
@@ -458,7 +476,7 @@ class PurchaseController extends Controller
         $view = view('admin.pages.purchases.show-modal', compact('result', 'purchase_return'))->render();
         return response()->json(['html' => $view]);
     }
-    
+
     public function details(Request $request, $id)
     {
         $purchase_details = Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
@@ -502,8 +520,8 @@ class PurchaseController extends Controller
                 "price" => $item->purchase_cost,
                 "quantity" => $item->quantity
             );
-			
-			
+
+
             // array_push($cart_purchase_list, $purchase_items);
             $request->session()->put('update_cart_purchase_list', $purchase_items);
         }
@@ -643,7 +661,7 @@ class PurchaseController extends Controller
 
         // Update the payment status in the purchase record
         Purchase::where('id', $id)->update(['payment_status' => $payment_status]);
-        
+
         // return $update_payment_amount;
         // if ($request->hasfile('attachment')) {
         //     $attachment = $request->file('attachment');
@@ -678,10 +696,10 @@ class PurchaseController extends Controller
     }
 
 
- 
 
 
-    
+
+
     public function destroy($id)
     {
 
@@ -694,7 +712,7 @@ class PurchaseController extends Controller
             ProductPrice::where('product_id', $item->product_id)
                 ->where('warehouse_id', $item->warehouse_id)
                 ->decrement('quantity', $item->quantity);
-				
+
 			$item->delete();
             // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
             //     ->where('product_id', $item['product_id'])
@@ -984,7 +1002,7 @@ class PurchaseController extends Controller
         return response()->json($data);
         // return $amount;
     }
-    // for Add delete purchase items 
+    // for Add delete purchase items
     public function purchase_cart_product_delete(Request $request)
     {
         $product_id = $request->product_id;
@@ -1023,7 +1041,7 @@ class PurchaseController extends Controller
         }
     }
 
-    // for Edit delete purchase items 
+    // for Edit delete purchase items
     public function edit_purchase_cart_product_delete(Request $request)
     {
         $product_id = $request->product_id;
@@ -1209,14 +1227,14 @@ class PurchaseController extends Controller
 
         return redirect()->back()->with('success', 'Payment successfully!');
     }
-    
+
 
     public function get_paymnent_histroy(Request $request, $id)
     {
         $result = Purchase::findOrFail($request->id);
         return response()->json($result);
     }
-	
+
 	public function editPayments(Request $request, Purchase $purchase)
     {
         if ($request->ajax()) {
@@ -1224,8 +1242,8 @@ class PurchaseController extends Controller
                     ->where('supplier_id', $purchase->supplier_id)
                     ->orderBy('id', 'desc')
                     ->get();
-            
-                    
+
+
             return response()->json([
                 'html' => view('admin.pages.purchases.edit-payments', [
                     'supplier' => $purchase->supplier,
@@ -1240,7 +1258,7 @@ class PurchaseController extends Controller
     public function updatePayments(Request $request, )
     {
         // return $request->all();
-        
+
         // Validate the request data
         $validated = $request->validate([
             'supplier_id' => 'required|exists:suppliers,id',
@@ -1248,12 +1266,12 @@ class PurchaseController extends Controller
             'payments.*.date' => 'required|date',
             'payments.*.amount' => 'required|numeric',
         ]);
-        
+
         // return $validated;
 
         $supplierId = $request->supplier_id;
         $paymentsData = $request->payments;
-        
+
         $supplier = Supplier::findOrFail($supplierId);
         $purchase = Purchase::where('supplier_id', $supplier->id)
                 ->orderBy('id', 'desc')
@@ -1266,14 +1284,14 @@ class PurchaseController extends Controller
 
             foreach ($paymentsData as $paymentId => $payment) {
                 $originalPayment = SupplierPayment::find($paymentId);
-                
+
                 if (isset($payment['delete']) && $payment['delete'] == 1) {
                     $deletedPaymentsTotal += $originalPayment->amount;
                     $originalPayment->delete();
                 } else {
                     $amountDifference = $payment['amount'] - $originalPayment->amount;
                     $totalAdjustment += $amountDifference;
-                    
+
                     $originalPayment->update([
                         'amount' => $payment['amount'],
                         'date' => $payment['date'],
@@ -1283,17 +1301,17 @@ class PurchaseController extends Controller
 
             $netChange = $totalAdjustment - $deletedPaymentsTotal;
             $purchase->paid += $netChange;
-            
+
             if ($purchase->paid < 0) {
                 $purchase->paid = 0;
             }
-            
+
             $purchase->due = $purchase->total - $purchase->paid;
-            
+
             if ($purchase->paid > $purchase->total) {
                 $purchase->due = $purchase->total - $purchase->paid;
             }
-            
+
             $purchase->save();
             DB::commit();
 
@@ -1302,7 +1320,7 @@ class PurchaseController extends Controller
                 return response()->json([
                     'success' => true,
                     'message' => 'Payments updated successfully!',
-                    'redirect' => url()->previous() 
+                    'redirect' => url()->previous()
                 ]);
             }
 
@@ -1310,7 +1328,7 @@ class PurchaseController extends Controller
 
         } catch (\Exception $e) {
             DB::rollBack();
-            
+
             if ($request->ajax()) {
                 return response()->json([
                     'success' => false,

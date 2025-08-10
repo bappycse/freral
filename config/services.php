@@ -40,4 +40,18 @@ return [
 
     ],
 
+    'rokomari' => [
+        'dev_url' => env('ROKOMARI_API_DEV_URL'),
+        'production_url' => env('ROKOMARI_API_PRODUCTION_URL'),
+        'api_key' => env('ROKOMARI_API_KEY'),
+        'secret_Key' => env('ROKOMARI_SECRET_KEY'),
+    ],
+
+    'wp' => [
+        'dev_url' => env('WP_API_DEV_URL'),
+        'production_url' => env('WP_API_POD_URL'),
+        'api_key' => env('WP_API_KEY'),
+        'secret_Key' => env('WP_SECRET_KEY'),
+    ],
+
 ];
