@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\UpdateRokomariStock;
+use App\Jobs\UpdateWpStock;
 use App\Models\Product;
 use App\Models\ProductPrice;
 use App\Models\Purchase;
@@ -59,13 +61,13 @@ class PurchaseReturnController extends Controller
         // $purchase = Purchase::where('id', $purchase_id)
         // ->where('edit_status', 1)
         // ->first();
-        // $supplier_payments = SupplierPayment::where('status', 1)->get(); 
-        
+        // $supplier_payments = SupplierPayment::where('status', 1)->get();
+
         $request->session()->forget('return_purchase_data');
         $billers = Auth::user();
         return view('admin.pages.purchase_return.add', compact('billers'));
     }
-    
+
     public function add_purchase_return_by_single_product(Request $request)
     {
         // $request->session()->forget('purchase_product_return_list');
@@ -142,14 +144,14 @@ class PurchaseReturnController extends Controller
 	// 		'biller_id' => 'required|integer',
 	// 		'quantity' => 'required|array',
 	// 		'quantity.*' => 'numeric|min:0', // Ensure quantities are non-negative
-            
+
     //         'amount' => 'nullable|array',
     //         'amount.*' => 'numeric|min:0',
     //         'purchase_id' => 'nullable|array',
     //         'purchase_id.*' => 'integer',
 	// 	]);
     //     // return $dada;
-        
+
 	// 	// Retrieve session data
 	// 	$return_purchase_data = $request->session()->get('return_purchase_data');
 	// 	if (!$return_purchase_data || !isset($return_purchase_data[0])) {
@@ -185,7 +187,7 @@ class PurchaseReturnController extends Controller
 	// 				'amount' => $request->amount[$key],// this amount & purchase_id update in supplier_payments table
 	// 				'total_cost' => $request->total_cost[$key],
 	// 			];
-                
+
 	// 		}
 	// 	}
 
@@ -207,7 +209,7 @@ class PurchaseReturnController extends Controller
 	// 		'total_qty' => array_sum(array_column($return_items, 'quantity')),
 	// 		'total_amount' => array_sum(array_column($return_items, 'total_cost')),
 	// 		'created_by' => Auth::user()->id,
-            
+
 	// 	];
 
 	// 	$created_PurchaseReturn = PurchaseReturn::create($purchase_return);
@@ -255,7 +257,7 @@ class PurchaseReturnController extends Controller
 	// 	$request->session()->forget('return_purchase_data');
 
 	// 	return redirect()->route('admin.purchase.index')->with('success', 'Purchase Return Successfully Processed!');
-	// }   
+	// }
 
 
 
@@ -278,7 +280,7 @@ class PurchaseReturnController extends Controller
     //         'payment_id.*' => 'integer',
     //     ]);
     //     // return  $validatedData;
-        
+
     //     // Retrieve session data
     //     $return_purchase_data = $request->session()->get('return_purchase_data');
     //     if (!$return_purchase_data || !isset($return_purchase_data[0])) {
@@ -372,7 +374,7 @@ class PurchaseReturnController extends Controller
     //         }
 
     //         // return $return_items;
-            
+
     //         // Update purchase totals
     //         $purchase = Purchase::findOrFail($return_purchase_data[0]['purchase_id']);
     //         $purchase->decrement('total_qty', $total_qty);
@@ -383,15 +385,15 @@ class PurchaseReturnController extends Controller
     //         $status = ($purchase->total_qty == 0) ? 0 : 2;
     //         $purchase->update(['status' => $status]);
 
-            
+
     //         // Update supplier payment if amount is returned
-           
+
     //         // return $request->payment_id;
-        
+
     //         // if ($total_amount > 0 && $request->has('payment_id') && is_array($request->payment_id)) {
     //         //     $totalPaymentAdjustment = 0;
     //         //     $paymentDetails = [];
-                
+
     //         //     foreach ($request->payment_id as $index => $paymentId) {
     //         //         if (!isset($request->amount[$index])) {
     //         //             continue;
@@ -412,8 +414,8 @@ class PurchaseReturnController extends Controller
     //         //             $supplierPayment->note = $request->note;
     //         //         }
 
-                    
-                    
+
+
     //         //         $supplierPayment->save();
 
     //         //         $totalPaymentAdjustment += $amountDifference;
@@ -451,7 +453,7 @@ class PurchaseReturnController extends Controller
 
     //         if ($total_amount > 0 && $request->has('payment_id') && is_array($request->payment_id)) {
     //             $totalPaymentAdjustment = 0;
-                
+
     //             foreach ($request->payment_id as $index => $paymentId) {
     //                 if (!isset($request->amount[$paymentId])) {
     //                     continue;
@@ -489,7 +491,7 @@ class PurchaseReturnController extends Controller
     //         }
 
 
-            
+
     //         // return $supplierPayment;
 
     //         DB::commit();
@@ -504,7 +506,8 @@ class PurchaseReturnController extends Controller
     //         return redirect()->back()->with('error', $e->getMessage());
     //     }
     // }
-	
+
+
 	public function store(Request $request)
 	{
 		/* -----------------------------------------------------------------
@@ -559,7 +562,7 @@ class PurchaseReturnController extends Controller
 		$returnItems   = [];
 		$totalQty      = 0;
 		$totalAmount   = 0;
-
+        $update_stocks = [];
 		foreach ($request->delete_check as $deleteProductId) {
 			$key = array_search($deleteProductId, $request->product_id, true);
 
@@ -629,6 +632,8 @@ class PurchaseReturnController extends Controller
 
 			/* ---- 4c. Inventory and PurchaseItem updates ---- */
 			foreach ($returnItems as $item) {
+
+
 				/*  Inventory (ProductPrice)  */
 				$priceRow = ProductPrice::where('product_id', $item['product_id'])
 					->where('warehouse_id', $item['warehouse_id'])
@@ -653,7 +658,23 @@ class PurchaseReturnController extends Controller
 					$purchaseItem->status          = ($purchaseItem->quantity == 0) ? 0 : 2;
 					$purchaseItem->save();
 				}
+                $product = Product::find($item['product_id']);
+
+                $update_stocks[] = [
+                    "sku" => $product->sku ?? '',
+                    "supplier" => 'AzanWholeSale',
+                    "name" => $product->name ?? '',
+                    "price" => $product->price_2 ?? '',
+                    "wholesale_price" => $product->wholesale_price ?? '',
+                    "stock" => $priceRow->quantity ?? '',
+                ];
+
+                if ($this->isOutOfStock($priceRow)) {
+                    UpdateRokomariStock::dispatch('return', $update_stocks);
+                    UpdateWpStock::dispatch($update_stocks);
+                }
 			}
+
 
 			/* ---- 4d. Update master Purchase record ---- */
 			$purchase = Purchase::lockForUpdate()->findOrFail($returnPurchaseData[0]['purchase_id']);
@@ -714,6 +735,11 @@ class PurchaseReturnController extends Controller
 		}
 	}
 
+    protected function isOutOfStock($priceRow): bool
+    {
+        return (int) $priceRow->quantity <= 0;
+    }
+
 
     // Helper function to generate reference number
     private function generateReferenceNo()
@@ -721,7 +747,7 @@ class PurchaseReturnController extends Controller
         return 'PR-' . date('Ymd') . '-' . strtoupper(Str::random(4));
     }
 
-    
+
 
     /*public function store(Request $request)
     {
@@ -751,11 +777,11 @@ class PurchaseReturnController extends Controller
 					];
 					array_push($return_items, $return_item);
 					}
-					
+
 				}
-                
+
                 // $grand_total_amount += $request->total_cost[$key];
-            
+
 
             $purchase_return = [
                 'purchase_id' => $return_purchase_data[0]['purchase_id'],
@@ -968,7 +994,7 @@ class PurchaseReturnController extends Controller
     //             ->where('id', 'LIKE', "%$search_result%")
     //             ->where('payment_status', '!=', 1)
     //             ->get();
-                
+
     //         if ($product_purchases->isEmpty() && $product_purchases->edit_status == 1) {
     //             $purchase = "Order Not Found or Already paid.Contact with admin";
     //             $results[] = array('value' =>  $purchase, 'data' => 0);
@@ -989,7 +1015,7 @@ class PurchaseReturnController extends Controller
     //     }
     // }
 
-    
+
     // public function return_purchase_details(Request $request)
     // {
     //     if ($request->id != 0) {
@@ -1050,11 +1076,11 @@ class PurchaseReturnController extends Controller
     //     }
     // }
 
-    
+
     public function search_purchase_for_return(Request $request)
     {
         $search_result = $request->term;
-        
+
         if ($search_result != "") {
             $result = explode('-', $search_result);
             $purchase_id = intval(end($result));
@@ -1072,13 +1098,13 @@ class PurchaseReturnController extends Controller
 
         if (!$purchase) {
             $checkPurchase = Purchase::where('id', $purchase_id)->first();
-                
+
             if ($checkPurchase && $checkPurchase->edit_status == 1) {
                 return response()->json([[
                     'value' => "This order needs editing. Do you want to proceed?",
                     'needs_confirmation' => true,
                     'purchase_id' => $purchase_id,
-                    'has_edit_status' => true 
+                    'has_edit_status' => true
                 ]]);
             } else {
                 return response()->json([['value' => "Order Not Found or Already paid. Contact with admin", 'data' => 0]]);
@@ -1092,7 +1118,7 @@ class PurchaseReturnController extends Controller
             'needs_confirmation' => false
         ]]);
     }
-    
+
     public function return_purchase_details(Request $request)
     {
         $billers = Auth::user();
@@ -1109,13 +1135,13 @@ class PurchaseReturnController extends Controller
             $supplier_payments = [];
             $payment_view = '';
             $supplier_payments_view = '';
-            
+
             if ($purchase->edit_status == 1) {
                 // Get payments for this specific purchase
                 $supplier_payments = SupplierPayment::where('purchase_id', $request->id)
                     ->orderBy('created_at', 'desc')
                     ->get();
-                    
+
                 $payment_view = view('admin.pages.purchase_return.supplier-payments', [
                     'supplier_payments' => $supplier_payments,
                     'billers' => $billers,
@@ -1139,8 +1165,8 @@ class PurchaseReturnController extends Controller
                     ->where('warehouse_id', $item->warehouse_id)
                     ->first();
 
-                $max_qty = ($productPrice && $productPrice->quantity < $item->quantity) 
-                    ? $productPrice->quantity 
+                $max_qty = ($productPrice && $productPrice->quantity < $item->quantity)
+                    ? $productPrice->quantity
                     : $item->quantity;
 
                 $items[] = [
@@ -1197,7 +1223,7 @@ class PurchaseReturnController extends Controller
         }
         return response()->json($data);
     }
-	
+
 	public function return_purchase_details_updated(Request $request)
 	{
 		$product_id = $request->product_id;
@@ -1246,9 +1272,9 @@ class PurchaseReturnController extends Controller
 		}
 	}
 
-    
+
     //update supplier payment
-    public function updateSupplierPayment(Request $request) 
+    public function updateSupplierPayment(Request $request)
     {
         $request->validate([
             'purchase_id' => 'required|exists:purchase_id',
@@ -1256,7 +1282,7 @@ class PurchaseReturnController extends Controller
         ]);
 
         $payment = SupplierPayment::find($request->id);
-        
+
         if ($payment) {
             $payment->update([
                 'amount' => $request->amount
@@ -1266,23 +1292,23 @@ class PurchaseReturnController extends Controller
                 'message' => 'Payment updated successfully'
             ]);
         }
-        
+
         return response()->json([
-            'success' => false, 
+            'success' => false,
             'message' => 'Payment not found'
         ]);
     }
-    
+
     //delete supplier payment
-    public function deleteSupplierPayment(Request $request) 
+    public function deleteSupplierPayment(Request $request)
     {
         $payment = SupplierPayment::find($request->id);
-        
+
         if ($payment) {
             $payment->delete();
             return response()->json(['success' => true]);
         }
-        
+
         return response()->json(['success' => false, 'message' => 'Payment not found']);
     }
 
@@ -1291,7 +1317,7 @@ class PurchaseReturnController extends Controller
         $product_id = $request->product_id;
         $quantity = $request->return_quantity;
         $purchase_details =  $request->session()->get('return_purchase_data');
-		
+
         $cart_return_lists = [];
         foreach ($purchase_details as $returnItem) {
 			//return $returnItem['product_id'];
@@ -1477,7 +1503,7 @@ class PurchaseReturnController extends Controller
             } else {
 
                 $product_has = 0;
-                
+
                 foreach ($cart_list as $key => $value) {
 
                     if ($value['product_id'] == $product_id) {
@@ -1666,7 +1692,7 @@ class PurchaseReturnController extends Controller
             'total_amount' => $request->purchase_total_amount,
             'created_by' => Auth::user()->id,
 
-            // 'product_items' =>$purchase_items 
+            // 'product_items' =>$purchase_items
 
         ];
 

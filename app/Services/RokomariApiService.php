@@ -108,14 +108,23 @@ class RokomariApiService
     public function updateStockStatus()
     {
         $response = [];
-        $payload = [];
 
-        if ($this->type == 'purchase'){
-            $payload = [
+        $payloadMap = [
+            'purchase' => [
                 'hasVariation' => true,
-                'status' => "AVAILABLE",
-            ];
-        }
+                'status'       => 'AVAILABLE',
+            ],
+            'return' => [
+                'hasVariation' => false,
+                'status'       => 'STOCK_OUT',
+            ],
+        ];
+
+        $payload = $payloadMap[$this->type] ?? [
+            'hasVariation' => false,
+            'status'       => 'UNKNOWN',
+        ];
+
 
         if ($this->stockData) {
             foreach ($this->stockData as $item){
