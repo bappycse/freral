@@ -420,7 +420,7 @@ class PurchaseController extends Controller
                     "stock" => $productPrice->quantity ?? '',
                 ];
 
-                UpdateRokomariStock::dispatch($update_stocks);
+                UpdateRokomariStock::dispatch('purchase', $update_stocks);
                 UpdateWpStock::dispatch($update_stocks);
 
 				Product::where('id', $item['product_id'])->update([

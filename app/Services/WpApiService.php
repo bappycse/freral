@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\Log;
 
 class WpApiService
 {
-    protected string $baseUrl;
-    protected string $apiKey;
-    protected string $apiSecret;
+    protected $baseUrl;
+    protected $apiKey;
+    protected $apiSecret;
 
     public function __construct()
     {
@@ -33,14 +33,17 @@ class WpApiService
                     'Accept' => 'application/json',
                     'X-API-KEY' =>  $this->apiSecret
                 ])->post($this->baseUrl . '/wp-json/custom-api/v3/update-stock', $item);
+
+                $body = $response->json();
+                $message = $body['message'] ?? 'No message returned';
+
+                if ($response->failed()) {
+                    Log::warning("WP API Response for SKU:" .  $message);
+                    return $body;
+                }
+
+                Log::info("WP API Response for SKU:" .  $message);
             }
         }
-
-
-        if ($response->failed()) {
-            throw new \Exception("Failed to response from this api" . $response->body());
-        }
-
-        return $response->json();
     }
 }

@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Psr\SimpleCache\InvalidArgumentException;
 
 class RokomariApiService
@@ -12,9 +13,19 @@ class RokomariApiService
     protected $baseUrl;
     protected $apiKey;
     protected $apiSecret;
+    /**
+     * @var mixed
+     */
+    private $stockData;
+    /**
+     * @var mixed
+     */
+    private $type;
 
-    public function __construct()
+    public function __construct($type, $stockData)
     {
+        $this->type = $type;
+        $this->stockData = $stockData;
         $this->baseUrl = config('services.rokomari.dev_url');
         $this->apiKey = config('services.rokomari.api_key');
         $this->apiSecret = config('services.rokomari.secret_Key');
@@ -53,8 +64,8 @@ class RokomariApiService
 
         $data = $response->json()['data'];
 
-        Cache::put('rokomari_access_token', $data['accessToken'], now()->addMinutes(50));
-        Cache::put('rokomari_refresh_token', $data['refreshToken'], now()->addDays(1));
+        Cache::put('rokomari_access_token', $data['accessToken'], now()->addDays(7));
+        Cache::put('rokomari_refresh_token', $data['refreshToken'], now()->addDays(7));
 
         return $data['accessToken'];
     }
@@ -84,7 +95,7 @@ class RokomariApiService
 
         $data = $response->json()['data'];
 
-        Cache::put('rokomari_access_token', $data['accessToken'], now()->addMinutes(2));
+        Cache::put('rokomari_access_token', $data['accessToken'], now()->addDays(7));
         return $data['accessToken'];
     }
 
@@ -92,26 +103,52 @@ class RokomariApiService
     /**
      * @throws ConnectionException
      * @throws \Exception
+     * @throws InvalidArgumentException
      */
-    public function updateStockStatus(array $data )
+    public function updateStockStatus()
     {
         $response = [];
+        $payload = [];
 
-        if ($data){
-            foreach ($data as $item){
+        if ($this->type == 'purchase'){
+            $payload = [
+                'hasVariation' => true,
+                'status' => "AVAILABLE",
+            ];
+        }
+
+        if ($this->stockData) {
+            foreach ($this->stockData as $item){
                 $url = "{$this->baseUrl}/v1/business/products/{$item['sku']}/edit-status";
                 $response = Http::withHeaders([
                     'Accept' => 'application/json',
-                    'Authorization' => $this->getAccessToken(),
-                ])->put($url, [
-                    'hasVariation' => false,
-                    'status' => 'STOCK_OUT',
-                ]);
-            }
-        }
+                    'Authorization' => $this->generateToken(),
+                ])->put($url, $payload);
 
-        if (!$response->successful()) {
-            throw new \Exception('Rokomari API error: ' . $response->body());
+                $body = $response->json();
+                $message = $body['message'] ?? 'No message returned';
+
+                Log::info("Rokomari API Response for SKU {$item['sku']}: {$message}");
+
+                // Handle invalid token: clear cache, refresh token, retry once
+                if (isset($body['message']) && $body['message'] === 'Invalid authorization token') {
+                    Cache::forget('rokomari_access_token');
+                    $this->getAccessToken();
+
+                    $response = Http::withHeaders([
+                        'Accept' => 'application/json',
+                        'Authorization' => $this->generateToken(),
+                    ])->put($url, $payload);
+
+                    $retryBody = $response->json();
+                    Log::warning("Rokomari API Retried for SKU {$item['sku']}: " . ($retryBody['message'] ?? 'No message'));
+                }
+
+                if (isset($body['message']) && $body['message'] === 'No such product found.') {
+                    Log::info("Rokomari API Response for SKU {$item['sku']}: {$message}");
+                }
+
+            }
         }
 
         return $response->json();

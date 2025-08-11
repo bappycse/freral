@@ -15,13 +15,15 @@ class UpdateRokomariStock implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     protected $stockData;
+    protected $type;
 
     /**
      * Create a new job instance.
      */
-    public function __construct(array $stockData)
+    public function __construct($type, array $stockData)
     {
         $this->stockData = $stockData;
+        $this->type = $type;
     }
 
     /**
@@ -30,7 +32,7 @@ class UpdateRokomariStock implements ShouldQueue
      */
     public function handle(): void
     {
-        $rokomariAPI = new RokomariApiService();
-        $rokomariAPI->updateStockStatus($this->stockData);
+        $rokomariAPI = new RokomariApiService($this->type, $this->stockData);
+        $rokomariAPI->updateStockStatus();
     }
 }
