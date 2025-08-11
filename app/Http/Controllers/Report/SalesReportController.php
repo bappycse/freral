@@ -297,15 +297,29 @@ class SalesReportController extends Controller
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $per_page = \Request::get('per_page') ?: 100;
         $keyword = $request->keyword;
-        $data = ProductOrderItem::with(['order', 'warehouse', 'product'])->orderBy('id', 'DESC')
-            ->withFilters(
-                $request->start_date,
-                $request->end_date,
-                $request->warehouse_id,
-                $request->brand_id,
-                $request->status,
-            )->paginate($per_page)
-            ->withQueryString();
+        // $data = ProductOrderItem::with(['order', 'warehouse', 'product'])->orderBy('id', 'DESC')
+            // ->withFilters(
+                // $request->start_date,
+                // $request->end_date,
+                // $request->warehouse_id,
+                // $request->brand_id,
+                // $request->status,
+            // )->paginate($per_page)
+            // ->withQueryString();
+		$data = ProductOrderItem::with(['order', 'warehouse', 'product'])
+		->whereHas('order', function ($query) {
+			$query->where('order_status', '!=', 0);
+		})
+		->orderBy('id', 'DESC')
+		->withFilters(
+			$request->start_date,
+			$request->end_date,
+			$request->warehouse_id,
+			$request->brand_id,
+			$request->status,
+		)
+		->paginate($per_page)
+		->withQueryString();
 
         $search_data = [
             'start_date' => $request->start_date,

@@ -1772,6 +1772,13 @@
 
                 </li>
             @else
+				
+				<li class="{{ request()->is('admin/reviews/list') ? 'active' : '' }}">
+					<a class="submenu" href="{{ route('admin.reviews.index') }}"> 
+						<i class="fa fa-comments-o"></i> <span class="text">Reviews</span>
+					</a>
+				</li>
+						
             @endhasanyrole
 
             @hasanyrole('Delivery-Man')
