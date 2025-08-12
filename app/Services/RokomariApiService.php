@@ -115,8 +115,24 @@ class RokomariApiService
                 'status'       => 'AVAILABLE',
             ],
             'return' => [
+                'hasVariation' => true,
+                'status'       => 'AVAILABLE',
+            ],
+            'cancel' => [
+                'hasVariation' => true,
+                'status'       => 'AVAILABLE',
+            ],
+            'sales' => [
                 'hasVariation' => false,
                 'status'       => 'STOCK_OUT',
+            ],
+            'transfer' => [
+                'hasVariation' => false,
+                'status'       => 'STOCK_OUT',
+            ],
+            'transfer_pending' => [
+                'hasVariation' => true,
+                'status'       => 'AVAILABLE',
             ],
         ];
 

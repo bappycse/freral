@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\UpdateRokomariStock;
+use App\Jobs\UpdateWpStock;
 use App\Models\Product;
 use App\Models\ProductPrice;
 use App\Models\Transfer;
@@ -108,8 +110,6 @@ class TransferController extends Controller
 
     public function store(Request $request)
     {
-
-
         $products = Session::get('session_transfer_list');
         //    return $products;
         $transfer_items = [];
@@ -126,7 +126,7 @@ class TransferController extends Controller
                 ];
                 array_push($transfer_items, $product_item);
             }
-        } else // If $myList was not an array, then this block is executed. 
+        } else // If $myList was not an array, then this block is executed.
         {
             echo "Unfortunately, an error occured.";
         }
@@ -134,7 +134,6 @@ class TransferController extends Controller
         //    return $transfer_items;
 
         $product_transfer = [
-
             'created_by' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
             'to_warehouse_id' => $request->to_warehouse_id,
@@ -143,10 +142,6 @@ class TransferController extends Controller
             'transfer_status' => $request->transfer_status,
             'date' => $request->order_date,
             'note' => $request->note,
-
-            // 'product_items' =>$transfer_items
-
-
         ];
 
         if ($request->transfer_status == '2') {
@@ -250,7 +245,7 @@ class TransferController extends Controller
                 ];
                 array_push($transfer_items, $product_item);
             }
-        } else // If $myList was not an array, then this block is executed. 
+        } else // If $myList was not an array, then this block is executed.
         {
             echo "Unfortunately, an error occured.";
         }
@@ -333,10 +328,14 @@ class TransferController extends Controller
     public function changeStatus($id)
     {
         $transfer = Transfer::with('transfer_items')->findOrFail($id);
-
+        $update_stocks = [];
         if ($transfer->transfer_status == 2) {
             foreach ($transfer->transfer_items as $item) {
                 // return  $item->to_warehouse_id;
+
+                $prevProductPrice = ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)->first();
+
                 ProductPrice::where('product_id', $item->product_id)
                     ->where('warehouse_id', $item->warehouse_id)
                     ->increment('quantity', $item->unit_quantity);
@@ -344,6 +343,25 @@ class TransferController extends Controller
                 ProductPrice::where('product_id', $item->product_id)
                     ->where('warehouse_id', $item->to_warehouse_id)
                     ->decrement('quantity', $item->unit_quantity);
+
+                $product = Product::find($item->product_id);
+
+                $productPrice = ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)->first();
+
+                $update_stocks[] = [
+                    "sku" => $product->sku ?? '',
+                    "supplier" => 'AzanWholeSale',
+                    "name" => $product->name ?? '',
+                    "price" => $product->price_2 ?? '',
+                    "wholesale_price" => $product->wholesale_price ?? '',
+                    "stock" => $productPrice->quantity ?? '',
+                ];
+
+                if ($prevProductPrice->quantity == 0 && $productPrice->quantity > 0 && $item->warehouse_id == 1) {
+                    UpdateRokomariStock::dispatch('transfer_pending', $update_stocks);
+                    UpdateWpStock::dispatch($update_stocks);
+                }
             }
             Transfer::where('id', $id)->update(array('transfer_status' => 1));
         }
@@ -357,6 +375,26 @@ class TransferController extends Controller
                 ProductPrice::where('product_id', $item->product_id)
                     ->where('warehouse_id', $item->to_warehouse_id)
                     ->increment('quantity', $item->unit_quantity);
+
+                $product = Product::find($item->product_id);
+
+                $productPrice = ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)->first();
+
+
+                $update_stocks[] = [
+                    "sku" => $product->sku ?? '',
+                    "supplier" => 'AzanWholeSale',
+                    "name" => $product->name ?? '',
+                    "price" => $product->price_2 ?? '',
+                    "wholesale_price" => $product->wholesale_price ?? '',
+                    "stock" => $productPrice->quantity ?? '',
+                ];
+
+                if ($productPrice->quantity == 0 && $item->warehouse_id == 1) {
+                    UpdateRokomariStock::dispatch('transfer', $update_stocks);
+                    UpdateWpStock::dispatch($update_stocks);
+                }
             }
             Transfer::where('id', $id)->update(array('transfer_status' => 2));
         }
@@ -719,9 +757,9 @@ class TransferController extends Controller
 		$transfer_details = Transfer::with(['transfer_items' => function ($query) {
 			$query->with('product');
 		}, 'warehouse', 'toWarehouse', 'biller'])->findOrFail($id);
-		
+
 		//return $transfer_details;
-		
+
 		$pdf = PDF::loadView('admin.pages.transfers.myPDF', ['transfer_details' => $transfer_details]);
 
 		return $pdf->download('Transfer-' . $transfer_details->date . '-' . $transfer_details->id . '.pdf');

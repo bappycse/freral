@@ -182,8 +182,6 @@ class SaleController extends Controller
 
     public function store(Request $request)
     {
-        $request->all();
-
         $total_qty = $request->quantity1;
         //$total_qty = 0;
         $taxes_value =  $request->taxes_value ? $request->taxes_value : 0;
@@ -386,7 +384,7 @@ class SaleController extends Controller
                         ];
 
                         if ($item['warehouse_id'] == 1 && $productPrice->quantity == 0) {
-                            UpdateRokomariStock::dispatch('purchase', $update_stocks);
+                            UpdateRokomariStock::dispatch('sales', $update_stocks);
                             UpdateWpStock::dispatch($update_stocks);
                         }
                     }
@@ -3772,6 +3770,7 @@ class SaleController extends Controller
     public function change_order_status(Request $request)
     {
         //return $request->order_id;
+        //dd($request->all());
         $productOrder = ProductOrder::findOrFail($request->order_id);
         //return $productOrder;
         $order_items =  ProductOrderItem::where('product_order_id', $request->order_id)->get();
@@ -3788,6 +3787,9 @@ class SaleController extends Controller
 
 		if ($request->order_status == 0) {
             foreach ($order_items  as $item) {
+                $productPrice = ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])->first();
+
                 if ($item->product_type == '3') {
                     $comboProducts = ComboProduct::where('combo_product_id', $item->product_id)->get();
                    foreach ($comboProducts as $comboProduct) {
@@ -3799,6 +3801,23 @@ class SaleController extends Controller
                     ProductPrice::where('product_id', $item->product_id)
                         ->where('warehouse_id', $item->warehouse_id)
                         ->increment('quantity', $item->quantity);
+
+                    $productPrice = ProductPrice::where('product_id', $item['product_id'])
+                        ->where('warehouse_id', $item['warehouse_id'])->first();
+
+                    $update_stocks[] = [
+                        "sku" => $product->sku ?? '',
+                        "supplier" => 'AzanWholeSale',
+                        "name" => $product->name ?? '',
+                        "price" => $product->price_2 ?? '',
+                        "wholesale_price" => $product->wholesale_price ?? '',
+                        "stock" => $productPrice->quantity ?? '',
+                    ];
+
+                    if ($item['warehouse_id'] == 1 && $productPrice->quantity == 0) {
+                        UpdateRokomariStock::dispatch('cancel', $update_stocks);
+                        UpdateWpStock::dispatch($update_stocks);
+                    }
                 }
 
 			}

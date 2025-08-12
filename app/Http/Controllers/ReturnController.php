@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\UpdateRokomariStock;
+use App\Jobs\UpdateWpStock;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\Product;
@@ -92,7 +94,7 @@ class ReturnController extends Controller
 
         return view('admin.pages.returns.add', compact('billers'));
     }
-    
+
     public function return_product(Request $request)
     {
 
@@ -125,7 +127,7 @@ class ReturnController extends Controller
 
     //         $total_qty = 0;
     //         $total_amount = 0;
-             
+
     //         $test = '';
     //         $grand_total_amount = 0;
     //         $return_items = [];
@@ -273,7 +275,7 @@ class ReturnController extends Controller
 
 
     //     $product_order = ProductOrder::FindOrFail('order_id', $product_return['order_id']);
-        
+
     //     if ($total_amount > 0) {
     //         $customerPayment = CustomerPayment::where('order_id', $ord_item[0]['order_id'])->first();
     //         if ($customerPayment) {
@@ -284,7 +286,7 @@ class ReturnController extends Controller
 
     //             // edit_status 0 if customerPayment is updated
     //             $product_order->update(['edit_status' => 0]);
-    //         } 
+    //         }
     //     }
 
 
@@ -298,7 +300,7 @@ class ReturnController extends Controller
        // return $request->all();
         try {
             DB::beginTransaction();
-    
+
             // Validate the request data
             // $validated = $request->validate([
                 // 'product_id' => 'required|array',
@@ -312,8 +314,9 @@ class ReturnController extends Controller
                 // 'payment_ids'=> 'required|array',
                 // 'payment_ids.*' => 'required|integer',
 
-            // ]);
-			
+            // ])
+
+
 			$validated = $request->validate([
 				'product_id' => 'required|array',
 				'product_id.*' => 'required|numeric',
@@ -329,29 +332,29 @@ class ReturnController extends Controller
             // return $validated;
 
             $product_order_data = $request->session()->get('product_order_data');
-            
+
             if (!$product_order_data || !isset($product_order_data[0])) {
                 throw new \Exception('Session data not found. Please select an order first.');
             }
-    
+
             $order_id = $product_order_data[0]['product_order_id'];
             $shipping_charge = ProductOrder::find($order_id)->shipping_charge ?? 0;
-    
+
             $total_qty = 0;
             $grand_total_amount = 0;
             $return_items = [];
-    
+
             // Process each returned item
             foreach ($request->product_id as $key => $product_id) {
                 if (!isset($request->delete_check[$product_id]) || $request->delete_check[$product_id] != 1) {
                     continue;
                 }
-    
+
                 $quantity = $request->quantity[$key];
                 $unit_price = $request->unit_price[$key];
                 $sale_price = $request->price[$key];
                 $total_amount = $quantity * $sale_price;
-    
+
                 $return_items[] = [
                     'warehouse_id' => $product_order_data[0]['warehouse_id'],
                     'customer_id' => $product_order_data[0]['customer_id'],
@@ -367,17 +370,17 @@ class ReturnController extends Controller
                     'quantity' => $quantity,
                     'total_amount' => $total_amount,
                 ];
-    
+
                 // return $return_items;
-                
+
                 $total_qty += $quantity;
                 $grand_total_amount += $total_amount;
             }
-    
+
             if (empty($return_items)) {
                 throw new \Exception('Please select product for reurn,No Products selected for return.');
             }
-    
+
             // Create the product return record
             $product_return = ProductReturn::create([
                 'order_id' => $order_id,
@@ -392,18 +395,18 @@ class ReturnController extends Controller
                 'reson_for_cancellation' => $request->reson_for_cancellation,
                 'created_by' => Auth::id(),
             ]);
-    
+
             // return  $product_return;
             // Create return items
             $product_return->product_return_item()->createMany($return_items);
-    
+
             // Update inventory and order status
             foreach ($return_items as $item) {
                 $ord_item = ProductOrderItem::where('product_id', $item['product_id'])
                     ->where('product_order_id', $order_id)
                     ->where('warehouse_id', $item['warehouse_id'])
                     ->firstOrFail();
-    
+
                 // Update inventory based on product type
                 if ($item['product_type'] == 3) { // Combo product
                     $combo_products = ComboProduct::where('combo_product_id', $item['product_id'])->get();
@@ -413,16 +416,34 @@ class ReturnController extends Controller
                             ->increment('quantity', $item['quantity']);
                     }
                 } else {
+                    $product = Product::find($item['product_id']);
+                    $productPrice = ProductPrice::where('product_id', $item['product_id'])
+                        ->where('warehouse_id', $item['warehouse_id'])->first();
+
                     ProductPrice::where('product_id', $item['product_id'])
                         ->where('warehouse_id', $item['warehouse_id'])
                         ->increment('quantity', $item['quantity']);
+
+                    $update_stocks[] = [
+                        "sku" => $product->sku ?? '',
+                        "supplier" => 'AzanWholeSale',
+                        "name" => $product->name ?? '',
+                        "price" => $product->price_2 ?? '',
+                        "wholesale_price" => $product->wholesale_price ?? '',
+                        "stock" => $productPrice->quantity ?? '',
+                    ];
+
+                    if ($item['warehouse_id'] == 1 && $productPrice->quantity == 0) {
+                        UpdateRokomariStock::dispatch('transfer', $update_stocks);
+                        UpdateWpStock::dispatch($update_stocks);
+                    }
                 }
-    
+
                 // Update order item quantities
                 $ord_item->decrement('quantity', $item['quantity']);
                 $ord_item->decrement('total_amount', $item['total_amount']);
                 $ord_item->increment('return_quantity', $item['quantity']);
-    
+
                 // Update order item status
                 if ($ord_item->quantity == $item['quantity']) {
                     $ord_item->update(['status' => 0]); // Fully returned
@@ -439,40 +460,40 @@ class ReturnController extends Controller
             $order->decrement('sub_total', $grand_total_amount);
             $order->decrement('grand_total', $grand_total_amount);
             $order->decrement('due', $grand_total_amount);
-    
+
             // Handle shipping charge if applicable
             if ($request->deleveryChearge) {
                 $order->decrement('shipping_charge', $shipping_charge);
                 $order->decrement('grand_total', $shipping_charge);
                 $order->decrement('due', $shipping_charge);
             }
-    
+
             // return $grand_total_amount;
            // Update customer payment if amount was returned
             if ($grand_total_amount > 0) {
                 $updatedPayments = []; // To track updated payments
-                
-                if ($request->has('payment_ids') && is_array($request->payment_ids) && 
+
+                if ($request->has('payment_ids') && is_array($request->payment_ids) &&
                     $request->has('amount') && is_array($request->amount)) {
-                    
+
                     foreach ($request->payment_ids as $paymentId) {
                         if (isset($request->amount[$paymentId])) {
                             $customerPayment = CustomerPayment::find($paymentId);
                             if ($customerPayment) {
-                                $originalAmount = $customerPayment->amount; 
+                                $originalAmount = $customerPayment->amount;
                                 $newAmount = $request->amount[$paymentId];
-                                
+
                                 $customerPayment->update([
                                     'amount' => $newAmount,
                                     'note' => $request->note,
                                 ]);
-                                
+
                                 $amountDifference = $originalAmount - $newAmount;
-                                
+
                                 // Adjust the order's paid and due amounts
                                 $order->decrement('paid', $amountDifference);
                                 $order->increment('due', $amountDifference);
-                                
+
                                 $updatedPayments[] = $customerPayment;
                             }
                         }
@@ -480,13 +501,13 @@ class ReturnController extends Controller
                 }
                 $order->update(['edit_status' => 0]);
             }
-    
+
             // return $customerPayment;
 
             DB::commit();
             $request->session()->forget('product_order_data');
             return redirect()->route('admin.sales.index')->with('success', 'Product Return Processed Successfully!');
-    
+
         } catch (\Illuminate\Validation\ValidationException $e) {
 			DB::rollBack();
 			return back()->withErrors($e->validator)->withInput();
@@ -496,7 +517,7 @@ class ReturnController extends Controller
 		}
     }
 
-    
+
     public function store_return_product(Request $request)
     {
 
@@ -638,15 +659,15 @@ class ReturnController extends Controller
                 ->get();
 
             if ($product_orders->isEmpty()) {
-                
+
                 $checkOrder = ProductOrder::where('id', $order_id)->first();
-                
+
                 if ($checkOrder && $checkOrder->edit_status == 1) {
                     return response()->json([[
                         'value' => "This order needs editing. Do you want to proceed?",
                         'needs_confirmation' => true,
                         'order_id' => $order_id,
-                        'has_edit_status' => true 
+                        'has_edit_status' => true
                     ]]);
                 } else {
                     return response()->json([['value' => "Order Not Found or Already paid. Contact with admin", 'data' => 0]]);
@@ -655,7 +676,7 @@ class ReturnController extends Controller
                 // $results[] = array('value' =>  $order, 'data' => 0);
                 // return response()->json($results);
 
-            
+
             } else {
                 foreach ($product_orders as $product_order) {
                     $extrastr = $product_order->id;
@@ -731,12 +752,12 @@ class ReturnController extends Controller
     //     }
     // }
 
-    
+
     public function search_order_for_return(Request $request)
     {
         $product_orders = [];
         $search_result = $request->term;
-        
+
         if ($search_result != "") {
             $result = explode('-', $search_result);
             $order_id = intval(end($result));
@@ -780,7 +801,7 @@ class ReturnController extends Controller
             if (strlen($product_order->id) < 6) {
                 $extrastr = str_pad('', 6 - strlen($product_order->id), '0');
             }
-            
+
             $order = 'ORD-' . date('Ymd', strtotime($product_order->order_date)) . '-' . $extrastr . $product_order->id;
             $results[] = [
                 'value' => $order,
@@ -788,30 +809,30 @@ class ReturnController extends Controller
                 'needs_confirmation' => false
             ];
         }
-        
+
         return response()->json($results);
     }
-    
+
     public function return_order_details(Request $request)
     {
         if ($request->id != 0) {
             $order_details = ProductOrder::with(['warehouse', 'order_items','customer_payments'])
                 ->find($request->id);
-    
+
             // Initialize payment history HTML
             $payment_html = '';
-            
+
             // Check if we need to show payment history
             if ($order_details->edit_status == 1) {
-            
+
                 $payments = $order_details->customer_payments()->get();
                 $customer_payments = CustomerPayment::with('order')->where('sales_id', $request->id)
                 ->get();
-                
+
                 if ($payments->count() > 0) {
                     $payment_html = '<div class="panel panel-warning"><table class="table table-bordered">';
                     $payment_html .= '<thead><tr><th></th><th>Date</th><th>Customer ID</th><th>Order ID</th><th>Discount</th><th>Shipping</th><th>Amount</th><th>P.Method</th></tr></thead><tbody>';
-                    
+
                     foreach ($payments as $payment) {
                         $payment_html .= '<tr>';
                         $payment_html .= '<td><input type="hidden" name="payment_ids[]" value="'.$payment->id.'">'.$payment->id.'</td>';
@@ -825,13 +846,13 @@ class ReturnController extends Controller
                         $payment_html .= '<td>'.$payment->paid_by.'</td>';
                         $payment_html .= '</td>';
                     }
-                    
+
                     $payment_html .= '</tbody></table></div>';
                 } else {
                     $payment_html = '<div class="alert alert-info">No payment history found</div>';
                 }
             }
-    
+
             foreach ($order_details->order_items as $item) {
 
                 $sub_total = $item->quantity * $item->price;
@@ -843,15 +864,15 @@ class ReturnController extends Controller
                     "warehouse_id" => $item->warehouse_id,
                     "customer_id" => $order_details->customer_id,
                     "product_id" => $item->product_id,
-    
+
                     "product_name" => $item->product_name,
                     "product_sku" => $item->product_sku,
                     "product_type" => $item->product_type,
-    
+
                     "brand_id" => $item->brand_id,
                     "product_size_id" => $item->product_size_id,
                     "product_color_id" => $item->product_color_id,
-    
+
                     "cost_price" => $item->cost_price,
                     "unit_price" => $item->unit_price,
                     "unit_discount" => $item->unit_discount,
@@ -868,21 +889,21 @@ class ReturnController extends Controller
 
                 // return $return_item_list;
             }
-    
+
             $data['warehouseId'] = $order_details->warehouse_id;
             $data['warehouseName'] = $order_details->warehouse->name;
             $data['customerId'] = $order_details->customer_id;
             $data['customerName'] = $order_details->name;
             $data['edit_status'] = $order_details->edit_status;
-    
+
             $request->session()->put('product_order_data', $return_item_list);
-    
+
             $order_details = $request->session()->get('product_order_data');
-    
+
             $view = view('admin.pages.returns.return-list', compact('order_details'))->render();
-            
+
             return response()->json([
-                'html' => $view, 
+                'html' => $view,
                 'data' => $data,
                 'payment_html' => $payment_html
             ]);
@@ -1049,10 +1070,10 @@ class ReturnController extends Controller
     function total_return_update_add_is_checked(Request $request)
     {
        // return response()->json($request->session()->get('product_order_data'));
-        
+
         $product_id = $request->product_id;
         $quantity = $request->return_quantity;
-        
+
 
         $order_details =  $request->session()->get('product_order_data');
 
@@ -1065,7 +1086,7 @@ class ReturnController extends Controller
 				}else{
 					$checked_product=1;
 				}
-				
+
                 $cart_return_list = array(
                     "product_order_id" => $returnItem['product_order_id'],
                     "warehouse_id" => $returnItem['warehouse_id'],
@@ -1126,7 +1147,7 @@ class ReturnController extends Controller
         $request->session()->forget('product_order_data');
         $request->session()->put('product_order_data', $cart_return_lists);
         $order_details = $request->session()->get('product_order_data');
-        
+
         if ($order_details) {
 
             $view = view('admin.pages.returns.return-list', compact('order_details'))->render();
@@ -1144,7 +1165,7 @@ class ReturnController extends Controller
 
     public function return_products_modal(Request $request, $id)
     {
-        
+
         $return_details = ProductReturn::with(['product_return_item' => function ($query) {
             $query->with('product');
         }, 'warehouse','customer'])->findOrFail($request->id);
