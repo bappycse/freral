@@ -130,7 +130,7 @@ class RokomariApiService
                 'hasVariation' => false,
                 'status'       => 'STOCK_OUT',
             ],
-            'transfer_pending' => [
+            'return_transfer' => [
                 'hasVariation' => true,
                 'status'       => 'AVAILABLE',
             ],

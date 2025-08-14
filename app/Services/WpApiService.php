@@ -32,7 +32,7 @@ class WpApiService
                 $response = Http::withHeaders([
                     'Accept' => 'application/json',
                     'X-API-KEY' =>  $this->apiSecret
-                ])->post($this->baseUrl . '/wp-json/custom-api/v3/update-stock', $item);
+                ])->post($this->baseUrl . '/wp-json/awsds/v3/update-stock', $item);
 
                 $body = $response->json();
                 $message = $body['message'] ?? 'No message returned';
