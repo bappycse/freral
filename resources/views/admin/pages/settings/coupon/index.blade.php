@@ -65,6 +65,7 @@
                                     <th>Expired Date</th>
                                     <th>Coupon Type</th>
                                     <th>Value</th>
+                                    <th>Maximum Amount for Use</th>
                                     <th>Max Use</th>
                                     <th>Number of time used</th>
                                     <th>Status</th>
@@ -85,6 +86,7 @@
                                         <td class="text-center">{{ $coupon->expired_date }}</td>
                                         <td class="text-center">{{ ucfirst($coupon->coupon_type) }}</td>
                                         <td class="text-center">{{ $coupon->value }}</td>
+                                        <td class="text-center">{{ $coupon->max_amount_use }}</td>
                                         <td class="text-center">{{ $coupon->max_use }}</td>
                                         <td class="text-center">{{ $coupon->number_of_time_used }}</td>
                                         <td class="text-center">
@@ -198,6 +200,10 @@
                             <label data-error="wrong" data-success="right" for="value">Value</label>
                             <input type="number" min="0" name="value" id="value"
                                 class="form-control validate" required>
+                        </div>
+						<div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="value">Maximum Amount for Use</label>
+                            <input type="number" min="0" name="max_amount_use" id="max_amount_use" class="form-control validate">
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="max_use">Max Use</label>

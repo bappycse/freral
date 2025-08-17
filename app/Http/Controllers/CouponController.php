@@ -37,6 +37,7 @@ class CouponController extends Controller
             'coupon_type' => 'required',
             'cupon_number' => 'required|between:0,99.99',
             'max_use' => 'required',
+            'max_amount_use' => 'nullable|integer',
             'number_of_time_used' => 'required',
         ]);
         $couponData = [
@@ -47,6 +48,7 @@ class CouponController extends Controller
             'expired_date' => $request->expired_date,
             'coupon_type' => $request->coupon_type,
             'value' => $request->value,
+            'max_amount_use' => $request->max_amount_use,
             'max_use' => $request->max_use,
             'number_of_time_used' => $request->number_of_time_used,
             'number_of_time_used' => 1,
@@ -81,6 +83,7 @@ class CouponController extends Controller
             'coupon_type' => 'required',
             'cupon_number' => 'required|between:0,99.99',
             'max_use' => 'required',
+            'max_amount_use' => 'nullable|integer',
             'number_of_time_used' => 'required',
         ]);
 
@@ -94,6 +97,7 @@ class CouponController extends Controller
             'coupon_type' => $request->coupon_type,
             'value' => $request->value,
             'max_use' => $request->max_use,
+            'max_amount_use' => $request->max_amount_use,
             'number_of_time_used' => $request->number_of_time_used,
 
         ];
