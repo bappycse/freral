@@ -58,7 +58,7 @@
         </div>
 		<div class="md-form mb-4">
 			<label data-error="wrong" data-success="right" for="value">Maximum Amount for Use</label>
-			<input type="number" min="0" name="max_amount_use" id="max_amount_use" value="{{ $coupon->value }}" class="form-control validate">
+			<input type="number" min="0" name="max_amount_use" id="max_amount_use" value="{{ $coupon->max_amount_use }}" class="form-control validate">
 		</div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="max_use">Max Use</label>
