@@ -26,7 +26,7 @@ class RokomariApiService
     {
         $this->type = $type;
         $this->stockData = $stockData;
-        $this->baseUrl = config('services.rokomari.dev_url');
+        $this->baseUrl = config('services.rokomari.production_url');
         $this->apiKey = config('services.rokomari.api_key');
         $this->apiSecret = config('services.rokomari.secret_Key');
     }
