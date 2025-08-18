@@ -55,7 +55,7 @@ class RokomariApiService
      * @throws ConnectionException
      * @throws \Exception
      */
-    protected function generateToken(): string
+    protected function generateToken(): ?string
     {
         $response = Http::withHeaders([
             'Accept' => 'application/json',
@@ -71,9 +71,18 @@ class RokomariApiService
                 'headers' => $response->headers(),
                 'status' => $response->status(),
             ]);
+
+            return null;
         }
 
-        $data = $response->json()['data'];
+        $data = $response->json()['data'] ?? null;
+
+        if (!$data || !isset($data['accessToken'])) {
+            Log::error("Rokomari response missing accessToken", [
+                'response' => $response->json(),
+            ]);
+            return null;
+        }
 
         Cache::put('rokomari_access_token', $data['accessToken'], now()->addDays(7));
         Cache::put('rokomari_refresh_token', $data['refreshToken'], now()->addDays(7));
