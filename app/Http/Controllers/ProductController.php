@@ -1572,7 +1572,8 @@ class ProductController extends Controller
 		$is_web_2 = ($web_id == 2);
        if ($warehouse_id == 2 || $warehouse_id == 3) {
         $price = $product_details->price; 
-        $sales_price = $product_details->price; 
+        $sales_price = $product_details->price;
+		
         $offer_price = product_details->offer_price;
         $last_cost_price = $product_details->last_cost_price;
        } else {
