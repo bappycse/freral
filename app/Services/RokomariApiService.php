@@ -38,6 +38,7 @@ class RokomariApiService
      */
     public function getAccessToken(): string
     {
+		dd($this->baseUrl, $this->apiKey, $this->apiSecret);
         if (Cache::has('rokomari_access_token')) {
             return Cache::get('rokomari_access_token');
         }
