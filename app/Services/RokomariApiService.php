@@ -38,12 +38,12 @@ class RokomariApiService
      */
     public function getAccessToken(): string
     {
-		Log::info('API credentials', [
-			'base_url' => $this->baseUrl,
-			'api_key' => $this->apiKey,
-			'api_secret' => $this->apiSecret,
-		]);
-		
+        Log::info('Rokomari Config Values:', [
+            'baseUrl' => $this->baseUrl,
+            'apiKey' => $this->apiKey,
+            'apiSecret' => $this->apiSecret,
+        ]);
+
         if (Cache::has('rokomari_access_token')) {
             return Cache::get('rokomari_access_token');
         }
@@ -65,7 +65,12 @@ class RokomariApiService
         ]);
 
         if ($response->failed()) {
-            throw new \Exception("Failed to generate token from Rokomari: " . $response->body());
+            $message = "Failed to generate token from Rokomari: " . $response->body();
+            Log::error($message, [
+                'url' => $this->baseUrl,
+                'headers' => $response->headers(),
+                'status' => $response->status(),
+            ]);
         }
 
         $data = $response->json()['data'];
