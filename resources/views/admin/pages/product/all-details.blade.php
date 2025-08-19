@@ -188,7 +188,7 @@
                                                     <h3 class="bold">Warehouse Quantity</h3>
                                                     <div class="table-responsive">
                                                         <table
-                                                            class="table table-bordered table-striped table-condensed dfTable three-columns">
+                                                            class="table table-bordered table-striped table-condensed dfTable warehous-info-table three-columns">
                                                             <thead>
                                                                 <tr>
                                                                     <th>Warehouse Name dd</th>
@@ -2329,8 +2329,8 @@
     {{-- End Insert Modal --}}
 @endsection
 <style>
-    .dfTable th,
-    .dfTable td {
+    .warehous-info-table th,
+    .warehous-info-table td {
         text-align: center;
         width: calc(100% / 6); /* 6 columns → 100/6 = ~16.66% */
         white-space: nowrap;   /* prevents text wrapping */
