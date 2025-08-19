@@ -1,0 +1,18 @@
+pipelines:
+  branches:
+    main:
+      - step:
+          name: Build and Deploy
+          image: node:18
+          script:
+            - sudo npm install
+            - sudo npm run build
+            - pipe: atlassian/ssh-run:0.2.7
+              variables:
+                SSH_USER: ubuntu
+                SERVER: 52.221.140.164
+                COMMAND: >
+                  cd /var/www/html/suadmin &&
+                  sudo git pull origin main &&
+                  sudo composer install --no-dev &&
+                  sudo php artisan migrate --force

@@ -3147,7 +3147,7 @@ class SaleController extends Controller
         // return $amount;
     }*/
 
-    public function sales_get_total_amount_quantity(Request $request)
+   /* public function sales_get_total_amount_quantity(Request $request)
     {
         $cart_list = $request->session()->get('cart_product_list', []);
         //return response()->json(['cart_list' => $cart_list]);
@@ -3160,6 +3160,7 @@ class SaleController extends Controller
             'adminsaleing_price' => 0,
             'discount' => 0,
         ];
+		//return $cart_list;
 
         // Process each item in the cart
         foreach ($cart_list as $item) {
@@ -3167,20 +3168,22 @@ class SaleController extends Controller
             $item_offer_price = $item['offer_price'] ?? 0;
             $item_sale_quantity = $item['sale_quantity'] ?? 0;
             $item_admin_price = $item['adminsaleing_price'] ?? 0;
+            $offer_start_date = $item['offer_start_date'] ?? 0;
+            $offer_end_date = $item['offer_end_date'] ?? 0;
 
             $data['unit_price'] += $item_price;
             $data['offer_price'] += $item_offer_price;
             $data['sale_quantity'] += $item_sale_quantity;
 
             // Calculate discount
-            if ($item_offer_price > 0 && $item_admin_price == 0) {
+            if ($item_offer_price > 0 && $item_admin_price == 0 && $offer_start_date<= strtotime(date('Y-m-d')) && $offer_end_date>= strtotime(date('Y-m-d'))) {
                 $data['discount'] += ($item_price - $item_offer_price) * $item_sale_quantity;
             }
 
             // Calculate sale amount
             if ($item_admin_price > 0) {
                 $data['sale_amount'] += $item_sale_quantity * $item_admin_price;
-            } elseif ($item_offer_price > 0) {
+            } elseif ($item_offer_price > 0 && $offer_start_date<= strtotime(date('Y-m-d')) && $offer_end_date>= strtotime(date('Y-m-d'))) {
                 $data['sale_amount'] += $item_sale_quantity * $item_offer_price;
             } else {
                 $data['sale_amount'] += $item_sale_quantity * $item_price;
@@ -3189,7 +3192,63 @@ class SaleController extends Controller
 
         // Return calculated data
         return response()->json($data);
+    }*/
+	public function sales_get_total_amount_quantity(Request $request)
+{
+    $cart_list = $request->session()->get('cart_product_list', []);
+
+    // Initialize data
+    $data = [
+        'sale_quantity' => 0,
+        'sale_amount' => 0,
+        'unit_price' => 0,
+        'offer_price' => 0,
+        'adminsaleing_price' => 0,
+        'discount' => 0,
+    ];
+
+    $today = strtotime(date('Y-m-d'));
+
+    foreach ($cart_list as $item) {
+        $item_price = $item['price'] ?? 0;
+        $item_offer_price = $item['offer_price'] ?? 0;
+        $item_sale_quantity = $item['sale_quantity'] ?? 0;
+        $item_admin_price = $item['adminsaleing_price'] ?? 0;
+
+        // Convert offer dates safely
+        $offer_start_date = !empty($item['offer_start_date']) ? strtotime($item['offer_start_date']) : null;
+        $offer_end_date   = !empty($item['offer_end_date']) ? strtotime($item['offer_end_date']) : null;
+
+        // Total quantities
+        $data['sale_quantity'] += $item_sale_quantity;
+
+        // Total base & offer price (multiplied by quantity)
+        $data['unit_price'] += $item_price * $item_sale_quantity;
+        $data['offer_price'] += $item_offer_price * $item_sale_quantity;
+
+        // Discount logic
+        if ($item_offer_price > 0 && $item_admin_price == 0 
+            && $offer_start_date && $offer_end_date 
+            && $offer_start_date <= $today && $offer_end_date >= $today) {
+            
+            $data['discount'] += ($item_price - $item_offer_price) * $item_sale_quantity;
+        }
+
+        // Sale amount logic
+        if ($item_admin_price > 0) {
+            $data['sale_amount'] += $item_sale_quantity * $item_admin_price;
+        } elseif ($item_offer_price > 0 && $offer_start_date && $offer_end_date 
+            && $offer_start_date <= $today && $offer_end_date >= $today) {
+            
+            $data['sale_amount'] += $item_sale_quantity * $item_offer_price;
+        } else {
+            $data['sale_amount'] += $item_sale_quantity * $item_price;
+        }
     }
+
+    return response()->json($data);
+}
+
 
 
 	// public function sales_cart_product_delete(Request $request)
