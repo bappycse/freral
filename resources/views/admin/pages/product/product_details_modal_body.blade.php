@@ -83,12 +83,12 @@
                     <tr>
                         <td>Last Purchase Cost</td>
                         <td>
-                            <strong> 
+                            <strong>
 								@if($result->last_cost_price=='' || $result->last_cost_price==0.00)
-									{{ $result->cost_price }} 
+									{{ $result->cost_price }}
 								@else
 								{{ $result->last_cost_price }}
-								@endif	
+								@endif
 							</strong>
                         </td>
                     </tr>
@@ -123,6 +123,8 @@
                                 <th>Quantity (Racks)</th>
                                 <th>Sale Price</th>
                                 <th>Sale&nbsp;Price <small>(Eurasia)</small></th>
+                                <th>Offer Price</th>
+                                <th>Offer End Date</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -133,6 +135,12 @@
                                         <td class="text-center"><strong>{{ $item->quantity }}</strong></td>
                                         <td class="text-center"><strong>{{ $item->price }}</strong></td>
                                         <td class="text-center"><strong>{{ $item->price_2 }}</strong></td>
+                                        <td class="text-center">
+                                            <strong>{{ $item->offer_price ? $item->offer_price : '' }}</strong>
+                                        </td>
+                                        <td class="text-center">
+                                            <strong> {{ $item->offer_end_date ? \Carbon\Carbon::parse($item->offer_end_date)->format('d-m-Y') : '' }}</strong>
+                                        </td>
                                     </tr>
                                 @endif
                             @empty
@@ -191,3 +199,12 @@
         </div>
     </div>
 </div>
+
+<style>
+    .dfTable th,
+    .dfTable td {
+        text-align: center;
+        width: calc(100% / 6); /* 6 columns → 100/6 = ~16.66% */
+        white-space: nowrap;   /* prevents text wrapping */
+    }
+</style>
