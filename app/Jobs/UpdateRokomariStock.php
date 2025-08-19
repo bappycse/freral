@@ -9,6 +9,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Psr\SimpleCache\InvalidArgumentException;
 
 class UpdateRokomariStock implements ShouldQueue
 {
@@ -29,6 +30,7 @@ class UpdateRokomariStock implements ShouldQueue
     /**
      * Execute the job.
      * @throws ConnectionException
+     * @throws InvalidArgumentException
      */
     public function handle(): void
     {

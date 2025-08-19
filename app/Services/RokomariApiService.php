@@ -26,7 +26,7 @@ class RokomariApiService
     {
         $this->type = $type;
         $this->stockData = $stockData;
-        $this->baseUrl = config('services.rokomari.dev_url');
+        $this->baseUrl = config('services.rokomari.production_url');
         $this->apiKey = config('services.rokomari.api_key');
         $this->apiSecret = config('services.rokomari.secret_Key');
     }
@@ -38,6 +38,12 @@ class RokomariApiService
      */
     public function getAccessToken(): string
     {
+        Log::info('Rokomari Config Values:', [
+            'baseUrl' => $this->baseUrl,
+            'apiKey' => $this->apiKey,
+            'apiSecret' => $this->apiSecret,
+        ]);
+
         if (Cache::has('rokomari_access_token')) {
             return Cache::get('rokomari_access_token');
         }
@@ -49,7 +55,7 @@ class RokomariApiService
      * @throws ConnectionException
      * @throws \Exception
      */
-    protected function generateToken(): string
+    protected function generateToken(): ?string
     {
         $response = Http::withHeaders([
             'Accept' => 'application/json',
@@ -59,10 +65,24 @@ class RokomariApiService
         ]);
 
         if ($response->failed()) {
-            throw new \Exception("Failed to generate token from Rokomari: " . $response->body());
+            $message = "Failed to generate token from Rokomari: " . $response->body();
+            Log::error($message, [
+                'url' => $this->baseUrl,
+                'headers' => $response->headers(),
+                'status' => $response->status(),
+            ]);
+
+            return null;
         }
 
-        $data = $response->json()['data'];
+        $data = $response->json()['data'] ?? null;
+
+        if (!$data || !isset($data['accessToken'])) {
+            Log::error("Rokomari response missing accessToken", [
+                'response' => $response->json(),
+            ]);
+            return null;
+        }
 
         Cache::put('rokomari_access_token', $data['accessToken'], now()->addDays(7));
         Cache::put('rokomari_refresh_token', $data['refreshToken'], now()->addDays(7));
@@ -108,14 +128,39 @@ class RokomariApiService
     public function updateStockStatus()
     {
         $response = [];
-        $payload = [];
 
-        if ($this->type == 'purchase'){
-            $payload = [
+        $payloadMap = [
+            'purchase' => [
                 'hasVariation' => true,
-                'status' => "AVAILABLE",
-            ];
-        }
+                'status'       => 'AVAILABLE',
+            ],
+            'return' => [
+                'hasVariation' => true,
+                'status'       => 'AVAILABLE',
+            ],
+            'cancel' => [
+                'hasVariation' => true,
+                'status'       => 'AVAILABLE',
+            ],
+            'sales' => [
+                'hasVariation' => false,
+                'status'       => 'STOCK_OUT',
+            ],
+            'transfer' => [
+                'hasVariation' => false,
+                'status'       => 'STOCK_OUT',
+            ],
+            'return_transfer' => [
+                'hasVariation' => true,
+                'status'       => 'AVAILABLE',
+            ],
+        ];
+
+        $payload = $payloadMap[$this->type] ?? [
+            'hasVariation' => false,
+            'status'       => 'UNKNOWN',
+        ];
+
 
         if ($this->stockData) {
             foreach ($this->stockData as $item){
