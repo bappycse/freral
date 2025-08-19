@@ -124,6 +124,7 @@
                                 <th>Sale Price</th>
                                 <th>Sale&nbsp;Price <small>(Eurasia)</small></th>
                                 <th>Offer Price</th>
+                                <th>Offer Start Date</th>
                                 <th>Offer End Date</th>
                             </tr>
                         </thead>
@@ -137,6 +138,9 @@
                                         <td class="text-center"><strong>{{ $item->price_2 }}</strong></td>
                                         <td class="text-center">
                                             <strong>{{ $item->offer_price ? $item->offer_price : '' }}</strong>
+                                        </td>
+                                        <td class="text-center">
+                                            <strong> {{ $item->offer_start_date ? \Carbon\Carbon::parse($item->offer_start_date)->format('d-m-Y') : '' }}</strong>
                                         </td>
                                         <td class="text-center">
                                             <strong> {{ $item->offer_end_date ? \Carbon\Carbon::parse($item->offer_end_date)->format('d-m-Y') : '' }}</strong>

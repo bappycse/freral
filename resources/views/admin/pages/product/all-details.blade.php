@@ -196,6 +196,7 @@
                                                                     <th>Sale Price</th>
                                                                     <th>Sale&nbsp;Price (for&nbsp;Eurasia)</th>
                                                                     <th>Offer Price</th>
+                                                                    <th>Offer Start Date</th>
                                                                     <th>Offer End Date</th>
                                                                 </tr>
                                                             </thead>
@@ -216,6 +217,9 @@
                                                                             </td>
                                                                             <td class="text-center">
                                                                                 <strong>{{ $item->offer_price ? $item->offer_price : '' }}</strong>
+                                                                            </td>
+                                                                            <td class="text-center">
+                                                                                <strong> {{ $item->offer_start_date ? \Carbon\Carbon::parse($item->offer_start_date)->format('d-m-Y') : '' }}</strong>
                                                                             </td>
                                                                             <td class="text-center">
                                                                                 <strong> {{ $item->offer_end_date ? \Carbon\Carbon::parse($item->offer_end_date)->format('d-m-Y') : '' }}</strong>
@@ -2007,7 +2011,7 @@
                                                         <th> Date </th>
                                                         <th> Reference No </th>
                                                         <th> Warehouse </th>
-                                                        <th> Ceated By </th>
+                                                        <th> Created By </th>
                                                         <th> Note </th>
                                                         <th> Products </th>
                                                     </tr>
