@@ -21,7 +21,20 @@ pipelines:
               variables:
                 SSH_USER: ubuntu
                 SERVER: 52.221.140.164
-                SSH_KEY: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDTinRhLVkmyRX1tFDv3zEprGQhPbgFp/IkD7XDnfOBTLVDAv8dsmZ4cMMAawOs+gZCoXP63BpbjQJJfkf1htTsHKuZeTXzreKL55L3lRb+5e04RHrQD1JOFBYtcAz1C8vRxaVsiIE8VYtzUfQAEi7hQgfG+KNERJ/+708ngKidGE6iSUKkzcAWSLC51S81PCmrgiZdGc+OtIGMu0gL4DX7ILrLXV7jtWVZ4MeEtZz6UbEHr8a7TjEbLBfYZCJQnIHuypV+vqagOXaFjNck/CZUBB/GXpPleAG6knA24C1p1aUNtqx+Os9LaMrhf8ONQPQzdkE6flnRXULJm4CXcRnN imported-openssh-key
+                SSH_KEY: 4GNmWJ1yinVFkysmp1U/zjW5QxGpvk5FP9xo/Ch8m2KuNZZnhbbgQBfFfrx8hTYL
+7628wIpe+X7giGxEb5pWkIQOTxpeDtnvv/U4jg0n8vmrMjtp40J+Q3KdINgedOJZ
+qB4gDbz0UO6S3bkrlW4dL0fnYtY0Wx71DUZYJdwtRBHXdg+hgZeaYI0SEx6KpVVY
+ydmpc8U0tLPHYiWGY4iixBUczJx9+RCoFywJZPOVKkox1mL1STJF2YfV5Vr72Qsx
+rPMpRBIgJ0TuLDk6SIBvRWzGge2LMTVXkKZbablV+JgmLu0GkxvJaNC++yx0XAIM
+5exjnWxZSXEAwKU4EeNvcMJ6uOnZMy8I/HIDaKnAtnnMImTFzX1jYVK8Mi/YH0MR
+OwRkdou0f2iMLqPtMgb4Z42811wjYmrMgPCWZm1jIWHyXK9VA0uPevkf4wLfEN7H
+UnNW+aPlunt/VnJLo8JGD48ECZzNOe8r2N+2YttL/cTPTLqxjLexJ3otZ/eWFLUJ
+TO/n1/erz2r23kq8dd4FPFn3tLbEmV8QS+yYJmmKQjmMENZWMTU1vIvibXYkEehu
+qf9QyM+9inwO4Aija6Ykd/Q3bxOPip49eEldUPg6AyRU4lUab5uUpVJOkd747v2j
+H/dXtWqIGWB3uTARbDajcXqLi0qZCMmcaejbq438ylv+ahW329nEmxecfLKOwGIT
+0/f/+gAtcpVLaPIYYxmzs16u0C/ii+eex9T2ydRvIQprxeJpJaZT6DM5h3mgo/ui
+VUhzYzMxI9qFJlaCgJnxmY+hxuUdE7e9JWYS89Jzi95zSTaT1qYZRbaKAjlzwzXy
+lQsZyQmI3LcY8JcMIpcNSzO6o8rD15r8p1TLdT8Wg1IFK52F4KAa1cjlU1QdCpf2
                 COMMAND: >
                   cd /var/www/html/suadmin &&
                   sudo git pull origin main &&
