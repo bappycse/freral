@@ -14,6 +14,7 @@ use App\Models\Supplier;
 use App\Models\SupplierPayment;
 use App\Models\TaxRate;
 use App\Models\Warehouse;
+use App\Services\kireibdApiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -421,7 +422,8 @@ class PurchaseController extends Controller
                 ];
 
                 //UpdateRokomariStock::dispatch('purchase', $update_stocks);
-               // UpdateWpStock::dispatch($update_stocks);
+                //UpdateWpStock::dispatch($update_stocks);
+                kireibdApiService::dispatch($update_stocks);
 
 				Product::where('id', $item['product_id'])->update([
 					'last_cost_price' => $item['purchase_cost']
