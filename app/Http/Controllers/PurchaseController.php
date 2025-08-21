@@ -399,8 +399,6 @@ class PurchaseController extends Controller
 			}
 
 			foreach ($purchase_items as $item) {
-
-
 				// SAFELY update or create ProductPrice record
 				$productPrice = ProductPrice::firstOrNew([
 					'product_id' => $item['product_id'],
@@ -421,9 +419,13 @@ class PurchaseController extends Controller
                     "stock" => $productPrice->quantity ?? '',
                 ];
 
-                //UpdateRokomariStock::dispatch('purchase', $update_stocks);
-                //UpdateWpStock::dispatch($update_stocks);
                 kireibdApiService::dispatch($update_stocks);
+
+                if ($item['warehouse_id'] == 1 && $productPrice->quantity == 0) {
+                    UpdateRokomariStock::dispatch('sales', $update_stocks);
+                    UpdateWpStock::dispatch($update_stocks);
+                    kireibdApiService::dispatch($update_stocks);
+                }
 
 				Product::where('id', $item['product_id'])->update([
 					'last_cost_price' => $item['purchase_cost']

@@ -384,8 +384,8 @@ class SaleController extends Controller
                         ];
 
                         if ($item['warehouse_id'] == 1 && $productPrice->quantity == 0) {
-                            //UpdateRokomariStock::dispatch('sales', $update_stocks);
-                            //UpdateWpStock::dispatch($update_stocks);
+                            UpdateRokomariStock::dispatch('sales', $update_stocks);
+                            UpdateWpStock::dispatch($update_stocks);
                         }
                     }
 
@@ -3227,19 +3227,19 @@ class SaleController extends Controller
         $data['offer_price'] += $item_offer_price * $item_sale_quantity;
 
         // Discount logic
-        if ($item_offer_price > 0 && $item_admin_price == 0 
-            && $offer_start_date && $offer_end_date 
+        if ($item_offer_price > 0 && $item_admin_price == 0
+            && $offer_start_date && $offer_end_date
             && $offer_start_date <= $today && $offer_end_date >= $today) {
-            
+
             $data['discount'] += ($item_price - $item_offer_price) * $item_sale_quantity;
         }
 
         // Sale amount logic
         if ($item_admin_price > 0) {
             $data['sale_amount'] += $item_sale_quantity * $item_admin_price;
-        } elseif ($item_offer_price > 0 && $offer_start_date && $offer_end_date 
+        } elseif ($item_offer_price > 0 && $offer_start_date && $offer_end_date
             && $offer_start_date <= $today && $offer_end_date >= $today) {
-            
+
             $data['sale_amount'] += $item_sale_quantity * $item_offer_price;
         } else {
             $data['sale_amount'] += $item_sale_quantity * $item_price;
