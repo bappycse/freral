@@ -54,4 +54,10 @@ return [
         'secret_Key' => env('WP_SECRET_KEY'),
     ],
 
+    'kireibd' => [
+        'production_url' => env('KIREIBD_API_PRODUCTION_URL'),
+        'api_key' => env('KIREIBD_API_KEY'),
+        'secret_Key' => env('KIREIBD_SECRET_KEY'),
+    ],
+
 ];
