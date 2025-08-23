@@ -26,10 +26,12 @@ class kireibdApiService
     public function updateProductStock(array $data)
     {
         if ($data){
-            foreach ($data as $item){
+            foreach ($data as $item)
+            {
                 $response = Http::withHeaders([
                     'Accept' => 'application/json',
-                    'X-API-KEY' =>  $this->apiSecret
+                    'App-ID' =>  $this->apiKey,
+                    'Secret-Key' =>  $this->apiSecret
                 ])->post($this->baseUrl . '/update-stock', $item);
 
                 $body = $response->json();
