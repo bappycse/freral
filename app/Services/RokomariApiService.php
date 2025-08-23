@@ -65,7 +65,7 @@ class RokomariApiService
             'apiSecret' => $this->apiSecret,
         ]);
 
-        Log::info('Rokomari Config Values:', [$this->baseUrl]);
+        Log::info('Rokomari Config Values: create token', [$response]);
         if ($response->failed()) {
             $message = "Failed to generate token from Rokomari: " . $response->body();
             Log::error($message, [
@@ -111,6 +111,8 @@ class RokomariApiService
             'apiKey'       => $this->apiKey,
             'refreshToken' => $refreshToken,
         ]);
+
+        Log::info('Rokomari Config Values: refresh token', [$response]);
 
         if ($response->failed()) {
             return $this->generateToken();
@@ -168,6 +170,7 @@ class RokomariApiService
             Log::info('Rokomari Config Values:', [$this->baseUrl]);
             foreach ($this->stockData as $item){
                 $url = "{$this->baseUrl}/v1/business/products/{$item['sku']}/edit-status";
+                Log::info('Rokomari Config Values:', [$url]);
                 $response = Http::withHeaders([
                     'Accept' => 'application/json',
                     'Authorization' => $this->generateToken(),
