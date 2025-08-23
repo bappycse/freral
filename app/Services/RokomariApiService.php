@@ -161,7 +161,6 @@ class RokomariApiService
             'status'       => 'UNKNOWN',
         ];
 
-
         if ($this->stockData) {
             foreach ($this->stockData as $item){
                 $url = "{$this->baseUrl}/v1/business/products/{$item['sku']}/edit-status";

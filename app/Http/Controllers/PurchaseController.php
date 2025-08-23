@@ -426,12 +426,9 @@ class PurchaseController extends Controller
 
                 // dispatch after commit
                 DB::afterCommit(function () use ($update_stocks, $item, $productPrice) {
+                    UpdateRokomariStock::dispatch('sales', $update_stocks);
+                    UpdateWpStock::dispatch($update_stocks);
                     UpdateKireibdStock::dispatch($update_stocks);
-
-                    if ($item['warehouse_id'] == 1 && $productPrice->quantity == 0) {
-                        UpdateRokomariStock::dispatch('sales', $update_stocks);
-                        UpdateWpStock::dispatch($update_stocks);
-                    }
                 });
 
                 Product::where('id', $item['product_id'])->update([

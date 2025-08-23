@@ -25,10 +25,9 @@ class WpApiService
      */
     public function updateProductStock(array $data)
     {
-        $response = [];
-
         if ($data){
-            foreach ($data as $item){
+            foreach ($data as $item)
+            {
                 $response = Http::withHeaders([
                     'Accept' => 'application/json',
                     'X-API-KEY' =>  $this->apiSecret
