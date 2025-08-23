@@ -59,7 +59,10 @@ class RokomariApiService
     protected function generateToken(): ?string
     {
         $response = Http::withHeaders([
-            'Accept' => 'application/json',
+            'Accept'        => 'application/json, text/plain, */*',
+            'User-Agent'    => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0 Safari/537.36',
+            'Referer'       => 'https://www.rokomari.com/',
+            'Origin'        => 'https://www.rokomari.com',
         ])->post($this->baseUrl . '/auth/business/create-token', [
             'apiKey'    => $this->apiKey,
             'apiSecret' => $this->apiSecret,
