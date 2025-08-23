@@ -45,4 +45,27 @@ class WpApiService
             }
         }
     }
+
+    public function updateProduct(array $data)
+    {
+        if ($data){
+            foreach ($data as $item)
+            {
+                $response = Http::withHeaders([
+                    'Accept' => 'application/json',
+                    'X-API-KEY' =>  $this->apiSecret
+                ])->post($this->baseUrl . '/wp-json/awsds/v3/update-product', $item);
+
+                $body = $response->json();
+                $message = $body['message'] ?? 'No message returned';
+
+                if ($response->failed()) {
+                    Log::warning("WP API Update Product:" .  $message);
+                    return $body;
+                }
+
+                Log::info("WP API Update Product:" .  $message);
+            }
+        }
+    }
 }
