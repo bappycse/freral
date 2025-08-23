@@ -16,8 +16,10 @@ use App\Models\SupplierPayment;
 use App\Models\TaxRate;
 use App\Models\Warehouse;
 use App\Services\kireibdApiService;
+use App\Services\RokomariApiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\DB;
 use PDF;
@@ -426,7 +428,9 @@ class PurchaseController extends Controller
 
                 // dispatch after commit
                 DB::afterCommit(function () use ($update_stocks, $item, $productPrice) {
-                    UpdateRokomariStock::dispatch('sales', $update_stocks);
+                    $tokenData = (new RokomariApiService('sales', $update_stocks))->getRokomariToken();
+                    Log::info('Generate Token', [$tokenData]);
+                    //UpdateRokomariStock::dispatch('sales', $update_stocks);
                     UpdateWpStock::dispatch($update_stocks);
                     UpdateKireibdStock::dispatch($update_stocks);
                 });

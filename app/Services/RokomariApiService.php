@@ -216,4 +216,43 @@ class RokomariApiService
 
         return $response->json();
     }
+
+    public function getRokomariToken()
+    {
+        $url = "https://www.rokomari.com/api/auth/business/create-token";
+
+        $payload = json_encode([
+            "apiKey"    => $this->apiKey,
+            "apiSecret" => $this->apiSecret,
+        ]);
+
+        $ch = curl_init($url);
+
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'Content-Type: application/json',
+            'Accept: application/json',
+        ]);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
+
+        $response = curl_exec($ch);
+
+        if (curl_errno($ch)) {
+            \Log::error('cURL error: ' . curl_error($ch));
+            curl_close($ch);
+            return null;
+        }
+
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        Log::info('Rokomari API Response', [
+            'status' => $httpCode,
+            'body'   => $response,
+        ]);
+
+        return json_decode($response, true);
+    }
+
 }
