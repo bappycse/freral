@@ -109,7 +109,10 @@ class RokomariApiService
         }
 
         $response = Http::withHeaders([
-            'Accept' => 'application/json',
+            'Accept'        => 'application/json, text/plain, */*',
+            'User-Agent'    => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0 Safari/537.36',
+            'Referer'       => 'https://www.rokomari.com/',
+            'Origin'        => 'https://www.rokomari.com',
         ])->post($this->baseUrl . '/auth/business/refresh-token', [
             'apiKey'       => $this->apiKey,
             'refreshToken' => $refreshToken,
@@ -175,7 +178,10 @@ class RokomariApiService
                 $url = "{$this->baseUrl}/v1/business/products/{$item['sku']}/edit-status";
                 Log::info('Rokomari Config Values:', [$url]);
                 $response = Http::withHeaders([
-                    'Accept' => 'application/json',
+                    'Accept'        => 'application/json, text/plain, */*',
+                    'User-Agent'    => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0 Safari/537.36',
+                    'Referer'       => 'https://www.rokomari.com/',
+                    'Origin'        => 'https://www.rokomari.com',
                     'Authorization' => $this->generateToken(),
                 ])->put($url, $payload);
 
@@ -190,7 +196,10 @@ class RokomariApiService
                     $this->getAccessToken();
 
                     $response = Http::withHeaders([
-                        'Accept' => 'application/json',
+                        'Accept'        => 'application/json, text/plain, */*',
+                        'User-Agent'    => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0 Safari/537.36',
+                        'Referer'       => 'https://www.rokomari.com/',
+                        'Origin'        => 'https://www.rokomari.com',
                         'Authorization' => $this->generateToken(),
                     ])->put($url, $payload);
 
