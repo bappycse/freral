@@ -360,18 +360,18 @@ class SaleController extends Controller
                         DB::commit();
 
                         return redirect()->route('admin.sales.index')
-                            ->with('success', 'Product Sale Successfully!!!');
+                            ->with('success', 'Sale Completed Successfully');
                     } else {
                         DB::rollBack();
-                        return redirect()->route('admin.sales.add')->with("error", "sku $sku_list Out of Stock recently!!!");
+                        return redirect()->route('admin.sales.add')->with("error", "sku $sku_list Out of Stock recently");
                     }
                 } else {
                     DB::rollBack();
-                    return redirect()->back()->with('error', 'Plese add minimum one items !!!');
+                    return redirect()->back()->with('error', 'Please add minimum one items');
                 }
             } catch (\Throwable $e) {
                 DB::rollBack();
-                return redirect()->back()->with('error', 'Something went wrong! ' . $e->getMessage());
+                return redirect()->back()->with('error', 'Something went wrong' . $e->getMessage());
             }
     }
 
