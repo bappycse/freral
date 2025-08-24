@@ -347,9 +347,15 @@ class SaleController extends Controller
                                 ];
 
                                 if ($item['warehouse_id'] == 1 && $productPrice->quantity <= 5) {
-                                    UpdateRokomariStock::dispatch('sales', $update_stocks);
-                                    UpdateWpStock::dispatch($update_stocks);
-                                    UpdateKireibdStock::dispatch($update_stocks);
+                                    if ($productPrice->quantity == 0) {
+                                        UpdateRokomariStock::dispatch('sales', $update_stocks);
+                                        UpdateWpStock::dispatch($update_stocks);
+                                        UpdateKireibdStock::dispatch($update_stocks);
+                                    } else {
+                                        UpdateRokomariStock::dispatch('notify', $update_stocks);
+                                        UpdateWpStock::dispatch($update_stocks);
+                                        UpdateKireibdStock::dispatch($update_stocks);
+                                    }
                                 }
                             }
                         }

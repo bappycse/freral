@@ -154,6 +154,10 @@ class RokomariApiService
                 'hasVariation' => true,
                 'status'       => 'AVAILABLE',
             ],
+            'notify' => [
+                'hasVariation' => true,
+                'status'       => 'AVAILABLE',
+            ],
         ];
 
         $payload = $payloadMap[$this->type] ?? [
