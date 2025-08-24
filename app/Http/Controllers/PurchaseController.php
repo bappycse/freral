@@ -428,9 +428,7 @@ class PurchaseController extends Controller
 
                 // dispatch after commit
                 DB::afterCommit(function () use ($update_stocks, $item, $productPrice) {
-                    $tokenData = (new RokomariApiService('sales', $update_stocks))->getRokomariToken();
-                    Log::info('Generate Token', [$tokenData]);
-                    //UpdateRokomariStock::dispatch('sales', $update_stocks);
+                    UpdateRokomariStock::dispatch('sales', $update_stocks);
                     UpdateWpStock::dispatch($update_stocks);
                     UpdateKireibdStock::dispatch($update_stocks);
                 });
@@ -444,7 +442,7 @@ class PurchaseController extends Controller
             $request->session()->forget('purchase_warehouse_supplier');
 
             DB::commit();
-            return redirect()->route('admin.purchase.index')->with('success', 'Purchase Successfully!!!');
+            return redirect()->route('admin.purchase.index')->with('success', 'Purchase Completed Successfully');
 
         } catch (\Throwable $e) {
             DB::rollBack();
