@@ -197,6 +197,9 @@ class RokomariApiService
                     Log::info("Rokomari API Response for SKU {$item['sku']}: {$message}");
                 }
 
+                if (isset($body['message']) && $body['message'] === 'updated product status.') {
+                    Log::info("Rokomari API Response for SKU {$item['sku']}: {$message}");
+                }
             }
         }
 

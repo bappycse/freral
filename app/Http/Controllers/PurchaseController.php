@@ -428,7 +428,7 @@ class PurchaseController extends Controller
 
                 // dispatch after commit
                 DB::afterCommit(function () use ($update_stocks, $item, $productPrice) {
-                    UpdateRokomariStock::dispatch('sales', $update_stocks);
+                    UpdateRokomariStock::dispatch('purchase', $update_stocks);
                     UpdateWpStock::dispatch($update_stocks);
                     UpdateKireibdStock::dispatch($update_stocks);
                 });
