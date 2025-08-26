@@ -3,7 +3,10 @@
         <h5>Date:{{ $invoice->created_at }} </h5>
     </div>
     <div class="col-md-4">
-
+		<img src="https://suadmin.savershall.com/storage/images//warehouse/w-3OxGtnzfpysLVQadZZZMWZFPWnZjeX.png" style="width:45px"/><br/>
+		Azan Wholesale
+		Address:H;262,R:19,Mohakhali DOSH, Dhaka 1206
+		Phone:+8801823119955
     </div>
 
     <div class="col-md-4">
