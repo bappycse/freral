@@ -34,10 +34,7 @@ class UpdateRokomariStock implements ShouldQueue
      */
     public function handle(): void
     {
-        $rokomariAPI = new RokomariApiService(
-            $this->type,
-            $this->stockData
-        );
-        $rokomariAPI->updateStockStatus();
+        $rokomariAPI = new RokomariApiService();
+        $rokomariAPI->updateStockStatus($this->type, $this->stockData);
     }
 }

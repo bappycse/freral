@@ -47,27 +47,23 @@ class kireibdApiService
         }
     }
 
-    public function updateProduct(array $data)
+    public function updateProduct($data): void
     {
         if ($data){
-            foreach ($data as $item)
-            {
-                $response = Http::withHeaders([
-                    'Accept' => 'application/json',
-                    'App-ID' =>  $this->apiKey,
-                    'Secret-Key' =>  $this->apiSecret
-                ])->post($this->baseUrl . '/update-product', $item);
+            $response = Http::withHeaders([
+                'Accept' => 'application/json',
+                'App-ID' =>  $this->apiKey,
+                'Secret-Key' =>  $this->apiSecret
+            ])->post($this->baseUrl . '/products/update', $data);
 
-                $body = $response->json();
-                $message = $body['message'] ?? 'No message returned';
+            $body = $response->json();
+            $message = $body['message'] ?? 'No message returned';
 
-                if ($response->failed()) {
-                    Log::warning("kireibd API Update Product:" .  $message);
-                    return $body;
-                }
-
-                Log::info("kireibd API Update Product:" .  $message);
+            if ($response->failed()) {
+                Log::warning("kireibd API Update Product:" .  $message);
             }
+
+            Log::info("kireibd API Update Product:" .  $message);
         }
     }
 }

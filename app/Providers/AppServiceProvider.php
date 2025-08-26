@@ -31,11 +31,11 @@ class AppServiceProvider extends ServiceProvider
 		}
 		Paginator::useBootstrap();
 
-        $this->app->singleton(ProductPriceObserver::class, function ($app) {
+        /*$this->app->singleton(ProductPriceObserver::class, function ($app) {
             return new ProductPriceObserver($app->make(ApiService::class));
         });
 
-        ProductPrice::observe(ProductPriceObserver::class);
+        ProductPrice::observe(ProductPriceObserver::class);*/
 
     }
 }

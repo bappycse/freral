@@ -13,19 +13,9 @@ class RokomariApiService
     protected $baseUrl;
     protected $apiKey;
     protected $apiSecret;
-    /**
-     * @var mixed
-     */
-    private $stockData;
-    /**
-     * @var mixed
-     */
-    private $type;
 
-    public function __construct($type, $stockData)
+    public function __construct()
     {
-        $this->type = $type;
-        $this->stockData = $stockData;
         $this->baseUrl = config('services.rokomari.production_url');
         $this->apiKey = config('services.rokomari.api_key');
         $this->apiSecret = config('services.rokomari.secret_Key');
@@ -125,7 +115,7 @@ class RokomariApiService
      * @throws \Exception
      * @throws InvalidArgumentException
      */
-    public function updateStockStatus()
+    public function updateStockStatus($type, $stockData)
     {
         $response = [];
 
@@ -160,13 +150,13 @@ class RokomariApiService
             ],
         ];
 
-        $payload = $payloadMap[$this->type] ?? [
+        $payload = $payloadMap[$type] ?? [
             'hasVariation' => false,
             'status'       => 'UNKNOWN',
         ];
 
-        if ($this->stockData) {
-            foreach ($this->stockData as $item){
+        if ($stockData) {
+            foreach ($stockData as $item){
                 $url = "{$this->baseUrl}/v1/business/products/{$item['sku']}/edit-status";
 
                 $response = Http::withHeaders([
@@ -208,5 +198,54 @@ class RokomariApiService
         }
 
         return $response->json();
+    }
+
+    /**
+     * @throws InvalidArgumentException
+     * @throws ConnectionException
+     */
+    public function updateProductPrice($data): void
+    {
+        if ($data) {
+            $data['price'] = $data['wholesale_price'] ?? 0;
+            $data['hasVariation'] = false;
+
+            $url = "{$this->baseUrl}/v1/business/products/{$data['sku']}/edit-price";
+
+            $response = Http::withHeaders([
+                'Accept'        => 'application/json, text/plain, */*',
+                'User-Agent'    => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0 Safari/537.36',
+                'Referer'       => 'https://www.rokomari.com/',
+                'Origin'        => 'https://www.rokomari.com',
+                'Authorization' => $this->generateToken(),
+            ])->put($url, $data);
+
+            $body = $response->json();
+            $message = $body['message'] ?? 'No message returned';
+            // Handle invalid token
+            if (isset($body['message']) && $body['message'] === 'Invalid authorization token') {
+                Cache::forget('rokomari_access_token');
+                $this->getAccessToken();
+
+                $response = Http::withHeaders([
+                    'Accept'        => 'application/json, text/plain, */*',
+                    'User-Agent'    => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0 Safari/537.36',
+                    'Referer'       => 'https://www.rokomari.com/',
+                    'Origin'        => 'https://www.rokomari.com',
+                    'Authorization' => $this->generateToken(),
+                ])->put($url, $data);
+
+                $retryBody = $response->json();
+                Log::warning("Rokomari API Retried for SKU {$data['sku']}: " . ($retryBody['message'] ?? 'No message'));
+            }
+
+            if (isset($body['message']) && $body['message'] === 'No such product found.') {
+                Log::info("Rokomari API Response for SKU {$data['sku']}: {$message}");
+            }
+
+            if (isset($body['message']) && $body['message'] === 'updated product price.') {
+                Log::info("Rokomari API Response for SKU {$data['sku']}: {$message}");
+            }
+        }
     }
 }
