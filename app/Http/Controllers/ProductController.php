@@ -699,6 +699,7 @@ class ProductController extends Controller
                 $update_product = [
                     'id' => $product_model->id,
                     'product_id' => $product_model->id,
+                    "supplier" => "AzanWholeSale",
                     'name' => $product_model->name,
                     'sku' => $product_model->sku,
                     'mrp_price' => $newPriceWarehouse1,
@@ -709,7 +710,7 @@ class ProductController extends Controller
                 $product_model->productPrices()->createMany($data['prices']);
 
                 WpProductUpdate::dispatch($update_product);
-                //KireibdProductUpdate::dispatch($update_product);
+                KireibdProductUpdate::dispatch($update_product);
                 RokomariProductUpdate::dispatch('update', $update_product);
             }
         }
