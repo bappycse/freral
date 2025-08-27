@@ -1569,7 +1569,8 @@ class ProductController extends Controller
 
 	private function prepareProductData($product_details, $sale_quantity, $sale_price, $web_id, $type, $customer_id, $warehouse_id)
 	{
-		$is_web_2 = ($web_id == 2);
+		//$is_web_2 = ($web_id == 2);
+		$is_web_2 = ($web_id === 2 || $web_id === "2");
        if ($warehouse_id == 1) {
 			
 			$sales_price = $type == 3 ? $sale_price : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
