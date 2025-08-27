@@ -103,6 +103,7 @@
 		</tr>
 	@endif
 @empty
+@endforelse
 	<tr>
 		<td colspan="6"></td>
 		<td>Delivery Amount:</td>
@@ -112,4 +113,3 @@
 	<tr>
 		<td colspan="11" class="text-center">No Data Found</td>
 	</tr>
-@endforelse
