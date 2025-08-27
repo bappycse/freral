@@ -3836,22 +3836,22 @@ class SaleController extends Controller
                         ->where('warehouse_id', $item->warehouse_id)
                         ->increment('quantity', $item->quantity);
 
-                    $productPrice = ProductPrice::where('product_id', $item['product_id'])
-                        ->where('warehouse_id', $item['warehouse_id'])->first();
+                    $stockQty = ProductPrice::where('product_id', $item['product_id'])
+                        ->where('warehouse_id', $item['warehouse_id'])->value('quanti');
 
                     $update_stocks[] = [
+                        "id" => $item->product_id,
                         "sku" => $product->sku ?? '',
                         "supplier" => 'AzanWholeSale',
                         "name" => $product->name ?? '',
                         "price" => $product->price_2 ?? '',
                         "wholesale_price" => $product->wholesale_price ?? '',
-                        "stock" => $productPrice->quantity ?? '',
+                        "stock" => $stockQty ?? '',
                     ];
 
-                    if ($item['warehouse_id'] == 1 && $productPrice->quantity == 0) {
-                        UpdateRokomariStock::dispatch('cancel', $update_stocks);
-                        UpdateWpStock::dispatch($update_stocks);
-                    }
+                    UpdateRokomariStock::dispatch('cancel', $update_stocks);
+                    UpdateKireibdStock::dispatch($update_stocks);
+                    UpdateWpStock::dispatch($update_stocks);
                 }
 
 			}
