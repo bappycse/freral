@@ -58,14 +58,14 @@
                 <td><strong>{{ number_format($total_amount, 2) }}</strong></td>
             </tr>
 			<tr>
-				<td colspan="5"></td>
-				<td>Delivery Amount:</td>
-				<td>{{ $invoice->delivery_amount }}</td>
+				<td colspan="4"></td>
+				<td colspan="2"><strong>Delivery Amount:</strong></td>
+				<td><strong>{{ $invoice->delivery_amount }}</strong></td>
 			</tr>
 			<tr>
-				<td colspan="5"></td>
-				<td>Total:</td>
-				<td>{{ $total_amount + $invoice->delivery_amount}}</td>
+				<td colspan="4"></td>
+				<td colspan="2"><strong>Total:</strong></td>
+				<td><strong>{{ $total_amount + $invoice->delivery_amount}}</strong></td>
 			</tr>
         </tfoot>
     </table>
