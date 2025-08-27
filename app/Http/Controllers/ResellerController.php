@@ -1068,6 +1068,7 @@ class ResellerController extends Controller
             'reseller_id' => $request->reseller_id,
             'sale_ids' => $selected_order_ids, // Store the comma-separated order IDs
             'date' => Carbon::today()->toDateString(),
+            'delivery_amount' => $request->deliver_amount,
         ];
 		
 		// Create the reseller payment entry
