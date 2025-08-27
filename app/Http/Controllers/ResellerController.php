@@ -1052,7 +1052,7 @@ class ResellerController extends Controller
 	
 	public function reseller_store_invoice(Request $request)
     {
-        return $request;
+        //return $request;
 		// Validate the request
         $this->validate($request, [
             'reseller_id' => 'required',
@@ -1069,7 +1069,7 @@ class ResellerController extends Controller
             'reseller_id' => $request->reseller_id,
             'sale_ids' => $selected_order_ids, // Store the comma-separated order IDs
             'date' => Carbon::today()->toDateString(),
-            'delivery_amount' => $request->delivery_amount,
+            'delivery_amount' => $request->deliver_amount
         ];
 		
 		// Create the reseller payment entry
