@@ -3803,63 +3803,69 @@ class SaleController extends Controller
     }
     public function change_order_status(Request $request)
     {
-        //return $request->order_id;
-        //dd($request->all());
-        $productOrder = ProductOrder::findOrFail($request->order_id);
-        //return $productOrder;
-        $order_items =  ProductOrderItem::where('product_order_id', $request->order_id)->get();
+        DB::beginTransaction();
 
-        //return $order_items;
+        try {
+            $productOrder = ProductOrder::findOrFail($request->order_id);
+            $order_items = ProductOrderItem::where('product_order_id', $request->order_id)->get();
 
-        // if ($request->order_status == 0) {
-            // foreach ($order_items  as $item) {
-                // ProductPrice::where('product_id', $item->product_id)
-                    // ->where('warehouse_id', $item->warehouse_id)
-                    // ->increment('quantity', $item->quantity);
-            // }
-        // }
-
-		if ($request->order_status == 0) {
-            foreach ($order_items  as $item) {
-                $productPrice = ProductPrice::where('product_id', $item['product_id'])
-                    ->where('warehouse_id', $item['warehouse_id'])->first();
-
-                if ($item->product_type == '3') {
-                    $comboProducts = ComboProduct::where('combo_product_id', $item->product_id)->get();
-                   foreach ($comboProducts as $comboProduct) {
-                    ProductPrice::where('product_id', $comboProduct->product_id)
+            if ($request->order_status == 0) {
+                foreach ($order_items as $item) {
+                    $productPrice = ProductPrice::where('product_id', $item->product_id)
                         ->where('warehouse_id', $item->warehouse_id)
-                        ->increment('quantity', $item->quantity);
-                   }
-                } else {
-                    ProductPrice::where('product_id', $item->product_id)
-                        ->where('warehouse_id', $item->warehouse_id)
-                        ->increment('quantity', $item->quantity);
+                        ->first();
 
-                    $stockQty = ProductPrice::where('product_id', $item['product_id'])
-                        ->where('warehouse_id', $item['warehouse_id'])->value('quanti');
+                    if ($item->product_type == '3') {
+                        $comboProducts = ComboProduct::where('combo_product_id', $item->product_id)->get();
+                        foreach ($comboProducts as $comboProduct) {
+                            ProductPrice::where('product_id', $comboProduct->product_id)
+                                ->where('warehouse_id', $item->warehouse_id)
+                                ->increment('quantity', $item->quantity);
+                        }
+                    } else {
+                        ProductPrice::where('product_id', $item->product_id)
+                            ->where('warehouse_id', $item->warehouse_id)
+                            ->increment('quantity', $item->quantity);
 
-                    $update_stocks[] = [
-                        "id" => $item->product_id,
-                        "sku" => $product->sku ?? '',
-                        "supplier" => 'AzanWholeSale',
-                        "name" => $product->name ?? '',
-                        "price" => $product->price_2 ?? '',
-                        "wholesale_price" => $product->wholesale_price ?? '',
-                        "stock" => $stockQty ?? '',
-                    ];
+                        $product_quantity = ProductPrice::where('product_id', $item->product_id)
+                            ->where('warehouse_id', $item->warehouse_id)
+                            ->value('quantity');
 
-                    UpdateRokomariStock::dispatch('cancel', $update_stocks);
-                    UpdateKireibdStock::dispatch($update_stocks);
-                    UpdateWpStock::dispatch($update_stocks);
+
+                        $product = Product::find($item->product_id);
+
+                        $update_stocks[] = [
+                            "id" => $item->product_id,
+                            "sku" => $product->sku ?? '',
+                            "supplier" => 'AzanWholeSale',
+                            "name" => $product->name ?? '',
+                            "price" => $product->price_2 ?? '',
+                            "wholesale_price" => $product->wholesale_price ?? '',
+                            "stock" => $product_quantity ?? '',
+                        ];
+
+                        // Only dispatch if warehouse=1 and previous stock was 0
+                        if ($item->warehouse_id == 1 && $productPrice->quantity == 0) {
+                            UpdateRokomariStock::dispatch('cancel', $update_stocks);
+                            UpdateKireibdStock::dispatch($update_stocks);
+                            UpdateWpStock::dispatch($update_stocks);
+                        }
+                    }
                 }
+            }
 
-			}
-	   }
+            // Update order status
+            $productOrder->update([
+                'order_status' => $request->order_status
+            ]);
 
-        $productOrder->update(array('order_status' => $request->order_status));
+            DB::commit();
 
-        return back()->with('success', 'Change Order Status Successfully!');
+            return back()->with('success', 'Change Order Status Successfully');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Failed to update order status: ' . $e->getMessage());
+        }
     }
     public function sales_orderaddressmodal(Request $request)
     {

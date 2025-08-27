@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\UpdateKireibdStock;
 use App\Jobs\UpdateRokomariStock;
 use App\Jobs\UpdateWpStock;
 use App\Models\Customer;
@@ -396,8 +397,6 @@ class ReturnController extends Controller
                 'created_by' => Auth::id(),
             ]);
 
-            // return  $product_return;
-            // Create return items
             $product_return->product_return_item()->createMany($return_items);
 
             // Update inventory and order status
@@ -407,8 +406,8 @@ class ReturnController extends Controller
                     ->where('warehouse_id', $item['warehouse_id'])
                     ->firstOrFail();
 
-                // Update inventory based on product type
-                if ($item['product_type'] == 3) { // Combo product
+
+                if ($item['product_type'] == 3) {
                     $combo_products = ComboProduct::where('combo_product_id', $item['product_id'])->get();
                     foreach ($combo_products as $combo_item) {
                         ProductPrice::where('product_id', $combo_item['product_id'])
@@ -425,6 +424,7 @@ class ReturnController extends Controller
                         ->increment('quantity', $item['quantity']);
 
                     $update_stocks[] = [
+                        "id" => $product->id,
                         "sku" => $product->sku ?? '',
                         "supplier" => 'AzanWholeSale',
                         "name" => $product->name ?? '',
@@ -434,8 +434,9 @@ class ReturnController extends Controller
                     ];
 
                     if ($item['warehouse_id'] == 1 && $productPrice->quantity == 0) {
-                        //UpdateRokomariStock::dispatch('transfer', $update_stocks);
-                        //UpdateWpStock::dispatch($update_stocks);
+                        UpdateRokomariStock::dispatch('transfer', $update_stocks);
+                        UpdateKireibdStock::dispatch($update_stocks);
+                        UpdateWpStock::dispatch($update_stocks);
                     }
                 }
 
@@ -468,8 +469,7 @@ class ReturnController extends Controller
                 $order->decrement('due', $shipping_charge);
             }
 
-            // return $grand_total_amount;
-           // Update customer payment if amount was returned
+
             if ($grand_total_amount > 0) {
                 $updatedPayments = []; // To track updated payments
 

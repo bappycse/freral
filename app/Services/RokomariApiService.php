@@ -207,7 +207,7 @@ class RokomariApiService
     public function updateProductPrice($data): void
     {
         if ($data) {
-            $data['price'] = $data['wholesale_price'] ?? 0;
+            $data['wholesalePrice'] = $data['wholesale_price'] ?? 0;
             $data['hasVariation'] = false;
 
             $url = "{$this->baseUrl}/v1/business/products/{$data['sku']}/edit-price";
