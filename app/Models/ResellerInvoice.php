@@ -21,6 +21,7 @@ class ResellerInvoice extends Model
         'order_item_id',
         'reseller_store_id',
         'reseller_invoice_id',
+		'delivery_amount',
         'date',
     ];
 
