@@ -102,6 +102,12 @@
 
 		</tr>
 	@endif
+	<tr>
+		<td colspan="6"></td>
+		<td>Delivery Amount:</td>
+		<td><input type="number" name="deliver_amount" value=""></td>
+		<td></td>
+	</tr>
 @empty
 	<tr>
 		<td colspan="11" class="text-center">No Data Found</td>
