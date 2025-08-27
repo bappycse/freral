@@ -10,9 +10,9 @@ pipelines:
           script:
             - pipe: atlassian/ssh-run:0.4.2
               variables:
-                SSH_USER: $SERVER_USER
-                SERVER: $SERVER_IP
-                SSH_KEY: $SERVER_SSH_KEY
+                SSH_USER: ubuntu
+                SERVER: 52.221.140.164
+                SSH_KEY: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDTinRhLVkmyRX1tFDv3zEprGQhPbgFp/IkD7XDnfOBTLVDAv8dsmZ4cMMAawOs+gZCoXP63BpbjQJJfkf1htTsHKuZeTXzreKL55L3lRb+5e04RHrQD1JOFBYtcAz1C8vRxaVsiIE8VYtzUfQAEi7hQgfG+KNERJ/+708ngKidGE6iSUKkzcAWSLC51S81PCmrgiZdGc+OtIGMu0gL4DX7ILrLXV7jtWVZ4MeEtZz6UbEHr8a7TjEbLBfYZCJQnIHuypV+vqagOXaFjNck/CZUBB/GXpPleAG6knA24C1p1aUNtqx+Os9LaMrhf8ONQPQzdkE6flnRXULJm4CXcRnN LightsailDefaultKeyPair
                 COMMAND: >
                   cd /var/www/html/suadmin &&
                   git pull origin main &&

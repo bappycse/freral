@@ -49,6 +49,7 @@
                     <td>{{ $orderDetail_data['total_amount'] }}</td>
                 </tr>
             @endforeach
+			
         </tbody>
         <tfoot>
             <tr>
@@ -56,6 +57,16 @@
                 <td><strong>{{ $total_qty }}</strong></td>
                 <td><strong>{{ number_format($total_amount, 2) }}</strong></td>
             </tr>
+			<tr>
+				<td colspan="4"></td>
+				<td colspan="2"><strong>Delivery Amount:</strong></td>
+				<td><strong>{{ number_format($invoice->delivery_amount,2) }}</strong></td>
+			</tr>
+			<tr>
+				<td colspan="4"></td>
+				<td colspan="2"><strong>Total:</strong></td>
+				<td><strong>{{ number_format(($total_amount + $invoice->delivery_amount),2)}}</strong></td>
+			</tr>
         </tfoot>
     </table>
 

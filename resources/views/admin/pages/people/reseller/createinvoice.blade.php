@@ -206,9 +206,15 @@
                                                     @endif
                                                 @empty
                                                     <tr>
-                                                        <td colspan="11" class="text-center">No Data Found</td>
+                                                        <td colspan="9" class="text-center">No Data Found</td>
                                                     </tr>
                                                 @endforelse
+													<tr>
+														<td colspan="6"></td>
+														<td>Delivery Amount:</td>
+														<td><input type="number" name="delivery_amount" value=""></td>
+														<td></td>
+													</tr>
 
                                             </tbody>
                                             {{--<tfoot class="">
