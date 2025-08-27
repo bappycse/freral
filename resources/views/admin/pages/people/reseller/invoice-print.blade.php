@@ -64,10 +64,15 @@
 
     {{-- <div id="printableArea">
         <div class="col-md-4" style="text-align: left;">
+			<img src="https://suadmin.savershall.com/storage/images//warehouse/w-3OxGtnzfpysLVQadZZZMWZFPWnZjeX.png" style="width:45px"/><br/>
+			Azan Wholesale</br/>
+			Address:H;262,R:19,Mohakhali DOSH, Dhaka 1206</br/>
+			Phone:+8801823119955
             <h6>Date:{{ $invoice->date }} </h6>
+			
         </div>
         <div class="col-md-4">
-
+			
         </div>
 
         <div class="col-md-4" style="text-align: right;">
@@ -154,6 +159,8 @@
     <div id="printableArea">
         <div class="row">
             <div class="col-md-4">
+				<img src="https://suadmin.savershall.com/storage/images//warehouse/w-3OxGtnzfpysLVQadZZZMWZFPWnZjeX.png" style="width:45px"/><br/>
+				Phone:+8801823119955
                 <h5>Date:{{ $invoice->created_at->format('d/m/Y') }} </h5>
             </div>
             <div class="col-md-4">
