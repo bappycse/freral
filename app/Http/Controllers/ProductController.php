@@ -1579,9 +1579,9 @@ class ProductController extends Controller
 			$last_cost_price = $product_details->last_cost_price;
        } else {
         
-			$price = '';//$product_details->price; 
-			$sales_price = '';//$product_details->price; 
-			$offer_price = '';//$product_details->offer_price;
+			$price = 0;//$product_details->price; 
+			$sales_price = 0;//$product_details->price; 
+			$offer_price = 0;//$product_details->offer_price;
 			$last_cost_price = $product_details->last_cost_price;
        }
        
