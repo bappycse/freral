@@ -17,11 +17,11 @@ class ResellerInvoice extends Model
         'biller_id',
         'product_id',
         'sale_ids',
+		'delivery_amount',
         'order_id',
         'order_item_id',
         'reseller_store_id',
         'reseller_invoice_id',
-		'delivery_amount',
         'date',
     ];
 
