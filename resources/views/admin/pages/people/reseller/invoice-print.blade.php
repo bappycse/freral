@@ -159,6 +159,8 @@
     <div id="printableArea">
         <div class="row">
             <div class="col-md-4">
+				<img src="https://suadmin.savershall.com/storage/images//warehouse/w-3OxGtnzfpysLVQadZZZMWZFPWnZjeX.png" style="width:45px"/><br/>
+				Phone:+8801823119955
                 <h5>Date:{{ $invoice->created_at->format('d/m/Y') }} </h5>
             </div>
             <div class="col-md-4">

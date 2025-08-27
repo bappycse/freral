@@ -4,29 +4,18 @@ pipelines:
   branches:
     main:
       - step:
-          name: Savershall Suadmin
+          name: Deploy Laravel App
           caches:
             - composer
           script:
-            # Install dependencies
-            #- apt-get update && apt-get install -y unzip git openssh-client libzip-dev libpng-dev
-            #- docker-php-ext-install pdo_mysql zip bcmath gd
-
-            # Install composer
-            #- curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-            #- composer install --no-dev --optimize-autoloader
-
-            # Connect to server & deploy
             - pipe: atlassian/ssh-run:0.4.2
               variables:
-                SSH_USER: ubuntu
-                SERVER: 52.221.140.164
-                SSH_KEY: ssh-rsa 2048 SHA256:rEylTXfxZH00svtllCOUnPwyqEPnbt7fT+iyoKQpS3o
+                SSH_USER: $SERVER_USER
+                SERVER: $SERVER_IP
+                SSH_KEY: $SERVER_SSH_KEY
                 COMMAND: >
                   cd /var/www/html/suadmin &&
                   git pull origin main &&
-                  composer install --no-dev --optimize-autoloader &&
-                  php artisan migrate --force &&
                   php artisan cache:clear &&
                   php artisan config:clear &&
                   php artisan optimize:clear

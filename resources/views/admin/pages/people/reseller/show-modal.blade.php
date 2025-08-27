@@ -1,8 +1,6 @@
 <div id="printableArea">
     <div class="col-md-4">
 	<img src="https://suadmin.savershall.com/storage/images//warehouse/w-3OxGtnzfpysLVQadZZZMWZFPWnZjeX.png" style="width:45px"/><br/>
-		Azan Wholesale</br/>
-		Address:H;262,R:19,Mohakhali DOSH, Dhaka 1206</br/>
 		Phone:+8801823119955</br/>
         <h5>Date:{{ $invoice->created_at }} </h5>
 		
