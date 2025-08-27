@@ -256,7 +256,7 @@ class ProductController extends Controller
                 }
                 $data['prices'] = $pp;
 
-                Log::info($data);
+                //Log::info($data);
                 $request->session()->put('product',  $data);
                 break;
 
@@ -1570,18 +1570,19 @@ class ProductController extends Controller
 	private function prepareProductData($product_details, $sale_quantity, $sale_price, $web_id, $type, $customer_id, $warehouse_id)
 	{
 		$is_web_2 = ($web_id == 2);
-       if ($warehouse_id == 2 || $warehouse_id == 3 || $warehouse_id == 6) {
-			$price = $product_details->price; 
-			$sales_price = $product_details->price; 
-			$offer_price = $product_details->offer_price;
+       if ($warehouse_id == 1) {
+			
+			$sales_price = $type == 3 ? $sale_price : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
+
+			$offer_price = $type == 3 ? 0 : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
+			$price=$is_web_2 ? $product_details->price_2 : $product_details->price; 
 			$last_cost_price = $product_details->last_cost_price;
        } else {
-        $sales_price = $type == 3 ? $sale_price : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
-
-        $offer_price = $type == 3 ? 0 : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
-        $price=$is_web_2 ? $product_details->price_2 : $product_details->price; 
-		$last_cost_price = $product_details->last_cost_price;
         
+			$price = '';//$product_details->price; 
+			$sales_price = '';//$product_details->price; 
+			$offer_price = '';//$product_details->offer_price;
+			$last_cost_price = $product_details->last_cost_price;
        }
        
 
