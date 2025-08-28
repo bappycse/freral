@@ -124,6 +124,14 @@ class RokomariApiService
                 'hasVariation' => true,
                 'status'       => 'AVAILABLE',
             ],
+            'purchase_delete' => [
+                'hasVariation' => true,
+                'status'       => 'STOCK_OUT',
+            ],
+            'purchase_return' => [
+                'hasVariation' => true,
+                'status'       => 'STOCK_OUT',
+            ],
             'return' => [
                 'hasVariation' => true,
                 'status'       => 'AVAILABLE',
