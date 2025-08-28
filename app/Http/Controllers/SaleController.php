@@ -345,6 +345,7 @@ class SaleController extends Controller
                                     "wholesale_price" => $product->wholesale_price ?? '',
                                     "stock" => $productPrice->quantity ?? '',
                                 ];
+                                //dd('sfwrwerwe');
 
                                 if ($item['warehouse_id'] == 1 && $productPrice->quantity <= 5) {
                                     if ($productPrice->quantity == 0) {
@@ -2391,12 +2392,6 @@ class SaleController extends Controller
 
     public function update(Request $request, $id)
     {
-
-        // return $request->all();
-
-        // return response()->json($request->session()->get('update_cart_product_list'));
-
-
         $total_qty = $request->quantity1;
         $sub_total = $request->sub_total_amount;
         $shipping = $request->shipping_charge ? $request->shipping_charge : 0;
@@ -3065,30 +3060,52 @@ class SaleController extends Controller
 
     public function destroy($id)
     {
-        $order = ProductOrder::with('order_items')->findOrFail($id);
-        ProductOrder::destroy($id);
+        DB::transaction(function () use ($id) {
+            $order = ProductOrder::with('order_items')->findOrFail($id);
 
-        // foreach ($order->order_items  as $item) {
-        //     ProductPrice::where('product_id', $item->product_id)
-        //         ->where('warehouse_id', $item->warehouse_id)
-        //         ->increment('quantity', $item->quantity);
-        // }
-        foreach ($order->order_items as $item) {
-            if($item['product_type']==3){
-                $combo_products=ComboProduct::where('combo_product_id',$item['product_id'])->get();
-                foreach($combo_products as $combo_item_data){
-                    ProductPrice::where('product_id', $combo_item_data['product_id'])
-                    ->where('warehouse_id', $item['warehouse_id'])
-                    ->increment('quantity', $item['quantity']);
+            $order->delete();
+
+            foreach ($order->order_items as $item) {
+                if ($item->product_type == 3) {
+                    // Handle combo products
+                    $combo_products = ComboProduct::where('combo_product_id', $item->product_id)->get();
+
+                    foreach ($combo_products as $combo_item_data) {
+                        ProductPrice::where('product_id', $combo_item_data->product_id)
+                            ->where('warehouse_id', $item->warehouse_id)
+                            ->increment('quantity', $item->quantity);
+                    }
+                } else {
+                    // Normal products
+                    $product = Product::find($item->product_id);
+
+                    $productPrice = ProductPrice::where('product_id',$item->product_id)
+                        ->where('warehouse_id', $item->warehouse_id)->first();
+
+                    ProductPrice::where('product_id', $item->product_id)
+                        ->where('warehouse_id', $item->warehouse_id)
+                        ->increment('quantity', $item->quantity);
+
+                    $update_stocks[] = [
+                        "id" => $item->product_id,
+                        "sku" => $product->sku ?? '',
+                        "supplier" => 'AzanWholeSale',
+                        "name" => $product->name ?? '',
+                        "price" => $product->price_2 ?? '',
+                        "wholesale_price" => $product->wholesale_price ?? '',
+                        "stock" => $productPrice->quantity ?? '',
+                    ];
+
+                    if ($item['warehouse_id'] == 1 && $productPrice->quantity == 0) {
+                        UpdateRokomariStock::dispatch('sales_delete', $update_stocks);
+                        UpdateKireibdStock::dispatch($update_stocks);
+                        UpdateWpStock::dispatch($update_stocks);
+                    }
                 }
-            }else{
-                ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
-                ->increment('quantity', $item['quantity']);
             }
+        });
 
-        }
-        return redirect()->back()->with('error', 'Purchase Deleted successfully!');
+        return redirect()->back()->with('error', 'Sales Deleted successfully');
     }
 
   /*  public function sales_get_total_amount_quantity(Request $request)
