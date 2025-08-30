@@ -457,7 +457,7 @@
                                                             <li>
                                                                 <a class="" href="#"
                                                                     onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit();}">
-                                                                    <i class="fa fa-trash-o"></i> @php  $item->order_status  @endphp Delete Sales @php echo $item->order_status  @endphp
+                                                                    <i class="fa fa-trash-o"></i> @php  $item->order_status  @endphp Delete Sales
                                                                 </a>
                                                                 <form method="POST" id="delete-form-{{ $item->id }}"
                                                                     action="{{ route('admin.sales.destroy', [$item->id]) }}">
