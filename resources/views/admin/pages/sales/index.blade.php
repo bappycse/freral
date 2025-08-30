@@ -45,7 +45,7 @@
                             <li class="divider"></li>
                         </ul>
                     </li>
-					
+
                     <li class="dropdown">
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i
                                 class="icon fa fa-building-o tip" data-placement="left" title=""
@@ -68,12 +68,12 @@
 						</a>
 						<ul class="dropdown-menu pull-right tasks-menus" style="height:250px;overflow-y: auto;padding: 0px 10px;" role="menu" aria-labelledby="dLabel">
 							<li>
-								<input 
-									type="text" 
-									id="resellerSearch" 
-									class="form-control" 
-									placeholder="Search Reseller..." 
-									style="margin: 10px; width: 90%;" 
+								<input
+									type="text"
+									id="resellerSearch"
+									class="form-control"
+									placeholder="Search Reseller..."
+									style="margin: 10px; width: 90%;"
 									onkeyup="filterResellers(event)" />
 							</li>
 							<li class="divider"></li>
@@ -447,16 +447,17 @@
                                                             </li>
                                                         @endif
                                                         @if (
-                                                            $item->payment_status == 1 ||
+                                                                $item->order_status == 0 ||
+                                                                $item->payment_status == 1 ||
                                                                 $item->payment_status == 2 ||
                                                                 $item->order_status == 4 ||
                                                                 $item->order_status == 5 ||
-                                                                $item->order_status == 6)
+                                                                $item->order_status == 6 )
                                                         @else
                                                             <li>
                                                                 <a class="" href="#"
                                                                     onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit();}">
-                                                                    <i class="fa fa-trash-o"></i> Delete Product
+                                                                    <i class="fa fa-trash-o"></i> @php  $item->order_status  @endphp Delete Sales
                                                                 </a>
                                                                 <form method="POST" id="delete-form-{{ $item->id }}"
                                                                     action="{{ route('admin.sales.destroy', [$item->id]) }}">
@@ -465,7 +466,6 @@
                                                                 </form>
                                                             </li>
                                                         @endif
-
                                                     </ul>
                                                 </div>
                                             </div>
@@ -802,12 +802,12 @@
                         </div>`;
                 $("#credit_card").html(ht);
             } else if (paid_by == 'Cheque') {
-                ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>   
+                ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>
                 <input name="cheque_no" type="number" id="cheque_no" class="form-control cheque_no" required placeholder="Enter Cheque Number">
                             </div>`;
                 $("#credit_card").html(ht);
             } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
-                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>   
+                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>
                 <input name="mobile_banking" type="number" id="mobile_banking" class="form-control" required placeholder="Enter Transaction Number">
                             </div>`;
                 $("#credit_card").html(ht);
@@ -842,7 +842,7 @@
                     alert("server not responding....");
                 })
         }
-		
+
 		function maxValue() {
 			const amountInput = document.getElementById('amount');
 			const max = parseFloat(amountInput.max);

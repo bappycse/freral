@@ -8,8 +8,6 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li class="active">Add Return</li>
-                <li class="right_log hidden-xs"> Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021
-                        15:11 )</span> </li>
             </ul>
         </div>
     </div>

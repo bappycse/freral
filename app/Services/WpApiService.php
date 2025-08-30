@@ -19,16 +19,12 @@ class WpApiService
         $this->apiSecret = config('services.wp.secret_Key');
     }
 
-    /**
-     * @throws ConnectionException
-     * @throws \Exception
-     */
-    public function updateProductStock(array $data)
-    {
-        $response = [];
 
+    public function updateProductStock($data):void
+    {
         if ($data){
-            foreach ($data as $item){
+            foreach ($data as $item)
+            {
                 $response = Http::withHeaders([
                     'Accept' => 'application/json',
                     'X-API-KEY' =>  $this->apiSecret
@@ -39,11 +35,29 @@ class WpApiService
 
                 if ($response->failed()) {
                     Log::warning("WP API Response for SKU:" .  $message);
-                    return $body;
                 }
 
                 Log::info("WP API Response for SKU:" .  $message);
             }
+        }
+    }
+
+    public function updateProduct($data): void
+    {
+        if ($data){
+            $response = Http::withHeaders([
+                'Accept' => 'application/json',
+                'X-API-KEY' =>  $this->apiSecret
+            ])->post($this->baseUrl . '/wp-json/awsds/v3/update-product', $data);
+
+            $body = $response->json();
+            $message = $body['message'] ?? 'No message returned';
+
+            if ($response->failed()) {
+                Log::warning("WP API Update Product:" .  $message);
+            }
+
+            Log::info("WP API Update Product:" .  $message);
         }
     }
 }

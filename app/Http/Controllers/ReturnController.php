@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\UpdateKireibdStock;
 use App\Jobs\UpdateRokomariStock;
 use App\Jobs\UpdateWpStock;
 use App\Models\Customer;
@@ -97,9 +98,6 @@ class ReturnController extends Controller
 
     public function return_product(Request $request)
     {
-
-        // $request->session()->forget('return_product_order_data');
-
         $billers = Auth::user();
         $warehouses = Warehouse::where('status', 1)->orderBy('id', 'ASC')->get();
         $customers = Customer::orderBy('name', 'ASC')->get();
@@ -109,215 +107,12 @@ class ReturnController extends Controller
         return view('admin.pages.returns.add_return_product', compact('billers', 'warehouses', 'customers', 'products'));
     }
 
-
-    //update code
-    // public function store(Request $request)
-    // {
-
-
-    //     // return $request->all();
-
-    //     $shipping_charge = 0;
-
-    //     // return $request->product_id;
-    //     if ($request->product_id) {
-
-    //         $product_order_data = $request->session()->get('product_order_data');
-    //         $shipping_charge = ProductOrder::findOrFail($product_order_data[0]['product_order_id'])->shipping_charge ?? 0;
-
-    //         $total_qty = 0;
-    //         $total_amount = 0;
-
-    //         $test = '';
-    //         $grand_total_amount = 0;
-    //         $return_items = [];
-    //         foreach ($request->product_id as $key => $value) {
-    //             $product_id = $request->product_id[$key];
-
-    //             $return_item = [
-    //                 'warehouse_id' => $product_order_data[0]['warehouse_id'],
-    //                 'customer_id' => $product_order_data[0]['customer_id'],
-    //                 'product_id' => $request->product_id[$key],
-    //                 'product_name' => $request->product_name[$key],
-    //                 'product_sku' => $request->product_sku[$key],
-    //                 'product_type' => $request->product_type[$key],
-    //                 'brand_id' => $request->brand_id[$key],
-    //                 'product_size_id' => $request->product_size_id[$key],
-    //                 'product_color_id' => $request->product_color_id[$key],
-    //                 // 'cost_price' => $request->cost_price[$key],
-    //                 'unit_price' => $request->unit_price[$key],
-    //                 // 'unit_discount' => $request->unit_discount[$key],
-    //                 'price' => $request->price[$key],
-    //                 'quantity' => $request->quantity[$key],
-    //                 // 'total_discount' => $request->total_discount[$key],
-    //                 'total_amount' => $request->total_amount[$key],
-    //             ];
-    //             //return $request->product_id[$key];
-    //             //return $request->delete_check;
-    //             if (isset($request->delete_check[$product_id]) && $request->delete_check[$product_id] == 1) {
-    //                 // $test.=$product_id.'-'.$request->delete_check[$product_id].',';
-    //                 array_push($return_items, $return_item);
-    //                 $grand_total_amount += $request->total_amount[$key];
-    //                 $total_qty += $request->quantity[$key];
-    //             }
-    //         }
-    //         //return $test;
-
-    //         $product_return = [
-    //             'order_id' => $product_order_data[0]['product_order_id'],
-    //             'biller_id' => $request->biller_id,
-    //             'warehouse_id' => $product_order_data[0]['warehouse_id'],
-    //             'customer_id' => $product_order_data[0]['customer_id'],
-    //             'product_return_publish' => 1,
-    //             'total_qty' => $total_qty,
-    //             'total_amount' => $grand_total_amount,
-    //             'return_date' => $request->return_date,
-    //             'return_note' => $request->return_note,
-    //             'reson_for_cancellation' => $request->reson_for_cancellation,
-    //             'created_by' => Auth::user()->id,
-    //             // 'return_items'=>$return_items,
-    //         ];
-    //     }
-
-    //     $created_order = ProductReturn::create($product_return);
-    //     $created_order->product_return_item()->createMany($return_items);
-
-    //     foreach ($return_items as $item) {
-    //         // return  $item['product_id'];
-    //         $ord_item = ProductOrderItem::where('product_id', $item['product_id'])
-    //             ->where('product_order_id', $product_return['order_id'])
-    //             ->where('warehouse_id', $item['warehouse_id'])->first();
-
-    //         // ProductPrice::where('product_id', $item['product_id'])
-    //         //     ->where('warehouse_id', $item['warehouse_id'])
-    //         //     ->increment('quantity', $item['quantity']);
-
-
-    //         if ($item['product_type'] == 3) {
-    //             $combo_products = ComboProduct::where('combo_product_id', $item['product_id'])->get();
-    //             foreach ($combo_products as $combo_item_data) {
-    //                 ProductPrice::where('product_id', $combo_item_data['product_id'])
-    //                     ->where('warehouse_id', $item['warehouse_id'])
-    //                     ->increment('quantity', $item['quantity']);
-    //             }
-    //         } else {
-    //             ProductPrice::where('product_id', $item['product_id'])
-    //                 ->where('warehouse_id', $item['warehouse_id'])
-    //                 ->increment('quantity', $item['quantity']);
-    //         }
-
-
-
-    //         ProductOrderItem::where('product_id', $item['product_id'])
-    //             ->where('product_order_id', $product_return['order_id'])
-    //             ->where('warehouse_id', $item['warehouse_id'])
-    //             ->decrement('quantity', $item['quantity']);
-
-    //         ProductOrderItem::where('product_id', $item['product_id'])
-    //             ->where('product_order_id', $product_return['order_id'])
-    //             ->where('warehouse_id', $item['warehouse_id'])
-    //             ->decrement('total_amount', $item['total_amount']);
-
-    //         ProductOrderItem::where('product_id', $item['product_id'])
-    //             ->where('product_order_id', $product_return['order_id'])
-    //             ->where('warehouse_id', $item['warehouse_id'])
-    //             ->increment('return_quantity', $item['quantity']);
-
-    //         if ($ord_item->sale_quantity == $item['quantity']) {
-    //             ProductOrderItem::where('product_order_id', $product_return['order_id'])
-    //                 ->where('product_id', $item['product_id'])
-    //                 ->update(array('status' => 0));
-    //         }
-    //         if ($ord_item->sale_quantity > $item['quantity']) {
-    //             ProductOrderItem::where('product_order_id', $product_return['order_id'])
-    //                 ->where('product_id', $item['product_id'])
-    //                 ->update(array('status' => 2));
-    //         }
-    //     }
-
-    //     // $ord = ProductOrder::find($product_return['order_id']);
-    //     // if ($ord->total_qty == $product_return['total_qty']) {
-    //     //     ProductOrder::where('id', $product_return['order_id'])
-    //     //         ->update(array('order_status' => 0));
-    //     // }
-    //     // if ($ord->total_qty > $product_return['total_qty']) {
-    //     //     ProductOrder::where('id', $product_return['order_id'])
-    //     //         ->update(array('order_status' => 6));
-    //     // }
-
-    //     ProductOrder::where('id', $product_return['order_id'])
-    //         ->decrement('total_qty', $product_return['total_qty']);
-
-    //     ProductOrder::where('id', $product_return['order_id'])
-    //         ->decrement('total_amount', $product_return['total_amount']);
-
-    //     ProductOrder::where('id', $product_return['order_id'])
-    //         ->decrement('sub_total', $product_return['total_amount']);
-
-    //     ProductOrder::where('id', $product_return['order_id'])
-    //         ->decrement('grand_total', $product_return['total_amount']);
-
-    //     ProductOrder::where('id', $product_return['order_id'])
-    //         ->decrement('due', $product_return['total_amount']);
-
-
-    //     // add new
-    //     if ($request->deleveryChearge) {
-    //         ProductOrder::where('id', $product_return['order_id'])
-    //             ->decrement('shipping_charge', $shipping_charge);
-
-    //         ProductOrder::where('id', $product_return['order_id'])
-    //             ->decrement('grand_total', $shipping_charge);
-
-    //         ProductOrder::where('id', $product_return['order_id'])
-    //             ->decrement('due', $shipping_charge);
-    //     }
-
-
-    //     $product_order = ProductOrder::FindOrFail('order_id', $product_return['order_id']);
-
-    //     if ($total_amount > 0) {
-    //         $customerPayment = CustomerPayment::where('order_id', $ord_item[0]['order_id'])->first();
-    //         if ($customerPayment) {
-    //             $customerPayment->update([
-    //                 'amount' => $customerPayment->amount - $total_amount, // amount comes form $request->amount
-    //                 'note' => 'Updated payment for purchase return',
-    //             ]);
-
-    //             // edit_status 0 if customerPayment is updated
-    //             $product_order->update(['edit_status' => 0]);
-    //         }
-    //     }
-
-
-    //     $request->session()->forget('product_order_data');
-    //     return redirect()->route('admin.sales.index')->with('success', 'Product Return Successfully!!!');
-    // }
-
-
     public function store(Request $request)
     {
-       // return $request->all();
         try {
             DB::beginTransaction();
 
-            // Validate the request data
-            // $validated = $request->validate([
-                // 'product_id' => 'required|array',
-                // 'product_id.*' => 'required|integer',
-                // 'quantity' => 'required|array',
-                // 'quantity.*' => 'required|integer|min:1',
-                // 'amount' => 'required|array',
-                // 'amount.*' => 'numeric|min:0',
-                // 'return_date' => 'required|date',
-                // 'biller_id' => 'required|integer',
-                // 'payment_ids'=> 'required|array',
-                // 'payment_ids.*' => 'required|integer',
-
-            // ])
-
-
-			$validated = $request->validate([
+			$request->validate([
 				'product_id' => 'required|array',
 				'product_id.*' => 'required|numeric',
 				'quantity' => 'required|array',
@@ -396,8 +191,6 @@ class ReturnController extends Controller
                 'created_by' => Auth::id(),
             ]);
 
-            // return  $product_return;
-            // Create return items
             $product_return->product_return_item()->createMany($return_items);
 
             // Update inventory and order status
@@ -407,8 +200,7 @@ class ReturnController extends Controller
                     ->where('warehouse_id', $item['warehouse_id'])
                     ->firstOrFail();
 
-                // Update inventory based on product type
-                if ($item['product_type'] == 3) { // Combo product
+                if ($item['product_type'] == 3) {
                     $combo_products = ComboProduct::where('combo_product_id', $item['product_id'])->get();
                     foreach ($combo_products as $combo_item) {
                         ProductPrice::where('product_id', $combo_item['product_id'])
@@ -425,6 +217,7 @@ class ReturnController extends Controller
                         ->increment('quantity', $item['quantity']);
 
                     $update_stocks[] = [
+                        "id" => $product->id,
                         "sku" => $product->sku ?? '',
                         "supplier" => 'AzanWholeSale',
                         "name" => $product->name ?? '',
@@ -434,8 +227,9 @@ class ReturnController extends Controller
                     ];
 
                     if ($item['warehouse_id'] == 1 && $productPrice->quantity == 0) {
-                        //UpdateRokomariStock::dispatch('transfer', $update_stocks);
-                        //UpdateWpStock::dispatch($update_stocks);
+                        UpdateRokomariStock::dispatch('sales_return', $update_stocks);
+                        UpdateKireibdStock::dispatch($update_stocks);
+                        UpdateWpStock::dispatch($update_stocks);
                     }
                 }
 
@@ -468,8 +262,7 @@ class ReturnController extends Controller
                 $order->decrement('due', $shipping_charge);
             }
 
-            // return $grand_total_amount;
-           // Update customer payment if amount was returned
+
             if ($grand_total_amount > 0) {
                 $updatedPayments = []; // To track updated payments
 
