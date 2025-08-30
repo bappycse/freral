@@ -9,6 +9,11 @@ use App\Exports\ProductQuatationReportExport;
 use App\Exports\ProductReturnReportExport;
 use App\Exports\ProductSalesReportExport;
 use App\Exports\ProductTransferReportExport;
+use App\Jobs\KireibdProductUpdate;
+use App\Jobs\RokomariProductUpdate;
+use App\Jobs\UpdateKireibdStock;
+use App\Jobs\UpdateWpStock;
+use App\Jobs\WpProductUpdate;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Brand;
@@ -251,7 +256,7 @@ class ProductController extends Controller
 							'tier_quantity_three' => $request->tier_quantity_three[$key],
 						];
 					}
-                    
+
                     array_push($pp, $price);
                 }
                 $data['prices'] = $pp;
@@ -665,7 +670,9 @@ class ProductController extends Controller
         ]);
 
         $product_model = Product::find($id);
+        $oldWholesalePrice = $product_model->getOriginal('wholesale_price');
         $product_model->update($product);
+        $newWholesalePrice = $product_model->wholesale_price;
 
         if (isset($data['categories']) && $data['categories'] != []) {
             $brand = Brand::find($product['brand_id']);
@@ -678,12 +685,36 @@ class ProductController extends Controller
                 $product_model->categories()->attach($data['categories']);
             }
         }
+        $oldPriceWarehouse1 = $product_model->productPrices()
+            ->where('warehouse_id', 1)
+            ->value('price_2');
+
+
+
         if (isset($data['prices'])) {
-            $product_model->productPrices()->forcedelete();
-            $product_model->productPrices()->createMany($data['prices']);
+            $newPriceWarehouse1 = collect($data['prices'])
+                ->firstWhere('warehouse_id', 1)['price_2'] ?? null;
+
+            if ($oldPriceWarehouse1 != $newPriceWarehouse1 || $oldWholesalePrice != $newWholesalePrice ) {
+                $update_product = [
+                    'id' => $product_model->id,
+                    'product_id' => $product_model->id,
+                    "supplier" => "AzanWholeSale",
+                    'name' => $product_model->name,
+                    'sku' => $product_model->sku,
+                    'mrp_price' => $newPriceWarehouse1,
+                    'wholesale_price' => $newWholesalePrice,
+                ];
+
+                $product_model->productPrices()->forcedelete();
+                $product_model->productPrices()->createMany($data['prices']);
+
+                WpProductUpdate::dispatch($update_product);
+                KireibdProductUpdate::dispatch($update_product);
+                RokomariProductUpdate::dispatch('update', $update_product);
+            }
         }
-
-
+        //dd($oldPriceWarehouse1,$newPriceWarehouse1, "dd", $oldWholesalePrice,$newWholesalePrice);
 
         if (isset($data['images'])) {
             // dd($data['images']);
@@ -1023,7 +1054,7 @@ class ProductController extends Controller
 
 		if ($product_details) {
 			$cart_product_list = $request->session()->get('cart_product_list', []);
-			
+
 			$product_found = false;
 
 			foreach ($cart_product_list as &$item) {
@@ -1070,14 +1101,14 @@ class ProductController extends Controller
 				}
 				$new_product = $this->prepareProductData($product_details, $sale_quantity, $sale_price, $web_id, $type, $customer_id, $warehouse_id);
 				$cart_product_list[] = $new_product;
-                
+
                  $request->session()->put('cart_product_list', $cart_product_list);
                return response()->json($new_product);
 			}else{
 				$item['last_sl'] = $cart_product_list ? count($cart_product_list) : 0;
                 $request->session()->put('cart_product_list', $cart_product_list);
                 return response()->json($item);
-                
+
             }
 
 		} else {
@@ -1090,20 +1121,20 @@ class ProductController extends Controller
 		//$is_web_2 = ($web_id == 2);
 		$is_web_2 = ($web_id === 2 || $web_id === "2");
        if ($warehouse_id == 1) {
-			
+
 			$sales_price = $type == 3 ? $sale_price : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
 
 			$offer_price = $type == 3 ? 0 : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
-			$price=$is_web_2 ? $product_details->price_2 : $product_details->price; 
+			$price=$is_web_2 ? $product_details->price_2 : $product_details->price;
 			$last_cost_price = $product_details->last_cost_price;
        } else {
-        
-			$price = 0;//$product_details->price; 
-			$sales_price = 0;//$product_details->price; 
+
+			$price = 0;//$product_details->price;
+			$sales_price = 0;//$product_details->price;
 			$offer_price = 0;//$product_details->offer_price;
 			$last_cost_price = $product_details->last_cost_price;
        }
-       
+
 
 		return [
 			"product_id" => $product_details->product_id,

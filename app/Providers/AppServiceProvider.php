@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\ProductPrice;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
+use App\Observers\ProductPriceObserver;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -28,5 +30,12 @@ class AppServiceProvider extends ServiceProvider
 			\URL::forceScheme('https');
 		}
 		Paginator::useBootstrap();
+
+        /*$this->app->singleton(ProductPriceObserver::class, function ($app) {
+            return new ProductPriceObserver($app->make(ApiService::class));
+        });
+
+        ProductPrice::observe(ProductPriceObserver::class);*/
+
     }
 }
