@@ -18,8 +18,7 @@ class WpApiService
         $this->apiKey = config('services.wp.api_key');
         $this->apiSecret = config('services.wp.secret_Key');
     }
-
-
+	
     public function updateProductStock($data):void
     {
         if ($data){
