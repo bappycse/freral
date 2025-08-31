@@ -533,7 +533,6 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         $sdata = $request->session()->get('product');
-        //echo $sdata['sku'];exit;
 
         $product_model = Product::find($id);
         //print_r($product_model);exit;
@@ -571,14 +570,12 @@ class ProductController extends Controller
 
         $data['created_by'] = Auth::user()->id;
 
-        // file upload using trait//
         if ($request->hasfile('manual')) {
             $manual = $request->file('manual');
             $folder = 'files';
             $data['manual'] = $this->uploadLocal($manual, null, $folder);
         }
 
-        // multiple image upload using File trait//
 
         $data['images'] = [];
         if ($request->file('image')) {
@@ -608,18 +605,6 @@ class ProductController extends Controller
         } else {
             $data['images'] = [];
         }
-
-        // Log::info($data);
-
-        // dd($data['images']);
-
-        // if ($data['slug'] == null || $data['slug'] == '') {
-        // $data['slug'] = Str::slug($data['name']);
-        // $prd_slg = Product::where('slug',$data['slug'])->first();
-        // if ($prd_slg) {
-        // $data['slug'] = $data['sku'].Str::slug($data['name']);
-        // }
-        // }
 
         $product = Arr::only($data, [
             'product_type',
@@ -689,11 +674,12 @@ class ProductController extends Controller
             ->where('warehouse_id', 1)
             ->value('price_2');
 
-
-
         if (isset($data['prices'])) {
             $newPriceWarehouse1 = collect($data['prices'])
                 ->firstWhere('warehouse_id', 1)['price_2'] ?? null;
+
+            $product_model->productPrices()->forcedelete();
+            $product_model->productPrices()->createMany($data['prices']);
 
             if ($oldPriceWarehouse1 != $newPriceWarehouse1 || $oldWholesalePrice != $newWholesalePrice ) {
                 $update_product = [
@@ -706,23 +692,17 @@ class ProductController extends Controller
                     'wholesale_price' => $newWholesalePrice,
                 ];
 
-                $product_model->productPrices()->forcedelete();
-                $product_model->productPrices()->createMany($data['prices']);
-
                 WpProductUpdate::dispatch($update_product);
                 KireibdProductUpdate::dispatch($update_product);
                 RokomariProductUpdate::dispatch('update', $update_product);
             }
+
         }
-        //dd($oldPriceWarehouse1,$newPriceWarehouse1, "dd", $oldWholesalePrice,$newWholesalePrice);
 
         if (isset($data['images'])) {
-            // dd($data['images']);
-            // $product_model->productImages()->forcedelete();
             $product_model->productImages()->createMany($data['images']);
         }
 
-        // Log::info($data);
         $request->session()->forget('product');
         return redirect()->route('admin.products.index')->with('info', 'Product Updated successfully!');
     }
