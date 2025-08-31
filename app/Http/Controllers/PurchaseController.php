@@ -563,7 +563,11 @@ class PurchaseController extends Controller
             $purchase->delete();
 
             foreach ($purchase->purchase_items as $item) {
-                $product = Product::find($item->product_id);
+                $product = Product::with([
+                    'productPrices' => function ($query) use ($item) {
+                        $query->where('warehouse_id', $item->warehouse_id);
+                    }
+                ])->find($item->product_id);
 
                 ProductPrice::where('product_id', $item->product_id)
                     ->where('warehouse_id', $item->warehouse_id)
@@ -576,13 +580,13 @@ class PurchaseController extends Controller
                 $item->delete();
 
                 $update_stocks[] = [
-                    "id" =>  $product->id,
+                    "product_id" =>  $product->id,
                     "sku" => $product->sku ?? '',
                     "supplier" => 'AzanWholeSale',
                     "name" => $product->name ?? '',
-                    "price" => $product->price_2 ?? '',
+                    "price" => $product->productPrices->first()->price_2 ?? '',
                     "wholesale_price" => $product->wholesale_price ?? '',
-                    "stock" => $priceRow->quantity ?? '',
+                    "stock" => $product_qty ?? '',
                 ];
 
                 if ($product_qty == 0) {
