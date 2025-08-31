@@ -1071,6 +1071,7 @@ class ResellerController extends Controller
             'date' => Carbon::today()->toDateString(),
             'delivery_amount' => $request->delivery_amount
         ];
+		
 		//return $payment_data;
 		
 		// Create the reseller payment entry
