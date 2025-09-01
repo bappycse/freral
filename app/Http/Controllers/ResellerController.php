@@ -73,7 +73,7 @@ class ResellerController extends Controller
 
     public function create()
     {
-       return "testing reseller"; 
+       return "testing reseller for pipeline"; 
     }
 
 
