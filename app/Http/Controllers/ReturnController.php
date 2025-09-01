@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\BeautyHubUpdateStock;
 use App\Jobs\UpdateKireibdStock;
 use App\Jobs\UpdateRokomariStock;
 use App\Jobs\UpdateWpStock;
@@ -217,7 +218,7 @@ class ReturnController extends Controller
                         ->increment('quantity', $item['quantity']);
 
                     $update_stocks[] = [
-                        "id" => $product->id,
+                        "product_id" => $product->id,
                         "sku" => $product->sku ?? '',
                         "supplier" => 'AzanWholeSale',
                         "name" => $product->name ?? '',
@@ -230,6 +231,7 @@ class ReturnController extends Controller
                         UpdateRokomariStock::dispatch('sales_return', $update_stocks);
                         UpdateKireibdStock::dispatch($update_stocks);
                         UpdateWpStock::dispatch($update_stocks);
+                        BeautyHubUpdateStock::dispatch($update_stocks);
                     }
                 }
 

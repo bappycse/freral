@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\BeautyHubUpdateStock;
 use App\Jobs\UpdateKireibdStock;
 use App\Jobs\UpdateRokomariStock;
 use App\Jobs\UpdateWpStock;
@@ -286,7 +287,7 @@ class PurchaseReturnController extends Controller
                 $product = Product::find($item['product_id']);
 
                 $update_stocks[] = [
-                    "id" => $item['product_id'],
+                    "product_id" => $item['product_id'],
                     "sku" => $product->sku ?? '',
                     "supplier" => 'AzanWholeSale',
                     "name" => $product->name ?? '',
@@ -299,11 +300,10 @@ class PurchaseReturnController extends Controller
                    UpdateRokomariStock::dispatch('purchase_return', $update_stocks);
                    UpdateKireibdStock::dispatch($update_stocks);
                    UpdateWpStock::dispatch($update_stocks);
+                   BeautyHubUpdateStock::dispatch($update_stocks);
                 }
 			}
 
-
-			/* ---- 4d. Update master Purchase record ---- */
 			$purchase = Purchase::lockForUpdate()->findOrFail($returnPurchaseData[0]['purchase_id']);
 
 			$purchase->total_qty   = max(0, $purchase->total_qty   - $totalQty);
