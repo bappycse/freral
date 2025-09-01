@@ -20,7 +20,7 @@ class WpApiService
     }
 
 
-    public function updateProductStock($data):void
+    public function updateProductStock($data)
     {
         if ($data){
             foreach ($data as $item)
@@ -35,6 +35,7 @@ class WpApiService
 
                 if ($response->failed()) {
                     Log::warning("WP API Response for SKU:" .  $message);
+                    return $body;
                 }
 
                 Log::info("WP API Response for SKU:" .  $message);
@@ -42,7 +43,7 @@ class WpApiService
         }
     }
 
-    public function updateProduct($data): void
+    public function updateProduct($data)
     {
         if ($data){
             $response = Http::withHeaders([
@@ -55,6 +56,7 @@ class WpApiService
 
             if ($response->failed()) {
                 Log::warning("WP API Update Product:" .  $message);
+                return $body;
             }
 
             Log::info("WP API Update Product:" .  $message);

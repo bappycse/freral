@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\BeautyHubUpdateStock;
 use App\Jobs\UpdateKireibdStock;
 use App\Jobs\UpdateRokomariStock;
 use App\Jobs\UpdateWpStock;
@@ -278,6 +279,7 @@ class PurchaseController extends Controller
                     UpdateRokomariStock::dispatch('purchase', $update_stocks);
                     UpdateWpStock::dispatch($update_stocks);
                     UpdateKireibdStock::dispatch($update_stocks);
+                    BeautyHubUpdateStock::dispatch($update_stocks);
                 });
 
                 Product::where('id', $item['product_id'])->update([
@@ -551,11 +553,6 @@ class PurchaseController extends Controller
             ->with('success', 'Purchase Update Successfully!!!');
     }
 
-
-
-
-
-
     public function destroy($id)
     {
         DB::transaction(function () use ($id) {
@@ -593,6 +590,7 @@ class PurchaseController extends Controller
                     UpdateRokomariStock::dispatch('purchase_delete', $update_stocks);
                     UpdateKireibdStock::dispatch($update_stocks);
                     UpdateWpStock::dispatch($update_stocks);
+                    BeautyHubUpdateStock::dispatch($update_stocks);
                 }
             }
         });
