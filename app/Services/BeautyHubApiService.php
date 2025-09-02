@@ -26,7 +26,7 @@ class BeautyHubApiService
         if ($data){
             foreach ($data as $item)
             {
-                $response = Http::withHeaders([
+                /*$response = Http::withHeaders([
                     'Accept' => 'application/json',
                     'X-API-KEY' =>  $this->apiKey,
                 ])->post($this->baseUrl . '/update-wholesale-product-stock', $item);
@@ -35,12 +35,12 @@ class BeautyHubApiService
 
                 //$message = $body['message'] ?? 'No message returned';
 
-                /*if ($response->failed()) {
+                if ($response->failed()) {
                     Log::warning("Beautyhub API Response for SKU:" .  $message);
                     return $body;
-                }*/
+                }
 
-                Log::info("Beautyhub API Response for SKU: " . json_encode($body));
+                Log::info("Beautyhub API Response for SKU: " . json_encode($body));*/
             }
         }
     }
@@ -48,19 +48,19 @@ class BeautyHubApiService
     public function updateProduct($data): void
     {
         if ($data){
-            $response = Http::withHeaders([
+            /*$response = Http::withHeaders([
                 'Accept' => 'application/json',
                 'X-API-KEY' =>  $this->apiKey,
             ])->post($this->baseUrl . '/update-wholesale-product', $data);
 
             $body = $response->json();
-            /*$message = $body['message'] ?? 'No message returned';
+            $message = $body['message'] ?? 'No message returned';
 
             if ($response->failed()) {
                 Log::warning("Beautyhub API Update Product:" .  $message);
-            }*/
+            }
 
-            Log::info("Beautyhub API Response for SKU: " . json_encode($body));
+            Log::info("Beautyhub API Response for SKU: " . json_encode($body));*/
         }
     }
 }
