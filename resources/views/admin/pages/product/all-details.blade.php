@@ -183,18 +183,21 @@
                                         <div class="clearfix"></div>
                                         <div class="col-xs-12">
                                             <div class="row">
-                                                <div class="col-xs-6">
+                                                <div class="col-xs-7">
 
                                                     <h3 class="bold">Warehouse Quantity</h3>
                                                     <div class="table-responsive">
                                                         <table
-                                                            class="table table-bordered table-striped table-condensed dfTable three-columns">
+                                                            class="table table-bordered table-striped table-condensed dfTable warehous-info-table three-columns">
                                                             <thead>
                                                                 <tr>
-                                                                    <th>Warehouse Name</th>
+                                                                    <th>Warehouse Name dd</th>
                                                                     <th>Quantity (Racks)</th>
                                                                     <th>Sale Price</th>
                                                                     <th>Sale&nbsp;Price (for&nbsp;Eurasia)</th>
+                                                                    <th>Offer Price</th>
+                                                                    <th>Offer Start Date</th>
+                                                                    <th>Offer End Date</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -211,6 +214,15 @@
                                                                             </td>
                                                                             <td class="text-center">
                                                                                 <strong>{{ $item->price_2 }}</strong>
+                                                                            </td>
+                                                                            <td class="text-center">
+                                                                                <strong>{{ $item->offer_price ? $item->offer_price : '' }}</strong>
+                                                                            </td>
+                                                                            <td class="text-center">
+                                                                                <strong> {{ $item->offer_start_date ? \Carbon\Carbon::parse($item->offer_start_date)->format('d-m-Y') : '' }}</strong>
+                                                                            </td>
+                                                                            <td class="text-center">
+                                                                                <strong> {{ $item->offer_end_date ? \Carbon\Carbon::parse($item->offer_end_date)->format('d-m-Y') : '' }}</strong>
                                                                             </td>
                                                                         </tr>
                                                                     @endif
@@ -1605,7 +1617,7 @@
                         </div>
                     </div>
                 </div>
-			
+
                 <div id="purchaseReturn" class="tab-pane">
                     <div class="box purchase-return-table">
                         <div class="box-header">
@@ -1730,7 +1742,7 @@
                         </div>
                     </div>
                 </div>
-				
+
                 <div id="transfers" class="tab-pane">
                     <div class="box transfer-table">
                         <div class="box-header">
@@ -1778,7 +1790,7 @@
 
 
                                             <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                              
+
                                                     @forelse ($data['transfer'] as $item)
                                                     @if ($item->transfer)
                                                         <tr class="" id="">
@@ -1823,7 +1835,7 @@
                                                             <td>No Data Found</td>
                                                         </tr>
                                                     @endforelse
-                                               
+
                                             </tbody>
                                         </table>
 										<div>
@@ -1835,7 +1847,7 @@
                         </div>
                     </div>
                 </div>
-				
+
                 <div id="quotes" class="tab-pane">
                     <div class="box quotion-table">
                         <div class="box-header">
@@ -1953,7 +1965,7 @@
                         </div>
                     </div>
                 </div>
-				
+
                 <div id="damages" class="tab-pane">
                     <div class="box quantity-adjsutment-table">
                         <div class="box-header">
@@ -1999,7 +2011,7 @@
                                                         <th> Date </th>
                                                         <th> Reference No </th>
                                                         <th> Warehouse </th>
-                                                        <th> Ceated By </th>
+                                                        <th> Created By </th>
                                                         <th> Note </th>
                                                         <th> Products </th>
                                                     </tr>
@@ -2320,6 +2332,14 @@
     </div>
     {{-- End Insert Modal --}}
 @endsection
+<style>
+    .warehous-info-table th,
+    .warehous-info-table td {
+        text-align: center;
+        width: calc(100% / 6); /* 6 columns → 100/6 = ~16.66% */
+        white-space: nowrap;   /* prevents text wrapping */
+    }
+</style>
 
 @push('scripts')
     <script>
