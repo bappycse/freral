@@ -33,6 +33,7 @@ use App\Http\Controllers\TestController;
 use App\Http\Controllers\FacebookController;
 use App\Http\Controllers\PacketSizeController;
 use App\Http\Controllers\RedxController;
+use App\Http\Controllers\OfferController;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
@@ -251,6 +252,15 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::put('page/{id}', [PageController::class, 'update'])->name('page.update');
         Route::delete('page/{id}', [PageController::class, 'delete'])->name('page.delete');
         Route::get('page-status/{id}/{status}', [PageController::class, 'activeInactive'])->name('page.status');
+		
+		// for Home page offer//
+		Route::get('home-offer', [OfferController::class, 'index'])->name('homeoffer');
+        Route::get('home-offer/create', [OfferController::class, 'create'])->name('homeoffer.create');
+        Route::get('home-offer/{id}', [OfferController::class, 'edit'])->name('homeoffer.edit');
+        Route::post('home-offer/store', [OfferController::class, 'store'])->name('homeoffer.store');
+        Route::put('home-offer/{id}', [OfferController::class, 'update'])->name('homeoffer.update');
+        Route::delete('home-offer/{id}', [OfferController::class, 'delete'])->name('homeoffer.delete');
+        Route::get('home-offer-status/{id}/{status}', [OfferController::class, 'activeInactive'])->name('homeoffer.status');
     });
 
     // Pos
