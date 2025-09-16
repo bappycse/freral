@@ -1677,7 +1677,7 @@
                                 <span class="text"> List Pages</span></a>
                         </li>
 						<li id="pages">
-                            <a href="{{ route('admin.page') }}"> <i class="fa fa-file"></i>
+                            <a href="{{ route('admin.homeoffer') }}"> <i class="fa fa-file"></i>
                                 <span class="text"> Home Page Offer</span></a>
                         </li>
                         {{-- <li id="shop_settings_pages">
@@ -1742,6 +1742,10 @@
                         <li id="pages">
                             <a href="{{ route('admin.page') }}"> <i class="fa fa-file"></i>
                                 <span class="text"> List Pages</span></a>
+                        </li>
+						<li id="pages">
+                            <a href="{{ route('admin.homeoffer') }}"> <i class="fa fa-file"></i>
+                                <span class="text"> Home Page Offer</span></a>
                         </li>
 						
 						<li id="pages">
