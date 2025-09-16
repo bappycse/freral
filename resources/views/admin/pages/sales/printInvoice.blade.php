@@ -272,11 +272,15 @@
                                             <tbody>
                                                 @php
                                                     $sub_total = 0;
+                                                    $profit = 0;
                                                 @endphp
-
-
                                                 @forelse ($data->order_items as $item)
                                                     @if ($item->quantity > 0)
+                                                        @php
+                                                            $regularPrice = round($item->unit_price) * round($item->quantity);
+                                                            $salePrice = (round($item->price) * round($item->quantity));
+                                                            $profit += $regularPrice - $salePrice;
+                                                        @endphp
                                                         <tr>
                                                             <td style='text-align:center;' width="10%"
                                                                 class="borderLt borderRb padding15x10">
@@ -360,7 +364,7 @@
                                                         @php $return_total += $item->total_amount;  @endphp
                                                     @endforeach
                                                 @endforeach
-                                            
+
                                                 @if ($sales_return->isNotEmpty())
                                                     <tr>
                                                         <td colspan="5" class="borderLt borderRb "
@@ -447,12 +451,12 @@
                                                     <td align="right" valign="middle" colspan="4">
                                                         <div class="discount_div">
                                                             @php
-                                                                $save_amout = $item->unit_price * $item->quantity - $item->total_amount + $data->coupon_discount;
+                                                                $profit = $profit - ($data->coupon_discount ?? 0);
                                                             @endphp
                                                             <b
                                                                 style="font-size:12px;position:relative;top:40px; color: red">You
                                                                 saved
-                                                                {{ $save_amout }} ৳ with this order!; </b>
+                                                                {{ $profit }} ৳ with this order!; </b>
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -519,7 +523,7 @@
                     </tr>
                 </table>
             @elseif($data->reseller_id!='')
-				
+
 						@php
 							$reseller = App\Models\Reseller::where('id', $data->reseller_id)->first();
 						@endphp
@@ -861,7 +865,7 @@
                                                         @php $return_total += $item->total_amount;  @endphp
                                                     @endforeach
                                                 @endforeach
-                                            
+
                                                 @if ($sales_return->isNotEmpty())
                                                     <tr>
                                                         <td colspan="5" class="borderLt borderRb "
@@ -962,7 +966,7 @@
                                     </td>
                                 </tr>
                                 @if ($data->warehouse)
-                                    
+
 									<tr>
 										<td>
 											<h4>Thank you for buying from
@@ -1214,7 +1218,7 @@
                                     @endforeach
                                 @endforeach
 
-                            
+
                                 @if ($sales_return->isNotEmpty())
                                     <tr>
                                         <td colspan="5" style="text-align:right; padding-right:10px;">Total Return
@@ -1644,7 +1648,7 @@
                                 @endforeach
                             @endforeach
 
-                      
+
                             @if ($sales_return->isNotEmpty())
                                 <tr>
                                     <td colspan="5" style="text-align:right; padding-right:10px;">Total Return

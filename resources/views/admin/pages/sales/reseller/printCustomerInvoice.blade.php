@@ -53,35 +53,35 @@
 											$resellerstore = App\Models\ResellerStore::with('district')->where('reseller_id', $data->reseller_id)->first();
 
 										@endphp
-										
+
 										<img src="https://api.azanwholesale.com/{{ str_replace('public', '', $resellerstore->logo) }}" alt="{{ $resellerstore->store_name }}" style="max-width: 100px;max-height: 65px;">
-										
+
 									@endif
 									</a>
 								</h1>
 							</td>
 							<td align="right" style="padding-right:10px">
 								<h3 class="addressHead"><b style="font-size:18px;font-weight:800;">
-										
+
 										@php
 											echo $resellerstore->store_name;
 										@endphp
 									</b><br />
 								</h3>
-								
+
 								<h3 class="addressHead" style="line-height:16px;">
 									<br />{{ $resellerstore ? $resellerstore->store_phone : '' }}
 									<br />{{ $resellerstore ? $resellerstore->email : '' }}
 									<br />{{ $resellerstore ? $resellerstore->store_address : '' }} <br/>{{ $resellerstore ? $resellerstore->district->district_name : '' }}
 								</h3>
-									
+
 							</td>
 						</tr>
 						<tr>
 							<td colspan="2"><br /><br /></td>
 						</tr>
 						<tr>
-							
+
 							<td align="left" valign="top" width="50%">
 								<table width="95%" border="0" cellpadding="0" cellspacing="0">
 									<tr>
@@ -99,7 +99,7 @@
 									</tr>
 								</table>
 							</td>
-							
+
 							<td align="right" valign="top" width="50%">
 								<table width="95%" border="0" cellpadding="0" cellspacing="0">
 									<tr>
@@ -125,7 +125,7 @@
 									</tr>
 								</table>
 							</td>
-							
+
 						</tr>
 						<tr>
 							<td colspan="2" align="left" valign="top" width="50%">
@@ -247,10 +247,15 @@
 									<tbody>
 										@php
 											$sub_total = 0;
-											$customer_grand_total_amount=0;
+											$customer_grand_total_amount = 0;
+                                            $profit = 0;
 										@endphp
 										@forelse ($data->order_items as $item)
-										
+                                            @php
+                                                $regularPrice = round($item->unit_price) * round($item->quantity);
+                                                $salePrice = round($item->customer_price) * round($item->quantity);
+                                                $profit += $regularPrice - $salePrice;
+										    @endphp
 											@if ($item->quantity > 0)
 												<tr>
 													<td style='text-align:center;' width="10%"
@@ -261,7 +266,7 @@
 														<span
 															style="float:left;">{{ $item->product_name }}</span>
 													</td>
-													
+
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
@@ -273,7 +278,7 @@
 													<td style='text-align:center;'
 														class="borderLt borderRb borderR padding15x10">
 														{{ $item->customer_total_amount!= 0 ? $item->customer_total_amount : ($item->reseller_total_price !=0 ? $item->reseller_total_price : $item->total_amount)}}৳</td>
-														@php 
+														@php
 															$customer_grand_total_amount += $item->customer_total_amount !=0 ? $item->customer_total_amount : ($item->reseller_total_price !=0 ? $item->reseller_total_price : $item->total_amount);
 														@endphp
 												</tr>
@@ -310,7 +315,7 @@
 														<span
 															style="float:left;">{{ $item->product_name }}</span>
 													</td>
-													
+
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
@@ -330,7 +335,7 @@
 												@php $return_total += $item->customer_total_amount;  @endphp
 											@endforeach
 										@endforeach
-									
+
 										@if ($sales_return->isNotEmpty())
 											<tr>
 												<td colspan="4" class="borderLt borderRb "
@@ -390,7 +395,7 @@
 												{{ $data->taxes_value ? $data->taxes_value : 0 }} ৳
 											</td>
 										</tr>
-										
+
 										<tr>
 											<td colspan="3">
 												<b>-----------------------------------</b>
@@ -417,13 +422,13 @@
 											</td>
 											<td align="right" valign="middle" colspan="4">
 												<div class="discount_div">
-													@php
-														$save_amout = $item->unit_price * $item->quantity - $item->total_amount + $data->coupon_discount;
-													@endphp
+                                                    @php
+                                                        $profit = $profit - ($data->coupon_discount ?? 0);
+                                                    @endphp
 													<b
 														style="font-size:12px;position:relative;top:40px; color: red">You
 														saved
-														{{ $save_amout }} ৳ with this order!; </b>
+														{{ $profit }} ৳ with this order!; </b>
 												</div>
 											</td>
 										</tr>
@@ -432,7 +437,7 @@
 							</td>
 						</tr>
 						@if ($resellerstore)
-							
+
 							<tr>
 								<td>
 									<h4>Thank you for buying from
@@ -443,13 +448,13 @@
 							</tr>
 
 						@endif
-						
+
 
 					</table>
 				</td>
 			</tr>
 		</table>
-  
+
 	</body>
 
 </html>
