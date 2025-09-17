@@ -15,6 +15,8 @@
             </ul>
         </div>
     </div>
+	
+	
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-plus"></i>@if(isset($edit)) Update @else Add @endif Home Page Flash</h2>
@@ -165,7 +167,19 @@
 															</tr>
 														</thead>
 														<tbody class="ui-sortable">
-
+															@if(isset($edit->products))
+																@foreach($edit->products as $items)
+																	<tr id="rowId_{{ $items->id }}">
+																		<td onclick="productDetails(999)" data-toggle="modal" data-target="#modalDetails">
+																			{{ $items->sku }}
+																			<input type="hidden" name="product_id[]" id="checkDuplicate_{{ $items->id }}" value="{{ $items->id }}">
+																		</td>
+																		<td onclick="productDetails(999)" data-toggle="modal" data-target="#modalDetails">{{ $items->name }}</td>
+																		<td style="width: 30px !important; text-align: center; color: red; cursor: pointer">
+																			<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="removeRow({{ $items->id }})"><i></i></i>
+																		</td>
+																@endforeach
+															@endif
 
 														</tbody>
 
