@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Homeoffer;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Helper\File;
@@ -27,7 +28,19 @@ class OfferController extends Controller
     }
     public function singleData($id)
     {
-        return $data['edit'] = Homeoffer::find($id);
+        $offer=Homeoffer::find($id);
+		$products = Product::select('id','name', 'sku','slug')->with(['productPrices' => function ($query) {
+                $query->select('id','product_id', 'warehouse_id','price_2','offer_price_2','offer_start_date_2','offer_end_date_2')->where('warehouse_id', 1)->get();
+            }, 'productImages' => function ($query) {
+                $query->select('id','product_id', 'web_id','image','large_image','image_thumb','status')->where('web_id', 2);
+            }])
+			->whereIn('id', explode(',', $offer->product_ids))
+			->get();
+
+		$offer->products = $products;
+		
+		return $data['edit'] = $offer;
+		
     }
     public function create()
     {
