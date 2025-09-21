@@ -77,7 +77,7 @@
             <br>Email: {{ $result->supplier->email }}
             <br>Address: {{ $result->supplier->address }}
         </div>
-        <div class="col-xs-6">      
+        <div class="col-xs-6">
             From:<br>
             <h2 class="">{{ ucfirst($result->warehouse->name) }}</h2>
             Tel: {{ $result->warehouse->phone }} <br>
@@ -236,7 +236,7 @@
                 <p>
                 <p>Created by : {{ $result->user ? $result->user->name : '' }} </p>
 
-                <p>Date: {{ $result->created_at }} </p>
+                <p>Date: {{ $result->created_at->format('d-m-Y h:i A') }} </p>
             </div>
         </div>
     </div>
@@ -297,7 +297,7 @@
         $(document).ready(function() {
             $('.tip').tooltip();
         });
-		
+
 		function printDiv(divName) {
 			 var printContents = document.getElementById(divName).innerHTML;
 			 var originalContents = document.body.innerHTML;
