@@ -30,7 +30,7 @@
                     @endphp
 					<img src="{{ @App::make('url')->to('/') . $reseller->logo }}"
                         style="width:200px;height:95px" alt="{{ $reseller->name }}">
-                    
+
 				@else
 					@if ($result->web_id == 2)
 						<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/w-jZ2eMeR0sjweaf0i284h4jYpn5Jcte.png' }}"
@@ -53,7 +53,7 @@
 					<img src="{{ @App::make('url')->to('/') . $reseller->name }}"
                         style="width:200px;height:95px" alt="{{ $reseller->name }}">
                     <h2  style="margin-top:10px;text-transform: capitalize;">{{ $reseller->name }}</h2>
-                    
+
             @else
 				<p>Out of warehouse sale</p>
 			@endif
@@ -181,7 +181,7 @@
 					@endif
                 @else
                     <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
-                
+
 					Email: {{ $result->warehouse->email }}
 					<br>
 					Tel: @if ($result->warehouse)
@@ -467,7 +467,7 @@
         <div class="col-xs-4 pull-right">
             <div class="well well-sm">
                 <p>Created by: {{ $result->user ? ucfirst($result->user->name) : '' }} </p> <br>
-                <p>Date: {{ $result->created_at }}</p>
+                <p>Date: {{ $result->created_at->format('d-m-Y h:i A')  }}</p>
             </div>
         </div>
     </div>
