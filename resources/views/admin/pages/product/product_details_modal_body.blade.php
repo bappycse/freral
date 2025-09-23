@@ -165,6 +165,7 @@
                 <span class="hidden-sm hidden-xs">PDF</span>
             </a>
         </div>
+        @can('products-edit')
         <div class="btn-group">
             <a href="{{ $result->product_type == '1' ? route('admin.products.edit', $result->id) : route('admin.group-products.edit', $result->id) }}"
                 class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
@@ -172,6 +173,8 @@
                 <span class="hidden-sm hidden-xs">Edit</span>
             </a>
         </div>
+        @endcan
+        @can('products-delete')
         <div class="btn-group">
             <a href="#" class="tip btn btn-danger" data-original-title="Delete Product"
                 onclick="
@@ -189,5 +192,6 @@
                 <input type="hidden" name="_method" value="DELETE">
             </form>
         </div>
+        @endcan
     </div>
 </div>

@@ -265,6 +265,7 @@
             </div>
             @if ($result->payment_status == 1 || $result->status == 0 || $result->status == 2)
             @else
+            @can('purchase-edit')
                 <div class="btn-group">
                     <a href="{{ route('admin.purchase.edit', $result->id) }}" class="tip btn btn-warning sledit"
                         title="" data-original-title="Edit">
@@ -272,10 +273,12 @@
                         <span class="hidden-sm hidden-xs">Edit</span>
                     </a>
                 </div>
+                @endcan
             @endif
 
             @if ($result->payment_status == 1 || $result->payment_status == 2 || $result->status == 0 || $result->status == 2)
             @else
+            @can('purchase-delete')
                 <div class="btn-group">
                     <a href="#" class="tip btn btn-danger bpo" title="Delete Purchase" rel="popover"
                         onclick="var result = confirm('Are you sure you want to delete this record?');if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $result->id }}').submit(); }">
@@ -288,6 +291,7 @@
                         <input type="hidden" name="_method" value="DELETE">
                     </form>
                 </div>
+                @endcan
             @endif
         </div>
     </div>

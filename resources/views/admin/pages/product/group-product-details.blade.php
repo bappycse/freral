@@ -26,11 +26,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-
-                            <li>
-                                <a href="{{ route('admin.products.create') }}">
-                                    <i class="fa fa-plus"></i> Add Group Product </a>
-                            </li>
+                            @can('group-products-create')
+                                <li>
+                                    <a href="{{ route('admin.products.create') }}">
+                                        <i class="fa fa-plus"></i> Add Group Product </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="admin/system_settings/import_categories" data-toggle="modal"
                                     data-target="#myModal">
@@ -43,11 +44,13 @@
                                     Excel file </a>
                             </li>
                             <li class="divider"></li>
+                              @can('group-products-delete')
                             <li>
                                 <a href="#" id="delete" data-action="delete">
                                     <i class="fa fa-trash-o"></i> Delete
                                     Products </a>
                             </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -64,8 +67,8 @@
                         @endif
                         <div id="multiimages" class="padding10">
                             @forelse ($data['product_details']->productImages as $item)
-                                <a href="{{ @App::make('url')->to('/') . '/' .$item->image }}" data-toggle="lightbox">
-                                    <img src="{{ @App::make('url')->to('/') . . '/' .$item->image }}" alt=""
+                                <a href="{{ @App::make('url')->to('/') . '/' . $item->image }}" data-toggle="lightbox">
+                                    <img src="{{ @App::make('url')->to('/') . '/' . $item->image }}" alt=""
                                         style="width:50px; height:50px;">
                                 </a>
                             @empty
@@ -208,30 +211,34 @@
                                 <span class="hidden-sm hidden-xs">PDF</span>
                             </a>
                         </div>
-                        <div class="btn-group">
-                            <a href="{{ $data['product_details']->product_type == '1' ? route('admin.products.edit', $data['product_details']->id) : route('admin.group-products.edit', $data['product_details']->id) }}"
-                                class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
-                                <i class="fa fa-edit"></i>
-                                <span class="hidden-sm hidden-xs">Edit</span>
-                            </a>
-                        </div>
-                        <div class="btn-group">
-                            <a href="#" class="tip btn btn-danger" data-original-title="Delete Product"
-                                onclick="
+                        @can('group-products-edit')
+                            <div class="btn-group">
+                                <a href="{{ $data['product_details']->product_type == '1' ? route('admin.products.edit', $data['product_details']->id) : route('admin.group-products.edit', $data['product_details']->id) }}"
+                                    class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
+                                    <i class="fa fa-edit"></i>
+                                    <span class="hidden-sm hidden-xs">Edit</span>
+                                </a>
+                            </div>
+                        @endcan
+                        @can('group-products-delete')
+                            <div class="btn-group">
+                                <a href="#" class="tip btn btn-danger" data-original-title="Delete Product"
+                                    onclick="
                     var cnfrm = confirm('Are you sure you want to delete this record?');
                     if(cnfrm){
                     event.preventDefault();
                     document.getElementById('delete-form-{{ $data['product_details']->id }}').submit();
                     }">
-                                <i class="fa fa-trash-o"></i>
-                                <span class="hidden-sm hidden-xs">Delete</span>
-                            </a>
-                            <form method="POST" id="delete-form-{{ $data['product_details']->id }}"
-                                action="{{ route('admin.products.destroy', [$data['product_details']->id]) }}">
-                                {{ csrf_field() }}
-                                <input type="hidden" name="_method" value="DELETE">
-                            </form>
-                        </div>
+                                    <i class="fa fa-trash-o"></i>
+                                    <span class="hidden-sm hidden-xs">Delete</span>
+                                </a>
+                                <form method="POST" id="delete-form-{{ $data['product_details']->id }}"
+                                    action="{{ route('admin.products.destroy', [$data['product_details']->id]) }}">
+                                    {{ csrf_field() }}
+                                    <input type="hidden" name="_method" value="DELETE">
+                                </form>
+                            </div>
+                        @endcan
                     </div>
                 </div>
             </div>
