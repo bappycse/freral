@@ -77,7 +77,7 @@
 									</h3>
 
 									<h3 class="addressHead" style="line-height:16px;">
-										<br />2n floor, House:162, Road:19, Mohakhali DOHS, Dhaka <br />01823119955
+										<br />48, North Dhanmondi, Dhaka 1205 <br />01823119955
 										<br />Support@azanwholesale.com
 									</h3>
 								@endif
