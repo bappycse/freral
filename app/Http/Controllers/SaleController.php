@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Exports\SalesDetailsExport;
 use App\Exports\SaleSearchReportExport;
+use App\Jobs\BeautyHubUpdateStock;
 use App\Jobs\UpdateKireibdStock;
 use App\Jobs\UpdateRokomariStock;
 use App\Jobs\UpdateWpStock;
@@ -352,10 +353,12 @@ class SaleController extends Controller
                                         UpdateRokomariStock::dispatch('sales', $update_stocks);
                                         UpdateWpStock::dispatch($update_stocks);
                                         UpdateKireibdStock::dispatch($update_stocks);
+                                        BeautyHubUpdateStock::dispatch($update_stocks);
                                     } else {
                                         UpdateRokomariStock::dispatch('notify', $update_stocks);
                                         UpdateWpStock::dispatch($update_stocks);
                                         UpdateKireibdStock::dispatch($update_stocks);
+                                        BeautyHubUpdateStock::dispatch($update_stocks);
                                     }
                                 }
                             }
@@ -2842,7 +2845,7 @@ class SaleController extends Controller
                         ->increment('quantity', $item->quantity);
 
                     $update_stocks[] = [
-                        "id" => $item->product_id,
+                        "product_id" => $item->product_id,
                         "sku" => $product->sku ?? '',
                         "supplier" => 'AzanWholeSale',
                         "name" => $product->name ?? '',
@@ -2855,6 +2858,7 @@ class SaleController extends Controller
                         UpdateRokomariStock::dispatch('sales_delete', $update_stocks);
                         UpdateKireibdStock::dispatch($update_stocks);
                         UpdateWpStock::dispatch($update_stocks);
+                        BeautyHubUpdateStock::dispatch($update_stocks);
                     }
                 }
             }
@@ -3607,7 +3611,7 @@ class SaleController extends Controller
                         $product = Product::find($item->product_id);
 
                         $update_stocks[] = [
-                            "id" => $item->product_id,
+                            "product_id" => $item->product_id,
                             "sku" => $product->sku ?? '',
                             "supplier" => 'AzanWholeSale',
                             "name" => $product->name ?? '',
@@ -3621,6 +3625,7 @@ class SaleController extends Controller
                             UpdateRokomariStock::dispatch('cancel', $update_stocks);
                             UpdateKireibdStock::dispatch($update_stocks);
                             UpdateWpStock::dispatch($update_stocks);
+                            BeautyHubUpdateStock::dispatch($update_stocks);
                         }
                     }
                 }

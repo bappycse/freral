@@ -51,13 +51,17 @@ return [
         'dev_url' => env('WP_API_DEV_URL'),
         'production_url' => env('WP_API_POD_URL'),
         'api_key' => env('WP_API_KEY'),
-        'secret_Key' => env('WP_SECRET_KEY'),
+        'secret_Key' => env('WP_SECRET_KEY')
     ],
 
     'kireibd' => [
         'production_url' => env('KIREIBD_API_PRODUCTION_URL'),
         'api_key' => env('KIREIBD_API_KEY'),
-        'secret_Key' => env('KIREIBD_SECRET_KEY'),
+        'secret_Key' => env('KIREIBD_SECRET_KEY')
     ],
 
+    'beautyhub' => [
+        'production_url' => env('BEAUTYHUB_API_PRODUCTION_URL'),
+        'api_key' => env('BEAUTYHUB_API_KEY')
+    ],
 ];

@@ -210,13 +210,13 @@
 
                                                                 $product_price = $value['price'];
                                                                 $product_customer_price =
-                                                                    $value['customer_price'] != 0
+                                                                    round($value['customer_price'] != 0
                                                                         ? $value['customer_price']
-                                                                        : $value['sale_price'];
+                                                                        : $value['sale_price']);
                                                                 $customer_totla_price =
-                                                                    $value['customer_total_amount'] ?? 0;
+                                                                    round($value['customer_total_amount'] ?? 0);
                                                                 $last_cost_price = $value['last_cost_price'] ?? 0;
-                                                                $sale_price = $value['sale_price'];
+                                                                $sale_price = round($value['sale_price']);
                                                                 $cost_price = $value['cost_price'];
                                                                 $product_tax_rate = $value['tax_rate'];
                                                                 $quantity = $value['quantity'];
@@ -225,8 +225,8 @@
 
                                                                 // $discount = $value['unit_discount'] * $sale_quantity;
                                                                 // $tax_value = ceil(($value['price'] / 100) * $value['tax_rate'] * $value['sale_quantity']);
-                                                                $sub_total = $sale_price * $quantity;
-                                                                $s_total += $sub_total;
+                                                                $sub_total = round($sale_price * $quantity);
+                                                                $s_total += round($sub_total);
 
                                                                 $pr += $value['sale_price'];
                                                                 $qty += $value['quantity'];
@@ -359,7 +359,7 @@
                                                             <input type="hidden" name="tax_s" value="{{ $total_tax }}">
                                                         </th> --}}
                                                         <th class="text-right">
-                                                            <strong id="total_sales_price"> {{ $s_total }}</strong>
+                                                            <strong id="total_sales_price"> {{ round($s_total) }}</strong>
                                                             <input type="hidden" name="sub_total_amount"
                                                                 id="sub_total_amount" value="{{ $s_total }}">
                                                         </th>
@@ -645,7 +645,7 @@
 
                                 </td>
                                 <td>Total
-                                    <span class="totals_val pull-right" id="total">{{ $s_total }}</span>
+                                    <span class="totals_val pull-right" id="total">{{ round($s_total) }}</span>
                                 </td>
                                 <td>Order Discount
                                     <span class="totals_val pull-right"
