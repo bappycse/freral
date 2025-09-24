@@ -73,7 +73,7 @@ class ResellerController extends Controller
 
     public function create()
     {
-        
+       return "testing reseller for pipeline"; 
     }
 
 
@@ -1069,8 +1069,10 @@ class ResellerController extends Controller
             'reseller_id' => $request->reseller_id,
             'sale_ids' => $selected_order_ids, // Store the comma-separated order IDs
             'date' => Carbon::today()->toDateString(),
-            'delivery_amount' => $request->deliver_amount
+            'delivery_amount' => $request->delivery_amount
         ];
+		
+		//return $payment_data;
 		
 		// Create the reseller payment entry
         ResellerInvoice::create($payment_data);

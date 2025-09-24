@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\BeautyHubUpdateStock;
 use App\Jobs\UpdateKireibdStock;
 use App\Jobs\UpdateRokomariStock;
 use App\Jobs\UpdateWpStock;
@@ -278,6 +279,7 @@ class PurchaseController extends Controller
                     UpdateRokomariStock::dispatch('purchase', $update_stocks);
                     UpdateWpStock::dispatch($update_stocks);
                     UpdateKireibdStock::dispatch($update_stocks);
+                    BeautyHubUpdateStock::dispatch($update_stocks);
                 });
 
                 Product::where('id', $item['product_id'])->update([
@@ -551,11 +553,6 @@ class PurchaseController extends Controller
             ->with('success', 'Purchase Update Successfully!!!');
     }
 
-
-
-
-
-
     public function destroy($id)
     {
         DB::transaction(function () use ($id) {
@@ -563,7 +560,11 @@ class PurchaseController extends Controller
             $purchase->delete();
 
             foreach ($purchase->purchase_items as $item) {
-                $product = Product::find($item->product_id);
+                $product = Product::with([
+                    'productPrices' => function ($query) use ($item) {
+                        $query->where('warehouse_id', $item->warehouse_id);
+                    }
+                ])->find($item->product_id);
 
                 ProductPrice::where('product_id', $item->product_id)
                     ->where('warehouse_id', $item->warehouse_id)
@@ -576,19 +577,20 @@ class PurchaseController extends Controller
                 $item->delete();
 
                 $update_stocks[] = [
-                    "id" =>  $product->id,
+                    "product_id" =>  $product->id,
                     "sku" => $product->sku ?? '',
                     "supplier" => 'AzanWholeSale',
                     "name" => $product->name ?? '',
-                    "price" => $product->price_2 ?? '',
+                    "price" => $product->productPrices->first()->price_2 ?? '',
                     "wholesale_price" => $product->wholesale_price ?? '',
-                    "stock" => $priceRow->quantity ?? '',
+                    "stock" => $product_qty ?? '',
                 ];
 
                 if ($product_qty == 0) {
                     UpdateRokomariStock::dispatch('purchase_delete', $update_stocks);
                     UpdateKireibdStock::dispatch($update_stocks);
                     UpdateWpStock::dispatch($update_stocks);
+                    BeautyHubUpdateStock::dispatch($update_stocks);
                 }
             }
         });

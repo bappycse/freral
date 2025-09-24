@@ -36,8 +36,8 @@
     </style>
 </head>
 
-<body onload="window.print();">	
-		
+<body onload="window.print();">
+
 		<link href="{{ asset('admin') }}/styles/pdf/invoice.css" rel="stylesheet" type="text/css" />
 		<table class="borderLt borderRb" width="950" align="center" border="0" cellspacing="0"
 			cellpadding="5">
@@ -48,7 +48,7 @@
 							<td align="left">
 								<h1 style="margin-top: 10px;margin-left: 20px;">
 									<a href="" class="ComName">
-										<img src="{{ @App::make('url')->to('/') . '/storage/images/warehouse/azan-logo.png' }}" alt="Azan Wholesale" style="max-width: 130px;max-height: 100px;">		
+										<img src="{{ @App::make('url')->to('/') . '/storage/images/warehouse/azan-logo.png' }}" alt="Azan Wholesale" style="max-width: 130px;max-height: 100px;">
 									</a>
 								</h1>
 							</td>
@@ -58,24 +58,24 @@
 								@endphp
 								@if ($systemSetting)
 									<h3 class="addressHead"><b style="font-size:18px;font-weight:800;">
-											
+
 										{{ $systemSetting->site_name ? $systemSetting->site_name : 'Azan WholeSales' }}
-											
+
 									</b><br />
 									</h3>
-									
+
 									<h3 class="addressHead" style="line-height:16px;">
 										<br />{{ $systemSetting ? $systemSetting->address : '' }}<br />{{ $systemSetting ? $systemSetting->phone : '' }}
 										<br />{{ $systemSetting ? $systemSetting->email : '' }}
 									</h3>
 								@else
 									<h3 class="addressHead"><b style="font-size:18px;font-weight:800;">
-											
+
 										Azan WholeSales Ltd
-											
+
 									</b><br />
 									</h3>
-									
+
 									<h3 class="addressHead" style="line-height:16px;">
 										<br />2n floor, House:162, Road:19, Mohakhali DOHS, Dhaka <br />01823119955
 										<br />Support@azanwholesale.com
@@ -110,7 +110,7 @@
 							</td>
 
 							<td align="right" valign="top" width="50%">
-								
+
 							</td>
 						</tr>
 						<tr>
@@ -240,10 +240,12 @@
 											$sub_total = 0;
 											$cus_sub_total = 0;
 										@endphp
-
-
 										@forelse ($data->order_items as $item)
 											@if ($item->quantity > 0)
+                                                @php
+                                                    $cus_sub_total += round($item->customer_total_amount);
+                                                    $sub_total += round($item->total_amount);
+                                                @endphp
 												<tr>
 													<td style='text-align:center;' width="10%"
 														class="borderLt borderRb padding15x10">
@@ -307,7 +309,7 @@
 														<span
 															style="float:left;">{{ $item->product_name }}</span>
 													</td>
-													{{-- <td style='text-align:center;' class="borderLt padding15x10">{{ $item->product_sku }}</td> 
+													{{-- <td style='text-align:center;' class="borderLt padding15x10">{{ $item->product_sku }}</td>
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
@@ -320,7 +322,7 @@
 														class="borderLt borderRb padding15x10"
 														valign="middle">
 														{{ $item->customer_price }}৳</td>
-														
+
 													<td style='text-align:center;'
 														class="borderLt borderRb padding15x10"
 														valign="middle">
@@ -336,7 +338,7 @@
 												@php $return_total += $item->total_amount;  @endphp
 											@endforeach
 										@endforeach
-									
+
 										@if ($sales_return->isNotEmpty())
 											<tr>
 												<td colspan="5" class="borderLt borderRb "
@@ -356,9 +358,6 @@
 											<td colspan="2" class="borderLt padding15x10 tableText">
 											Customer Sales Total
 											</td>
-											@php
-												$cus_sub_total += $data->customer_total_amount;
-											@endphp
 											<td class="borderLt borderR padding15x10 tableText"
 												style="text-align:center;">
 												{{ $cus_sub_total }} ৳</td>
@@ -370,9 +369,6 @@
 											<td colspan="2" class="borderLt padding15x10 tableText">
 												T.P Sub Total
 											</td>
-											@php
-												$sub_total += $data->total_amount;
-											@endphp
 											<td class="borderLt borderR padding15x10 tableText"
 												style="text-align:center;">
 												{{ $sub_total }} ৳</td>
@@ -453,11 +449,11 @@
 											<td align="right" valign="middle" colspan="3">
 												<div class="discount_div">
 													@php
-														$reseller_profit = ($cus_sub_total - $sub_total) - $data->reseller_package_price;
+														$reseller_profit = ($cus_sub_total - $sub_total) - (round($data->reseller_package_price) ?? 0);
 													@endphp
 													<b
 														style="font-size:12px;position:relative;top:40px; color: red">Your
-														Profit 
+														Profit
 														{{ $reseller_profit }} ৳ with this order!; </b>
 												</div>
 											</td>

@@ -15,7 +15,8 @@ pipelines:
                 SSH_KEY: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDTinRhLVkmyRX1tFDv3zEprGQhPbgFp/IkD7XDnfOBTLVDAv8dsmZ4cMMAawOs+gZCoXP63BpbjQJJfkf1htTsHKuZeTXzreKL55L3lRb+5e04RHrQD1JOFBYtcAz1C8vRxaVsiIE8VYtzUfQAEi7hQgfG+KNERJ/+708ngKidGE6iSUKkzcAWSLC51S81PCmrgiZdGc+OtIGMu0gL4DX7ILrLXV7jtWVZ4MeEtZz6UbEHr8a7TjEbLBfYZCJQnIHuypV+vqagOXaFjNck/CZUBB/GXpPleAG6knA24C1p1aUNtqx+Os9LaMrhf8ONQPQzdkE6flnRXULJm4CXcRnN LightsailDefaultKeyPair
                 COMMAND: >
                   cd /var/www/html/suadmin &&
-                  git pull origin main &&
+                  git pull origin master &&
+                  composer install --no-dev --optimize-autoloader &&
                   php artisan cache:clear &&
                   php artisan config:clear &&
                   php artisan optimize:clear

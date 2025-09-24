@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\BeautyHubUpdateStock;
+use App\Jobs\UpdateKireibdStock;
 use App\Jobs\UpdateRokomariStock;
 use App\Jobs\UpdateWpStock;
 use App\Models\Product;
@@ -11,7 +13,6 @@ use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use PDF;
 
@@ -832,28 +833,31 @@ class TransferController extends Controller
     private function resellerNotificationSend($product_id, $warehouse_id, $type, $prev_qty = null)
     {
         $product = Product::find($product_id);
-        $product_qty = ProductPrice::where('product_id', $product_id)
-                        ->where('warehouse_id', $warehouse_id)->value('quantity');
+        $product_price = ProductPrice::where('product_id', $product_id)
+                        ->where('warehouse_id', $warehouse_id)->first();
 
         $update_stocks[] = [
+            "product_id" => $product->id ?? '',
             "sku" => $product->sku ?? '',
             "supplier" => 'AzanWholeSale',
             "name" => $product->name ?? '',
-            "price" => $product->price_2 ?? '',
+            "price" => $product_price->price_2 ?? '',
             "wholesale_price" => $product->wholesale_price ?? '',
-            "stock" => $productPrice->quantity ?? '',
+            "stock" => $product_price->quantity ?? '',
         ];
 
-        if ($product_qty == 0 && $warehouse_id == 1) {
-            //Log::info('first block');
-            //UpdateRokomariStock::dispatch($type, $update_stocks);
-            //UpdateWpStock::dispatch($update_stocks);
+        if ($product_price->quantity == 0 && $warehouse_id == 1) {
+            UpdateRokomariStock::dispatch($type, $update_stocks);
+            UpdateKireibdStock::dispatch($update_stocks);
+            UpdateWpStock::dispatch($update_stocks);
+            BeautyHubUpdateStock::dispatch($update_stocks);
         }
 
         if ($prev_qty == 0 && $warehouse_id == 1){
-            //Log::info( 'second block');
-            //UpdateRokomariStock::dispatch($type, $update_stocks);
-            //UpdateWpStock::dispatch($update_stocks);
+            UpdateRokomariStock::dispatch($type, $update_stocks);
+            UpdateKireibdStock::dispatch($update_stocks);
+            UpdateWpStock::dispatch($update_stocks);
+            BeautyHubUpdateStock::dispatch($update_stocks);
         }
     }
 }
