@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Models\ResellerData\ResellerStoresInfo;
 use App\Services\RokomariApiService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -34,7 +35,9 @@ class RokomariProductUpdate implements ShouldQueue
      */
     public function handle(): void
     {
-        $rokomariAPI = new RokomariApiService();
+        $reseller = ResellerStoresInfo::where('store_name', 'Rokomari')->first();
+
+        $rokomariAPI = new RokomariApiService($reseller);
         $rokomariAPI->updateProductPrice($this->productData);
     }
 }

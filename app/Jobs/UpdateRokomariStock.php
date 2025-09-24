@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Models\ResellerData\ResellerStoresInfo;
 use App\Services\RokomariApiService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -17,14 +18,18 @@ class UpdateRokomariStock implements ShouldQueue
 
     protected $stockData;
     protected $type;
+    public string $domain;
+    public $queue;
 
     /**
      * Create a new job instance.
      */
-    public function __construct($type, array $stockData)
+    public function __construct(string $type, $stockData, $domain)
     {
-        $this->stockData = $stockData;
         $this->type = $type;
+        $this->stockData = $stockData;
+        $this->domain = $domain;
+        $this->queue = 'domain_' . $domain;
     }
 
     /**
@@ -34,7 +39,9 @@ class UpdateRokomariStock implements ShouldQueue
      */
     public function handle(): void
     {
-        $rokomariAPI = new RokomariApiService();
+        $reseller = ResellerStoresInfo::where('store_name', 'Rokomari')->first();
+
+        $rokomariAPI = new RokomariApiService($reseller);
         $rokomariAPI->updateStockStatus($this->type, $this->stockData);
     }
 }
