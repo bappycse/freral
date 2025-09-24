@@ -18,13 +18,13 @@ class UpdateRokomariStock implements ShouldQueue
 
     protected $stockData;
     protected $type;
-    public string $domain;
+    public $domain;
     public $queue;
 
     /**
      * Create a new job instance.
      */
-    public function __construct(string $type, $stockData, $domain)
+    public function __construct($type, $stockData, $domain)
     {
         $this->type = $type;
         $this->stockData = $stockData;
