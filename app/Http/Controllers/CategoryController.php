@@ -759,5 +759,4 @@ class CategoryController extends Controller
         PromoCategory::where('id', $id)->update(array('status' => 0));
         return back();
     }
-
 }

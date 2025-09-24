@@ -647,11 +647,11 @@
 
             @hasanyrole('SuperAdmin')
                 <li
-                    class="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers*') ? 'active' : '' }}">
+                    class="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers*') || request()->is('admin/people/customer-points*') || request()->is('admin/people/resellers*') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-users"></i>
                         <span class="text">People</span><span class="chevron closed"></span> </a>
                     <ul
-                        style="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers*') ? 'display: block' : 'display: none' }}">
+                        style="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers*') || request()->is('admin/people/customer-points*') || request()->is('admin/people/resellers*') ? 'display: block' : 'display: none' }}">
 
                         <li id="" class="{{ request()->is('admin/people/users*') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.users.index') }}"> <i
@@ -732,14 +732,14 @@
                     </ul>
                 </li>
             @else
-            @canany(['user-list', 'user-create', 'role-list', 'role-create', 'customer-list', 'customer-create',
+            @canany(['user-list', 'user-create', 'role-list', 'role-create', 'customers-list', 'customers-create', 'customer-points',
                 'resellers-list', 'resellers-create', 'supplier-list', 'supplier-create'])
                 <li
-                    class="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers*') ? 'active' : '' }}">
+                    class="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers*') || request()->is('admin/people/customer-points*') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-users"></i>
                         <span class="text">People</span><span class="chevron closed"></span> </a>
                     <ul
-                        style="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers*') ? 'display: block' : 'display: none' }}">
+                        style="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers*') || request()->is('admin/people/customer-points*') ? 'display: block' : 'display: none' }}">
 
                         @can('user-list')
                             <li id="" class="{{ request()->is('admin/people/users*') ? 'active' : '' }}">
@@ -775,14 +775,14 @@
 					<li id="billers_index">
 						<a class="submenu" href="#" data-toggle="modal" data-target="#myModal"> <i class="fa fa-plus-circle"></i><span class="text"> Add Biller</span> </a>
 					</li> --}}
-                        @can('customer-list')
+                        @can('customers-list')
                             <li id="" class="{{ request()->is('admin/people/customers*') ? 'active' : '' }}">
                                 <a class="submenu" href="{{ route('admin.customers.index') }}"> <i
                                         class="fa fa-users"></i><span class="text">List Customers</span> </a>
                             </li>
                         @endcan
 
-                        @can('customer-create')
+                        @can('customers-create')
                             <li id="" class="{{ request()->is('admin/customers/add') ? 'active' : '' }}">
                                 <a class="submenu" href="admin/customers/add" data-toggle="modal"
                                     data-target="#modalmenuCustomerADD"> <i class="fa fa-plus-circle"></i><span
@@ -790,7 +790,7 @@
                             </li>
                         @endcan
 
-                        @can('customer-list')
+                        @can('customer-points')
                             <li id="" class="{{ request()->is('admin/people/customer-points*') ? 'active' : '' }}">
                                 <a class="submenu" href="{{ route('admin.customers.points') }}"> <i
                                         class="fa fa-plus-circle"></i><span class="text">Customer Points</span> </a>

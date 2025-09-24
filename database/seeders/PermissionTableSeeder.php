@@ -63,7 +63,8 @@ class PermissionTableSeeder extends Seeder
                     'customers-list',
                     'customers-create',
                     'customers-edit',
-                    'customers-delete'
+                    'customers-delete',
+                    'customer-points'
                 ]
             ],
             //suppliers 

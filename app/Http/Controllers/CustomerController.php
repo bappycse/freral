@@ -37,10 +37,14 @@ class CustomerController extends Controller
 {
     function __construct()
     {
+        //permission for customers
         $this->middleware('permission:customers-list|customers-create|customers-edit|customers-delete', ['only' => ['index', 'show']]);
         $this->middleware('permission:customers-create', ['only' => ['create', 'store']]);
         $this->middleware('permission:customers-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:customers-delete', ['only' => ['destroy']]);
+        
+        //permission for customers points
+        $this->middleware('permission:customer-points',['only' => ['getAllCustomersPoints']]);
     }
     public function index(Request $request)
     {
