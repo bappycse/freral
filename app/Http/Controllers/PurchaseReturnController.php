@@ -295,8 +295,8 @@ class PurchaseReturnController extends Controller
                 ];
 
                 if ($this->isOutOfStock($priceRow)) {
-                    SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('savers_api');
-                    UpdateRokomariStock::dispatch('purchase_return', $data, 'Savers API')->onQueue('savers_api');
+                    SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+                    UpdateRokomariStock::dispatch('purchase_return', $data, 'Savers API')->onQueue('su_api');
                 }
 
 			}

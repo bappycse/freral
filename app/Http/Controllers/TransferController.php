@@ -845,13 +845,13 @@ class TransferController extends Controller
         ];
 
         if ($product_price->quantity == 0 && $warehouse_id == 1) {
-            SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('savers_api');
-            UpdateRokomariStock::dispatch('sales', $data, 'Savers API')->onQueue('savers_api');
+            SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+            UpdateRokomariStock::dispatch('sales', $data, 'Savers API')->onQueue('su_api');
         }
 
         if ($prev_qty == 0 && $warehouse_id == 1){
-            SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('savers_api');
-            UpdateRokomariStock::dispatch('sales', $data, 'Savers API')->onQueue('savers_api');
+            SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+            UpdateRokomariStock::dispatch('sales', $data, 'Savers API')->onQueue('su_api');
         }
     }
 }
