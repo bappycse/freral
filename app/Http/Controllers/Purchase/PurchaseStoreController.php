@@ -13,7 +13,6 @@ class PurchaseStoreController extends Controller
 {
     public function __invoke(Request $request, CartService $cartService, PurchaseService $purchaseService)
     {
-        // ✅ get purchase items from session cart
         $cart = $cartService->getCart();
 
         if (empty($cart)) {
@@ -36,10 +35,9 @@ class PurchaseStoreController extends Controller
             'created_by'    => Auth::id(),
         ];
 
-        // ✅ store purchase using service
+
         $purchase = $purchaseService->store($purchaseData, $cart);
 
-        // ✅ clear cart after purchase
         $cartService->clear();
 
         return redirect()->route('purchases.show', $purchase->id)
