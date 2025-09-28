@@ -10,7 +10,7 @@
                 <li><a href="#">Purchases</a></li>
                 <li class="active">Purchase List</li>
                 <li class="right_log hidden-xs">
-                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span>
+
                 </li>
             </ul>
         </div>
@@ -791,12 +791,12 @@
                         </div>`;
                 $("#credit_card").html(ht);
             } else if (paid_by == 'Cheque') {
-                ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>   
+                ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>
                 <input name="cheque_no" type="number" id="cheque_no" class="form-control cheque_no" required placeholder="Enter Cheque Number">
                             </div>`;
                 $("#credit_card").html(ht);
             } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
-                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>   
+                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>
                 <input name="mobile_banking" type="number" id="mobile_banking" class="form-control" required placeholder="Enter Transaction Number">
                             </div>`;
                 $("#credit_card").html(ht);
