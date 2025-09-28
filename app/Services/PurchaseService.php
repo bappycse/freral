@@ -13,10 +13,8 @@ class PurchaseService
     public function store(array $purchaseData, array $purchaseItems): Purchase
     {
         return DB::transaction(function () use ($purchaseData, $purchaseItems) {
-            // ✅ Create main purchase
             $purchase = Purchase::create($purchaseData);
 
-            // ✅ Attach items
             $purchase->purchase_items()->createMany($purchaseItems);
 
             foreach ($purchaseItems as $item) {

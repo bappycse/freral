@@ -113,8 +113,6 @@ class RokomariApiService
      */
     public function updateStockStatus($type, $stockData)
     {
-        $response = [];
-
         $payloadMap = [
             'purchase' => [
                 'hasVariation' => true,
@@ -207,8 +205,6 @@ class RokomariApiService
                 }
             }
         }
-
-        return $response->json();
     }
 
     /**
