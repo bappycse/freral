@@ -4,17 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Exports\SalesDetailsExport;
 use App\Exports\SaleSearchReportExport;
-use App\Jobs\BeautyHubUpdateStock;
-use App\Jobs\UpdateKireibdStock;
+use App\Jobs\SendResellerApiRequest;
 use App\Jobs\UpdateRokomariStock;
-use App\Jobs\UpdateWpStock;
 use App\Models\Area;
 use App\Models\ComboProduct;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\CustomerPayment;
 use App\Models\District;
-use App\Models\Division;
 use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
@@ -22,7 +19,6 @@ use App\Models\ProductPrice;
 use App\Models\ProductReturn;
 use App\Models\Quotation;
 use App\Models\TaxRate;
-use App\Models\User;
 use App\Models\Warehouse;
 use App\Models\Coupon;
 use App\Models\PacketSize;
@@ -82,6 +78,7 @@ class SaleController extends Controller
             ->withQueryString();
         return view('admin.pages.sales.index', compact('orders', 'warehouses', 'resellers','resellerstore','per_page', 'keyword'));
     }
+
 	 public function getDataByReseller(Request $request, $reseller_id)
     {
         $warehouses = Warehouse::where('deleted_at',null)->get();
@@ -337,7 +334,7 @@ class SaleController extends Controller
                                 $productPrice = ProductPrice::where('product_id', $item['product_id'])
                                     ->where('warehouse_id', $item['warehouse_id'])->first();
 
-                                $update_stocks[] = [
+                                $data = [
                                     "product_id" => $item['product_id'],
                                     "sku" => $product->sku ?? '',
                                     "supplier" => 'AzanWholeSale',
@@ -346,19 +343,14 @@ class SaleController extends Controller
                                     "wholesale_price" => $product->wholesale_price ?? '',
                                     "stock" => $productPrice->quantity ?? '',
                                 ];
-                                //dd('sfwrwerwe');
 
                                 if ($item['warehouse_id'] == 1 && $productPrice->quantity <= 5) {
                                     if ($productPrice->quantity == 0) {
-                                        UpdateRokomariStock::dispatch('sales', $update_stocks);
-                                        UpdateWpStock::dispatch($update_stocks);
-                                        UpdateKireibdStock::dispatch($update_stocks);
-                                        BeautyHubUpdateStock::dispatch($update_stocks);
+                                        SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+                                        UpdateRokomariStock::dispatch('sales', $data, 'Savers API')->onQueue('su_api');
                                     } else {
-                                        UpdateRokomariStock::dispatch('notify', $update_stocks);
-                                        UpdateWpStock::dispatch($update_stocks);
-                                        UpdateKireibdStock::dispatch($update_stocks);
-                                        BeautyHubUpdateStock::dispatch($update_stocks);
+                                        SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+                                        UpdateRokomariStock::dispatch('notify', $data, 'Savers API')->onQueue('su_api');
                                     }
                                 }
                             }
@@ -2844,7 +2836,7 @@ class SaleController extends Controller
                         ->where('warehouse_id', $item->warehouse_id)
                         ->increment('quantity', $item->quantity);
 
-                    $update_stocks[] = [
+                    $data = [
                         "product_id" => $item->product_id,
                         "sku" => $product->sku ?? '',
                         "supplier" => 'AzanWholeSale',
@@ -2855,10 +2847,8 @@ class SaleController extends Controller
                     ];
 
                     if ($item['warehouse_id'] == 1 && $productPrice->quantity == 0) {
-                        UpdateRokomariStock::dispatch('sales_delete', $update_stocks);
-                        UpdateKireibdStock::dispatch($update_stocks);
-                        UpdateWpStock::dispatch($update_stocks);
-                        BeautyHubUpdateStock::dispatch($update_stocks);
+                        SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+                        UpdateRokomariStock::dispatch('sales_delete', $data, 'Savers API')->onQueue('su_api');
                     }
                 }
             }
@@ -3610,7 +3600,7 @@ class SaleController extends Controller
 
                         $product = Product::find($item->product_id);
 
-                        $update_stocks[] = [
+                        $data = [
                             "product_id" => $item->product_id,
                             "sku" => $product->sku ?? '',
                             "supplier" => 'AzanWholeSale',
@@ -3622,10 +3612,9 @@ class SaleController extends Controller
 
                         // Only dispatch if warehouse=1 and previous stock was 0
                         if ($item->warehouse_id == 1 && $productPrice->quantity == 0) {
-                            UpdateRokomariStock::dispatch('cancel', $update_stocks);
-                            UpdateKireibdStock::dispatch($update_stocks);
-                            UpdateWpStock::dispatch($update_stocks);
-                            BeautyHubUpdateStock::dispatch($update_stocks);
+                            SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+                            UpdateRokomariStock::dispatch('cancel', $data, 'Savers API')->onQueue('su_api');
+
                         }
                     }
                 }

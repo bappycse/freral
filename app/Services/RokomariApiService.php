@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\ResellerData\ResellerStoresInfo;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -10,17 +11,12 @@ use Psr\SimpleCache\InvalidArgumentException;
 
 class RokomariApiService
 {
-    protected $baseUrl;
-    protected $apiKey;
-    protected $apiSecret;
+    protected $reseller;
 
-    public function __construct()
+    public function __construct(ResellerStoresInfo $reseller)
     {
-        $this->baseUrl = config('services.rokomari.production_url');
-        $this->apiKey = config('services.rokomari.api_key');
-        $this->apiSecret = config('services.rokomari.secret_Key');
+        $this->reseller = $reseller;
     }
-
 
     /**
      * @throws InvalidArgumentException
@@ -46,15 +42,15 @@ class RokomariApiService
             'User-Agent'    => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0 Safari/537.36',
             'Referer'       => 'https://www.rokomari.com/',
             'Origin'        => 'https://www.rokomari.com',
-        ])->post($this->baseUrl . '/auth/business/create-token', [
-            'apiKey'    => $this->apiKey,
-            'apiSecret' => $this->apiSecret,
+        ])->post($this->reseller->re_api_base_url . '/auth/business/create-token', [
+            'apiKey'    => $this->reseller->re_api_key,
+            'apiSecret' => $this->reseller->re_api_secret,
         ]);
 
         if ($response->failed()) {
             $message = "Failed to generate token from Rokomari: " . $response->body();
             Log::error($message, [
-                'url' => $this->baseUrl,
+                'url' => $this->reseller->re_api_base_url,
                 'headers' => $response->headers(),
                 'status' => $response->status(),
             ]);
@@ -86,7 +82,7 @@ class RokomariApiService
         $refreshToken = Cache::get('rokomari_refresh_token');
 
         if (!$refreshToken) {
-            $refreshToken = $this->generateToken();
+            $this->generateToken();
         }
 
         $response = Http::withHeaders([
@@ -94,9 +90,9 @@ class RokomariApiService
             'User-Agent'    => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0 Safari/537.36',
             'Referer'       => 'https://www.rokomari.com/',
             'Origin'        => 'https://www.rokomari.com',
-        ])->post($this->baseUrl . '/auth/business/refresh-token', [
-            'apiKey'       => $this->apiKey,
-            'refreshToken' => $refreshToken,
+        ])->post($this->reseller->re_api_base_url . '/auth/business/refresh-token', [
+            'apiKey'    => $this->reseller->re_api_key,
+            'apiSecret' => $this->reseller->re_api_secret,
         ]);
 
         if ($response->failed()) {
@@ -172,9 +168,8 @@ class RokomariApiService
         ];
 
         if ($stockData) {
-            foreach ($stockData as $item){
-                $url = "{$this->baseUrl}/v1/business/products/{$item['sku']}/edit-status";
-
+            try {
+                $url = "{$this->reseller->re_api_base_url}/v1/business/products/{$stockData['sku']}/edit-status";
                 $response = Http::withHeaders([
                     'Accept'        => 'application/json, text/plain, */*',
                     'User-Agent'    => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0 Safari/537.36',
@@ -184,9 +179,7 @@ class RokomariApiService
                 ])->put($url, $payload);
 
                 $body = $response->json();
-                $message = $body['message'] ?? 'No message returned';
 
-                // Handle invalid token
                 if (isset($body['message']) && $body['message'] === 'Invalid authorization token') {
                     Cache::forget('rokomari_access_token');
                     $this->getAccessToken();
@@ -200,15 +193,17 @@ class RokomariApiService
                     ])->put($url, $payload);
 
                     $retryBody = $response->json();
-                    Log::warning("Rokomari API Retried for SKU {$item['sku']}: " . ($retryBody['message'] ?? 'No message'));
+                    Log::warning("Rokomari API Retried for SKU {$stockData['sku']}: " . ($retryBody['message'] ?? 'No message'));
                 }
 
-                if (isset($body['message']) && $body['message'] === 'No such product found.') {
-                    Log::info("Rokomari API Response for SKU {$item['sku']}: {$message}");
-                }
+                $message = $body['message'] ?? 'No message returned';
 
                 if (isset($body['message']) && $body['message'] === 'updated product status.') {
-                    Log::info("Rokomari API Response for SKU {$item['sku']}: {$message}");
+                    Log::info("Rokomari API Response for SKU {$stockData['sku']}: {$message}");
+                }
+            } catch (\Throwable $th) {
+                if (isset($body['message']) && $body['message'] === 'No such product found.') {
+                    Log::info("Rokomari API Response for SKU {$stockData['sku']}: {$th}");
                 }
             }
         }
@@ -226,7 +221,7 @@ class RokomariApiService
             $data['wholesalePrice'] = $data['wholesale_price'] ?? 0;
             $data['hasVariation'] = false;
 
-            $url = "{$this->baseUrl}/v1/business/products/{$data['sku']}/edit-price";
+            $url = "{$this->reseller->re_api_base_url}/v1/business/products/{$data['sku']}/edit-price";
 
             $response = Http::withHeaders([
                 'Accept'        => 'application/json, text/plain, */*',

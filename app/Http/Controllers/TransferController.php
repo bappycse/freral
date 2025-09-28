@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Jobs\BeautyHubUpdateStock;
-use App\Jobs\UpdateKireibdStock;
+use App\Jobs\SendResellerApiRequest;
 use App\Jobs\UpdateRokomariStock;
-use App\Jobs\UpdateWpStock;
 use App\Models\Product;
 use App\Models\ProductPrice;
 use App\Models\Transfer;
@@ -836,7 +834,7 @@ class TransferController extends Controller
         $product_price = ProductPrice::where('product_id', $product_id)
                         ->where('warehouse_id', $warehouse_id)->first();
 
-        $update_stocks[] = [
+        $data = [
             "product_id" => $product->id ?? '',
             "sku" => $product->sku ?? '',
             "supplier" => 'AzanWholeSale',
@@ -847,17 +845,13 @@ class TransferController extends Controller
         ];
 
         if ($product_price->quantity == 0 && $warehouse_id == 1) {
-            UpdateRokomariStock::dispatch($type, $update_stocks);
-            UpdateKireibdStock::dispatch($update_stocks);
-            UpdateWpStock::dispatch($update_stocks);
-            BeautyHubUpdateStock::dispatch($update_stocks);
+            SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+            UpdateRokomariStock::dispatch('sales', $data, 'Savers API')->onQueue('su_api');
         }
 
         if ($prev_qty == 0 && $warehouse_id == 1){
-            UpdateRokomariStock::dispatch($type, $update_stocks);
-            UpdateKireibdStock::dispatch($update_stocks);
-            UpdateWpStock::dispatch($update_stocks);
-            BeautyHubUpdateStock::dispatch($update_stocks);
+            SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+            UpdateRokomariStock::dispatch('sales', $data, 'Savers API')->onQueue('su_api');
         }
     }
 }
