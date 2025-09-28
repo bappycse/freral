@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Purchase\PurchaseCreateController;
+use App\Http\Controllers\Purchase\PurchaseStoreController;
 use App\Http\Controllers\PurchaseController;
 use Illuminate\Support\Facades\Route;
 
@@ -34,13 +36,13 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     ->name('purchase_cart_product_delete');
     Route::get('/edit-purchase-cart-product-delete', [PurchaseController::class, 'edit_purchase_cart_product_delete'])
     ->name('edit_purchase_cart_product_delete');
-    
+
     Route::get('add-purchase-by-quotation/{id}', [PurchaseController::class, 'add_purchase_by_quotation'])
     ->name('add_purchase_by_quotation');
 
     Route::get('/purchase/warehouse/{id}', [PurchaseController::class, 'getDataByWarehouse'])
     ->name('purchase.by_warehouse');
-	
+
 	Route::get('print-purchase/{id}', [PurchaseController::class, 'printPurchase'])
         ->name('purchase.printInvoice');
 
@@ -48,8 +50,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('purchase/{purchase}/edit-payments', [PurchaseController::class, 'editPayments'])
     ->name('purchase.edit_payments');
-     
+
     Route::post('purchase/update-payments', [PurchaseController::class, 'updatePayments'])
      ->name('purchase.update_payments');
+
+    Route::get('/purchase/create', PurchaseCreateController::class)->name('purchase.create');
+    Route::post('/purchase', PurchaseStoreController::class)->name('purchase.store');
 
 });
