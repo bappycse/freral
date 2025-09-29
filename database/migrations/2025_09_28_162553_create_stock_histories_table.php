@@ -19,15 +19,14 @@ class CreateStockHistoriesTable extends Migration
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('warehouse_id');
             $table->unsignedBigInteger('user_id')->nullable();
-
-            $table->string('action'); // purchase, return, transfer, sale_delete, purchase_delete
+            $table->string('sku')->nullable();
+            $table->string('action');
             $table->integer('old_quantity')->default(0);
-            $table->integer('new_quantity')->default(0);
-            $table->integer('change_quantity')->default(0); // new - old
-            $table->integer('quantity'); // +/- change
+            $table->integer('current_quantity')->default(0);
+            $table->integer('change_quantity')->default(0);
+            $table->decimal('old_cost_price', 12, 2)->nullable();
             $table->decimal('cost_price', 12, 2)->nullable();
             $table->decimal('total_cost', 12, 2)->nullable();
-
             $table->text('note')->nullable();
             $table->timestamps();
             $table->index(['purchase_id','product_id', 'warehouse_id']);

@@ -9,5 +9,5 @@ class StockHistory extends Model
 {
     use HasFactory;
 
-    protected $fillable = [];
+    protected $guarded = [];
 }
