@@ -25,10 +25,14 @@ class PurchaseReturnController extends Controller
 {
     function __construct()
     {
+        // Purchase Return Permissions
         $this->middleware('permission:purchase-return-list|purchase-return-create|purchase-return-edit|purchase-return-delete', ['only' => ['index', 'show']]);
         $this->middleware('permission:purchase-return-create', ['only' => ['create', 'store']]);
         $this->middleware('permission:purchase-return-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:purchase-return-delete', ['only' => ['destroy']]);
+        
+        // Single Product Purchase Return Permission
+        $this->middleware('permission:add-purchase-return-by-single-product', ['only' => ['add_purchase_return_by_single_product']]);
     }
     public function index(Request $request)
     {

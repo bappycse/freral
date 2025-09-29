@@ -38,10 +38,12 @@
                                         class="icon fa fa-tasks tip" data-placement="left" title=""
                                         data-original-title="Actions"></i></a>
                                 <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                                    @can('quotations-edit')
                                     <li>
                                         <a href="{{ route('admin.quotations.edit', $quotation_details->id) }}">
                                             <i class="fa fa-edit"></i> Edit Quotation </a>
                                     </li>
+                                    @endcan
                                     @if ($quotation_details->customer_id)
                                         <li>
                                             <a href="{{ route('admin.add_sale_by_quotation', $quotation_details->id) }}">
@@ -292,12 +294,15 @@
                                     <i class="fa fa-envelope-o"></i> <span class="hidden-sm hidden-xs">Email</span>
                                 </a>
                             </div> --}}
+                            @can('quotations-edit')
                             <div class="btn-group">
                                 <a href="{{ route('admin.quotations.edit', $quotation_details->id) }}"
                                     class="tip btn btn-warning tip" title="" data-original-title="Edit">
                                     <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
                                 </a>
                             </div>
+                            @endcan
+                            @can('quotations-delete')
                             <div class="btn-group">
                                 <a href="#" class="tip btn btn-danger" title="" data-html="true"
                                     data-placement="top" data-original-title="<b>Delete Quotation</b>"
@@ -310,6 +315,7 @@
                                     <input type="hidden" name="_method" value="DELETE">
                                 </form>
                             </div>
+                            @endcan
                         </div>
                     </div>
                 </div>

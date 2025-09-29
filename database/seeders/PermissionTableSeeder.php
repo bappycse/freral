@@ -63,11 +63,12 @@ class PermissionTableSeeder extends Seeder
                     'customers-list',
                     'customers-create',
                     'customers-edit',
-                    'customers-delete'
+                    'customers-delete',
+                    'customer-points'
                 ]
             ],
-             //suppliers 
-             [
+            //suppliers 
+            [
                 'group_name' => 'suppliers',
                 'permissions' => [
                     'suppliers-list',
@@ -83,7 +84,8 @@ class PermissionTableSeeder extends Seeder
                     'delivery-list',
                     'delivery-create',
                     'delivery-edit',
-                    'delivery-delete'
+                    'delivery-delete',
+                    'status'
                 ]
             ],
             //calendar 
@@ -267,6 +269,16 @@ class PermissionTableSeeder extends Seeder
                     'sales-delete'
                 ]
             ],
+            //Customers Payment 
+            [
+                'group_name' => 'customers-payment',
+                'permissions' => [
+                    'customers-payment-list',
+                    'customers-payment-create',
+                    'customers-payment-edit',
+                    'customers-payment-delete'
+                ]
+            ],
             //returns 
             [
                 'group_name' => 'returns',
@@ -274,7 +286,8 @@ class PermissionTableSeeder extends Seeder
                     'returns-list',
                     'returns-create',
                     'returns-edit',
-                    'returns-delete'
+                    'returns-delete',
+                    'return-product'
                 ]
             ],
             //sliders 
@@ -387,6 +400,36 @@ class PermissionTableSeeder extends Seeder
                     'group-products-delete'
                 ]
             ],
+            //combo-products 
+            [
+                'group_name' => 'combo-products',
+                'permissions' => [
+                    'combo-products-list',
+                    'combo-products-create',
+                    'combo-products-edit',
+                    'combo-products-delete'
+                ]
+            ],
+            //otp-adjustments
+            [
+                'group_name' => 'otp-adjustments',
+                'permissions' => [
+                    'otp-adjustments-list',
+                    'otp-adjustments-create',
+                    'otp-adjustments-edit',
+                    'otp-adjustments-delete'
+                ]
+            ],
+            //stock-notifications 
+            [
+                'group_name' => 'stock-notifications',
+                'permissions' => [
+                    'stock-notifications-list',
+                    'stock-notifications-create',
+                    'stock-notifications-edit',
+                    'stock-notifications-delete'
+                ]
+            ],
             //purchase 
             [
                 'group_name' => 'purchase',
@@ -397,6 +440,17 @@ class PermissionTableSeeder extends Seeder
                     'purchase-delete'
                 ]
             ],
+   //supplier-payment 
+            [
+                'group_name' => 'supplier-payment',
+                'permissions' => [
+                    'supplier-payment-list',
+                    'supplier-payment-create',
+                    'supplier-payment-edit',
+                    'supplier-payment-delete'
+                ]
+            ],
+
             //purchase-return 
             [
                 'group_name' => 'purchase-return',
@@ -404,7 +458,8 @@ class PermissionTableSeeder extends Seeder
                     'purchase-return-list',
                     'purchase-return-create',
                     'purchase-return-edit',
-                    'purchase-return-delete'
+                    'purchase-return-delete',
+                    'add-purchase-return-by-single-product'
                 ]
             ],
             //system_settings 
@@ -441,13 +496,31 @@ class PermissionTableSeeder extends Seeder
 
         ];
 
-        for ($i = 0; $i < count($permissions); $i++) {
-            $permissionGroup = $permissions[$i]['group_name'];
+        //old code
+        // for ($i = 0; $i < count($permissions); $i++) {
+        //     $permissionGroup = $permissions[$i]['group_name'];
 
-            for ($p = 0; $p < count($permissions[$i]['permissions']); $p++) {
+        //     for ($p = 0; $p < count($permissions[$i]['permissions']); $p++) {
 
-                // Create Permissions
-                Permission::create(['name' => $permissions[$i]['permissions'][$p], 'group_name' => $permissionGroup]);
+        //         // Create Permissions
+        //         Permission::create(['name' => $permissions[$i]['permissions'][$p], 'group_name' => $permissionGroup]);
+        //     }
+        // }
+
+        //new code
+        foreach ($permissions as $permissionGroup) {
+            $groupName = $permissionGroup['group_name'];
+
+            foreach ($permissionGroup['permissions'] as $perm) {
+                Permission::firstOrCreate(
+                    [
+                        'name' => $perm,
+                        'guard_name' => 'web',   // important!
+                    ],
+                    [
+                        'group_name' => $groupName,
+                    ]
+                );
             }
         }
     }

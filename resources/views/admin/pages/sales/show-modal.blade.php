@@ -507,6 +507,7 @@
                     $result->order_status == 5 ||
                     $result->order_status == 6)
             @else
+            @can('sales-edit')
                 <div class="btn-group">
                     <a href="{{ route('admin.sales.edit', $result->id) }}" class="tip btn btn-warning sledit"
                         title="" data-original-title="Edit">
@@ -514,6 +515,7 @@
                         <span class="hidden-sm hidden-xs">Edit</span>
                     </a>
                 </div>
+                @endcan
             @endif
 
             @if (
@@ -523,6 +525,7 @@
                     $result->order_status == 5 ||
                     $result->order_status == 6)
             @else
+            @can('sales-delete')
                 <div class="btn-group">
                     <a href="#" class="tip btn btn-danger bpo" title=""
                         onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $result->id }}').submit(); }"
@@ -536,6 +539,7 @@
                         <input type="hidden" name="_method" value="DELETE">
                     </form>
                 </div>
+                @endcan
             @endif
         </div>
     </div>

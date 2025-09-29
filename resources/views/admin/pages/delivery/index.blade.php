@@ -35,12 +35,14 @@
                             </i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="{{ route('admin.delivery.create') }}">
-                                    <i class="fa fa-plus-circle">
-                                    </i> Add Delivery
-                                </a>
-                            </li>
+                            @can('delivery-create')
+                                <li>
+                                    <a href="{{ route('admin.delivery.create') }}">
+                                        <i class="fa fa-plus-circle">
+                                        </i> Add Delivery
+                                    </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-file-excel-o"></i> Export to Excel file
@@ -103,7 +105,11 @@
                                                     @php
                                                         $extrastr = $item->product_order_id;
                                                         if (strlen($item->product_order_id) < 6) {
-                                                            $extrastr = substr('000000', 0, floor(6 - strlen($item->product_order_id)));
+                                                            $extrastr = substr(
+                                                                '000000',
+                                                                0,
+                                                                floor(6 - strlen($item->product_order_id)),
+                                                            );
                                                         }
                                                     @endphp
                                                     ORD-{{ date('Ymd', strtotime($item->product_order->order_date)) . '-' . $extrastr . $item->product_order_id }}
@@ -165,13 +171,15 @@
                                                                     Delivery Details
                                                                 </a>
                                                             </li>
-                                                            <li>
-                                                                <a href="#" data-toggle="modal"
-                                                                    data-target="#myModal">
-                                                                    <i class="fa fa-edit"> </i>
-                                                                    Edit Delivery
-                                                                </a>
-                                                            </li>
+                                                            @can('delivery-edit')
+                                                                <li>
+                                                                    <a href="#" data-toggle="modal"
+                                                                        data-target="#myModal">
+                                                                        <i class="fa fa-edit"> </i>
+                                                                        Edit Delivery
+                                                                    </a>
+                                                                </li>
+                                                            @endcan
                                                             <li>
                                                                 <a
                                                                     href="{{ route('admin.delivery.generatePDF', $item->product_order_id) }}">
@@ -179,23 +187,25 @@
                                                                     Download as PDF
                                                                 </a>
                                                             </li>
-                                                            <li>
-                                                                <a class="" href="#"
-                                                                    onclick="
+                                                            @can('delivery-delete')
+                                                                <li>
+                                                                    <a class="" href="#"
+                                                                        onclick="
                                                                     var result = confirm('Are you sure you want to delete this record?');
                                                                     if(result){
                                                                     event.preventDefault();
                                                                     document.getElementById('delete-form-{{ $item->id }}').submit();
                                                                     }">
-                                                                    <i class="fa fa-trash-o"></i>
-                                                                    Delete Delivery
-                                                                </a>
-                                                                {{-- <form method="POST" id="delete-form-{{ $item->id }}"
+                                                                        <i class="fa fa-trash-o"></i>
+                                                                        Delete Delivery
+                                                                    </a>
+                                                                    {{-- <form method="POST" id="delete-form-{{ $item->id }}"
                                                 action="{{ route('admin.blogs.destroy', [$item->id]) }}">
                                                 {{ csrf_field() }}
                                                 <input type="hidden" name="_method" value="DELETE">
                                             </form> --}}
-                                                            </li>
+                                                                </li>
+                                                            @endcan
                                                         </ul>
                                                     </div>
                                                 </div>

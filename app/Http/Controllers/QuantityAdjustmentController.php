@@ -17,10 +17,18 @@ class QuantityAdjustmentController extends Controller
 {
     function __construct()
     {
+        // middleware for quantity adjustments
         $this->middleware('permission:quantity_adjustments-list|quantity_adjustments-create|quantity_adjustments-edit|quantity_adjustments-delete', ['only' => ['index', 'show']]);
         $this->middleware('permission:quantity_adjustments-create', ['only' => ['create', 'store']]);
         $this->middleware('permission:quantity_adjustments-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:quantity_adjustments-delete', ['only' => ['destroy']]);
+
+        // middleware for otp adjustments
+        $this->middleware('permission:otp-adjustments-list|otp-adjustments-create|otp-adjustments-edit|otp-adjustments-delete', ['only' => ['adjustment_otp']]);
+        $this->middleware('permission:otp-adjustments-create', ['only' => ['create_adjustment_otp']]);
+        $this->middleware('permission:otp-adjustments-edit', ['only' => ['edit_adjustment_otp']]);
+        $this->middleware('permission:otp-adjustments-delete', ['only' => ['destroy_adjustment_otp']]);
+
     }
     public function index()
     {
@@ -119,9 +127,12 @@ class QuantityAdjustmentController extends Controller
 
     public function show(Request $request, $id)
     {
-        $result =  QuantityAdjustment::with(['warehouse', 'adjustment_items' => function ($query) {
-            $query->with(['product']);
-        }])->findOrFail($request->id);
+        $result = QuantityAdjustment::with([
+            'warehouse',
+            'adjustment_items' => function ($query) {
+                $query->with(['product']);
+            }
+        ])->findOrFail($request->id);
 
 
 
@@ -132,16 +143,19 @@ class QuantityAdjustmentController extends Controller
 
     public function edit(Request $request, $id)
     {
-        $quantity_adjustment = QuantityAdjustment::with(['warehouse', 'adjustment_items' => function ($query) {
-            $query->with('product');
-        }])->findOrFail($id);
+        $quantity_adjustment = QuantityAdjustment::with([
+            'warehouse',
+            'adjustment_items' => function ($query) {
+                $query->with('product');
+            }
+        ])->findOrFail($id);
 
         if (Session::has('update_adjustment_list')) {
             $request->session()->forget('update_adjustment_list');
         }
 
 
-        foreach ($quantity_adjustment->adjustment_items as  $item) {
+        foreach ($quantity_adjustment->adjustment_items as $item) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $item->product_id)
                 ->where('product_prices.warehouse_id', $item->warehouse_id)

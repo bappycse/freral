@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('role-create')
                             <li>
                                 <a href="{{ route('admin.roles.create') }}">
                                     <i class="fa fa-plus"></i> Add Roles </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-file-excel-o"></i>Export to Excel file
@@ -75,10 +77,12 @@
                                         <td class="">{{ $role->name }}</td>
                                         <td class="">
                                             <div class="text-center">
+                                                @can('role-edit')
                                                 <a href="{{ route('admin.roles.edit', $role->id) }}"
                                                     class="tip" data-original-title="Edit Warehouse"><i
                                                         class="fa fa-edit"></i>
                                                 </a>
+                                                @endcan
                                                 {{-- <a class="" href="#" onclick="
                                                      var result = confirm('Are you sure you want to delete this record?');
                                                      if(result){

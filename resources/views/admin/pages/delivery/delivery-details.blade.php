@@ -156,37 +156,37 @@
 
             <div class="row">
                 <div class="col-xs-6">
+                    @can('status')
+                        <form action="{{ route('admin.delivery.status', $result->product_delivery->id) }}" method="POST"
+                            enctype="multipart/form-data">
+                            @csrf
+                            <div class="row">
 
-                    <form action="{{ route('admin.delivery.status', $result->product_delivery->id) }}" method="POST"
-                        enctype="multipart/form-data">
-                        @csrf
-                        <div class="row">
+                                <div class="col-md-5">
+                                    <select name="delivery_status" id="delivery_status"
+                                        onChange="getReasonStatus('delivery_status', 'reason_status')" class="form-control"
+                                        required>
+                                        <option value=""> Select Status </option>
+                                        <option value="1"> Pending </option>
+                                        <option value="2"> Delivered </option>
+                                        <option value="3"> Partial </option>
+                                        <option value="0"> Cancel </option>
+                                    </select>
 
-                            <div class="col-md-5">
-                                <select name="delivery_status" id="delivery_status"
-                                    onChange="getReasonStatus('delivery_status', 'reason_status')" class="form-control"
-                                    required>
-                                    <option value=""> Select Status </option>
-                                    <option value="1"> Pending </option>
-                                    <option value="2"> Delivered </option>
-                                    <option value="3"> Partial </option>
-                                    <option value="0"> Cancel </option>
-                                </select>
+                                </div>
+                                <div class="col-md-7">
+                                    <select name="reason_status" id="reason_status" class="form-control"
+                                        style="display: none">
+                                        <option value="">Select Reason </option>
+                                    </select>
+                                </div>
 
                             </div>
-                            <div class="col-md-7">
-                                <select name="reason_status" id="reason_status" class="form-control"
-                                    style="display: none">
-                                    <option value="">Select Reason </option>
-                                </select>
-                            </div>
-
-                        </div>
-                        <br>
-                        <input type="submit" value="Submit" class="btn btn-info">
-                    </form>
+                            <br>
+                            <input type="submit" value="Submit" class="btn btn-info">
+                        </form>
+                    @endcan
                 </div>
-
                 <div class="col-xs-6">
                     <div class="well well-sm">
                         <p>Created by: {{ $result->product_delivery->admin_user->name }} </p>
@@ -209,13 +209,14 @@
 
             var ht = `<option value="">Selecet Reason</option>`;
 
-            ht +=`<option value="Not available at location">Not available at location</option>`;
-			ht += `<option value="Not arriving on time at the office address">Not arriving on time at the office address</option>`;
-			ht += `<option value="Call not received by the customer">Call not received by the customer</option>`;
-			ht += `<option value="Due to product selection suddenly">Due to product selection suddenly</option>`;
-			ht += `<option value="Customer goes outside Dhaka">Customer goes outside Dhaka</option>`;
-			ht += `<option value="Reason for address change">Reason for address change</option>`;
-			ht += `	<option value="Redx Entry">Redx Entry</option>`;
+            ht += `<option value="Not available at location">Not available at location</option>`;
+            ht +=
+                `<option value="Not arriving on time at the office address">Not arriving on time at the office address</option>`;
+            ht += `<option value="Call not received by the customer">Call not received by the customer</option>`;
+            ht += `<option value="Due to product selection suddenly">Due to product selection suddenly</option>`;
+            ht += `<option value="Customer goes outside Dhaka">Customer goes outside Dhaka</option>`;
+            ht += `<option value="Reason for address change">Reason for address change</option>`;
+            ht += `	<option value="Redx Entry">Redx Entry</option>`;
             // console.log(value);
             $('#' + reason_status + '').show();
 

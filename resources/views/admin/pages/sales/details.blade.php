@@ -120,47 +120,47 @@
 
                         <div class="col-xs-4">
                             <div class="col-xs-2"><i class="fa fa-3x fa-building-o padding010 text-muted"></i></div>
-							@if($order_detail->web_id==1)
-								<div class="col-xs-10">
-									<h2 class="">SaversHall</h2>
-									@if ($order_detail->warehouse)
-										Tel: {{ $order_detail->warehouse->phone }} <br>
-										Email: {{ $order_detail->warehouse->email }}<br>
-										Address: {!! $order_detail->warehouse->address !!}
-									@endif
-									<br>
-								</div>
-							@elseif($order_detail->web_id==2)
-								<div class="col-xs-10">
-									<h2 class="">Eurasia Supplies</h2>
-									@if ($order_detail->warehouse)
-										Tel: @if ($order_detail->warehouse)
-											@if ($order_detail->warehouse_id == 1)
-												@if ($order_detail->web_id == 2)
-													01889841414
-												@else
-													01300535353
-												@endif
-											@else
-												{{ $order_detail->warehouse->phone }}
-											@endif
-										@endif <br>
-										Email: {{ $order_detail->warehouse->email }}<br>
-										Address: {!! $order_detail->warehouse->address !!}
-									@endif
-									<br>
-								</div>
-							@else
-								@if ($order_detail->warehouse)
-									<div class="col-xs-10">
-										<h2 class="">{{ ucfirst($order_detail->warehouse->name) }}</h2>
-										Tel: {{ $order_detail->warehouse->phone }} <br>
-										Email: {{ $order_detail->warehouse->email }}<br>
-										Address: {!! $order_detail->warehouse->address !!}
-										<br>
-									</div>
-								@endif
-							@endif
+                            @if ($order_detail->web_id == 1)
+                                <div class="col-xs-10">
+                                    <h2 class="">SaversHall</h2>
+                                    @if ($order_detail->warehouse)
+                                        Tel: {{ $order_detail->warehouse->phone }} <br>
+                                        Email: {{ $order_detail->warehouse->email }}<br>
+                                        Address: {!! $order_detail->warehouse->address !!}
+                                    @endif
+                                    <br>
+                                </div>
+                            @elseif($order_detail->web_id == 2)
+                                <div class="col-xs-10">
+                                    <h2 class="">Eurasia Supplies</h2>
+                                    @if ($order_detail->warehouse)
+                                        Tel: @if ($order_detail->warehouse)
+                                            @if ($order_detail->warehouse_id == 1)
+                                                @if ($order_detail->web_id == 2)
+                                                    01889841414
+                                                @else
+                                                    01300535353
+                                                @endif
+                                            @else
+                                                {{ $order_detail->warehouse->phone }}
+                                            @endif
+                                        @endif <br>
+                                        Email: {{ $order_detail->warehouse->email }}<br>
+                                        Address: {!! $order_detail->warehouse->address !!}
+                                    @endif
+                                    <br>
+                                </div>
+                            @else
+                                @if ($order_detail->warehouse)
+                                    <div class="col-xs-10">
+                                        <h2 class="">{{ ucfirst($order_detail->warehouse->name) }}</h2>
+                                        Tel: {{ $order_detail->warehouse->phone }} <br>
+                                        Email: {{ $order_detail->warehouse->email }}<br>
+                                        Address: {!! $order_detail->warehouse->address !!}
+                                        <br>
+                                    </div>
+                                @endif
+                            @endif
                             <div class="clearfix"></div>
                         </div>
                         <div class="clearfix"></div>
@@ -372,13 +372,15 @@
                                         </td>
                                     </tr>
                                 @endif
-								@if ($order_detail->point_complete==1)
-									<tr>
-										<td colspan="4" style="text-align:right; padding-right:10px;">Reduce Amount by Point  (BDT)
-										</td>
-										<td style="text-align:right; padding-right:10px;">{{ number_format($order_detail->point_value, 2) }}</td>
-									</tr>
-								@endif
+                                @if ($order_detail->point_complete == 1)
+                                    <tr>
+                                        <td colspan="4" style="text-align:right; padding-right:10px;">Reduce Amount by
+                                            Point (BDT)
+                                        </td>
+                                        <td style="text-align:right; padding-right:10px;">
+                                            {{ number_format($order_detail->point_value, 2) }}</td>
+                                    </tr>
+                                @endif
                                 @php
                                     $tax = $order_detail->taxes_value ? $order_detail->taxes_value : 0;
                                 @endphp
@@ -410,7 +412,12 @@
                                     </td>
                                     <td style="text-align:right; padding-right:10px; font-weight:bold;">
                                         @php
-                                            $total = $sale_grand_total + $shipping + $tax - ($order_detail->order_discount ? $order_detail->order_discount : 0)-$order_detail->point_value;
+                                            $total =
+                                                $sale_grand_total +
+                                                $shipping +
+                                                $tax -
+                                                ($order_detail->order_discount ? $order_detail->order_discount : 0) -
+                                                $order_detail->point_value;
                                         @endphp
                                         {{ number_format($total, 2) }}
 
@@ -521,25 +528,29 @@
                             <i class="fa fa-truck"></i> <span class="hidden-sm hidden-xs">Add Delivery</span>
                         </a>
                     </div>
-                    <div class="btn-group">
-                        <a href="{{ route('admin.sales.edit', $order_detail->id) }}"
-                            class="tip btn btn-warning tip sledit" title="" data-original-title="Edit">
-                            <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
-                        </a>
-                    </div>
-                    <div class="btn-group">
-                        <a href="#" class="tip btn btn-danger bpo" title=""
-                            onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $order_detail->id }}').submit(); }"
-                            data-html="true" data-placement="top" data-original-title="<b>Delete Sale</b>">
-                            <i class="fa fa-trash-o"></i>
-                            <span class="hidden-sm hidden-xs">Delete</span>
-                        </a>
-                        <form method="POST" id="delete-form-{{ $order_detail->id }}"
-                            action="{{ route('admin.sales.destroy', [$order_detail->id]) }}">
-                            {{ csrf_field() }}
-                            <input type="hidden" name="_method" value="DELETE">
-                        </form>
-                    </div>
+                    @can('sales-edit')
+                        <div class="btn-group">
+                            <a href="{{ route('admin.sales.edit', $order_detail->id) }}"
+                                class="tip btn btn-warning tip sledit" title="" data-original-title="Edit">
+                                <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
+                            </a>
+                        </div>
+                    @endcan
+                    @can('sales-delete')
+                        <div class="btn-group">
+                            <a href="#" class="tip btn btn-danger bpo" title=""
+                                onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $order_detail->id }}').submit(); }"
+                                data-html="true" data-placement="top" data-original-title="<b>Delete Sale</b>">
+                                <i class="fa fa-trash-o"></i>
+                                <span class="hidden-sm hidden-xs">Delete</span>
+                            </a>
+                            <form method="POST" id="delete-form-{{ $order_detail->id }}"
+                                action="{{ route('admin.sales.destroy', [$order_detail->id]) }}">
+                                {{ csrf_field() }}
+                                <input type="hidden" name="_method" value="DELETE">
+                            </form>
+                        </div>
+                    @endcan
                     <!--<div class="btn-group"><a href="http://localhost/azanholesale/admin/sales/excel/6457" class="tip btn btn-primary"  title="Download as Excel"><i class="fa fa-download"></i> Excel</a></div>-->
                 </div>
             </div>
