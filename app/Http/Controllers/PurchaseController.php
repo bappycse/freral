@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Jobs\BeautyHubUpdateStock;
-use App\Jobs\UpdateKireibdStock;
+use App\Jobs\SendResellerApiRequest;
 use App\Jobs\UpdateRokomariStock;
-use App\Jobs\UpdateWpStock;
 use App\Models\Product;
 use App\Models\ProductPrice;
 use App\Models\Purchase;
@@ -264,7 +262,7 @@ class PurchaseController extends Controller
 
                 $product = Product::find($item['product_id']);
 
-                $update_stocks[] = [
+                $data = [
                     'product_id' => $item['product_id'],
                     "sku" => $product->sku ?? '',
                     "supplier" => 'AzanWholeSale',
@@ -275,11 +273,9 @@ class PurchaseController extends Controller
                 ];
 
                 // dispatch after commit
-                DB::afterCommit(function () use ($update_stocks, $item, $productPrice) {
-                    UpdateRokomariStock::dispatch('purchase', $update_stocks);
-                    UpdateWpStock::dispatch($update_stocks);
-                    UpdateKireibdStock::dispatch($update_stocks);
-                    BeautyHubUpdateStock::dispatch($update_stocks);
+                DB::afterCommit(function () use ($data, $item, $productPrice) {
+                    SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+                    UpdateRokomariStock::dispatch('purchase', $data, 'Savers API')->onQueue('su_api');
                 });
 
                 Product::where('id', $item['product_id'])->update([
@@ -576,7 +572,7 @@ class PurchaseController extends Controller
 
                 $item->delete();
 
-                $update_stocks[] = [
+                $data = [
                     "product_id" =>  $product->id,
                     "sku" => $product->sku ?? '',
                     "supplier" => 'AzanWholeSale',
@@ -587,10 +583,8 @@ class PurchaseController extends Controller
                 ];
 
                 if ($product_qty == 0) {
-                    UpdateRokomariStock::dispatch('purchase_delete', $update_stocks);
-                    UpdateKireibdStock::dispatch($update_stocks);
-                    UpdateWpStock::dispatch($update_stocks);
-                    BeautyHubUpdateStock::dispatch($update_stocks);
+                    SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+                    UpdateRokomariStock::dispatch('purchase_delete', $data, 'Savers API')->onQueue('su_api');
                 }
             }
         });

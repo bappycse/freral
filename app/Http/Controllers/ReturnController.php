@@ -2,18 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Jobs\BeautyHubUpdateStock;
-use App\Jobs\UpdateKireibdStock;
+
+use App\Jobs\SendResellerApiRequest;
 use App\Jobs\UpdateRokomariStock;
-use App\Jobs\UpdateWpStock;
 use App\Models\Customer;
-use App\Models\CustomerAddress;
 use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
 use App\Models\ProductPrice;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use App\Models\ProductReturn;
 use App\Models\TaxRate;
 use App\Models\Warehouse;
@@ -22,7 +19,6 @@ use App\Models\CustomerPayment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
-use PhpParser\Node\Stmt\Return_;
 
 class ReturnController extends Controller
 {
@@ -221,7 +217,7 @@ class ReturnController extends Controller
                         ->where('warehouse_id', $item['warehouse_id'])
                         ->increment('quantity', $item['quantity']);
 
-                    $update_stocks[] = [
+                    $data = [
                         "product_id" => $product->id,
                         "sku" => $product->sku ?? '',
                         "supplier" => 'AzanWholeSale',
@@ -232,10 +228,8 @@ class ReturnController extends Controller
                     ];
 
                     if ($item['warehouse_id'] == 1 && $productPrice->quantity == 0) {
-                        UpdateRokomariStock::dispatch('sales_return', $update_stocks);
-                        UpdateKireibdStock::dispatch($update_stocks);
-                        UpdateWpStock::dispatch($update_stocks);
-                        BeautyHubUpdateStock::dispatch($update_stocks);
+                        SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+                        UpdateRokomariStock::dispatch('sales_return', $data, 'Savers API')->onQueue('su_api');
                     }
                 }
 
