@@ -57,6 +57,7 @@ class PurchaseStoreController extends Controller
 
         $purchaseService->store($purchaseData, $purchaseItems);
 
+
         $cartService->clear();
 
         return redirect()->route('admin.purchase.index')
