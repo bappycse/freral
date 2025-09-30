@@ -391,6 +391,7 @@ class PurchaseController extends Controller
     //last update
     public function update(Request $request, $id)
     {
+        dd('dd', $request->all());
          $request->all();
 
         $total = $request->sub_total_amount;

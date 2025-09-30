@@ -59,5 +59,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/purchase/create', PurchaseCreateController::class)->name('purchase.create');
     Route::post('/purchase', PurchaseStoreController::class)->name('purchase.store');
     Route::get('/purchase/{purchase}/edit', PurchaseEditController::class)->name('purchase.edit');
-    Route::put('/purchases/{purchase}', [PurchaseUpdateController::class])->name('purchases.update');
+    Route::put('/purchase/{purchase}', PurchaseUpdateController::class)
+        ->name('purchase.update');
 });

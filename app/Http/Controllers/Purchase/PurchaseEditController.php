@@ -16,21 +16,20 @@ class PurchaseEditController extends Controller
 {
     public function __invoke(Request $request, $id)
     {
-        // Reset session cart for editing
         $this->resetUpdateCartSession($request);
 
         // Get purchase with related products
-        $product_details = $this->getPurchaseWithItems($id);
+        $productDetails = $this->getPurchaseWithItems($id);
 
         // Store items in session for update
-        $this->setUpdateCartSession($request, $product_details);
+        $this->setUpdateCartSession($request, $productDetails);
 
-        // Load required data
+
         $billers    = Auth::user();
         $warehouses = Warehouse::orderBy('id')->get();
         $suppliers  = Supplier::orderBy('name')->get();
 
-        return view('admin.pages.purchases.edit', compact('billers', 'warehouses', 'suppliers', 'product_details'));
+        return view('admin.pages.purchases.edit.latest', compact('billers', 'warehouses', 'suppliers', 'productDetails'));
     }
 
     private function resetUpdateCartSession(Request $request): void
