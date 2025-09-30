@@ -148,7 +148,7 @@ class PurchaseController extends Controller
         return view('admin.pages.purchases.add_purchases_by_quotation', compact('quotation_details', 'warehouses', 'suppliers', 'taxes', 'billers'));
     }
 
-    public function store(Request $request)
+    /*public function store(Request $request)
     {
         $total = $request->sub_total_amount;
 
@@ -293,7 +293,111 @@ class PurchaseController extends Controller
             DB::rollBack();
             return redirect()->back()->with('error', 'Purchase failed: ' . $e->getMessage());
         }
-    }
+    }*/
+	
+	public function store(Request $request)
+	{
+		$products = session()->get('cart_purchase_list', []);
+		if (empty($products)) {
+			$request->session()->forget(['cart_purchase_list', 'purchase_warehouse_supplier']);
+			return back()->with('error', 'Please add at least one item!');
+		}
+
+		try {
+			DB::transaction(function () use ($request, $products) {
+				// 1. Create Purchase
+				$purchase = Purchase::create([
+					'supplier_id' => $request->supplier_id,
+					'warehouse_id' => $request->warehouse_id,
+					'biller_id' => Auth::id(),
+					'purchase_date' => $request->purchase_date,
+					'reference_no' => $request->reference_no,
+					'total_qty' => $request->purchase_total_qty,
+					'total_amount' => $request->purchase_total_amount,
+					'discount_amount' => $request->discount_amount,
+					'net_total_amount' => $request->net_total_amount,
+					'paid' => $request->paid,
+					'due' => $request->due,
+					'status' => $request->status,
+					'payment_status' => $request->payment_status,
+					'created_by' => Auth::id(),
+				]);
+
+				$purchaseItems = [];
+
+				foreach ($products as $p) {
+					$purchaseItems[] = [
+						'product_id' => $p['product_id'],
+						'brand_id' => $p['brand_id'],
+						'warehouse_id' => $request->warehouse_id,
+						'supplier_id' => $request->supplier_id,
+						'purchase_date' => $request->purchase_date,
+						'purchase_cost' => $p['price'],
+						'expire_date' => $p['product_exp_date'],
+						'quantity' => intval($p['quantity']),
+						'total_cost' => $p['price'] * $p['quantity'],
+						'created_by' => Auth::id(),
+						'status' => 3,
+					];
+
+					// Stock update (atomic)
+					ProductPrice::updateOrCreate(
+						['product_id' => $p['product_id'], 'warehouse_id' => $request->warehouse_id],
+						[]
+					)->increment('quantity', $p['quantity']);
+
+					// Update product cost price (efficient avg calculation)
+					$product = Product::find($p['product_id']);
+					$oldQty = $product->purchase_item->sum('quantity');
+					$oldAvg = $product->cost_price ?? 0;
+
+					$newAvg = ($oldAvg * $oldQty + $p['price'] * $p['quantity']) / max(1, $oldQty + $p['quantity']);
+					$product->update([
+						'cost_price' => ceil($newAvg),
+						'last_cost_price' => $p['price'],
+					]);
+				}
+
+				$purchase->purchase_items()->createMany($purchaseItems);
+
+				// Supplier Payment
+				if ($request->paid > 0) {
+					SupplierPayment::create([
+						'supplier_id' => $request->supplier_id,
+						'purchase_id' => $purchase->id,
+						'amount' => $request->paid,
+						'paid_by' => $request->payment_gateway,
+						'mobile_banking' => $request->transaction_id,
+						'note' => "Payment for Purchase #{$purchase->id}",
+						'date' => now(),
+					]);
+				}
+
+				// Clear session only if successful
+				session()->forget(['cart_purchase_list', 'purchase_warehouse_supplier']);
+
+				// Dispatch stock update after commit
+				DB::afterCommit(function () use ($products) {
+					foreach ($products as $p) {
+						$product = Product::find($p['product_id']);
+						$data = [
+							'product_id' => $product->id,
+							'sku' => $product->sku,
+							'name' => $product->name,
+							'stock' => $product->productPrices()->sum('quantity'),
+						];
+						SendResellerApiRequest::dispatch('update-stock', $data)->onQueue('su_api');
+						UpdateRokomariStock::dispatch('purchase', $data)->onQueue('su_api');
+					}
+				});
+			});
+
+			return redirect()->route('admin.purchase.index')->with('success', 'Purchase Completed Successfully');
+
+		} catch (\Throwable $e) {
+			return back()->with('error', 'Purchase failed: ' . $e->getMessage());
+		}
+	}
 
     public function show($id)
     {
