@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('products-create')
                             <li>
                                 <a href="{{ route('admin.products.create') }}">
                                     <i class="fa fa-plus"></i>Add Products </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-file-excel-o"></i>Export to
@@ -178,11 +180,13 @@
                                                                 <i class="fa fa-heart"></i> Sale Details
                                                             </a>
                                                         </li>
-                                                        <li>
-                                                            <a href="{{ route('admin.products.edit', $product->id) }}">
-                                                                <i class="fa fa-edit"></i> Edit Product
-                                                            </a>
-                                                        </li>
+                                                       @can('products-edit')
+                                                            <li>
+                                                                <a href="{{ route('admin.products.edit', $product->id) }}">
+                                                                    <i class="fa fa-edit"></i> Edit Product
+                                                                </a>
+                                                            </li>
+                                                        @endcan
                                                         <li>
                                                             @if ($product->status == 0)
                                                                 @if ($product->cost_price == 0)
@@ -224,6 +228,7 @@
                                                                 </a>
                                                             @endif
                                                         </li>
+                                                        @can('products-delete')
                                                         <li>
                                                             <a class="" href="#"
                                                                 onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $product->id }}').submit();}">
@@ -235,6 +240,7 @@
                                                                 <input type="hidden" name="_method" value="DELETE">
                                                             </form>
                                                         </li>
+                                                        @endcan
                                                     </ul>
                                                 </div>
                                             </div>

@@ -28,10 +28,12 @@
                                 data-original-title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('quantity_adjustments-create')
                             <li>
                                 <a href="{{ route('admin.quantity_adjustments.create') }}">
                                     <i class="fa fa-plus-circle"></i> Add Adjustment</a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-plus-circle"></i> Add Adjustment by CSV</a>
@@ -41,12 +43,14 @@
                                     <i class="fa fa-file-excel-o"></i> Export to Excel file</a>
                             </li>
                             <li class="divider"></li>
+                             @can('quantity_adjustments-delete')
                             <li>
-                                <a href="#" class="bpo" title="<b>Delete Products</b>"
+                                <a href="#" class="bpo" title="<b>Delete Adjustments</b>"
                                     data-content="<p>Are you sure?</p><button type='button' class='btn btn-danger' id='delete' data-action='delete'>Yes I'm sure</a> <button class='btn bpo-close'>No</button>"
                                     data-html="true" data-placement="left">
-                                    <i class="fa fa-trash-o"></i> Delete Products</a>
+                                    <i class="fa fa-trash-o"></i> Delete Adjustments</a>
                             </li>
+                            @endcan
                         </ul>
                     </li>
                     <li class="dropdown">
@@ -87,7 +91,9 @@
                                         <th style="width: 273px;">Note</th>
                                         <th style="min-width: 30px; width: 18px; text-align: center;"><i
                                                 class="fa fa-chain"></i></th>
+                                                 @can('quantity_adjustments-delete')
                                         <th style="min-width: 75px; text-align: center; width: 63px;">Actions</th>
+                                        @endcan
                                     </tr>
                                 </thead>
                                 <tfoot>
@@ -109,6 +115,7 @@
                                             <td>{{ $item->otp }}</td>
                                             <td>{!! $item->note !!}</td>
                                             <td></td>
+                                            @can('quantity_adjustments-delete')
                                             <td>
                                                 <div class="text-center">
                                                    <!-- <a href="{{ route('admin.quantity_adjustments.edit', [$item->id]) }}"><i class="fa fa-edit"></i></a> -->
@@ -127,6 +134,7 @@
                                                     </form>
                                                 </div>
                                             </td>
+                                            @endcan
                                         </tr>
                                     @endforeach
                                 </tbody>
