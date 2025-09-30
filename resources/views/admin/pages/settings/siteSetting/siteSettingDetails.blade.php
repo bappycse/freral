@@ -87,10 +87,12 @@
 
                                         <td class="">
                                             <div class="text-center">
+                                                @can('site-update')
                                                 <a href="" onclick="editSiteSettingModal({{ $siteSettingsDetial->id }})"
                                                     data-toggle="modal" data-target="#modalEditForm" class="tip"
                                                     data-original-title="Edit siteSetting"><i
                                                         class="fa fa-edit"></i></a>
+                                                        @endcan
                                             </div>
                                         </td>
                                     </div>

@@ -92,10 +92,13 @@
                                             @endif
                                         </td>
                                         <td class="text-center">
+                                            @can('promo-edit')
                                             <a href="" onclick="editPromoAdsModal({{ $promoad->id }})"
                                                 data-toggle="modal" data-target="#modalEditForm" class="tip"
                                                 data-original-title="Edit Promo Ads"><i class="fa fa-edit"></i>
                                             </a>
+                                            @endcan
+                                            @can('promo-delete')
                                             {{-- <a class="" href="#" onclick="
                                                 var result = confirm('Are you sure you want to delete this record?');
                                                 if(result){
@@ -109,6 +112,7 @@
                                                 {{ csrf_field() }}
                                                 <input type="hidden" name="_method" value="DELETE">
                                             </form> --}}
+                                            @endcan
                                         </td>
                                     </tr>
                                 @endforeach

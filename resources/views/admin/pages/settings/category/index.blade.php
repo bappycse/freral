@@ -27,10 +27,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('categories-create')
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#modalAddCategoryForm">
                                     <i class="fa fa-plus"></i> Add Category </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#" id="excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
@@ -159,12 +161,15 @@
                                                                 </a>
                                                             @endif
                                                         </li>
+                                                        @can('categories-edit')
                                                         <li>
                                                             <a href="" onclick="editCatModal({{ $category->id }})"
                                                                 data-toggle="modal" data-target="#modalEditForm"
                                                                 class="tip" data-original-title="Edit Category"><i
                                                                     class="fa fa-edit"></i>Edit Category</a>
                                                         </li>
+                                                        @endcan
+                                                        @can('categories-delete')
                                                         <li>
                                                             <a class="" href="#"
                                                                 onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $category->id }}').submit();}">
@@ -176,6 +181,7 @@
                                                                 <input type="hidden" name="_method" value="DELETE">
                                                             </form>
                                                         </li>
+                                                        @endcan
                                                     </ul>
                                                 </div>
                                             </div>

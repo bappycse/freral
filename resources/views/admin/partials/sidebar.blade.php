@@ -619,39 +619,39 @@
                     </ul>
                 </li>
             @else
-            @canany(['quotations-list', 'quotations-create'])
-                <li class="{{ request()->is('admin/quotations*') ? 'active' : '' }}">
-                    <a class="dropmenu" href="#"> <i class="fa fa-heart-o"></i>
-                        <span class="text">Quotations</span>
-                        <span class="chevron closed"></span> </a>
-                    <ul style="{{ request()->is('admin/quotations*') ? 'display: block' : 'display: none' }}">
+                @canany(['quotations-list', 'quotations-create'])
+                    <li class="{{ request()->is('admin/quotations*') ? 'active' : '' }}">
+                        <a class="dropmenu" href="#"> <i class="fa fa-heart-o"></i>
+                            <span class="text">Quotations</span>
+                            <span class="chevron closed"></span> </a>
+                        <ul style="{{ request()->is('admin/quotations*') ? 'display: block' : 'display: none' }}">
 
-                        @can('quotations-list')
-                            <li id="" class="{{ request()->is('admin/quotations*') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.quotations.index') }}"> <i
-                                        class="fa fa-list-ul"></i> <span class="text">List Quotations</span> </a>
-                            </li>
-                        @endcan
+                            @can('quotations-list')
+                                <li id="" class="{{ request()->is('admin/quotations*') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.quotations.index') }}"> <i
+                                            class="fa fa-list-ul"></i> <span class="text">List Quotations</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('quotations-create')
-                            <li id="" class="{{ request()->is('admin/quotations/create') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.quotations.create') }}"> <i
-                                        class="fa fa-plus-circle"></i> <span class="text">Add Quotation</span> </a>
-                            </li>
-                        @endcan
+                            @can('quotations-create')
+                                <li id="" class="{{ request()->is('admin/quotations/create') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.quotations.create') }}"> <i
+                                            class="fa fa-plus-circle"></i> <span class="text">Add Quotation</span> </a>
+                                </li>
+                            @endcan
 
-                    </ul>
-                </li>
-            @endcanany
+                        </ul>
+                    </li>
+                @endcanany
             @endhasanyrole
 
             @hasanyrole('SuperAdmin')
                 <li
-                    class="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers*') || request()->is('admin/people/customer-points*') || request()->is('admin/people/resellers*') ? 'active' : '' }}">
+                    class="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers') || request()->is('admin/people/customer-points*') || request()->is('admin/people/resellers*') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-users"></i>
                         <span class="text">People</span><span class="chevron closed"></span> </a>
                     <ul
-                        style="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers*') || request()->is('admin/people/customer-points*') || request()->is('admin/people/resellers*') ? 'display: block' : 'display: none' }}">
+                        style="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers') || request()->is('admin/people/customer-points*') || request()->is('admin/people/resellers*') ? 'display: block' : 'display: none' }}">
 
                         <li id="" class="{{ request()->is('admin/people/users*') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.users.index') }}"> <i
@@ -663,7 +663,8 @@
                                     class="fa fa-user-plus"></i><span class="text">Add User</span> </a>
                         </li>
 
-                        <li id="" class="{{ request()->is('admin/people/roles') || request()->is('admin/people/roles/' . Request::segment(4).'/edit') ? 'active' : '' }}">
+                        <li id=""
+                            class="{{ request()->is('admin/people/roles') || request()->is('admin/people/roles/' . Request::segment(4) . '/edit') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.roles.index') }}"> <i
                                     class="fa fa-users"></i><span class="text">List Roles</span> </a>
                         </li>
@@ -715,7 +716,7 @@
                         </li>
 
 
-                        <li id="" class="{{ request()->is('admin/people/suppliers*') ? 'active' : '' }}">
+                        <li id="" class="{{ request()->is('admin/people/suppliers') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.suppliers.index') }}"> <i
                                     class="fa fa-users"></i><span class="text">List Suppliers</span> </a>
                         </li>
@@ -732,102 +733,103 @@
                     </ul>
                 </li>
             @else
-            @canany(['user-list', 'user-create', 'role-list', 'role-create', 'customers-list', 'customers-create', 'customer-points',
-                'resellers-list', 'resellers-create', 'supplier-list', 'supplier-create'])
-                <li
-                    class="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers*') || request()->is('admin/people/customer-points*') ? 'active' : '' }}">
-                    <a class="dropmenu" href="#"> <i class="fa fa-users"></i>
-                        <span class="text">People</span><span class="chevron closed"></span> </a>
-                    <ul
-                        style="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers*') || request()->is('admin/people/customer-points*') ? 'display: block' : 'display: none' }}">
+                @canany(['user-list', 'user-create', 'role-list', 'role-create', 'customers-list', 'customers-create',
+                    'customer-points', 'resellers-list', 'resellers-create', 'suppliers-list', 'suppliers-create'])
+                    <li
+                        class="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers') || request()->is('admin/people/customer-points*') ? 'active' : '' }}">
+                        <a class="dropmenu" href="#"> <i class="fa fa-users"></i>
+                            <span class="text">People</span><span class="chevron closed"></span> </a>
+                        <ul
+                            style="{{ request()->is('admin/people/users*') || request()->is('admin/people/roles*') || request()->is('admin/people/customers') || request()->is('admin/people/suppliers') || request()->is('admin/people/customer-points*') ? 'display: block' : 'display: none' }}">
 
-                        @can('user-list')
-                            <li id="" class="{{ request()->is('admin/people/users*') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.users.index') }}"> <i
-                                        class="fa fa-users"></i><span class="text">List Users</span> </a>
-                            </li>
-                        @endcan
+                            @can('user-list')
+                                <li id="" class="{{ request()->is('admin/people/users*') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.users.index') }}"> <i
+                                            class="fa fa-users"></i><span class="text">List Users</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('user-create')
-                            <li id="" class="{{ request()->is('admin/people/users/create') ? 'active' : '' }}">
-                                <a class="submenu" href="#" data-toggle="modal" data-target="#modalAddUserForm"> <i
-                                        class="fa fa-user-plus"></i><span class="text">Add User</span> </a>
-                            </li>
-                        @endcan
+                            @can('user-create')
+                                <li id="" class="{{ request()->is('admin/people/users/create') ? 'active' : '' }}">
+                                    <a class="submenu" href="#" data-toggle="modal" data-target="#modalAddUserForm"> <i
+                                            class="fa fa-user-plus"></i><span class="text">Add User</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('role-list')
-                            <li id="" class="{{ request()->is('admin/people/roles') || request()->is('admin/people/roles/' . Request::segment(4).'/edit') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.roles.index') }}"> <i
-                                        class="fa fa-users"></i><span class="text">List Roles</span> </a>
-                            </li>
-                        @endcan
+                            @can('role-list')
+                                <li id=""
+                                    class="{{ request()->is('admin/people/roles') || request()->is('admin/people/roles/' . Request::segment(4) . '/edit') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.roles.index') }}"> <i
+                                            class="fa fa-users"></i><span class="text">List Roles</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('role-create')
-                            <li id="" class="{{ request()->is('admin/people/roles/create') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.roles.create') }}"> <i
-                                        class="fa fa-user-plus"></i><span class="text">Add Roles</span> </a>
-                            </li>
-                        @endcan
+                            @can('role-create')
+                                <li id="" class="{{ request()->is('admin/people/roles/create') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.roles.create') }}"> <i
+                                            class="fa fa-user-plus"></i><span class="text">Add Roles</span> </a>
+                                </li>
+                            @endcan
 
-                        {{-- <li id="billers_index">
+                            {{-- <li id="billers_index">
 						<a class="submenu" href="#"> <i class="fa fa-users"></i><span class="text"> List Billers</span> </a>
 					</li>
 					<li id="billers_index">
 						<a class="submenu" href="#" data-toggle="modal" data-target="#myModal"> <i class="fa fa-plus-circle"></i><span class="text"> Add Biller</span> </a>
 					</li> --}}
-                        @can('customers-list')
-                            <li id="" class="{{ request()->is('admin/people/customers*') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.customers.index') }}"> <i
-                                        class="fa fa-users"></i><span class="text">List Customers</span> </a>
-                            </li>
-                        @endcan
+                            @can('customers-list')
+                                <li id="" class="{{ request()->is('admin/people/customers*') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.customers.index') }}"> <i
+                                            class="fa fa-users"></i><span class="text">List Customers</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('customers-create')
-                            <li id="" class="{{ request()->is('admin/customers/add') ? 'active' : '' }}">
-                                <a class="submenu" href="admin/customers/add" data-toggle="modal"
-                                    data-target="#modalmenuCustomerADD"> <i class="fa fa-plus-circle"></i><span
-                                        class="text">Add Customer</span> </a>
-                            </li>
-                        @endcan
+                            @can('customers-create')
+                                <li id="" class="{{ request()->is('admin/customers/add') ? 'active' : '' }}">
+                                    <a class="submenu" href="admin/customers/add" data-toggle="modal"
+                                        data-target="#modalmenuCustomerADD"> <i class="fa fa-plus-circle"></i><span
+                                            class="text">Add Customer</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('customer-points')
-                            <li id="" class="{{ request()->is('admin/people/customer-points*') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.customers.points') }}"> <i
-                                        class="fa fa-plus-circle"></i><span class="text">Customer Points</span> </a>
-                            </li>
-                        @endcan
+                            @can('customer-points')
+                                <li id="" class="{{ request()->is('admin/people/customer-points*') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.customers.points') }}"> <i
+                                            class="fa fa-plus-circle"></i><span class="text">Customer Points</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('resellers-list')
-                            <li id="" class="{{ request()->is('admin/people/resellers*') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.resellers.index') }}"> <i
-                                        class="fa fa-users"></i><span class="text">List Resellers</span> </a>
-                            </li>
-                        @endcan
+                            @can('resellers-list')
+                                <li id="" class="{{ request()->is('admin/people/resellers*') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.resellers.index') }}"> <i
+                                            class="fa fa-users"></i><span class="text">List Resellers</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('resellers-create')
-                            <li id="" class="{{ request()->is('admin/resellers/add') ? 'active' : '' }}">
-                                <a class="submenu" href="admin/resellers/add" data-toggle="modal"
-                                    data-target="#modalmenuResellerADD"> <i class="fa fa-plus-circle"></i><span
-                                        class="text">Add Reseller</span> </a>
-                            </li>
-                        @endcan
+                            @can('resellers-create')
+                                <li id="" class="{{ request()->is('admin/resellers/add') ? 'active' : '' }}">
+                                    <a class="submenu" href="admin/resellers/add" data-toggle="modal"
+                                        data-target="#modalmenuResellerADD"> <i class="fa fa-plus-circle"></i><span
+                                            class="text">Add Reseller</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('supplier-list')
-                            <li id="" class="{{ request()->is('admin/people/suppliers*') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.suppliers.index') }}"> <i
-                                        class="fa fa-users"></i><span class="text">List Suppliers</span> </a>
-                            </li>
-                        @endcan
+                            @can('suppliers-list')
+                                <li id="" class="{{ request()->is('admin/people/suppliers') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.suppliers.index') }}"> <i
+                                            class="fa fa-users"></i><span class="text">List Suppliers</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('supplier-create')
-                            <li id="">
-                                <a class="submenu" href="{{ request()->is('admin/suppliers/add') ? 'active' : '' }}"
-                                    data-toggle="modal" data-target="#addSuplliermenuModalForm"> <i
-                                        class="fa fa-plus-circle"></i><span class="text">Add Supplier</span> </a>
-                            </li>
-                        @endcan
-                    </ul>
-                </li>
+                            @can('suppliers-create')
+                                <li id="">
+                                    <a class="submenu" href="{{ request()->is('admin/suppliers/add') ? 'active' : '' }}"
+                                        data-toggle="modal" data-target="#addSuplliermenuModalForm"> <i
+                                            class="fa fa-plus-circle"></i><span class="text">Add Supplier</span> </a>
+                                </li>
+                            @endcan
+                        </ul>
+                    </li>
                 @endcanany
             @endhasanyrole
 
@@ -898,12 +900,14 @@
                             <a href="{{ route('admin.brands.index') }}"> <i class="fa fa-th-list"></i><span
                                     class="text">Brands</span> </a>
                         </li>
-                        <li class="">
+
+                        <li
+                            class="{{ request()->is('admin/settings/categories') || request()->is('admin/settings/category/slider-list') || request()->is('admin/settings/category/promo-list') || request()->is('admin/settings/category/special') || request()->is('admin/settings/category/home') ? 'active' : '' }}">
                             <a class="dropmenu" href="#"> <i class="fa fa-folder-open"></i> <span
                                     class="text">Categories</span> <span class="chevron closed"></span>
                             </a>
                             <ul
-                                style="{{ request()->is('admin/settings/categories') || request()->is('admin/settings/category/special') || request()->is('admin/settings/category/home') ? 'display: block' : 'display: none' }}">
+                                style="{{ request()->is('admin/settings/categories') || request()->is('admin/settings/category/slider-list') || request()->is('admin/settings/category/promo-list') || request()->is('admin/settings/category/special') || request()->is('admin/settings/category/home') ? 'display: block' : 'display: none' }}">
 
                                 <li id=""
                                     class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
@@ -911,26 +915,27 @@
                                             class="fa fa-folder-open"></i><span class="text">All Categories</span> </a>
                                 </li>
                                 <li id=""
-                                    class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
+                                    class="{{ request()->is('admin/settings/category/slider-list') ? 'active' : '' }}">
                                     <a href="{{ route('admin.category.slider_list') }}"> <i
-                                            class="fa fa-folder-open"></i><span class="text">Slider Categories</span>
+                                            class="fa fa-image"></i><span class="text">Slider Categories</span>
                                     </a>
                                 </li>
                                 <li id=""
-                                    class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
+                                    class="{{ request()->is('admin/settings/category/promo-list') ? 'active' : '' }}">
                                     <a href="{{ route('admin.category.promo_list') }}"> <i
-                                            class="fa fa-folder-open"></i><span class="text">Promo Categories</span>
+                                            class="fa fa-bullhorn"></i><span class="text">Promo Categories</span>
                                     </a>
                                 </li>
 
                                 <li id=""
-                                    class="{{ request()->is('admin/settings/special') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.category.special') }}"> <i
-                                            class="fa fa-folder-open"></i><span class="text">Special Categories</span>
+                                    class="{{ request()->is('admin/settings/category/special') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.category.special') }}"> <i class="fa fa-star"></i><span
+                                            class="text">Special Categories</span>
                                     </a>
                                 </li>
-                                <li id="" class="{{ request()->is('admin/settings/home') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.category.home') }}"> <i class="fa fa-folder-open"></i><span
+                                <li id=""
+                                    class="{{ request()->is('admin/settings/category/home') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.category.home') }}"> <i class="fa fa-home"></i><span
                                             class="text">Home View Categories</span> </a>
                                 </li>
                             </ul>
@@ -1006,7 +1011,8 @@
                             <a href="admin/site_logs"> <i class="fa fa-file-text"></i><span class="text"> Site
                                     Logs</span> </a>
                         </li> --}}
-                        <li id="" class="{{ request()->is('admin/settings/sitesettings') ? 'active' : '' }}">
+                        <li id=""
+                            class="{{ request()->is('admin/settings/sitesettings') || request()->is('admin/settings/sitesettings_details/' . Request::segment(4)) ? 'active' : '' }}">
                             <a href="{{ route('admin.sitesettings.index') }}"> <i class="fa fa-cogs"></i><span
                                     class="text">Site Settings</span> </a>
                         </li>
@@ -1018,38 +1024,42 @@
                     </ul>
                 </li>
             @else
-                <li class="{{ request()->is('admin/settings*') ? 'active' : '' }}">
-                    <a class="dropmenu " href=""> <i class="fa fa-cog fa-spin"></i>
-                        <span class="text">Settings </span> <span class="chevron opened"></span>
-                    </a>
-                    <ul style="{{ request()->is('admin/settings*') ? 'display: block' : 'display: none' }}">
+                @canany(['coupon-list', 'promo-list', 'brands-list', 'categories-list', 'slider-categories-list',
+                    'promo-categories-list', 'special-categories-list', 'home-categories-list', 'color-list',
+                    'product-size-list', 'units-list', 'packet-size-list', 'tax-list', 'warehouses-list', 'divisions-list',
+                    'districts-list', 'areas-list', 'sitesettings-edit', 'systemsettings-edit'])
+                    <li class="{{ request()->is('admin/settings*') ? 'active' : '' }}">
+                        <a class="dropmenu " href=""> <i class="fa fa-cog fa-spin"></i>
+                            <span class="text">Settings </span> <span class="chevron opened"></span>
+                        </a>
+                        <ul style="{{ request()->is('admin/settings*') ? 'display: block' : 'display: none' }}">
 
-                        @can('coupon-list')
-                            <li id="" class="{{ request()->is('admin/settings/coupon') ? 'active' : '' }}">
-                                <a href="{{ route('admin.coupon.index') }}"> <i class="fa fa-tag"></i>
-                                    <span class="text">Coupon</span> </a>
-                            </li>
-                        @endcan
-                        @can('promo-list')
-                            <li id="" class="{{ request()->is('admin/settings/promo') ? 'active' : '' }}">
-                                <a href="{{ route('admin.promo.index') }}"> <i class="fa fa-bullhorn"></i><span
-                                        class="text">Promos</span> </a>
-                            </li>
-                        @endcan
+                            @can('coupon-list')
+                                <li id="" class="{{ request()->is('admin/settings/coupon') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.coupon.index') }}"> <i class="fa fa-tag"></i>
+                                        <span class="text">Coupon</span> </a>
+                                </li>
+                            @endcan
+                            @can('promo-list')
+                                <li id="" class="{{ request()->is('admin/settings/promo') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.promo.index') }}"> <i class="fa fa-bullhorn"></i><span
+                                            class="text">Promos</span> </a>
+                                </li>
+                            @endcan
 
-                        {{-- <li id="pos_settings">
+                            {{-- <li id="pos_settings">
                             <a href=""> <i class="fa fa-th-large"></i><span class="text">POS Settings</span>
                             </a>
                         </li> --}}
-                        {{-- <li id="pos_printers">
+                            {{-- <li id="pos_printers">
                             <a href="#"> <i class="fa fa-print"></i><span class="text"> List Printers</span>
                             </a>
                         </li> --}}
-                        {{-- <li id="pos_add_printer">
+                            {{-- <li id="pos_add_printer">
                             <a href="#"> <i class="fa fa-plus-circle"></i><span class="text"> Add Printer</span>
                             </a>
                         </li> --}}
-                        {{-- <li id="system_settings_change_logo"
+                            {{-- <li id="system_settings_change_logo"
                             class="{{ request()->is('admin/settings/logo') ? 'active' : '' }}">
                             <a href="{{ route('admin.logo.index') }}"> <i class="fa fa-upload"></i><span
                                     class="text"> Change Logo</span> </a>
@@ -1064,166 +1074,183 @@
                             <a href="{{ route('admin.customer_groups.index') }}"> <i class="fa fa-chain"></i><span
                                     class="text"> Customer Groups</span> </a>
                         </li> --}}
-                        {{-- <li id="system_settings_price_groups">
+                            {{-- <li id="system_settings_price_groups">
                             <a href="#"> <i class="fa fa-dollar"></i><span class="text"> Price Groups</span>
                             </a>
                         </li> --}}
-                        @can('brands-list')
-                            <li id="" class="{{ request()->is('admin/settings/brands') ? 'active' : '' }}">
-                                <a href="{{ route('admin.brands.index') }}"> <i class="fa fa-th-list"></i><span
-                                        class="text">Brands</span> </a>
-                            </li>
-                        @endcan
+                            @can('brands-list')
+                                <li id="" class="{{ request()->is('admin/settings/brands') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.brands.index') }}"> <i class="fa fa-th-list"></i><span
+                                            class="text">Brands</span> </a>
+                                </li>
+                            @endcan
 
 
-                        <li class="">
-                            <a class="dropmenu" href="#"> <i class="fa fa-folder-open"></i> <span
-                                    class="text">Categories</span> <span class="chevron closed"></span>
-                            </a>
-                            <ul
-                                style="{{ request()->is('admin/settings/categories') || request()->is('admin/settings/category/special') || request()->is('admin/settings/category/home') ? 'display: block' : 'display: none' }}">
-                                @can('categories-list')
-                                    <li id=""
-                                        class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
-                                        <a href="{{ route('admin.categories.index') }}"> <i
-                                                class="fa fa-folder-open"></i><span class="text">All Categories</span> </a>
-                                    </li>
-                                    <li id=""
-                                        class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
-                                        <a href="{{ route('admin.category.slider_list') }}"> <i
-                                                class="fa fa-folder-open"></i><span class="text">Slider Categories</span>
-                                        </a>
-                                    </li>
-                                    <li id=""
-                                        class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
-                                        <a href="{{ route('admin.category.promo_list') }}"> <i
-                                                class="fa fa-folder-open"></i><span class="text"> Promo Categories</span>
-                                        </a>
-                                    </li>
+                            @canany(['categories-list', 'slider-categories-list', 'promo-categories-list',
+                                'special-categories-list', 'home-categories-list'])
+                                <li
+                                    class="{{ request()->is('admin/settings/categories') || request()->is('admin/settings/category/slider-list') || request()->is('admin/settings/category/promo-list') || request()->is('admin/settings/category/special') || request()->is('admin/settings/category/home') ? 'active' : '' }}">
+                                    <a class="dropmenu" href="#"> <i class="fa fa-folder-open"></i> <span
+                                            class="text">Categories</span> <span class="chevron closed"></span>
+                                    </a>
+                                    <ul
+                                        style="{{ request()->is('admin/settings/categories') || request()->is('admin/settings/category/slider-list') || request()->is('admin/settings/category/promo-list') || request()->is('admin/settings/category/special') || request()->is('admin/settings/category/home') ? 'display: block' : 'display: none' }}">
+                                        @can('categories-list')
+                                            <li id=""
+                                                class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
+                                                <a href="{{ route('admin.categories.index') }}"> <i
+                                                        class="fa fa-folder-open"></i><span class="text">All Categories</span> </a>
+                                            </li>
+                                        @endcan
+                                        @can('slider-categories-list')
+                                            <li id=""
+                                                class="{{ request()->is('admin/settings/category/slider-list') ? 'active' : '' }}">
+                                                <a href="{{ route('admin.category.slider_list') }}"> <i
+                                                        class="fa fa-image"></i><span class="text">Slider Categories</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('promo-categories-list')
+                                            <li id=""
+                                                class="{{ request()->is('admin/settings/category/promo-list') ? 'active' : '' }}">
+                                                <a href="{{ route('admin.category.promo_list') }}"> <i
+                                                        class="fa fa-bullhorn"></i><span class="text"> Promo Categories</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('special-categories-list')
+                                            <li id=""
+                                                class="{{ request()->is('admin/settings/category/special') ? 'active' : '' }}">
+                                                <a href="{{ route('admin.category.special') }}"> <i class="fa fa-star"></i><span
+                                                        class="text">Special Categories</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('home-categories-list')
+                                            <li id=""
+                                                class="{{ request()->is('admin/settings/category/home') ? 'active' : '' }}">
+                                                <a href="{{ route('admin.category.home') }}"> <i class="fa fa-home"></i><span
+                                                        class="text">Home View Categories</span> </a>
+                                            </li>
+                                        @endcan
 
-
-                                    <li id=""
-                                        class="{{ request()->is('admin/settings/special') ? 'active' : '' }}">
-                                        <a href="{{ route('admin.category.special') }}"> <i
-                                                class="fa fa-folder-open"></i><span class="text">Special Categories</span>
-                                        </a>
-                                    </li>
-                                    <li id="" class="{{ request()->is('admin/settings/home') ? 'active' : '' }}">
-                                        <a href="{{ route('admin.category.home') }}"> <i class="fa fa-folder-open"></i><span
-                                                class="text">Home View Categories</span> </a>
-                                    </li>
-                                @endcan
-                            </ul>
-                        </li>
-                        {{-- <li class="{{ request()->is('admin/settings/expense_categories') ? 'active' : '' }}">
+                                    </ul>
+                                </li>
+                            @endcanany
+                            {{-- <li class="{{ request()->is('admin/settings/expense_categories') ? 'active' : '' }}">
                             <a href="{{ route('admin.expense_categories.index') }}"> <i
                                     class="fa fa-folder-open"></i><span class="text">Expense Categories</span>
                             </a>
                         </li> --}}
+                            @can('color-list')
+                                <li id="" class="{{ request()->is('admin/settings/productcolor') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.productcolor.index') }}"> <i class="fa fa-paint-brush"></i><span
+                                            class="text">Colors</span> </a>
+                                </li>
+                            @endcan
+                            @can('product-size-list')
+                                <li id="" class="{{ request()->is('admin/settings/productsize') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.productsize.index') }}"> <i class="fa fa-expand"></i><span
+                                            class="text">Size</span> </a>
+                                </li>
+                            @endcan
 
-                        <li id="" class="{{ request()->is('admin/settings/productcolor') ? 'active' : '' }}">
-                            <a href="{{ route('admin.productcolor.index') }}"> <i class="fa fa-paint-brush"></i><span
-                                    class="text">Colors</span> </a>
-                        </li>
+                            @can('units-list')
+                                <li id="" class="{{ request()->is('admin/settings/units') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.units.index') }}"> <i class="fa fa-wrench"></i><span
+                                            class="text">Units</span> </a>
+                                </li>
+                            @endcan
+                            @can('packet-size-list')
+                                <li id="" class="{{ request()->is('admin/settings/packetsize') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.packetsize.index') }}"> <i class="fa fa-expand"></i><span
+                                            class="text">Packet Size</span> </a>
+                                </li>
+                            @endcan
 
-                        <li id="" class="{{ request()->is('admin/settings/productsize') ? 'active' : '' }}">
-                            <a href="{{ route('admin.productsize.index') }}"> <i class="fa fa-expand"></i><span
-                                    class="text">Size</span> </a>
-                        </li>
-
-
-                        @can('units-list')
-                            <li id="" class="{{ request()->is('admin/settings/units') ? 'active' : '' }}">
-                                <a href="{{ route('admin.units.index') }}"> <i class="fa fa-wrench"></i><span
-                                        class="text">Units</span> </a>
-                            </li>
-                        @endcan
-
-                        <li id="" class="{{ request()->is('admin/settings/packetsize') ? 'active' : '' }}">
-                            <a href="{{ route('admin.packetsize.index') }}"> <i class="fa fa-expand"></i><span
-                                    class="text">Packet Size</span> </a>
-                        </li>
-
-
-                        {{-- <li id="system_settings_variants">
+                            {{-- <li id="system_settings_variants">
                             <a href="admin/system_settings/variants"> <i class="fa fa-tags"></i><span
                                     class="text"> Variants</span> </a>
                         </li> --}}
-                        @can('system_settings')
-                            <li id="" class="{{ request()->is('admin/settings/tax') ? 'active' : '' }}">
-                                <a href="{{ route('admin.tax.index') }}"> <i class="fa fa-usd"></i>
-                                    <span class="text">Tax Rates</span> </a>
-                            </li>
-                        @endcan
+                            @can('tax-list')
+                                <li id="" class="{{ request()->is('admin/settings/tax') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.tax.index') }}"> <i class="fa fa-usd"></i>
+                                        <span class="text">Tax Rates</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('warehouses-list')
-                            <li id="" class="{{ request()->is('admin/settings/warehouses') ? 'active' : '' }}">
-                                <a href="{{ route('admin.warehouses.index') }}"> <i class="fa fa-building-o"></i><span
-                                        class="text">Warehouses</span> </a>
-                            </li>
-                        @endcan
+                            @can('warehouses-list')
+                                <li id="" class="{{ request()->is('admin/settings/warehouses') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.warehouses.index') }}"> <i class="fa fa-building-o"></i><span
+                                            class="text">Warehouses</span> </a>
+                                </li>
+                            @endcan
 
-                        <li class="">
-                            <a class="dropmenu" href="#"> <i class="fa fa-globe fa-spin fa-3x fa-fw"></i> <span
-                                    class="text">Location </span> <span class="chevron closed"></span>
-                            </a>
-                            <ul
-                                style="{{ request()->is('admin/settings') || request()->is('admin/settings/divisions') || request()->is('admin/settings/districts') || request()->is('admin/settings/areas') ? 'display: block' : 'display: none' }}">
-                                @can('divisions-list')
-                                    <li id=""
-                                        class="{{ request()->is('admin/settings/divisions') ? 'active' : '' }}">
-                                        <a class="submenu " href="{{ route('admin.divisions.index') }}"> <i
-                                                class="fa fa-location-arrow"></i> <span class="text">Division</span>
-                                        </a>
-                                    </li>
-                                @endcan
-                                @can('districts-list')
-                                    <li id=""
-                                        class="{{ request()->is('admin/settings/districts') ? 'active' : '' }}">
-                                        <a class="submenu" href="{{ route('admin.districts.index') }}"> <i
-                                                class="fa fa-map-marker"></i> <span class="text">District</span>
-                                        </a>
-                                    </li>
-                                @endcan
+                            @canany(['divisions-list', 'districts-list', 'areas-list'])
+                                <li class="">
+                                    <a class="dropmenu" href="#"> <i class="fa fa-globe fa-spin fa-3x fa-fw"></i> <span
+                                            class="text">Location </span> <span class="chevron closed"></span>
+                                    </a>
+                                    <ul
+                                        style="{{ request()->is('admin/settings') || request()->is('admin/settings/divisions') || request()->is('admin/settings/districts') || request()->is('admin/settings/areas') ? 'display: block' : 'display: none' }}">
+                                        @can('divisions-list')
+                                            <li id=""
+                                                class="{{ request()->is('admin/settings/divisions') ? 'active' : '' }}">
+                                                <a class="submenu " href="{{ route('admin.divisions.index') }}"> <i
+                                                        class="fa fa-location-arrow"></i> <span class="text">Division</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('districts-list')
+                                            <li id=""
+                                                class="{{ request()->is('admin/settings/districts') ? 'active' : '' }}">
+                                                <a class="submenu" href="{{ route('admin.districts.index') }}"> <i
+                                                        class="fa fa-map-marker"></i> <span class="text">District</span>
+                                                </a>
+                                            </li>
+                                        @endcan
 
-                                @can('areas-list')
-                                    <li id="" class="{{ request()->is('admin/settings/areas') ? 'active' : '' }}">
-                                        <a class="submenu " href="{{ route('admin.areas.index') }}"> <i
-                                                class="fa fa-street-view"></i> <span class="text">Area</span> </a>
-                                    </li>
-                                @endcan
+                                        @can('areas-list')
+                                            <li id="" class="{{ request()->is('admin/settings/areas') ? 'active' : '' }}">
+                                                <a class="submenu " href="{{ route('admin.areas.index') }}"> <i
+                                                        class="fa fa-street-view"></i> <span class="text">Area</span> </a>
+                                            </li>
+                                        @endcan
 
-                            </ul>
-                        </li>
-                        {{-- <li id="system_settings_email_templates">
+                                    </ul>
+                                </li>
+                            @endcanany
+                            {{-- <li id="system_settings_email_templates">
                             <a href="admin/system_settings/email_templates"> <i class="fa fa-envelope"></i><span
                                     class="text"> Email Templates</span> </a>
                         </li> --}}
-                        {{-- <li id="system_settings_user_groups">
+                            {{-- <li id="system_settings_user_groups">
                             <a href="admin/system_settings/user_groups"> <i class="fa fa-key"></i><span
                                     class="text"> Group Permissions</span> </a>
                         </li> --}}
-                        {{-- <li id="site_logs_index">
+                            {{-- <li id="site_logs_index">
                             <a href="admin/site_logs"> <i class="fa fa-file-text"></i><span class="text"> Site
                                     Logs</span> </a>
                         </li> --}}
-                        @can('sitesettings-list')
-                            <li id="" class="{{ request()->is('admin/settings/sitesettings') ? 'active' : '' }}">
-                                <a href="{{ route('admin.sitesettings.index') }}"> <i class="fa fa-cogs"></i><span
-                                        class="text">Site Settings</span> </a>
-                            </li>
-                        @endcan
+                            @can('sitesettings-list')
+                                <li id=""
+                                    class="{{ request()->is('admin/settings/sitesettings') || request()->is('admin/settings/sitesettings_details/' . Request::segment(4)) ? 'active' : '' }}">
+                                    <a href="{{ route('admin.sitesettings.index') }}"> <i class="fa fa-cogs"></i><span
+                                            class="text">Site Settings</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('system_settings-list')
-                            <li id=""
-                                class="{{ request()->is('admin/settings/system_settings') ? 'active' : '' }}">
-                                <a href="{{ route('admin.system_settings') }}"> <i class="fa fa-cogs"></i><span
-                                        class="text">System Settings</span> </a>
-                            </li>
-                        @endcan
+                            @can('system_settings-list')
+                                <li id=""
+                                    class="{{ request()->is('admin/settings/system_settings') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.system_settings') }}"> <i class="fa fa-cogs"></i><span
+                                            class="text">System Settings</span> </a>
+                                </li>
+                            @endcan
 
-                    </ul>
-                </li>
+                        </ul>
+                    </li>
+                @endcanany
             @endhasanyrole
 
             @hasanyrole('SuperAdmin')
@@ -1248,36 +1275,38 @@
                     </ul>
                 </li>
             @else
-                <li
-                    class="{{ request()->is('admin/chart_acounts*') || request()->is('admin/income*') || request()->is('admin/expense*') ? 'active' : '' }}">
-                    <a class="dropmenu" href="#"><i class="fa fa-university"></i><span
-                            class="text">Accounts</span> <span class="chevron closed"></span> </a>
-                    <ul
-                        style="{{ request()->is('admin/chart_acounts*') || request()->is('admin/income*') || request()->is('admin/expense*') ? 'display: block' : 'display: none' }}">
+                @canany(['chart_acounts-list', 'income-list', 'expense-list'])
+                    <li
+                        class="{{ request()->is('admin/chart_acounts*') || request()->is('admin/income*') || request()->is('admin/expense*') ? 'active' : '' }}">
+                        <a class="dropmenu" href="#"><i class="fa fa-university"></i><span
+                                class="text">Accounts</span> <span class="chevron closed"></span> </a>
+                        <ul
+                            style="{{ request()->is('admin/chart_acounts*') || request()->is('admin/income*') || request()->is('admin/expense*') ? 'display: block' : 'display: none' }}">
 
-                        @can('chart_acounts-list')
-                            <li id="" class="{{ request()->is('admin/chart_acounts*') ? 'active' : '' }}">
-                                <a href="{{ route('admin.chart_acounts.index') }}"> <i class="fa fa-line-chart"></i><span
-                                        class="text">Chart of Accounts</span> </a>
-                            </li>
-                        @endcan
+                            @can('chart_acounts-list')
+                                <li id="" class="{{ request()->is('admin/chart_acounts*') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.chart_acounts.index') }}"> <i class="fa fa-line-chart"></i><span
+                                            class="text">Chart of Accounts</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('income-list')
-                            <li id="" class="{{ request()->is('admin/income*') ? 'active' : '' }}">
-                                <a href="{{ route('admin.income.index') }}"> <i class="fa fa-usd"></i><span
-                                        class="text">Income</span> </a>
-                            </li>
-                        @endcan
+                            @can('income-list')
+                                <li id="" class="{{ request()->is('admin/income*') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.income.index') }}"> <i class="fa fa-usd"></i><span
+                                            class="text">Income</span> </a>
+                                </li>
+                            @endcan
 
-                        @can('expense-list')
-                            <li id="" class="{{ request()->is('admin/expense*') ? 'active' : '' }}">
-                                <a href="{{ route('admin.expense.index') }}"> <i class="fa fa-usd"></i><span
-                                        class="text">Expense</span> </a>
-                            </li>
-                        @endcan
+                            @can('expense-list')
+                                <li id="" class="{{ request()->is('admin/expense*') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.expense.index') }}"> <i class="fa fa-usd"></i><span
+                                            class="text">Expense</span> </a>
+                                </li>
+                            @endcan
 
-                    </ul>
-                </li>
+                        </ul>
+                    </li>
+                @endcanany
             @endhasanyrole
 
             @hasanyrole('SuperAdmin')
@@ -1287,7 +1316,8 @@
                     <ul style="{{ request()->is('admin/report*') ? 'display: block' : 'display: none' }}">
 
 
-                        <li class="">
+                        <li
+                            class="{{ request()->is('admin/report/inventory*') || request()->is('admin/report/low_inventory') ? 'active' : '' }}">
                             <a class="dropmenu" href="#"> <i class="fa fa-arrows-alt"></i> <span
                                     class="text">Inventory Reports </span> <span class="chevron closed"></span>
                             </a>
@@ -1490,119 +1520,198 @@
                     </ul>
                 </li>
             @else
-                <li class="{{ request()->is('admin/report*') ? 'active' : '' }}">
-                    <a class="dropmenu" href="#"> <i class="fa fa-bar-chart-o"></i>
-                        <span class="text">Reports </span> <span class="chevron closed"></span> </a>
-                    <ul style="{{ request()->is('admin/report*') ? 'display: block' : 'display: none' }}">
-                        <li class="">
-                            <a class="dropmenu" href="#"> <i class="fa fa-arrows-alt"></i> <span
-                                    class="text">Inventory Reports </span> <span class="chevron closed"></span>
-                            </a>
-                            <ul
-                                style="{{ request()->is('admin/report/inventory') || request()->is('admin/report/low_inventory') ? 'display: block' : 'display: none' }}">
-                                <li id=""
-                                    class="{{ request()->is('admin/report/inventory*') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.inventory.index') }}"> <i class="fa fa-anchor"></i>
-                                        <span class="text">Inventory Summery</span>
-                                    </a>
-                                </li>
-                                <li id=""
-                                    class="{{ request()->is('admin/report/low_inventory') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.report.low.inventory') }}"> <i
-                                            class="fa fa-balance-scale"></i>
-                                        <span class="text">Low Inventory</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-
-                        <li
-                            class="{{ request()->is('admin/report/income') || request()->is('admin/report/expense') ? 'active' : '' }}">
-                            <a class="dropmenu" href="#"> <i class="fa fa-line-chart"></i> <span
-                                    class="text">Balance Reports </span> <span class="chevron closed"></span>
-                            </a>
-                            <ul
-                                style="{{ request()->is('admin/report/income') || request()->is('admin/report/expense') ? 'display: block' : 'display: none' }}">
-
-                                <li class="{{ request()->is('admin/report/income') ? 'active' : '' }}">
-                                    <a class="submenu" href="{{ route('admin.report.income') }}"> <i
-                                            class="fa fa-usd"></i> <span class="text">Income</span>
-                                    </a>
-                                </li>
-                                <li class="{{ request()->is('admin/report/expense') ? 'active' : '' }}">
-                                    <a class="submenu" href="{{ route('admin.report.expense') }}"> <i
-                                            class="fa fa-usd"></i> <span class="text">Expense</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-                        <li
-                            class="{{ request()->is('admin/report/purchase-report') || request()->is('admin/report/purchase-report-by-item') || request()->is('admin/report/purchase-report-by-all-product') ? 'active' : '' }}">
-                            <a class="dropmenu" href="#"> <i class="fa fa-star"></i>
-                                <span class="text">Purchase Reports </span><span class="chevron closed"></span>
-                            </a>
-                            <ul
-                                style="{{ request()->is('admin/report/purchase-report') || request()->is('admin/report/purchase-report-by-item') || request()->is('admin/report/purchase-report-by-all-product') ? 'display: block' : 'display: none' }}">
-
-                                <li class="{{ request()->is('admin/report/purchase-report') ? 'active' : '' }}">
-                                    <a class="submenu" href="{{ route('admin.report.purchase_report') }}"> <i
-                                            class="fa fa-star"></i><span class="text">Report By Purchase</span>
-                                    </a>
-                                </li>
+                @canany(['inventory-summary', 'low-inventory', 'income', 'expense', 'total-balance', 'report-by-purchase',
+                    'report-by-product', 'report-by-item', 'transfer-report', 'report-by-sale', 'report-by-product',
+                    'report-by-item', 'product-quantity-alert', 'product-reports','adjustments-report','categories-report','brands-report',
+                    'customer-report', 'supplier-report'])
+                    <li class="{{ request()->is('admin/report*') ? 'active' : '' }}">
+                        <a class="dropmenu" href="#"> <i class="fa fa-bar-chart-o"></i>
+                            <span class="text">Reports </span> <span class="chevron closed"></span> </a>
+                        <ul style="{{ request()->is('admin/report*') ? 'display: block' : 'display: none' }}">
+                            @canany(['inventory-summary', 'low-inventory'])
                                 <li
-                                    class="{{ request()->is('admin/report/purchase-report-by-all-product') ? 'active' : '' }}">
-                                    <a class="submenu" href="{{ route('admin.report.purchase_report_by_product') }}">
-                                        <i class="fa fa-asterisk fa-spin fa-3x fa-fw"></i><span class="text">Report By
-                                            Product</span>
+                                    class="{{ request()->is('admin/report/inventory*') || request()->is('admin/report/low_inventory') ? 'active' : '' }}">
+                                    <a class="dropmenu" href="#"> <i class="fa fa-arrows-alt"></i> <span
+                                            class="text">Inventory Reports </span> <span class="chevron closed"></span>
                                     </a>
+                                    <ul
+                                        style="{{ request()->is('admin/report/inventory') || request()->is('admin/report/low_inventory') ? 'display: block' : 'display: none' }}">
+                                        @can('inventory-summary')
+                                            <li id=""
+                                                class="{{ request()->is('admin/report/inventory*') ? 'active' : '' }}">
+                                                <a href="{{ route('admin.inventory.index') }}"> <i class="fa fa-anchor"></i>
+                                                    <span class="text">Inventory Summery</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('low-inventory')
+                                            <li id=""
+                                                class="{{ request()->is('admin/report/low_inventory') ? 'active' : '' }}">
+                                                <a href="{{ route('admin.report.low.inventory') }}"> <i
+                                                        class="fa fa-balance-scale"></i>
+                                                    <span class="text">Low Inventory</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                    </ul>
                                 </li>
-                                <li class="{{ request()->is('admin/report/purchase-report-by-item') ? 'active' : '' }}">
-                                    <a class="submenu" href="{{ route('admin.report.purchase_report_by_item') }}"> <i
-                                            class="fa fa-shekel fa-3x fa-fw"></i><span class="text">Report By
-                                            Item</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-                        <li class="{{ request()->is('admin/report/transfers-report') ? 'active' : '' }}">
-                            <a href="{{ route('admin.report.transfers_report') }}"> <i
-                                    class="fa fa-exchange"></i><span class="text"> Transfers Report</span> </a>
-
-                        </li>
-                        <li
-                            class="{{ request()->is('admin/report/sales-report') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
-                            <a class="dropmenu" href="#"> <i class="fa fa-heart"></i>
-                                <span class="text">Sales Reports </span> <span class="chevron closed"></span>
-                            </a>
-                            <ul
-                                style="{{ request()->is('admin/report/sales-report') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'display: block' : 'display: none' }}">
-
-                                <li class="{{ request()->is('admin/report/sales-report') ? 'active' : '' }}">
-                                    <a class="submenu" href="{{ route('admin.report.sale_report') }}"> <i
-                                            class="fa fa-heart"></i> <span class="text">Report By Sale</span>
-                                    </a>
-                                </li>
+                            @endcanany
+                            @canany(['income', 'expense', 'total-balance'])
                                 <li
-                                    class="{{ request()->is('admin/report/sale-report-by-all-product') ? 'active' : '' }}">
-                                    <a class="submenu" href="{{ route('admin.report.report_product') }}"> <i
-                                            class="fa fa-shekel fa-3x fa-fw"></i> <span class="text">Report By
-                                            Product</span>
+                                    class="{{ request()->is('admin/report/income') || request()->is('admin/report/expense') || request()->is('admin/report/balance') ? 'active' : '' }}">
+                                    <a class="dropmenu" href="#"> <i class="fa fa-line-chart"></i> <span
+                                            class="text">Balance Reports </span> <span class="chevron closed"></span>
                                     </a>
+                                    <ul
+                                        style="{{ request()->is('admin/report/income') || request()->is('admin/report/expense') || request()->is('admin/report/balance') ? 'display: block' : 'display: none' }}">
+                                        @can('income')
+                                            <li class="{{ request()->is('admin/report/income') ? 'active' : '' }}">
+                                                <a class="submenu" href="{{ route('admin.report.income') }}"> <i
+                                                        class="fa fa-usd"></i> <span class="text">Income</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('expense')
+                                            <li class="{{ request()->is('admin/report/expense') ? 'active' : '' }}">
+                                                <a class="submenu" href="{{ route('admin.report.expense') }}"> <i
+                                                        class="fa fa-usd"></i> <span class="text">Expense</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('total-balance')
+                                            <li class="{{ request()->is('admin/report/balance') ? 'active' : '' }}">
+                                                <a class="submenu" href="{{ route('admin.report.balance') }}"> <i
+                                                        class="fa fa-file-text-o"></i> <span class="text">Total Balance
+                                                        report</span>
+                                                </a>
+                                            @endcan
+                                        </li>
+                                    </ul>
                                 </li>
-                                <li class="{{ request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
-                                    <a class="submenu" href="{{ route('admin.report.item_report') }}"> <i
-                                            class="fa fa-asterisk fa-spin fa-3x fa-fw"></i> <span class="text">Report
-                                            By Item</span>
+                            @endcanany
+                            @canany(['report-by-purchase', 'report-by-product', 'report-by-item'])
+                                <li
+                                    class="{{ request()->is('admin/report/purchase-report') || request()->is('admin/report/purchase-report-by-item') || request()->is('admin/report/purchase-report-by-all-product') ? 'active' : '' }}">
+                                    <a class="dropmenu" href="#"> <i class="fa fa-star"></i>
+                                        <span class="text">Purchase Reports </span><span class="chevron closed"></span>
                                     </a>
-                                </li>
+                                    <ul
+                                        style="{{ request()->is('admin/report/purchase-report') || request()->is('admin/report/purchase-report-by-item') || request()->is('admin/report/purchase-report-by-all-product') ? 'display: block' : 'display: none' }}">
 
-                            </ul>
+                                        @can('report-by-purchase')
+                                            <li class="{{ request()->is('admin/report/purchase-report') ? 'active' : '' }}">
+                                                <a class="submenu" href="{{ route('admin.report.purchase_report') }}"> <i
+                                                        class="fa fa-star"></i><span class="text">Report By Purchase</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('report-by-product')
+                                            <li
+                                                class="{{ request()->is('admin/report/purchase-report-by-all-product') ? 'active' : '' }}">
+                                                <a class="submenu" href="{{ route('admin.report.purchase_report_by_product') }}">
+                                                    <i class="fa fa-asterisk fa-spin fa-3x fa-fw"></i><span class="text">Report By
+                                                        Product</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('report-by-item')
+                                            <li class="{{ request()->is('admin/report/purchase-report-by-item') ? 'active' : '' }}">
+                                                <a class="submenu" href="{{ route('admin.report.purchase_report_by_item') }}"> <i
+                                                        class="fa fa-shekel fa-3x fa-fw"></i><span class="text">Report By
+                                                        Item</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                    </ul>
+                                </li>
+                            @endcanany
+                            @can('transfer-report')
+                                <li class="{{ request()->is('admin/report/transfers-report') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.report.transfers_report') }}"> <i
+                                            class="fa fa-exchange"></i><span class="text"> Transfers Report</span> </a>
+
+                                </li>
+                            @endcan
+                            @canany(['report-by-sale', 'report-by-product', 'report-by-item'])
+                                <li
+                                    class="{{ request()->is('admin/report/sales-report') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
+                                    <a class="dropmenu" href="#"> <i class="fa fa-heart"></i>
+                                        <span class="text">Sales Reports </span> <span class="chevron closed"></span>
+                                    </a>
+                                    <ul
+                                        style="{{ request()->is('admin/report/sales-report') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'display: block' : 'display: none' }}">
+
+                                        @can('report-by-sale')
+                                            <li class="{{ request()->is('admin/report/sales-report') ? 'active' : '' }}">
+                                                <a class="submenu" href="{{ route('admin.report.sale_report') }}"> <i
+                                                        class="fa fa-heart"></i> <span class="text">Report By Sale</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('sale-report-by-product')
+                                            <li
+                                                class="{{ request()->is('admin/report/sale-report-by-all-product') ? 'active' : '' }}">
+                                                <a class="submenu" href="{{ route('admin.report.report_product') }}"> <i
+                                                        class="fa fa-shekel fa-3x fa-fw"></i> <span class="text">Report By
+                                                        Product</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('sale-report-by-item')
+                                            <li class="{{ request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
+                                                <a class="submenu" href="{{ route('admin.report.item_report') }}"> <i
+                                                        class="fa fa-asterisk fa-spin fa-3x fa-fw"></i> <span class="text">Report
+                                                        By Item</span>
+                                                </a>
+                                            </li>
+                                        @endcan
+                                    </ul>
+                                </li>
+                            @endcanany
+                            @can('product-quantity-alert')
+                                <li class="{{ request()->is('admin/report/product-quantity-alerts') ? 'active' : '' }}">
+                                    <a href="{{ route('admin.report.product_quantity_alerts') }}"> <i
+                                            class="fa fa-bar-chart-o"></i>
+                                        <span class="text">Product Quantity Alerts</span></a>
+                                </li>
+                            @endcan
+                            @can('product-reports')
+                            <li>
+                                <a href="{{ route('admin.report.product_report') }}"> <i class="fa fa-barcode"></i>
+                                    <span class="text">Products Report</span> </a>
+                            </li>
+                            @endcan
+                            @can('adjustments-report')
+                              <li class="{{ request()->is('admin/report/adjustment-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.adjustment_report') }}"> <i class="fa fa-filter"></i><span
+                                    class="text"> Adjustments Report</span> </a>
                         </li>
-                        <li>
-                            <a href="{{ route('admin.report.product_report') }}"> <i class="fa fa-barcode"></i>
-                                <span class="text">Products Report</span> </a>
+                            @endcan
+                            @can('categories-report')
+                               <li class="{{ request()->is('admin/report/category-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.category_report') }}"> <i class="fa fa-folder-open"></i>
+                                <span class="text">Categories Report</span> </a>
                         </li>
-                        {{-- <li id="reports_index">
+                            @endcan
+                            @can('brands-report')
+                            <li class="{{ request()->is('admin/report/brand-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.brand_report') }}"> <i class="fa fa-cubes"></i>
+                                <span class="text">Brands Report</span> </a>
+                        </li>
+                        @endcan
+                        @can('customer-report')
+                        <li class="{{ request()->is('admin/report/customer-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.customer_report') }}"> <i class="fa fa-users"></i>
+                                <span class="text">Customers Report</span> </a>
+                        </li>
+                        @endcan
+                        @can('supplier-report')
+                        <li class="{{ request()->is('admin/report/supplier-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.supplier_report') }}"> <i class="fa fa-users"></i>
+                                <span class="text">Suppliers Report</span> </a>
+                        </li>
+                        @endcan
+                            {{-- <li id="reports_index">
                             <a href="#"> <i class="fa fa-bars"></i><span class="text"> Overview Chart</span>
                             </a>
                         </li>
@@ -1618,7 +1727,7 @@
                             <a href="admin/reports/register"> <i class="fa fa-th-large"></i><span class="text">
                                     Register Report</span> </a>
                         </li> --}}
-                        {{-- <li class="{{ request()->is('admin/report/product-quantity-alerts') ? 'active' : '' }}">
+                            {{-- <li class="{{ request()->is('admin/report/product-quantity-alerts') ? 'active' : '' }}">
                             <a href="{{ route('admin.report.product_quantity_alerts') }}"> <i
                                     class="fa fa-bar-chart-o"></i>
                                 <span class="text">Product Quantity Alerts</span></a>
@@ -1641,7 +1750,7 @@
                         </li> --}}
 
 
-                        {{-- <li id="reports_daily_sales">
+                            {{-- <li id="reports_daily_sales">
                             <a href="admin/reports/daily_sales"> <i class="fa fa-calendar"></i><span
                                     class="text"> Daily Sales</span> </a>
                         </li>
@@ -1654,7 +1763,7 @@
                                     Sales Report</span> </a>
                         </li> --}}
 
-                        {{-- <li id="reports_payments">
+                            {{-- <li id="reports_payments">
                             <a href="admin/reports/payments"> <i class="fa fa-money"></i><span class="text">
                                     Payments Report</span> </a>
                         </li>
@@ -1667,7 +1776,7 @@
                                     class="text"> Profit and/or Loss</span> </a>
                         </li> --}}
 
-                        {{-- <li id="reports_daily_purchases">
+                            {{-- <li id="reports_daily_purchases">
                             <a href="admin/reports/daily_purchases"> <i class="fa fa-calendar"></i><span
                                     class="text"> Daily Purchases</span> </a>
                         </li>
@@ -1680,7 +1789,7 @@
                                     Purchases Report</span> </a>
                         </li> --}}
 
-                        {{-- <li class="{{ request()->is('admin/report/customer-report') ? 'active' : '' }}">
+                            {{-- <li class="{{ request()->is('admin/report/customer-report') ? 'active' : '' }}">
                             <a href="{{ route('admin.report.customer_report') }}"> <i class="fa fa-users"></i>
                                 <span class="text">Customers Report</span> </a>
                         </li>
@@ -1688,13 +1797,14 @@
                             <a href="{{ route('admin.report.supplier_report') }}"> <i class="fa fa-users"></i>
                                 <span class="text">Suppliers Report</span> </a>
                         </li> --}}
-                        {{-- <li class="{{ request()->is('admin/report/staff-report') ? 'active' : '' }}">
+                            {{-- <li class="{{ request()->is('admin/report/staff-report') ? 'active' : '' }}">
                             <a href="{{route('admin.report.staff_report')}}"> <i class="fa fa-users"></i><span class="text">
                                     Staff Report</span> </a>
                         </li> --}}
 
-                        {{-- </ul>
-                </li> --}}
+                            </ul>
+                </li>
+                        @endcanany
                     @endhasanyrole
 
                     @hasanyrole('SuperAdmin')
@@ -1727,7 +1837,7 @@
                                     <a href="{{ route('admin.social_events.index') }}"> <i class="fa fa-cog"></i><span
                                             class="text"> Social Events</span> </a>
                                 </li>
-                                <li id="pages">
+                                <li id="pages" class="{{ request()->is('admin/frontend/page') ? 'active' : '' }}">
                                     <a href="{{ route('admin.page') }}"> <i class="fa fa-file"></i>
                                         <span class="text"> List Pages</span></a>
                                 </li>
@@ -1751,6 +1861,7 @@
                             </ul>
                         </li>
                     @else
+                    @canany(['sliders-list', 'blogs-list', 'eutube-list', 'social_events-list','pages-list'])
                         <li class="{{ request()->is('admin/frontend*') ? 'active' : '' }}">
                             <a class="dropmenu" href="#"> <i class="fa fa-shopping-cart"></i>
                                 <span class="text">Front End </span> <span class="chevron closed"></span> </a>
@@ -1792,11 +1903,12 @@
                                     </li>
                                 @endcan
 
-
-                                <li id="pages">
+                                @can('pages-list')
+                                <li id="pages" class="{{ request()->is('admin/frontend/page') ? 'active' : '' }}">
                                     <a href="{{ route('admin.page') }}"> <i class="fa fa-file"></i>
                                         <span class="text"> List Pages</span></a>
                                 </li>
+                                @endcan
                                 {{-- <li id="shop_settings_pages">
                             <a href="admin/shop_settings/add_page"> <i class="fa fa-plus-circle"></i><span
                                     class="text"> Add Page</span> </a>
@@ -1816,6 +1928,7 @@
 
                             </ul>
                         </li>
+                        @endcanany
                     @endhasanyrole
 
                     @hasanyrole('SuperAdmin')
@@ -1824,18 +1937,27 @@
                                 <span class="text">Search History</span> </a>
 
                         </li>
-                        <li class="">
+                        <li class="{{ request()->is('admin/reviews/list') ? 'active' : '' }}">
                             <a href="{{ route('admin.reviews.index') }}"><i class="fa fa-comments-o"
                                     aria-hidden="true"></i>
                                 <span class="text">Reviews</span> </a>
 
                         </li>
                     @else
+                    @can('search-history')
+                     <li class="{{ request()->is('admin/search-history') ? 'active' : '' }}">
+                            <a href="{{ route('admin.search.history') }}"> <i class="fa fa-history"></i>
+                                <span class="text">Search History</span> </a>
+
+                        </li>
+                    @endcan
+                    @can('review-list')
                         <li class="{{ request()->is('admin/reviews/list') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.reviews.index') }}">
                                 <i class="fa fa-comments-o"></i> <span class="text">Reviews</span>
                             </a>
                         </li>
+                    @endcan
                     @endhasanyrole
 
                     @hasanyrole('Delivery-Man')

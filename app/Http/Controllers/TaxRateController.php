@@ -7,11 +7,18 @@ use Illuminate\Http\Request;
 
 class TaxRateController extends Controller
 {
-    
+    function __construct()
+    {
+        $this->middleware('permission:tax-list|tax-create|tax-edit|tax-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:tax-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:tax-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:tax-delete', ['only' => ['destroy']]);
+    }
+
     public function index()
     {
-        $taxes = TaxRate::orderBy('id','DESC')->get();
-        return view('admin.pages.settings.tax.index',compact('taxes'));
+        $taxes = TaxRate::orderBy('id', 'DESC')->get();
+        return view('admin.pages.settings.tax.index', compact('taxes'));
     }
 
     public function create()
@@ -22,16 +29,16 @@ class TaxRateController extends Controller
 
     public function store(Request $request)
     {
-    //    return $request->all();
-    $taxData = [
-        'name' => $request->name,
-        'code' => $request->code,
-        'rate' => $request->rate,
-        'status' => 1,
-    ];
-    TaxRate::create($taxData);
+        //    return $request->all();
+        $taxData = [
+            'name' => $request->name,
+            'code' => $request->code,
+            'rate' => $request->rate,
+            'status' => 1,
+        ];
+        TaxRate::create($taxData);
 
-    return redirect()->route('admin.tax.index')->with('success', 'Tax Rate Created successfully!');
+        return redirect()->route('admin.tax.index')->with('success', 'Tax Rate Created successfully!');
     }
 
 
@@ -40,7 +47,7 @@ class TaxRateController extends Controller
         //
     }
 
-    
+
     public function edit(Request $request)
     {
         if ($request->ajax()) {
@@ -51,7 +58,7 @@ class TaxRateController extends Controller
         }
     }
 
-    
+
     public function update(Request $request, $id)
     {
         $taxData = [
@@ -66,7 +73,7 @@ class TaxRateController extends Controller
         return redirect()->route('admin.tax.index')->with('info', 'Brand Updated successfully!');
     }
 
-    
+
     public function destroy($id)
     {
         TaxRate::destroy($id);

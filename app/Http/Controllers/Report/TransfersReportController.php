@@ -14,6 +14,13 @@ use Illuminate\Http\Request;
 
 class TransfersReportController extends Controller
 {
+     function __construct()
+    {
+        $this->middleware('permission:transfer-report', ['only' => ['getTransfersReport']]);
+    }
+
+
+    
     public function getTransfersReport(Request $request)
     {
         $per_page = \Request::get('per_page') ?: 100;
