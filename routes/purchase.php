@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Purchase\PurchaseCreateController;
+use App\Http\Controllers\Purchase\PurchaseEditController;
 use App\Http\Controllers\Purchase\PurchaseStoreController;
+use App\Http\Controllers\Purchase\PurchaseUpdateController;
 use App\Http\Controllers\PurchaseController;
 use Illuminate\Support\Facades\Route;
 
@@ -56,5 +58,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/purchase/create', PurchaseCreateController::class)->name('purchase.create');
     Route::post('/purchase', PurchaseStoreController::class)->name('purchase.store');
-
+    Route::get('/purchase/{purchase}/edit', PurchaseEditController::class)->name('purchase.edit');
+    Route::put('/purchases/{purchase}', [PurchaseUpdateController::class])->name('purchases.update');
 });

@@ -391,7 +391,7 @@ class PurchaseController extends Controller
     //last update
     public function update(Request $request, $id)
     {
-        // return $request->all();
+         $request->all();
 
         $total = $request->sub_total_amount;
         $supplier_id = $request->supplier_id;
@@ -413,6 +413,7 @@ class PurchaseController extends Controller
         PurchaseItem::destroy($purchase_item_id);
 
         $data = Session::get('update_cart_purchase_list');
+
 
         foreach ($data as $item) {
             $purchase_item = [
