@@ -4,10 +4,11 @@ namespace App\Services;
 
 use App\Models\Product;
 use App\Models\ProductPrice;
-use App\Models\Purchase;
+use App\Models\Common;
 use App\Models\PurchaseItem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 
 class CartUpdateService
@@ -16,76 +17,94 @@ class CartUpdateService
      * @var Purchase
      */
     private $purchase;
+    /**
+     * @var mixed
+     */
+    private $warehouseId;
 
-    public function __construct(Purchase &$purchase)
+    public function __construct(Purchase &$purchase, $warehouseId)
     {
         $this->purchase = $purchase;
+        $this->warehouseId = $warehouseId;
     }
     /**
      * Replace purchase items with cart items from session.
      */
     public function replaceItems(): array
     {
-
         $this->purchase->load([
             'purchase_items' => function ($query) {
-                $query->orderBy('id', 'asc');   // or 'created_at', 'asc'
+                $query->orderBy('id', 'asc');
             },
             'purchase_items.product',
         ]);
 
         $cartItems = Session::get('update_cart_purchase_list', []);
-        $purchaseItems = $this->purchase->purchase_items;
 
-        $updatedPurchaseItems = $purchaseItems->map(function ($purchaseItem) use ($cartItems) {
-            foreach ($cartItems as $cartItem) {
-                if ($purchaseItem->product_id == $cartItem['product_id']) {
-                    // If quantities match, drop this item (will handle in filter)
-                    if ((int) round($purchaseItem->quantity) == (int) round($cartItem['quantity'])
-                        && (int) round($purchaseItem->purchase_cost) == (int) round($cartItem['price'])) {
-                        dd('ee',(int) round($purchaseItem->purchase_cost), (int) round($cartItem['price']));
-                        return null;
+        DB::transaction(function () use ($cartItems) {
+            $purchaseItems = $this->purchase->purchase_items()->get();
+
+            foreach ($purchaseItems as $purchaseItem) {
+                $match = collect($cartItems)->firstWhere('product_id', $purchaseItem->product_id);
+
+                if ($match) {
+
+                    $oldQty = (float)$purchaseItem->quantity;
+                    $newQty = (float)$match['quantity'];
+                    $diff   = $newQty - $oldQty;
+
+                    $purchaseItem->update([
+                        'quantity'      => $newQty,
+                        'purchase_cost' => $match['price'],
+                        'total_cost'    => convertToInt($match['quantity']) * convertToInt($match['price']),
+                        'expire_date'   => $match['product_exp_date'] ?? null,
+                    ]);
+
+
+                    if ($diff != 0) {
+                        ProductPrice::where('product_id', $purchaseItem->product_id)
+                            ->where('warehouse_id', $this->purchase->warehouse_id)
+                            ->increment('quantity', $diff);
                     }
-                    // Otherwise, adjust to difference
-                    $prevQty = ((float)$purchaseItem->quantity);
-                    $newQty = (int) round($purchaseItem->quantity) + (int) round($cartItem['quantity']);
-                    $changeQty = (float)$purchaseItem->quantity - $newQty;
+                } else {
 
-                    dd($prevQty, $newQty, $changeQty);
+                    $qtyToRemove = convertToInt($purchaseItem->quantity) ;
 
+                    $purchaseItem->delete();
+                    ProductPrice::where('product_id', $purchaseItem->product_id)
+                        ->where('warehouse_id', $this->purchase->warehouse_id)
+                        ->decrement('quantity', $qtyToRemove);
                 }
-                dd($cartItem);
             }
-            return $purchaseItem;
-        })->filter()->values();
 
+            foreach ($cartItems as $cartItem) {
+                $exists = $purchaseItems->firstWhere('product_id', $cartItem['product_id']);
+
+                if (!$exists) {
+                    $new = $this->purchase->purchase_items()->create([
+                        'product_id'       => $cartItem['product_id'],
+                        'brand_id'         => $cartItem['brand_id'] ?? null,
+                        'warehouse_id'     => $this->purchase->warehouse_id,
+                        'supplier_id'      => $this->purchase->supplier_id,
+                        'purchase_cost'    => $cartItem['price'],
+                        'quantity'         => $cartItem['quantity'],
+                        'quantity_received'=> $cartItem['quantity'],
+                        'total_cost'       => convertToInt($cartItem['quantity']) * convertToInt($cartItem['price']),
+                        'expire_date'      => $cartItem['product_exp_date'] ?? null,
+                        'status'           => 1,
+                        'created_by'       => auth()->id(),
+                    ]);
+
+                    ProductPrice::where('product_id', $new->product_id)
+                        ->where('warehouse_id', $this->purchase->warehouse_id)
+                        ->increment('quantity', $new->quantity);
+                }
+            }
+        });
 
 
         $cartItems = Session::get('update_cart_purchase_list', []);
 
-        foreach ($cartItems as $key => $item) {
-           if (
-               $prevItems[$key]['product_id'] == $item->product_id &&
-               $prevItems[$key]['quantity'] > $item->quantity)
-           {
-
-           }
-            PurchaseItem::create([
-                'purchase_id'           => $purchase->id,
-                'product_id'            => $item['product_id'],
-                'brand_id'              => $item['brand_id'],
-                'warehouse_id'          => $request->warehouse_id,
-                'supplier_id'           => $request->supplier_id,
-                'purchase_date'         => $request->purchase_date,
-                'purchase_cost'         => $item['price'],
-                'expire_date'           => $item['product_exp_date'],
-                'previous_average_cost' => $item['ave_cost_price'],
-                'quantity'              => (int) $item['quantity'],
-                'quantity_received'     => (int) $item['quantity'],
-                'total_cost'            => $item['price'] * $item['quantity'],
-                'created_by'            => Auth::id(),
-            ]);
-        }
 
         return $cartItems;
     }

@@ -6,7 +6,7 @@ use App\Jobs\SendResellerApiRequest;
 use App\Jobs\UpdateRokomariStock;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
-use App\Models\{Product, Purchase, ProductPrice, Purchase\StockHistory, PurchaseItem, SupplierPayment};
+use App\Models\{Product, Common, ProductPrice, Common\StockHistory, PurchaseItem, SupplierPayment};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -93,9 +93,9 @@ class PurchaseService
     {
         DB::transaction(function () use ($request, $purchase) {
 
-            $cartService = new CartUpdateService($purchase);
+            $cartService = new CartUpdateService($purchase, $request->warehouse_id);
 
-            dd($cartService->replaceItems());
+            $cartService->replaceItems();
 
 
             $purchase->update([

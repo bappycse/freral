@@ -4,7 +4,7 @@
 namespace App\Http\Controllers\Purchase;
 
 use App\Http\Controllers\Controller;
-use App\Models\Purchase;
+use App\Models\Common;
 use App\Models\Supplier;
 use App\Models\Warehouse;
 use App\Services\CartService;

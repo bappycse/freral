@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\Purchase\StockHistory;
+use App\Models\Common\StockHistory;
 
 class LogHistoryService
 {
