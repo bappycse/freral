@@ -697,31 +697,31 @@ class PermissionTableSeeder extends Seeder
         ];
 
         //old code
-        for ($i = 0; $i < count($permissions); $i++) {
-            $permissionGroup = $permissions[$i]['group_name'];
+        // for ($i = 0; $i < count($permissions); $i++) {
+        //     $permissionGroup = $permissions[$i]['group_name'];
 
-            for ($p = 0; $p < count($permissions[$i]['permissions']); $p++) {
+        //     for ($p = 0; $p < count($permissions[$i]['permissions']); $p++) {
 
-                // Create Permissions
-                Permission::create(['name' => $permissions[$i]['permissions'][$p], 'group_name' => $permissionGroup]);
-            }
-        }
-
-        //new code
-        // foreach ($permissions as $permissionGroup) {
-        //     $groupName = $permissionGroup['group_name'];
-
-        //     foreach ($permissionGroup['permissions'] as $perm) {
-        //         Permission::firstOrCreate(
-        //             [
-        //                 'name' => $perm,
-        //                 'guard_name' => 'web',   // important!
-        //             ],
-        //             [
-        //                 'group_name' => $groupName,
-        //             ]
-        //         );
+        //         // Create Permissions
+        //         Permission::create(['name' => $permissions[$i]['permissions'][$p], 'group_name' => $permissionGroup]);
         //     }
         // }
+
+        //new code
+        foreach ($permissions as $permissionGroup) {
+            $groupName = $permissionGroup['group_name'];
+
+            foreach ($permissionGroup['permissions'] as $perm) {
+                Permission::firstOrCreate(
+                    [
+                        'name' => $perm,
+                        'guard_name' => 'web',   // important!
+                    ],
+                    [
+                        'group_name' => $groupName,
+                    ]
+                );
+            }
+        }
     }
 }
