@@ -13,13 +13,63 @@ use Illuminate\Support\Facades\Session;
 class CartUpdateService
 {
     /**
+     * @var Purchase
+     */
+    private $purchase;
+
+    public function __construct(Purchase &$purchase)
+    {
+        $this->purchase = $purchase;
+    }
+    /**
      * Replace purchase items with cart items from session.
      */
-    public function replaceItems(Request $request, Purchase $purchase): array
+    public function replaceItems(): array
     {
+
+        $this->purchase->load([
+            'purchase_items' => function ($query) {
+                $query->orderBy('id', 'asc');   // or 'created_at', 'asc'
+            },
+            'purchase_items.product',
+        ]);
+
+        $cartItems = Session::get('update_cart_purchase_list', []);
+        $purchaseItems = $this->purchase->purchase_items;
+
+        $updatedPurchaseItems = $purchaseItems->map(function ($purchaseItem) use ($cartItems) {
+            foreach ($cartItems as $cartItem) {
+                if ($purchaseItem->product_id == $cartItem['product_id']) {
+                    // If quantities match, drop this item (will handle in filter)
+                    if ((int) round($purchaseItem->quantity) == (int) round($cartItem['quantity'])
+                        && (int) round($purchaseItem->purchase_cost) == (int) round($cartItem['price'])) {
+                        dd('ee',(int) round($purchaseItem->purchase_cost), (int) round($cartItem['price']));
+                        return null;
+                    }
+                    // Otherwise, adjust to difference
+                    $prevQty = ((float)$purchaseItem->quantity);
+                    $newQty = (int) round($purchaseItem->quantity) + (int) round($cartItem['quantity']);
+                    $changeQty = (float)$purchaseItem->quantity - $newQty;
+
+                    dd($prevQty, $newQty, $changeQty);
+
+                }
+                dd($cartItem);
+            }
+            return $purchaseItem;
+        })->filter()->values();
+
+
+
         $cartItems = Session::get('update_cart_purchase_list', []);
 
-        foreach ($cartItems as $item) {
+        foreach ($cartItems as $key => $item) {
+           if (
+               $prevItems[$key]['product_id'] == $item->product_id &&
+               $prevItems[$key]['quantity'] > $item->quantity)
+           {
+
+           }
             PurchaseItem::create([
                 'purchase_id'           => $purchase->id,
                 'product_id'            => $item['product_id'],
@@ -49,6 +99,8 @@ class CartUpdateService
             ProductPrice::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $request->warehouse_id)
                 ->increment('quantity', $item['quantity']);
+
+
 
             Product::where('id', $item['product_id'])
                 ->update(['last_cost_price' => $item['price']]);

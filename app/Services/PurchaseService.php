@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Jobs\SendResellerApiRequest;
 use App\Jobs\UpdateRokomariStock;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 use App\Models\{Product, Purchase, ProductPrice, Purchase\StockHistory, PurchaseItem, SupplierPayment};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -91,22 +92,12 @@ class PurchaseService
     public function update(Request $request, Purchase $purchase): void
     {
         DB::transaction(function () use ($request, $purchase) {
-            // rollback old stock
-            $purchase->load('purchase_items.product');
-            foreach ($purchase->purchase_items as $item) {
-                ProductPrice::where('product_id', $item->product_id)
-                    ->where('warehouse_id', $item->warehouse_id)
-                    ->decrement('quantity', $item->quantity);
-            }
 
-            // delete old items
-            $purchase->purchase_items()->delete();
+            $cartService = new CartUpdateService($purchase);
 
-            // use CartUpdateService for items
-            $cartService = new CartUpdateService();
-            $cartItems = $cartService->replaceItems($request, $purchase);
+            dd($cartService->replaceItems());
 
-            // update purchase record
+
             $purchase->update([
                 'reference_no'    => $request->reference_no,
                 'biller_id'       => Auth::id(),
@@ -135,7 +126,7 @@ class PurchaseService
             $this->updatePaymentStatus($request, $purchase);
 
             // stock + product cost updates
-            $cartService->updateStock($request, $cartItems);
+            //$cartService->updateStock($request, $cartItems);
 
             // clear session
             $cartService->clearSession($request);

@@ -29,7 +29,7 @@ class PurchaseEditController extends Controller
         $warehouses = Warehouse::orderBy('id')->get();
         $suppliers  = Supplier::orderBy('name')->get();
 
-        return view('admin.pages.purchases.edit.latest', compact('billers', 'warehouses', 'suppliers', 'productDetails'));
+        return view('admin.pages.purchases.edit_latest', compact('billers', 'warehouses', 'suppliers', 'productDetails'));
     }
 
     private function resetUpdateCartSession(Request $request): void
