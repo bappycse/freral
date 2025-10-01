@@ -15,21 +15,21 @@ class CreateStockHistoriesTable extends Migration
     {
         Schema::create('stock_histories', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('purchase_id')->nullable();
+            $table->unsignedBigInteger('reference_id')->nullable();
+            $table->string('reference_type')->nullable();
+            $table->string('sku');
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('warehouse_id');
-            $table->unsignedBigInteger('user_id')->nullable();
-            $table->string('sku')->nullable();
-            $table->string('action');
-            $table->integer('old_quantity')->default(0);
-            $table->integer('current_quantity')->default(0);
-            $table->integer('change_quantity')->default(0);
-            $table->decimal('old_cost_price', 12, 2)->nullable();
-            $table->decimal('cost_price', 12, 2)->nullable();
-            $table->decimal('total_cost', 12, 2)->nullable();
+            $table->unsignedBigInteger('user_id');
+            $table->string('action');                                 // create | update | delete | adjust
+            $table->decimal('old_quantity', 12, 2)->default(0);
+            $table->decimal('current_quantity', 12, 2)->default(0);
+            $table->decimal('change_quantity', 12, 2)->default(0);
+            $table->decimal('old_cost_price', 12, 2)->default(0);
+            $table->decimal('cost_price', 12, 2)->default(0);
+            $table->decimal('total_cost', 14, 2)->default(0);
             $table->text('note')->nullable();
             $table->timestamps();
-            $table->index(['purchase_id','product_id', 'warehouse_id']);
         });
     }
 
