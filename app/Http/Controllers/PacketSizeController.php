@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 
 class PacketSizeController extends Controller
 {
+     function __construct()
+    {
+        $this->middleware('permission:packet-size-list|packet-size-create|packet-size-edit|packet-size-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:packet-size-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:packet-size-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:packet-size-delete', ['only' => ['destroy']]);
+    }
     /**
      * Display a listing of the resource.
      *

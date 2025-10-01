@@ -12,13 +12,13 @@ class PageController extends Controller
 {
     use File;
 
-    // function __construct()
-    // {
-    //     $this->middleware('permission:page-list|page-create|page-edit|page-delete', ['only' => ['index', 'show']]);
-    //     $this->middleware('permission:page-create', ['only' => ['create', 'store']]);
-    //     $this->middleware('permission:page-edit', ['only' => ['edit', 'update']]);
-    //     $this->middleware('permission:page-delete', ['only' => ['destroy']]);
-    // }
+    function __construct()
+    {
+        $this->middleware('permission:pages-list|pages-create|pages-edit|pages-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:pages-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:pages-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:pages-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $data['pages'] = Page::where('web_id',1)->get();

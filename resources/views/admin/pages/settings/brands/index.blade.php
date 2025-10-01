@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('brands-create')
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#addBrandModalForm">
                                     <i class="fa fa-plus"></i> Add Brands </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#" id="excel" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
@@ -40,11 +42,13 @@
                                     Pdf file </a>
                             </li>
                             <li class="divider"></li>
+                            @can('brands-delete')
                             <li>
                                 <a href="#" id="delete" data-action="delete">
                                     <i class="fa fa-trash-o"></i> Delete
                                     Brands </a>
                             </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -188,6 +192,7 @@
                                                                 </a>
                                                             @endif
                                                         </li>
+                                                        @can('brands-edit')
                                                         <li>
                                                             <a href="" onclick="editBrandModal({{ $brand->id }})"
                                                                 data-toggle="modal" data-target="#modalEditBrandForm"
@@ -195,6 +200,8 @@
                                                                     class="fa fa-edit"></i> Edit Brand
                                                             </a>
                                                         </li>
+                                                        @endcan
+                                                        @can('brands-delete')
                                                         <li>
                                                             <a class="" href="#"
                                                                 onclick="var result = confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $brand->id }}').submit();}">
@@ -205,6 +212,7 @@
                                                                 <input type="hidden" name="_method" value="DELETE">
                                                             </form>
                                                         </li>
+                                                        @endcan
                                                     </ul>
                                                 </div>
                                             </div>

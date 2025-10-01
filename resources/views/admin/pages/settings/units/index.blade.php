@@ -28,19 +28,23 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#addUnitsModalForm">
-                                    <i class="fa fa-plus"></i> Add Units </a>
-                            </li>
+                            @can('units-create')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#addUnitsModalForm">
+                                        <i class="fa fa-plus"></i> Add Units </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="#" id="excel" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Export to Excel file </a>
                             </li>
                             <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete Units </a>
-                            </li>
+                            @can('units-delete')
+                                <li>
+                                    <a href="#" id="delete" data-action="delete">
+                                        <i class="fa fa-trash-o"></i> Delete Units </a>
+                                </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -98,18 +102,17 @@
 
                                             <td class="">
                                                 <div class="text-center">
-                                                    <a href="#"
-                                                        title="" class="tip"
-                                                        data-original-title="Print Barcodes"><i
-                                                            class="fa fa-print"></i>
-                                                        </a>
+                                                    <a href="#" title="" class="tip"
+                                                        data-original-title="Print Barcodes"><i class="fa fa-print"></i>
+                                                    </a>
+                                                    @can('units-edit')
                                                     <a href="" onclick="editUnitModal({{ $unit->id }})"
-                                                        data-toggle="modal" data-target="#editUnitsModalFOrm"
-                                                        class="tip"
-                                                        data-original-title="Edit Unit"><i
-                                                            class="fa fa-edit"></i></a>
-
-                                                    <a class="" href="#" onclick="
+                                                        data-toggle="modal" data-target="#editUnitsModalFOrm" class="tip"
+                                                        data-original-title="Edit Unit"><i class="fa fa-edit"></i></a>
+                                                @endcan
+                                                @can('units-delete')
+                                                    <a class="" href="#"
+                                                        onclick="
                                             var result = confirm('Are you sure you want to delete this record?');
 
                                             if(result){
@@ -124,105 +127,107 @@
                                                         {{ csrf_field() }}
                                                         <input type="hidden" name="_method" value="DELETE">
                                                     </form>
-                                                </div>
-                                            </td>
-                                        </div>
-                                    </tr>
-
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                                                @endcan
+                                            </div>
+                                        </td>
+                                    </div>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <div class="modal fade" id="addUnitsModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Units</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body mx-6">
-                    <p>Please fill in the information below. The field labels marked with * are required input fields.
-                    </p>
-                </div>
-                <form action="{{ route('admin.units.store') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <div class="modal-body mx-3">
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="code">Unit Code</label>
-                            <input type="text" id="code" name="code" class="form-control validate" required>
-                        </div>
-
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="name">Unit Name</label>
-                            <input type="text" id="name" name="name" class="form-control validate" required>
-                        </div>
-
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="base_unit">Base Unit</label>
-                            <input type="text" id="base_unit" name="base_unit" class="form-control validate" required>
-                        </div>
-
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="unit_value">Unit Value</label>
-                            <input type="text" id="unit_value" name="unit_value" class="form-control validate" required>
-                        </div>
-
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="operator">Operator</label>
-                            <input type="text" id="operator" name="operator" class="form-control validate" required>
-                        </div>
-
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="operation_value">Operation Value</label>
-                            <input type="text" id="operation_value" name="operation_value" class="form-control validate"
-                                required>
-                        </div>
-
-                    </div>
-                    <div class="modal-footer d-flex justify-content-center">
-                        <button class="btn btn-primary">Add Unit</button>
-                    </div>
-                </form>
+<div class="modal fade" id="addUnitsModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Add Units</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
+            <div class="modal-body mx-6">
+                <p>Please fill in the information below. The field labels marked with * are required input fields.
+                </p>
+            </div>
+            <form action="{{ route('admin.units.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-body mx-3">
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="code">Unit Code</label>
+                        <input type="text" id="code" name="code" class="form-control validate" required>
+                    </div>
+
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="name">Unit Name</label>
+                        <input type="text" id="name" name="name" class="form-control validate" required>
+                    </div>
+
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="base_unit">Base Unit</label>
+                        <input type="text" id="base_unit" name="base_unit" class="form-control validate"
+                            required>
+                    </div>
+
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="unit_value">Unit Value</label>
+                        <input type="text" id="unit_value" name="unit_value" class="form-control validate"
+                            required>
+                    </div>
+
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="operator">Operator</label>
+                        <input type="text" id="operator" name="operator" class="form-control validate" required>
+                    </div>
+
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="operation_value">Operation Value</label>
+                        <input type="text" id="operation_value" name="operation_value"
+                            class="form-control validate" required>
+                    </div>
+
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button class="btn btn-primary">Add Unit</button>
+                </div>
+            </form>
         </div>
     </div>
+</div>
 
-    {{-- Start Edit Modal --}}
-    <div class="modal fade" id="editUnitsModalFOrm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
+{{-- Start Edit Modal --}}
+<div class="modal fade" id="editUnitsModalFOrm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
 
-            <div class="modal-content">
+        <div class="modal-content">
 
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Unit</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body mx-6">
-                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
-                </div>
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Add Unit</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body mx-6">
+                <p>Please update the information below. The field labels marked with * are required input fields.</p>
+            </div>
 
-                <div id="UpdateUnitsModalFOrm">
-
-                </div>
+            <div id="UpdateUnitsModalFOrm">
 
             </div>
+
         </div>
     </div>
+</div>
 
-    {{-- End Edit Modal --}}
+{{-- End Edit Modal --}}
 
-    <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
+<div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -240,7 +245,7 @@
                     <p>Are you sure to deactivate the unit?</p>
                     <div class="form-group">
                         <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="0"  checked> Yes
+                            <input type="checkbox" name="status" value="0" checked> Yes
                         </label>
                     </div>
                 </div>
@@ -270,7 +275,7 @@
                     <p>Are you sure to activate the unit?</p>
                     <div class="form-group">
                         <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="1"  checked> Yes
+                            <input type="checkbox" name="status" value="1" checked> Yes
                         </label>
                     </div>
                 </div>
@@ -284,39 +289,39 @@
 </div>
 @endsection
 @push('scripts')
+<script>
+    function editUnitModal(unitId) {
+        // console.log(brandId);
+        $.ajax({
+                url: '{{ URL::route('admin.units.edit', 'unitId') }}',
+                type: 'GET',
+                data: {
+                    id: unitId
+                },
 
-    <script>
-        function editUnitModal(unitId) {
-            // console.log(brandId);
-            $.ajax({
-                    url: '{{ URL::route('admin.units.edit', 'unitId') }}',
-                    type: 'GET',
-                    data: {
-                        id: unitId
-                    },
+            })
 
-                })
+            .done(function(data) {
 
-                .done(function(data) {
+                $("#UpdateUnitsModalFOrm").html(data.html);
+                //console.log(data);
 
-                    $("#UpdateUnitsModalFOrm").html(data.html);
-                    //console.log(data);
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert("server not responding....");
+            })
+    }
 
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
-        function getUnitID(unitID) {
-            // console.log(unitID);
-            $('#deactive_unit_id').val(unitID);
-            $('#active_unit_id').val(unitID);
-        }
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
-
+    function getUnitID(unitID) {
+        // console.log(unitID);
+        $('#deactive_unit_id').val(unitID);
+        $('#active_unit_id').val(unitID);
+    }
+    $(document).ready(function() {
+        var table = $('#example').DataTable({
+            responsive: true
         });
-    </script>
+
+    });
+</script>
 @endpush

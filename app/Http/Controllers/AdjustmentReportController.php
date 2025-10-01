@@ -13,6 +13,10 @@ use PDF;
 
 class AdjustmentReportController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('permission:adjustments-report', ['only' => ['getAdjustmentReport']]);
+    }
     public function getAdjustmentReport(Request $request)
     {
         $data['user'] = User::where('is_deleted', 0)->role('superAdmin')->orderby('name', 'ASC')->get();

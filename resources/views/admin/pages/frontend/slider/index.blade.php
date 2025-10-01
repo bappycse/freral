@@ -13,10 +13,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('sliders-create')
                             <li>
                                 <a href="" data-toggle="modal" data-target="#modalSliderADD">
                                     <i class="fa fa-plus"></i> Add Slider </a>
                             </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -79,11 +81,13 @@
                                             @endif
                                         </td>
                                         <td class="">
+                                            @can('sliders-edit')
                                             <div class="text-center">
                                                 <a href="" onclick="editSliderModal({{ $slider->id }})"
                                                     data-toggle="modal" data-target="#modalSliderEditForm" class="tip"
                                                     data-original-title="Edit Category"><i class="fa fa-edit"></i>
                                                 </a>
+                                            @endcan
                                             </div>
                                         </td>
                                     </tr>

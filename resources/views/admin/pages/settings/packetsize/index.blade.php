@@ -24,16 +24,19 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#addSizeModalForm">
-                                    <i class="fa fa-plus"></i> Add Packet Size </a>
-                            </li>
-
-                            <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete Packet Size </a>
-                            </li>
+                            @can('packet-size-create')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#addSizeModalForm">
+                                        <i class="fa fa-plus"></i> Add Packet Size </a>
+                                </li>
+                            @endcan
+                            @can('packet-size-delete')
+                                <li class="divider"></li>
+                                <li>
+                                    <a href="#" id="delete" data-action="delete">
+                                        <i class="fa fa-trash-o"></i> Delete Packet Size </a>
+                                </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -86,22 +89,24 @@
                                                     </a>
                                                 @endif
                                                 <span> &nbsp; &nbsp; &nbsp; </span>
-
-                                                <a href="" onclick="editSizeModal({{ $item->id }})"
-                                                    data-toggle="modal" data-target="#editSizeModalForm" class="tip"
-                                                    data-original-title="Edit Product Color"><i class="fa fa-edit"></i>
-                                                </a>
-
+                                                @can('packet-size-edit')
+                                                    <a href="" onclick="editSizeModal({{ $item->id }})"
+                                                        data-toggle="modal" data-target="#editSizeModalForm" class="tip"
+                                                        data-original-title="Edit Product Color"><i class="fa fa-edit"></i>
+                                                    </a>
+                                                @endcan
                                                 <span> &nbsp; </span>
-                                                <a class="" href="#"
-                                                    onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit(); }">
-                                                    <i class="fa fa-trash-o"></i>
-                                                </a>
-                                                <form method="POST" id="delete-form-{{ $item->id }}"
-                                                    action="{{ route('admin.packetsize.destroy', [$item->id]) }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+                                                @can('packet-size-delete')
+                                                    <a class="" href="#"
+                                                        onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit(); }">
+                                                        <i class="fa fa-trash-o"></i>
+                                                    </a>
+                                                    <form method="POST" id="delete-form-{{ $item->id }}"
+                                                        action="{{ route('admin.packetsize.destroy', [$item->id]) }}">
+                                                        {{ csrf_field() }}
+                                                        <input type="hidden" name="_method" value="DELETE">
+                                                    </form>
+                                                @endcan
                                             </div>
                                         </td>
                                     </tr>

@@ -18,9 +18,9 @@ class UserTableSeeder extends Seeder
     public function run()
     {
         $user = User::create([
-            'name' => 'Jahidul Islam',
-            'email' => 'jahidiu21111@gmail.com',
-            'phone' => '01965914612',
+            'name' => 'Super Admin',
+            'email' => 'superadmin@gmail.com',
+            'phone' => '01700000000',
             'address' => 'Chuadanga, Khulna',
             'password' => Hash::make('12345678'),
             'status' => '1'

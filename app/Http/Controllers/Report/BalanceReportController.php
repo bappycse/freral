@@ -17,6 +17,14 @@ use PDF;
 
 class BalanceReportController extends Controller
 {
+     function __construct()
+    {
+        $this->middleware('permission:income', ['only' => ['incomeReport']]);
+        $this->middleware('permission:expense', ['only' => ['expenseReport']]);
+        $this->middleware('permission:total-balance', ['only' => ['balanceReport']]);
+    }
+
+
     public function incomeReport()
     {
         $incomeItems = ChartItem::where('item_for', 'Revenue')->get();
