@@ -5,8 +5,7 @@ namespace App\Services;
 use App\Jobs\SendResellerApiRequest;
 use App\Jobs\UpdateRokomariStock;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
-use App\Models\{Product, Common, ProductPrice, Common\StockHistory, PurchaseItem, SupplierPayment};
+use App\Models\{Product, ProductPrice, Common\StockHistory, Purchase, SupplierPayment};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -54,7 +53,8 @@ class PurchaseService
                 $price->save();
 
                 StockHistory::create([
-                    'purchase_id'     => $purchase->id,
+                    'reference_id'     => $purchase->id,
+                    'reference_type'     => $purchase->id,
                     'sku'             => $product->sku,
                     'product_id'      => $item['product_id'],
                     'warehouse_id'    => $item['warehouse_id'],
@@ -93,10 +93,8 @@ class PurchaseService
     {
         DB::transaction(function () use ($request, $purchase) {
 
-            $cartService = new CartUpdateService($purchase, $request->warehouse_id);
-
+            $cartService = new CartUpdateService($purchase, $request->all());
             $cartService->replaceItems();
-
 
             $purchase->update([
                 'reference_no'    => $request->reference_no,
@@ -119,16 +117,10 @@ class PurchaseService
                 'status'          => $request->status,
             ]);
 
-            // supplier payments
             $this->updateSupplierPayment($request, $purchase);
 
-            // recalc payment status
             $this->updatePaymentStatus($request, $purchase);
 
-            // stock + product cost updates
-            //$cartService->updateStock($request, $cartItems);
-
-            // clear session
             $cartService->clearSession($request);
         });
     }

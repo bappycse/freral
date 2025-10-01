@@ -3,16 +3,14 @@
 
 namespace App\Http\Controllers\Purchase;
 
+use App\Constants\HistoryLogReference;
 use App\Http\Controllers\Controller;
-use App\Models\ProductPrice;
-use App\Models\Common;
-use App\Models\PurchaseItem;
-use App\Models\SupplierPayment;
-use App\Services\CartService;
+
+use App\Models\Purchase;
+use App\Services\CartUpdateService;
 use App\Services\PurchaseService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Session;
+
 
 class PurchaseUpdateController extends Controller
 {

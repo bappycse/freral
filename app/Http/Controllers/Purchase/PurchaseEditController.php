@@ -4,11 +4,9 @@
 namespace App\Http\Controllers\Purchase;
 
 use App\Http\Controllers\Controller;
-use App\Models\Common;
+use App\Models\Purchase;
 use App\Models\Supplier;
 use App\Models\Warehouse;
-use App\Services\CartService;
-use App\Services\PurchaseService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -16,6 +14,7 @@ class PurchaseEditController extends Controller
 {
     public function __invoke(Request $request, $id)
     {
+
         $this->resetUpdateCartSession($request);
 
         // Get purchase with related products

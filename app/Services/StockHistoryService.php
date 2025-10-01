@@ -16,13 +16,13 @@ class StockHistoryService
     public static function log(array $data)
     {
         return StockHistory::create([
-            'reference_id'      => $data['reference_id'] ?? null,     // e.g. purchase_id, sale_id, return_id
-            'reference_type'    => $data['reference_type'] ?? null,   // e.g. purchase, sale, return, transfer
+            'reference_id'      => $data['reference_id'] ?? null,
+            'reference_type'    => $data['reference_type'] ?? null,
             'sku'               => $data['sku'],
             'product_id'        => $data['product_id'],
             'warehouse_id'      => $data['warehouse_id'],
             'user_id'           => $data['user_id'] ?? Auth::id(),
-            'action'            => $data['action'],                   // create, update, delete, return, transfer
+            'action'            => $data['action'],
             'old_quantity'      => $data['old_quantity'] ?? 0,
             'current_quantity'  => $data['current_quantity'] ?? 0,
             'change_quantity'   => $data['change_quantity'] ?? 0,
