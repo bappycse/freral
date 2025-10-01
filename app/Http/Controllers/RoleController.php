@@ -123,8 +123,8 @@ class RoleController extends Controller
 
         $role->syncPermissions($request->input('permissions'));
 
-        // return redirect()->route('admin.roles.index')->with('success','Role updated successfully');
-        return redirect()->back()->with('success','Role updated successfully');
+        return redirect()->route('admin.roles.index')->with('success','Role updated successfully');
+        // return redirect()->back()->with('success','Role updated successfully');
     }
     /**
      * Remove the specified resource from storage.
