@@ -166,12 +166,15 @@
                             <span class="hidden-sm hidden-xs">PDF</span>
                         </a>
                     </div>
+                    @can('returns-edit')
                     <div class="btn-group">
                         <a href="" class="tip btn btn-warning sledit" title="" data-original-title="Edit">
                             <i class="fa fa-edit"></i>
                             <span class="hidden-sm hidden-xs">Edit</span>
                         </a>
                     </div>
+                    @endcan
+                    @can('returns-delete')
                     <div class="btn-group">
                         <a href="#" class="tip btn btn-danger" title="" data-original-title="<b>Delete</b>"
                             onclick="var result = confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $return_details->id }}').submit();}">
@@ -185,6 +188,7 @@
                             <input type="hidden" name="_method" value="DELETE">
                         </form>
                     </div>
+                    @endcan
                 </div>
             </div>
         </div>

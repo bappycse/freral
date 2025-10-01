@@ -24,16 +24,19 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#addColorModalForm">
-                                    <i class="fa fa-plus"></i> Add Product Color </a>
-                            </li>
-
-                            <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete Product Color </a>
-                            </li>
+                            @can('color-create')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#addColorModalForm">
+                                        <i class="fa fa-plus"></i> Add Product Color </a>
+                                </li>
+                            @endcan
+                            @can('color-delete')
+                                <li class="divider"></li>
+                                <li>
+                                    <a href="#" id="delete" data-action="delete">
+                                        <i class="fa fa-trash-o"></i> Delete Product Color </a>
+                                </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -50,7 +53,8 @@
                     <form id="filter-form" action="{{ route('admin.productcolor.index') }}" method="GET">
                         <table class="table">
                             <th style="width: 15%">
-                                <select name="per_page" id="per_page" class="form-control" onchange="getProductsByFilter()">
+                                <select name="per_page" id="per_page" class="form-control"
+                                    onchange="getProductsByFilter()">
                                     <option value="">Select One</option>
                                     <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
                                     <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
@@ -60,14 +64,14 @@
                                 </select>
                             </th>
                             <th> </th>
-                         
-                          
+
+
                             <th style="width: 20%">
                                 <input type="text" id="keyword" name="keyword" class="form-control"
                                     placeholder="Search" onkeyup="getProductsByFilter()" value="{{ request()->keyword }}">
                             </th>
                         </table>
-                    </form> 
+                    </form>
                     <div class="table-responsive">
                         <table id="examplee" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
@@ -113,10 +117,13 @@
                                                     </a>
                                                 @endif
                                                 <span> &nbsp; &nbsp; &nbsp; </span>
+                                                @can('color-edit')
                                                 <a href="" onclick="editColorModalForm({{ $item->id }})"
                                                     data-toggle="modal" data-target="#editColorModalForm" class="tip"
                                                     data-original-title="Edit Product Color"><i class="fa fa-edit"></i>
                                                 </a>
+                                                @endcan
+                                                @can('color-delete')
                                                 <span> &nbsp;</span>
                                                 <a class="" href="#"
                                                     onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit(); }">
@@ -127,6 +134,7 @@
                                                     {{ csrf_field() }}
                                                     <input type="hidden" name="_method" value="DELETE">
                                                 </form>
+                                                @endcan
                                             </div>
                                         </td>
                                     </tr>
@@ -202,11 +210,11 @@
     {{-- End Edit Modal --}}
 @endsection
 @push('scripts')
-
     <script>
         function getProductsByFilter() {
             $('#filter-form').submit();
         }
+
         function editColorModalForm(colorId) {
             // console.log(brandId);
             $.ajax({

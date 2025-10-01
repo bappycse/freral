@@ -14,6 +14,10 @@ use App\Exports\CategoryReportExport;
 
 class CategoryReportController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('permission:categories-report', ['only' => ['getCategoryReport']]);
+    }
     public function getCategoryReport(Request $request)
     {
         $categories = Category::orderby('name', 'ASC')->get();

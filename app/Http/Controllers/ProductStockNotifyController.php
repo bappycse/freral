@@ -7,6 +7,14 @@ use Illuminate\Http\Request;
 
 class ProductStockNotifyController extends Controller
 {
+    function __construct()
+    {
+         $this->middleware('permission:stock-notifications-list', ['only' => ['index']]);
+         $this->middleware('permission:stock-notifications-create', ['only' => ['create','store']]);
+         $this->middleware('permission:stock-notifications-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:stock-notifications-delete', ['only' => ['destroy']]);
+    }
+
     public function index(Request $request)
     {
         $per_page = \Request::get('per_page') ?: 25;

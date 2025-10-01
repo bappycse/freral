@@ -19,6 +19,11 @@ use Illuminate\Support\Facades\DB;
 
 class InventoryController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('permission:inventory-summary', ['only' => ['index']]);
+        $this->middleware('permission:low-inventory', ['only' => ['low_inventory']]);
+    }
     public function index(Request $request)
     {
         $per_page = $request->par_page ?? 100;
@@ -26,7 +31,7 @@ class InventoryController extends Controller
         $brands = Brand::select('id', 'brand_name')->get();
         // return $brands;
         $products = DB::table('products')
-            ->select('products.id','products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
+            ->select('products.id', 'products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
             ->join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->join('warehouses', 'warehouses.id', '=', 'product_prices.warehouse_id')
             ->join('brands', 'brands.id', '=', 'products.brand_id')
@@ -67,7 +72,7 @@ class InventoryController extends Controller
         $products_search['warehoue_id'] = $request->warehoue_id ?? '';
         $products_search['brand_id'] = $request->brand_id ?? '';
 
-        $request->session()->put('products_search',  $products_search);
+        $request->session()->put('products_search', $products_search);
         // return $products;
 
 
@@ -145,14 +150,20 @@ class InventoryController extends Controller
         }
 
         if ($warehouseId == 'all') {
-            $products = ProductPrice::with(['product' => function ($query) {
-                $query->with('brand', 'productColor', 'productSize');
-            }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+            $products = ProductPrice::with([
+                'product' => function ($query) {
+                    $query->with('brand', 'productColor', 'productSize');
+                },
+                'warehouse'
+            ])->orderBy('product_id', 'ASC')->get();
         } else {
             $products = ProductPrice::where('warehouse_id', $warehouseId)
-                ->with(['product' => function ($query) {
-                    $query->with('brand', 'productColor', 'productSize');
-                }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+                ->with([
+                    'product' => function ($query) {
+                        $query->with('brand', 'productColor', 'productSize');
+                    },
+                    'warehouse'
+                ])->orderBy('product_id', 'ASC')->get();
         }
         return view('admin.pages.reports.inventory.inventory-report', compact('products', 'warehouseId', 'warehouse'));
     }
@@ -167,14 +178,20 @@ class InventoryController extends Controller
         }
 
         if ($warehouse == 'all') {
-            $data['products'] = ProductPrice::with(['product' => function ($query) {
-                $query->with('brand', 'productColor', 'productSize');
-            }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+            $data['products'] = ProductPrice::with([
+                'product' => function ($query) {
+                    $query->with('brand', 'productColor', 'productSize');
+                },
+                'warehouse'
+            ])->orderBy('product_id', 'ASC')->get();
         } else {
             $data['products'] = ProductPrice::where('warehouse_id', $warehouse)
-                ->with(['product' => function ($query) {
-                    $query->with('brand', 'productColor', 'productSize');
-                }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+                ->with([
+                    'product' => function ($query) {
+                        $query->with('brand', 'productColor', 'productSize');
+                    },
+                    'warehouse'
+                ])->orderBy('product_id', 'ASC')->get();
         }
         $exl = Excel::download(new InventoryExport($data), 'Inventory.xlsx');
         ob_end_clean();
@@ -190,14 +207,20 @@ class InventoryController extends Controller
         }
 
         if ($warehouse == 'all') {
-            $data['products'] = ProductPrice::with(['product' => function ($query) {
-                $query->with('brand', 'productColor', 'productSize');
-            }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+            $data['products'] = ProductPrice::with([
+                'product' => function ($query) {
+                    $query->with('brand', 'productColor', 'productSize');
+                },
+                'warehouse'
+            ])->orderBy('product_id', 'ASC')->get();
         } else {
             $data['products'] = ProductPrice::where('warehouse_id', $warehouse)
-                ->with(['product' => function ($query) {
-                    $query->with('brand', 'productColor', 'productSize');
-                }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+                ->with([
+                    'product' => function ($query) {
+                        $query->with('brand', 'productColor', 'productSize');
+                    },
+                    'warehouse'
+                ])->orderBy('product_id', 'ASC')->get();
         }
         // return Excel::download(new InventoryExport($data), 'Inventory.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
         view()->share('data', $data);
@@ -213,7 +236,7 @@ class InventoryController extends Controller
         $warehouse = Warehouse::orderBy('name', 'DESC')->get();
         $brands = Brand::get();
         $products = DB::table('products')
-            ->select('products.id','products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
+            ->select('products.id', 'products.name', 'products.sku', 'products.cost_price', 'product_prices.price', 'product_prices.price_2', 'product_prices.quantity', 'warehouses.name as warehouse_name', 'brands.brand_name', 'product_colors.name as color_name', 'product_sizes.name as size_name')
             ->join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->join('warehouses', 'warehouses.id', '=', 'product_prices.warehouse_id')
             ->join('brands', 'brands.id', '=', 'products.brand_id')
@@ -236,7 +259,7 @@ class InventoryController extends Controller
         $low_inventory_search['warehoue_id'] = $request->warehoue_id ?? '';
         $low_inventory_search['brand_id'] = $request->brand_id ?? '';
 
-        $request->session()->put('low_inventory_search',  $low_inventory_search);
+        $request->session()->put('low_inventory_search', $low_inventory_search);
         return view('admin.pages.reports.inventory.low-inventory', compact('warehouse', 'products', 'brands'));
     }
     public function lowInventoryExcel(Request $request)
@@ -303,14 +326,20 @@ class InventoryController extends Controller
         }
 
         if ($warehouseId == 'all') {
-            $products = ProductPrice::where('quantity', '<=', 5)->with(['product' => function ($query) {
-                $query->with('brand', 'productColor', 'productSize');
-            }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+            $products = ProductPrice::where('quantity', '<=', 5)->with([
+                'product' => function ($query) {
+                    $query->with('brand', 'productColor', 'productSize');
+                },
+                'warehouse'
+            ])->orderBy('product_id', 'ASC')->get();
         } else {
             $products = ProductPrice::where('warehouse_id', $warehouseId)->where('quantity', '<=', 5)
-                ->with(['product' => function ($query) {
-                    $query->with('brand', 'productColor', 'productSize');
-                }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+                ->with([
+                    'product' => function ($query) {
+                        $query->with('brand', 'productColor', 'productSize');
+                    },
+                    'warehouse'
+                ])->orderBy('product_id', 'ASC')->get();
         }
         return view('admin.pages.reports.inventory.low-inventory-report', compact('products', 'warehouseId', 'warehouse'));
     }
@@ -323,14 +352,20 @@ class InventoryController extends Controller
         }
 
         if ($warehouse == 'all') {
-            $data['products'] = ProductPrice::where('quantity', '<=', 2)->with(['product' => function ($query) {
-                $query->with('brand', 'productColor', 'productSize');
-            }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+            $data['products'] = ProductPrice::where('quantity', '<=', 2)->with([
+                'product' => function ($query) {
+                    $query->with('brand', 'productColor', 'productSize');
+                },
+                'warehouse'
+            ])->orderBy('product_id', 'ASC')->get();
         } else {
             $data['products'] = ProductPrice::where('warehouse_id', $warehouse)->where('quantity', '<=', 2)
-                ->with(['product' => function ($query) {
-                    $query->with('brand', 'productColor', 'productSize');
-                }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+                ->with([
+                    'product' => function ($query) {
+                        $query->with('brand', 'productColor', 'productSize');
+                    },
+                    'warehouse'
+                ])->orderBy('product_id', 'ASC')->get();
         }
         $exl = Excel::download(new LowInventoryExport($data), 'Low-Inventory.xlsx');
         ob_end_clean();
@@ -346,14 +381,20 @@ class InventoryController extends Controller
         }
 
         if ($warehouse == 'all') {
-            $data['products'] = ProductPrice::where('quantity', '<=', 5)->with(['product' => function ($query) {
-                $query->with('brand', 'productColor', 'productSize');
-            }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+            $data['products'] = ProductPrice::where('quantity', '<=', 5)->with([
+                'product' => function ($query) {
+                    $query->with('brand', 'productColor', 'productSize');
+                },
+                'warehouse'
+            ])->orderBy('product_id', 'ASC')->get();
         } else {
             $data['products'] = ProductPrice::where('warehouse_id', $warehouse)->where('quantity', '<=', 5)
-                ->with(['product' => function ($query) {
-                    $query->with('brand', 'productColor', 'productSize');
-                }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+                ->with([
+                    'product' => function ($query) {
+                        $query->with('brand', 'productColor', 'productSize');
+                    },
+                    'warehouse'
+                ])->orderBy('product_id', 'ASC')->get();
         }
         // return Excel::download(new LowInventoryExport($data), 'Low-Inventory.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
         view()->share('data', $data);

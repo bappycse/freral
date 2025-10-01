@@ -27,9 +27,11 @@
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-tasks tip"
                                 data-placement="left" title="" data-original-title="Actions"></i></a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('purchase-create')
                             <li><a href="{{ route('admin.purchase.create') }}"><i class="fa fa-plus"></i>Add
                                     Purchase</a>
                             </li>
+                            @endcan
                             <li><a href="#"><i class="fa fa-file-excel-o"></i> Export
                                     to Excel file </a>
                             </li>
@@ -327,13 +329,15 @@
                                                         @endif
                                                         @if ($purchase->payment_status == 1 || $purchase->status == 0 || $purchase->status == 2)
                                                         @else
-                                                            <li>
-                                                                <a
-                                                                    href="{{ route('admin.purchase.edit', $purchase->id) }}">
-                                                                    <i class="fa fa-edit">
-                                                                    </i> Edit Purchase
-                                                                </a>
-                                                            </li>
+                                                        @can('purchase-edit') 
+                                                        <li>
+                                                            <a
+                                                            href="{{ route('admin.purchase.edit', $purchase->id) }}">
+                                                            <i class="fa fa-edit">
+                                                            </i> Edit Purchase
+                                                        </a>
+                                                    </li>
+                                                    @endcan
                                                         @endif
 
                                                         @php
@@ -387,6 +391,7 @@
                                                                 $purchase->status == 0 ||
                                                                 $purchase->status == 2)
                                                         @else
+                                                        @can('purchase-delete')
                                                             <li>
                                                                 <a class="" href="#" class="po"
                                                                     title="<b>Delete Purchase</b>" rel="popover"
@@ -399,6 +404,7 @@
                                                                     <input type="hidden" name="_method" value="DELETE">
                                                                 </form>
                                                             </li>
+                                                            @endcan
                                                         @endif
                                                     </ul>
                                                 </div>

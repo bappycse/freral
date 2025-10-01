@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('income-create')
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#modalAccountADD">
                                     <i class="fa fa-plus"></i> Add Revenue </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#">
                                     <i class="fa fa-plus"></i> Add/Update Revenue by CSV </a>
@@ -39,11 +41,13 @@
                                     Excel file </a>
                             </li>
                             <li class="divider"></li>
+                            @can('income-delete')
                             <li>
                                 <a href="#" id="delete" data-action="delete">
                                     <i class="fa fa-trash-o"></i> Delete
                                     Revenue </a>
                             </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>

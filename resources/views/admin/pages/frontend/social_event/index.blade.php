@@ -13,10 +13,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('social_events-create')
                             <li>
                                 <a href="" data-toggle="modal" data-target="#modalEventsADD">
                                     <i class="fa fa-plus"></i> Add Social Events </a>
                             </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -72,10 +74,13 @@
 
                                         <td class="">
                                             <div class="text-center">
+                                                @can('social_events-edit')
                                                 <a href="" onclick="editEventModal({{ $event->id }})"
                                                     data-toggle="modal" data-target="#editEventModal" class="tip"
                                                     data-original-title="Edit Category"><i class="fa fa-edit"></i>
                                                 </a>
+                                                @endcan
+                                                @can('social_events-delete')
                                                 <a class="" href="#"
                                                     onclick="
                                                             var result = confirm('Are you sure you want to delete this record?');
@@ -91,6 +96,7 @@
                                                     {{ csrf_field() }}
                                                     <input type="hidden" name="_method" value="DELETE">
                                                 </form>
+                                                @endcan
                                             </div>
                                         </td>
                                     </tr>

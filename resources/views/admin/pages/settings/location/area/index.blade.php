@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('areas-create')
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#modalAreaADD">
                                     <i class="fa fa-plus"></i> Add Area </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#">
                                     <i class="fa fa-plus"></i> Add/Update Area by CSV </a>
@@ -39,11 +41,13 @@
                                     Excel file </a>
                             </li>
                             <li class="divider"></li>
+                            @can('areas-delete')
                             <li>
                                 <a href="#" id="delete" data-action="delete">
                                     <i class="fa fa-trash-o"></i> Delete
                                     Area </a>
                             </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -79,10 +83,12 @@
                                         <td class="">{{ $area->url }}</td>
                                         <td class="">
                                             <div class="text-center">
+                                                @can('areas-edit')
                                                 <a href="" onClick="editAreaModal({{ $area->id }})" data-toggle="modal"
                                                     data-target="#editAreaModalForm" class="tip"
                                                     data-original-title="Edit Area"><i class="fa fa-edit"></i>
                                                 </a>
+                                                @endcan
                                             </div>
                                         </td>
                                     </tr>

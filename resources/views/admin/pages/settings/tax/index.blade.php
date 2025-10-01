@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#addTaxModalForm">
-                                    <i class="fa fa-plus"></i> Add Tax </a>
-                            </li>
+                            @can('tax-create')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#addTaxModalForm">
+                                        <i class="fa fa-plus"></i> Add Tax </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="#" id="excel" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
@@ -89,10 +91,12 @@
                                                 {{-- <a href="" title="" class="tip"
                                                     data-original-title="Print Barcodes"><i class="fa fa-print"></i>
                                                 </a> --}}
+                                                @can('tax-edit')
                                                 <a href="" onclick="editTaxdModal({{ $tax->id }})"
                                                     data-toggle="modal" data-target="#modalEditTaxdForm" class="tip"
                                                     data-original-title="Edit Tax"><i class="fa fa-edit"></i>
                                                 </a>
+                                                @endcan
                                                 {{-- <a class="" href="#"
                                                     onclick="
                                                 var result = confirm('Are you sure you want to delete this record?');
@@ -187,65 +191,65 @@
     </div>
     {{-- End Edit Modal --}}
     <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.tax.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="tax_id" id="deactive_tax_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to deactivate the tax?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="0"  checked> Yes
-                        </label>
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.tax.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="tax_id" id="deactive_tax_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to deactivate the tax?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Deactivate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
-<div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Active</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.tax.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="tax_id" id="active_tax_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to activate the tax?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="1"  checked> Yes
-                        </label>
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.tax.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="tax_id" id="active_tax_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the tax?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Activate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
 @endsection
 @push('scripts')
     <script>
@@ -274,6 +278,7 @@
                     alert("server not responding....");
                 })
         }
+
         function getTaxID(taxID) {
             // console.log(taxID);
             $('#deactive_tax_id').val(taxID);

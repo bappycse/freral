@@ -30,10 +30,12 @@
                             </i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="{{ route('admin.sales.add') }}">
-                                    <i class="fa fa-plus-circle"></i> Add Sale </a>
-                            </li>
+                            @can('sales-create')
+                                <li>
+                                    <a href="{{ route('admin.sales.add') }}">
+                                        <i class="fa fa-plus-circle"></i> Add Sale </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-file-excel-o"></i> Export to Excel file </a>
@@ -62,34 +64,34 @@
 
                         </ul>
                     </li>
-					<li class="dropdown">
-						<a data-toggle="dropdown" class="dropdown-toggle" href="#" onclick="return false;">
-							<i class="icon fa fa-building-o tip" data-placement="left" title="" data-original-title="Reseller List"></i>
-						</a>
-						<ul class="dropdown-menu pull-right tasks-menus" style="height:250px;overflow-y: auto;padding: 0px 10px;" role="menu" aria-labelledby="dLabel">
-							<li>
-								<input
-									type="text"
-									id="resellerSearch"
-									class="form-control"
-									placeholder="Search Reseller..."
-									style="margin: 10px; width: 90%;"
-									onkeyup="filterResellers(event)" />
-							</li>
-							<li class="divider"></li>
-							<li><a href="{{ route('admin.sales.index') }}"><i class="fa fa-building-o"></i> All Reseller</a></li>
-							<li class="divider"></li>
-							<div id="resellerList">
-								@foreach ($resellerstore as $item)
-									<li class="reseller-item">
-										<a href="{{ route('admin.sale.by_reseller', $item->reseller_id) }}">
-											<i class="fa fa-building"></i>{{ ucfirst($item->store_name) }}
-										</a>
-									</li>
-								@endforeach
-							</div>
-						</ul>
-					</li>
+                    <li class="dropdown">
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#" onclick="return false;">
+                            <i class="icon fa fa-building-o tip" data-placement="left" title=""
+                                data-original-title="Reseller List"></i>
+                        </a>
+                        <ul class="dropdown-menu pull-right tasks-menus"
+                            style="height:250px;overflow-y: auto;padding: 0px 10px;" role="menu"
+                            aria-labelledby="dLabel">
+                            <li>
+                                <input type="text" id="resellerSearch" class="form-control"
+                                    placeholder="Search Reseller..." style="margin: 10px; width: 90%;"
+                                    onkeyup="filterResellers(event)" />
+                            </li>
+                            <li class="divider"></li>
+                            <li><a href="{{ route('admin.sales.index') }}"><i class="fa fa-building-o"></i> All Reseller</a>
+                            </li>
+                            <li class="divider"></li>
+                            <div id="resellerList">
+                                @foreach ($resellerstore as $item)
+                                    <li class="reseller-item">
+                                        <a href="{{ route('admin.sale.by_reseller', $item->reseller_id) }}">
+                                            <i class="fa fa-building"></i>{{ ucfirst($item->store_name) }}
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </div>
+                        </ul>
+                    </li>
                     <li class="dropdown">
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-list-alt tip"
                                 data-placement="left" title="" data-original-title="Sales"></i></a>
@@ -126,8 +128,8 @@
                                     <th></th>
                                     <th style="width: 300px">
                                         <input type="text" name="keyword" value="" onclick="set_null();"
-                                            id="keyword" class="form-control ui-autocomplete-input" placeholder="Search"
-                                            autocomplete="on" style="display: block !important;">
+                                            id="keyword" class="form-control ui-autocomplete-input"
+                                            placeholder="Search" autocomplete="on" style="display: block !important;">
                                     </th>
                                 </tr>
                             </table>
@@ -174,9 +176,9 @@
                                                     $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
                                             } @endphp
                                             ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
-											@if($item->reseller_order_id)
-												Reseller Order Id:{{$item->reseller_order_id}}
-											@endif
+                                            @if ($item->reseller_order_id)
+                                                Reseller Order Id:{{ $item->reseller_order_id }}
+                                            @endif
                                         </td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">{{ $item->reference_no }}</td>
@@ -365,10 +367,12 @@
                                                         </li>
                                                         @if ($item->order_status == 0 || $item->order_status == 4 || $item->order_status == 5 || $item->order_status == 6)
                                                         @else
-                                                            <li><a href="{{ route('admin.sales.edit', $item->id) }}"
-                                                                    class="sledit"> <i class="fa fa-edit"></i>Edit
-                                                                    Sale</a>
-                                                            </li>
+                                                            @can('sales-edit')
+                                                                <li><a href="{{ route('admin.sales.edit', $item->id) }}"
+                                                                        class="sledit"> <i class="fa fa-edit"></i>Edit
+                                                                        Sale</a>
+                                                                </li>
+                                                            @endcan
                                                             <li><a href="#"
                                                                     onClick="addressEdit({{ $item->id }})"
                                                                     data-toggle="modal" data-target="#modaladdressform"
@@ -447,24 +451,27 @@
                                                             </li>
                                                         @endif
                                                         @if (
-                                                                $item->order_status == 0 ||
+                                                            $item->order_status == 0 ||
                                                                 $item->payment_status == 1 ||
                                                                 $item->payment_status == 2 ||
                                                                 $item->order_status == 4 ||
                                                                 $item->order_status == 5 ||
-                                                                $item->order_status == 6 )
+                                                                $item->order_status == 6)
                                                         @else
-                                                            <li>
-                                                                <a class="" href="#"
-                                                                    onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit();}">
-                                                                    <i class="fa fa-trash-o"></i> @php  $item->order_status  @endphp Delete Sales
-                                                                </a>
-                                                                <form method="POST" id="delete-form-{{ $item->id }}"
-                                                                    action="{{ route('admin.sales.destroy', [$item->id]) }}">
-                                                                    {{ csrf_field() }}
-                                                                    <input type="hidden" name="_method" value="DELETE">
-                                                                </form>
-                                                            </li>
+                                                            @can('sales-delete')
+                                                                <li>
+                                                                    <a class="" href="#"
+                                                                        onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit();}">
+                                                                        <i class="fa fa-trash-o"></i> @php  $item->order_status  @endphp Delete
+                                                                        Sales
+                                                                    </a>
+                                                                    <form method="POST" id="delete-form-{{ $item->id }}"
+                                                                        action="{{ route('admin.sales.destroy', [$item->id]) }}">
+                                                                        {{ csrf_field() }}
+                                                                        <input type="hidden" name="_method" value="DELETE">
+                                                                    </form>
+                                                                </li>
+                                                            @endcan
                                                         @endif
                                                     </ul>
                                                 </div>
@@ -531,7 +538,7 @@
                                                     <label for="amount">Amount *</label>
                                                     <input name="amount" type="number" id="amount" value=""
                                                         class="form-control" onClick="amount_null()"
-                                                        onkeyup="maxValue()" >
+                                                        onkeyup="maxValue()">
                                                     <input type="hidden" id="old_due_amount" name="old_due_amount"
                                                         value="">
                                                     <input type="hidden" id="paid_amount" name="paid_amount"
@@ -653,25 +660,26 @@
 
 @push('scripts')
     <script>
-		// Prevent dropdown from closing when interacting with the search box
-		document.getElementById('resellerSearch').addEventListener('click', function (event) {
-			event.stopPropagation();
-		});
+        // Prevent dropdown from closing when interacting with the search box
+        document.getElementById('resellerSearch').addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
 
-		// Filter function for searching resellers
-		function filterResellers(event) {
-			const searchInput = event.target.value.toLowerCase();
-			const resellerItems = document.querySelectorAll('.reseller-item');
+        // Filter function for searching resellers
+        function filterResellers(event) {
+            const searchInput = event.target.value.toLowerCase();
+            const resellerItems = document.querySelectorAll('.reseller-item');
 
-			resellerItems.forEach(item => {
-				const text = item.textContent.toLowerCase();
-				if (text.includes(searchInput)) {
-					item.style.display = 'block';
-				} else {
-					item.style.display = 'none';
-				}
-			});
-		}
+            resellerItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchInput)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
         function getProductsByFilter() {
             setTimeout(() => {
                 $('#filter-form').submit();
@@ -736,14 +744,14 @@
 
                 .done(function(data) {
                     $("#amount").val(data.due);
-					$("#amount").attr("max", data.due); // Set the max value here
+                    $("#amount").attr("max", data.due); // Set the max value here
                     $("#old_due_amount").val(data.due);
                     $("#paid_amount").val(data.paid);
                     $("#total_amount").val(data.grand_total);
                     $("#customerId").val(data.customer_id);
                     $("#sId").val(data.id);
                     // console.log(data.id);
-					maxValue(data.due);
+                    maxValue(data.due);
 
                 })
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
@@ -843,16 +851,17 @@
                 })
         }
 
-		function maxValue() {
-			const amountInput = document.getElementById('amount');
-			const max = parseFloat(amountInput.max);
-			const value = parseFloat(amountInput.value);
+        function maxValue() {
+            const amountInput = document.getElementById('amount');
+            const max = parseFloat(amountInput.max);
+            const value = parseFloat(amountInput.value);
 
-			if (value > max) {
-				amountInput.value = max;
-				alert("Amount cannot exceed the due amount: " + max);
-			}
-		}
+            if (value > max) {
+                amountInput.value = max;
+                alert("Amount cannot exceed the due amount: " + max);
+            }
+        }
+
         function changeOrderStatus(orderId) {
             var order_status = $(`#order_status_${orderId} option:selected`).val();
             // alert(orderId);

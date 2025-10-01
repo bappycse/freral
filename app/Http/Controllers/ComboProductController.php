@@ -36,10 +36,10 @@ class ComboProductController extends Controller
 
     function __construct()
     {
-        $this->middleware('permission:group-products-list|group-products-create|group-products-edit|group-products-delete', ['only' => ['index', 'show']]);
-        $this->middleware('permission:group-products-create', ['only' => ['create', 'store']]);
-        $this->middleware('permission:group-products-edit', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:group-products-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:combo-products-list|combo-products-create|combo-products-edit|combo-products-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:combo-products-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:combo-products-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:combo-products-delete', ['only' => ['destroy']]);
     }
     public function index(Request $request)
     {

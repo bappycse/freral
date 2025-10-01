@@ -27,10 +27,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('quotations-create')
                             <li>
                                 <a href="{{ route('admin.quotations.create') }}">
                                     <i class="fa fa-plus"></i> Add Quotation </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-file-excel-o"></i>Export to Excel file </a>
@@ -120,10 +122,12 @@
                                                                     class="fa fa-file-text-o"></i> Quotation
                                                                 Details</a>
                                                         </li>
+                                                        @can('quotations-edit')
                                                         <li>
                                                             <a href="{{ route('admin.quotations.edit', $quote->id) }}"><i
                                                                     class="fa fa-edit"></i> Edit Quotation</a>
                                                         </li>
+                                                        @endcan
                                                         @if ($quote->customer_id)
                                                             <li>
                                                                 <a
@@ -149,7 +153,8 @@
                                                                     class="fa fa-envelope"></i>
                                                                 Email Quotation</a>
                                                         </li>
-                                                        <li>
+                                                        @can('quotations-delete')
+                                                                <li>
                                                             <a class="" href="#" class="po"
                                                                 title="<b>Delete Quotation</b>" rel="popover"
                                                                 onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $quote->id }}').submit(); }">
@@ -161,6 +166,7 @@
                                                                 <input type="hidden" name="_method" value="DELETE">
                                                             </form>
                                                         </li>
+                                                        @endcan
                                                     </ul>
                                                 </div>
                                             </div>

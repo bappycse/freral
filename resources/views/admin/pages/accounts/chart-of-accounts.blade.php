@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#modalAccountADD">
-                                    <i class="fa fa-plus"></i> Add Account </a>
-                            </li>
+                            @can('chart_acounts-create')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#modalAccountADD">
+                                        <i class="fa fa-plus"></i> Add Account </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#">
                                     <i class="fa fa-plus"></i> Add/Update Account by CSV </a>
@@ -39,11 +41,13 @@
                                     Excel file </a>
                             </li>
                             <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Account </a>
-                            </li>
+                            @can('chart_acounts-delete')
+                                <li>
+                                    <a href="#" id="delete" data-action="delete">
+                                        <i class="fa fa-trash-o"></i> Delete
+                                        Account </a>
+                                </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -94,24 +98,27 @@
                                                 <td class="">{{ $item->item_for }}</td>
                                                 <td class="">
                                                     <div class="text-center">
-                                                        <a href="" onclick="accountEditForm({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalAccountEditForm"
-                                                            class="tip" data-original-title="Edit Customer"><i
-                                                                class="fa fa-edit"></i>
-                                                        </a>
-
-                                                        <a class="" href="#"
-                                                            onclick="
+                                                        @can('chart_acounts-edit')
+                                                            <a href="" onclick="accountEditForm({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalAccountEditForm"
+                                                                class="tip" data-original-title="Edit Customer"><i
+                                                                    class="fa fa-edit"></i>
+                                                            </a>
+                                                        @endcan
+                                                        @can('chart_acounts-delete')
+                                                            <a class="" href="#"
+                                                                onclick="
                                                      var result = confirm('Are you sure you want to delete this record?');
                                                     if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit();
                                                                             }">
-                                                            <i class="fa fa-trash-o"></i>
-                                                        </a>
-                                                        <form method="POST" id="delete-form-{{ $item->id }}"
-                                                            action="{{ route('admin.chart_acounts.destroy', [$item->id]) }}">
-                                                            {{ csrf_field() }}
-                                                            <input type="hidden" name="_method" value="DELETE">
-                                                        </form>
+                                                                <i class="fa fa-trash-o"></i>
+                                                            </a>
+                                                            <form method="POST" id="delete-form-{{ $item->id }}"
+                                                                action="{{ route('admin.chart_acounts.destroy', [$item->id]) }}">
+                                                                {{ csrf_field() }}
+                                                                <input type="hidden" name="_method" value="DELETE">
+                                                            </form>
+                                                        @endcan
                                                     </div>
                                                 </td>
                                             </tr>
@@ -140,21 +147,24 @@
                                                 <td class="">{{ $item->item_for }}</td>
                                                 <td class="">
                                                     <div class="text-center">
-                                                        <a href="" onclick="accountEditForm({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalAccountEditForm"
-                                                            class="tip" data-original-title="Edit Account"><i
-                                                                class="fa fa-edit"></i>
-                                                        </a>
-
-                                                        <a class="" href="#"
-                                                            onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit();}">
-                                                            <i class="fa fa-trash-o"></i>
-                                                        </a>
-                                                        <form method="POST" id="delete-form-{{ $item->id }}"
-                                                            action="{{ route('admin.chart_acounts.destroy', [$item->id]) }}">
-                                                            {{ csrf_field() }}
-                                                            <input type="hidden" name="_method" value="DELETE">
-                                                        </form>
+                                                        @can('chart_acounts-edit')
+                                                            <a href="" onclick="accountEditForm({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalAccountEditForm"
+                                                                class="tip" data-original-title="Edit Account"><i
+                                                                    class="fa fa-edit"></i>
+                                                            </a>
+                                                        @endcan
+                                                        @can('chart_acounts-delete')
+                                                            <a class="" href="#"
+                                                                onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit();}">
+                                                                <i class="fa fa-trash-o"></i>
+                                                            </a>
+                                                            <form method="POST" id="delete-form-{{ $item->id }}"
+                                                                action="{{ route('admin.chart_acounts.destroy', [$item->id]) }}">
+                                                                {{ csrf_field() }}
+                                                                <input type="hidden" name="_method" value="DELETE">
+                                                            </form>
+                                                        @endcan
                                                     </div>
                                                 </td>
                                             </tr>

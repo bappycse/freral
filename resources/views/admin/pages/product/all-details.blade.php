@@ -49,9 +49,11 @@
                                         </a>
                                         <ul class="dropdown-menu pull-right tasks-menus" role="menu"
                                             aria-labelledby="dLabel">
+                                            @can('products-edit')
                                             <li>
                                                 <a href=""> <i class="fa fa-edit"></i> Edit </a>
                                             </li>
+                                            @endcan
                                             <li>
                                                 <a href=""> <i class="fa fa-print"></i> Print Barcode/Label </a>
                                             </li>
@@ -258,6 +260,7 @@
                                                     <span class="hidden-sm hidden-xs">PDF</span>
                                                 </a>
                                             </div>
+                                            @can('products-edit')
                                             <div class="btn-group">
                                                 <a href="{{ $data['product']->product_type == '1' ? route('admin.products.edit', $data['product']->id) : route('admin.group-products.edit', $data['product']->id) }}"
                                                     class="tip btn btn-warning tip" title=""
@@ -266,6 +269,8 @@
                                                     <span class="hidden-sm hidden-xs">Edit</span>
                                                 </a>
                                             </div>
+                                            @endcan
+                                            @can('products-delete')
                                             <div class="btn-group">
                                                 <a href="#" class="tip btn btn-danger"
                                                     data-original-title="Delete Product"
@@ -284,6 +289,7 @@
                                                     <input type="hidden" name="_method" value="DELETE">
                                                 </form>
                                             </div>
+                                            @endcan
                                         </div>
                                     </div>
                                 </div>

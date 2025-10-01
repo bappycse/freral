@@ -8,6 +8,19 @@ use Illuminate\Http\Request;
 
 class SupplierPaymentController extends Controller
 {
+    function __construct()
+    {
+         $this->middleware('permission:supplier-payment-list|supplier-payment-create|supplier-payment-edit|supplier-payment-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:supplier-payment-create', ['only' => ['create','store']]);
+         $this->middleware('permission:supplier-payment-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:supplier-payment-delete', ['only' => ['destroy']]);
+    }
+
+     /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function index()
     {
         $data['supplier'] = Supplier::orderBy('id','DESC')->get();

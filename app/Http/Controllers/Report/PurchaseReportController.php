@@ -16,6 +16,14 @@ use PDF;
 
 class PurchaseReportController extends Controller
 {
+     function __construct()
+    {
+        $this->middleware('permission:report-by-purchase', ['only' => ['getPurchaseReport']]);
+        $this->middleware('permission:report-by-product', ['only' => ['getPurchaseReportByProduct']]);
+        $this->middleware('permission:report-by-item', ['only' => ['getPurchaseReportByItem']]);
+    }
+
+
     public function getPurchaseReport(Request $request)
     {
         $per_page = \Request::get('per_page') ?? 100;

@@ -27,10 +27,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('slider-categories-create')
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#modalAddCategoryForm">
                                     <i class="fa fa-plus"></i> Add Slider Category </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#" id="excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
@@ -112,6 +114,7 @@
                                                                 </a>
                                                             @endif
                                                         </li>
+                                                        @can('slider-categories-edit')
                                                         <li>
                                                             <a href=""
                                                                 onclick="editCatModal({{ $slidercategory->id }})"
@@ -120,13 +123,15 @@
                                                                     class="fa fa-edit"></i>Edit Category</a>
 
                                                         </li>
+                                                        @endcan
+                                                        @can('slider-categories-delete')
                                                         <li>
                                                             <a href="{{ route('admin.category.slider_delete', $slidercategory->id) }}"
                                                                 onclick="return confirm('Are you sure to delete this category?')"
                                                                 class="tip" data-original-title="Delete Category"><i
                                                                     class="fa fa-trash-o"></i>Delete Category</a>
                                                         </li>
-
+                                                        @endcan
                                                         {{-- <li>
                                                             <a class="" href="#"
                                                                 onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $category->id }}').submit();}">

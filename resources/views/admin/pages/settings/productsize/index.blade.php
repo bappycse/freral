@@ -24,16 +24,19 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#addSizeModalForm">
-                                    <i class="fa fa-plus"></i> Add Product Size </a>
-                            </li>
-
-                            <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete Product Size </a>
-                            </li>
+                            @can('product-size-create')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#addSizeModalForm">
+                                        <i class="fa fa-plus"></i> Add Product Size </a>
+                                </li>
+                            @endcan
+                            @can('product-size-delete')
+                                <li class="divider"></li>
+                                <li>
+                                    <a href="#" id="delete" data-action="delete">
+                                        <i class="fa fa-trash-o"></i> Delete Product Size </a>
+                                </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -84,13 +87,14 @@
                                                     </a>
                                                 @endif
                                                 <span> &nbsp; &nbsp; &nbsp; </span>
-
-                                                <a href="" onclick="editSizeModal({{ $item->id }})"
-                                                    data-toggle="modal" data-target="#editSizeModalForm" class="tip"
-                                                    data-original-title="Edit Product Color"><i class="fa fa-edit"></i>
-                                                </a>
-
+                                                @can('product-size-edit')
+                                                    <a href="" onclick="editSizeModal({{ $item->id }})"
+                                                        data-toggle="modal" data-target="#editSizeModalForm" class="tip"
+                                                        data-original-title="Edit Product Color"><i class="fa fa-edit"></i>
+                                                    </a>
+                                                @endcan
                                                 <span> &nbsp; </span>
+                                                @can('product-size-delete')
                                                 <a class="" href="#"
                                                     onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit(); }">
                                                     <i class="fa fa-trash-o"></i>
@@ -100,108 +104,109 @@
                                                     {{ csrf_field() }}
                                                     <input type="hidden" name="_method" value="DELETE">
                                                 </form>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                        {{ $productsize->links() }}
-                    </div>
+                                            @endcan
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                    {{ $productsize->links() }}
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    {{-- Start Insert Modal --}}
-    <div class="modal fade" id="addSizeModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Product Size</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body mx-6">
-                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
-                </div>
-
-                <form action="{{ route('admin.productsize.store') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <div class="modal-body mx-12">
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="name">Name</label>
-                            <input type="text" name="name" id="name" class="form-control validate" required>
-                        </div>
-                    </div>
-                    <div class="modal-footer d-flex justify-content-center">
-                        <button class="btn btn-primary">Add Product Size</button>
-                    </div>
-                </form>
+{{-- Start Insert Modal --}}
+<div class="modal fade" id="addSizeModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Add Product Size</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
+            <div class="modal-body mx-6">
+                <p>Please update the information below. The field labels marked with * are required input fields.</p>
+            </div>
+
+            <form action="{{ route('admin.productsize.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-body mx-12">
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="name">Name</label>
+                        <input type="text" name="name" id="name" class="form-control validate" required>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button class="btn btn-primary">Add Product Size</button>
+                </div>
+            </form>
         </div>
     </div>
-    {{-- End Insert Modal --}}
+</div>
+{{-- End Insert Modal --}}
 
-    {{-- Start Edit Modal --}}
-    <div class="modal fade" id="editSizeModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Update Product Size</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body mx-6">
-                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
-                </div>
-
-                {{-- Start Update Modal --}}
-                <div id="UpdateSizeModalForm">
-                </div>
-
-                {{-- End Update Modal --}}
+{{-- Start Edit Modal --}}
+<div class="modal fade" id="editSizeModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Update Product Size</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
+            <div class="modal-body mx-6">
+                <p>Please update the information below. The field labels marked with * are required input fields.</p>
+            </div>
+
+            {{-- Start Update Modal --}}
+            <div id="UpdateSizeModalForm">
+            </div>
+
+            {{-- End Update Modal --}}
         </div>
     </div>
-    {{-- End Edit Modal --}}
+</div>
+{{-- End Edit Modal --}}
 @endsection
 @push('scripts')
-    <script>
-        function editSizeModal(sizeId) {
-            // console.log(brandId);
-            $.ajax({
-                    url: '{{ URL::route('admin.productsize.edit', 'sizeId') }}',
-                    type: 'GET',
-                    data: {
-                        id: sizeId
-                    },
+<script>
+    function editSizeModal(sizeId) {
+        // console.log(brandId);
+        $.ajax({
+                url: '{{ URL::route('admin.productsize.edit', 'sizeId') }}',
+                type: 'GET',
+                data: {
+                    id: sizeId
+                },
 
-                })
+            })
 
-                .done(function(data) {
+            .done(function(data) {
 
-                    // $("#slug").val(data.slug);
-                    // $("#show_image").html(
-                    //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
+                // $("#slug").val(data.slug);
+                // $("#show_image").html(
+                //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
 
-                    $("#UpdateSizeModalForm").html(data.html);
-                    //    console.log(data);
+                $("#UpdateSizeModalForm").html(data.html);
+                //    console.log(data);
 
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
-
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert("server not responding....");
+            })
+    }
+    $(document).ready(function() {
+        var table = $('#example').DataTable({
+            responsive: true
         });
-    </script>
+
+    });
+</script>
 @endpush

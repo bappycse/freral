@@ -24,10 +24,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#modalAddCategoryForm">
-                                    <i class="fa fa-plus"></i> Add Category </a>
-                            </li>
+                            @can('special-categories-create')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#modalAddCategoryForm">
+                                        <i class="fa fa-plus"></i> Add Category </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="#" id="excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
@@ -48,7 +50,8 @@
         <div class="box-content">
             <div class="row">
                 <div class="col-lg-12">
-                    <p class="introtext">You can update or change Special Category but can not add new. Because there are four item fixed</p>
+                    <p class="introtext">You can update or change Special Category but can not add new. Because there are
+                        four item fixed</p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
@@ -91,17 +94,16 @@
                                                 </span>
                                             @endif
                                         </td>
-
-                                        <td class="">
-                                            <div class="text-center">
-                                                <a href="" onclick="editSpCatModal({{ $special->id }})"
-                                                    data-toggle="modal" data-target="#modalEditForm" class="tip"
-                                                    data-original-title="Edit Special Category"><i class="fa fa-edit"></i>
-                                                </a>
-
-
-                                            </div>
-                                        </td>
+                                        @can('special-categories-edit')
+                                            <td class="">
+                                                <div class="text-center">
+                                                    <a href="" onclick="editSpCatModal({{ $special->id }})"
+                                                        data-toggle="modal" data-target="#modalEditForm" class="tip"
+                                                        data-original-title="Edit Special Category"><i class="fa fa-edit"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        @endcan
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -198,7 +200,7 @@
         </div>
     </div>
     {{-- Add Category Modal --}}
-    @include('admin.pages.settings.category.category-add-modal');
+    @include('admin.pages.settings.category.category-add-modal')
 @endsection
 @push('scripts')
     <script>

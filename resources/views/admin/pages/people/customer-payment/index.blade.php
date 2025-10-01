@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#addSupllierModalForm">
-                                    <i class="fa fa-plus"></i>Add Customer Payment </a>
-                            </li>
+                            @can('customers-payment-create')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#addSupllierModalForm">
+                                        <i class="fa fa-plus"></i>Add Customer Payment </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-file-excel-o"></i>Export to Excel file
@@ -102,7 +104,8 @@
                                                         data-toggle="dropdown">Actions <span class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
                                                         <li>
-                                                            <a href="{{ route('admin.customer.details', $item->customer_id) }}">
+                                                            <a
+                                                                href="{{ route('admin.customer.details', $item->customer_id) }}">
                                                                 <i class="fa fa-file-text-o"></i>Customer Details
                                                             </a>
                                                         </li>
@@ -115,19 +118,20 @@
                                                                         class="fa fa-edit"> Edit Customer Payment</i></a>
                                                             </li>
                                                         @endif
-                                                        <li>
-                                                            <a class="" href="#"
-                                                                onclick="
+                                                        @can('customers-payment-delete')
+                                                            <li>
+                                                                <a class="" href="#"
+                                                                    onclick="
                                                                     var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit(); }">
-                                                                <i class="fa fa-trash-o"> Customer Payment Delete</i>
-                                                            </a>
-                                                            <form method="POST" id="delete-form-{{ $item->id }}"
-                                                                action="{{ route('admin.customers-payment.destroy', [$item->id]) }}">
-                                                                {{ csrf_field() }}
-                                                                <input type="hidden" name="_method" value="DELETE">
-                                                            </form>
-                                                        </li>
-
+                                                                    <i class="fa fa-trash-o"> Customer Payment Delete</i>
+                                                                </a>
+                                                                <form method="POST" id="delete-form-{{ $item->id }}"
+                                                                    action="{{ route('admin.customers-payment.destroy', [$item->id]) }}">
+                                                                    {{ csrf_field() }}
+                                                                    <input type="hidden" name="_method" value="DELETE">
+                                                                </form>
+                                                            </li>
+                                                        @endcan
                                                     </ul>
                                                 </div>
                                             </td>

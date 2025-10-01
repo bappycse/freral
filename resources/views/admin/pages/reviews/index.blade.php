@@ -26,10 +26,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#addBrandModalForm">
-                                    <i class="fa fa-plus"></i> Add reviews</a>
-                            </li>
+                            @can('review-delete')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#addBrandModalForm">
+                                        <i class="fa fa-plus"></i> Add reviews</a>
+                                </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -46,7 +48,7 @@
                                     <div class="form-group">
                                         <label data-error="wrong" data-success="right" for="start_date">Per Page </label>
                                         <select class="form-control" name="per_page" onChange="getProductsByFilter()"
-                                                id="per_page">
+                                            id="per_page">
                                             <option value="">Per Page</option>
                                             <option value="10" {{ request()->per_page == '10' ? 'selected' : '' }}>10
                                             </option>
@@ -88,7 +90,7 @@
                                 </tr>
                             </thead>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                @foreach($reviews as $key=> $item)
+                                @foreach ($reviews as $key => $item)
                                     <tr>
                                         <td>{{ $key + 1 }}</td>
                                         <td>{{ $item->customer_name }}</td>
@@ -102,37 +104,44 @@
                                             <div class="text-center">
                                                 <div class="btn-group text-left">
                                                     <button type="button"
-                                                            class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                            data-toggle="dropdown">Actions <span class="caret"></span></button>
+                                                        class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                        data-toggle="dropdown">Actions <span class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
                                                         <li>
                                                             @if (!$item->status)
-                                                                <a href="{{ route('admin.reviews.status-change', $item->id) }}">
+                                                                <a
+                                                                    href="{{ route('admin.reviews.status-change', $item->id) }}">
                                                                     <i class="fa fa-toggle-off"></i> Publish
                                                                 </a>
                                                             @else
-                                                                <a href="{{ route('admin.reviews.status-change', $item->id) }}">
+                                                                <a
+                                                                    href="{{ route('admin.reviews.status-change', $item->id) }}">
                                                                     <i class="fa fa-toggle-on"></i> UnPublish
                                                                 </a>
                                                             @endif
                                                         </li>
                                                         <li>
-                                                            <a href="javascript:void(0)" onclick="editReview({{ $item->id }})"
-                                                               data-toggle="modal" data-target="#modalEditReviewForm"
-                                                               class="tip" data-original-title="Edit Review">
-                                                                <i class="fa fa-edit"></i> Edit Review
-                                                            </a>
-
+                                                            @can('review-edit')
+                                                                <a href="javascript:void(0)"
+                                                                    onclick="editReview({{ $item->id }})"
+                                                                    data-toggle="modal" data-target="#modalEditReviewForm"
+                                                                    class="tip" data-original-title="Edit Review">
+                                                                    <i class="fa fa-edit"></i> Edit Review
+                                                                </a>
+                                                            @endcan
                                                         </li>
                                                         <li>
-                                                            <a class="" href="#"
-                                                               onclick="var result = confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $item->id }}').submit();}">
-                                                                <i class="fa fa-trash-o"></i>Delete Review</a>
+
+                                                            @can('review-delete')
+                                                                <a class="" href="#"
+                                                                    onclick="var result = confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $item->id }}').submit();}">
+                                                                    <i class="fa fa-trash-o"></i>Delete Review</a>
                                                                 <form method="POST" id="delete-form-{{ $item->id }}"
-                                                                      action="{{ route('admin.reviews.delete', [$item->id]) }}">
+                                                                    action="{{ route('admin.reviews.delete', [$item->id]) }}">
                                                                     {{ csrf_field() }}
                                                                     <input type="hidden" name="_method" value="DELETE">
                                                                 </form>
+                                                            @endcan
                                                         </li>
                                                     </ul>
                                                 </div>
@@ -153,7 +162,7 @@
     </div>
     {{-- Shared Modal for Add/Edit --}}
     <div class="modal fade" id="reviewModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <form id="review_form" method="POST">
@@ -177,7 +186,8 @@
                         </div>
                         <div class="md-form mb-4">
                             <label for="customer_name">Customer Name </label>
-                            <input type="text" name="customer_name" id="customer_name" class="form-control validate" required>
+                            <input type="text" name="customer_name" id="customer_name" class="form-control validate"
+                                required>
                         </div>
                         <div class="md-form mb-4">
                             <label for="">Select Web Site *</label>
@@ -189,8 +199,7 @@
                         </div>
                         <div class="md-form mb-4">
                             <label for="description_textarea">Description *</label>
-                            <textarea name="description" id="description_textarea"
-                                      class="form-control skip" rows="5"></textarea>
+                            <textarea name="description" id="description_textarea" class="form-control skip" rows="5"></textarea>
                         </div>
                         <div class="md-form mb-4">
                             <label for="rating">Rating *</label>
@@ -219,6 +228,7 @@
         cursor: pointer;
         transition: color 0.2s ease-in-out;
     }
+
     .star-rating .fa.hover,
     .star-rating .fa.selected {
         color: #ffcc00;
@@ -226,8 +236,8 @@
 </style>
 @push('scripts')
     <script>
-        $(document).ready(function () {
-            $('#reviewModalForm').on('shown.bs.modal', function () {
+        $(document).ready(function() {
+            $('#reviewModalForm').on('shown.bs.modal', function() {
                 $('#product_id').select2({
                     dropdownParent: $('#reviewModalForm'),
                     placeholder: "Search for a product",
@@ -236,12 +246,12 @@
                         url: '{{ route('admin.reviews.product-search') }}',
                         dataType: 'json',
                         delay: 250,
-                        data: function (params) {
+                        data: function(params) {
                             return {
                                 q: params.term
                             };
                         },
-                        processResults: function (data) {
+                        processResults: function(data) {
                             return {
                                 results: data
                             };
@@ -257,12 +267,12 @@
                         url: '{{ route('admin.reviews.customer-search') }}',
                         dataType: 'json',
                         delay: 250,
-                        data: function (params) {
+                        data: function(params) {
                             return {
                                 q: params.term
                             };
                         },
-                        processResults: function (data) {
+                        processResults: function(data) {
                             $('#customer_name').val(data.name);
                             return {
                                 results: data
@@ -272,31 +282,31 @@
                     }
                 });
             });
-            $('#customer_id').on('select2:select', function (e) {
+            $('#customer_id').on('select2:select', function(e) {
                 const selectedData = e.params.data;
                 $('#customer_name').val(selectedData.text); // or selectedData.name if you're returning that
             });
         });
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             const $stars = $('#rating-stars .fa');
-            $stars.on('mouseover', function () {
+            $stars.on('mouseover', function() {
                 let index = $(this).data('value');
-                $stars.each(function (i) {
+                $stars.each(function(i) {
                     $(this).toggleClass('hover', i < index);
                 });
-            }).on('mouseout', function () {
+            }).on('mouseout', function() {
                 $stars.removeClass('hover');
-            }).on('click', function () {
+            }).on('click', function() {
                 let selected = $(this).data('value');
                 $('#rating').val(selected);
                 $stars.removeClass('selected');
-                $stars.each(function (i) {
+                $stars.each(function(i) {
                     if (i < selected) $(this).addClass('selected');
                 });
             });
 
-            $('[data-target="#addBrandModalForm"]').on('click', function () {
+            $('[data-target="#addBrandModalForm"]').on('click', function() {
                 $('#review_form')[0].reset();
                 $('#review_id').val('');
                 $('#form_method').val('POST');
@@ -311,7 +321,7 @@
             $.ajax({
                 url: '/admin/reviews/edit/' + id,
                 type: 'GET',
-                success: function (data) {
+                success: function(data) {
                     if (data.product_id && data.product_name) {
                         let option = new Option(data.product_name, data.product_id, true, true);
                         $('#product_id').append(option).trigger('change');
@@ -332,19 +342,16 @@
 
                     let stars = $('#rating-stars .fa');
                     stars.removeClass('selected');
-                    stars.each(function (i) {
+                    stars.each(function(i) {
                         if (i < data.rating) $(this).addClass('selected');
                     });
 
                     $('#reviewModalForm').modal('show');
                 },
-                error: function () {
+                error: function() {
                     alert('Could not load review. Try again.');
                 }
             });
         }
     </script>
 @endpush
-
-
-

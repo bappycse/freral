@@ -24,9 +24,11 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="{{ route('admin.page.create') }}"> <i class="fa fa-plus"></i> Add Page </a>
-                            </li>
+                            @can('pages-create')
+                                <li>
+                                    <a href="{{ route('admin.page.create') }}"> <i class="fa fa-plus"></i> Add Page </a>
+                                </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -75,30 +77,33 @@
                                         <td class="">{!! Str::of($page->description)->words(25, ' >>>') !!}</td>
                                         <td class="text-center">
                                             @if ($page->status == 0)
-                                                <a href="{{ route('admin.page.status',[$page->id,1]) }}">
+                                                <a href="{{ route('admin.page.status', [$page->id, 1]) }}">
                                                     <i class="fa fa-toggle-off"></i>
                                                 </a>
                                             @elseif ($page->status == 1)
-                                                <a href="{{ route('admin.page.status',[$page->id,0]) }}">
+                                                <a href="{{ route('admin.page.status', [$page->id, 0]) }}">
                                                     <i class="fa fa-toggle-on"></i>
                                                 </a>
                                             @endif
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ route('admin.page.edit', $page->id) }}" class="tip"
-                                                    data-original-title="Edit Page"><i class="fa fa-edit"></i>
-                                                </a>
-
-                                                <a class="" href="#"
-                                                    onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $page->id }}').submit(); }">
-                                                    <i class="fa fa-trash-o"></i>
-                                                </a>
-                                                <form method="POST" id="delete-form-{{ $page->id }}"
-                                                    action="{{ route('admin.page.delete', [$page->id]) }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+                                                @can('pages-edit')
+                                                    <a href="{{ route('admin.page.edit', $page->id) }}" class="tip"
+                                                        data-original-title="Edit Page"><i class="fa fa-edit"></i>
+                                                    </a>
+                                                @endcan
+                                                @can('pages-delete')
+                                                    <a class="" href="#"
+                                                        onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $page->id }}').submit(); }">
+                                                        <i class="fa fa-trash-o"></i>
+                                                    </a>
+                                                    <form method="POST" id="delete-form-{{ $page->id }}"
+                                                        action="{{ route('admin.page.delete', [$page->id]) }}">
+                                                        {{ csrf_field() }}
+                                                        <input type="hidden" name="_method" value="DELETE">
+                                                    </form>
+                                                @endcan
                                             </div>
                                         </td>
                                     </tr>

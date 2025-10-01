@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('home-categories-create')
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#modalAddCategoryForm">
                                     <i class="fa fa-plus"></i> Add Category </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#" id="excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
@@ -113,17 +115,16 @@
                                                     <i class="fa fa-long-arrow-up"></i>
                                                 </span>
                                             </td>
-
+                                            @can('home-categories-edit')
                                             <td class="">
                                                 <div class="text-center">
                                                     <a href="" onclick="editSpCatModal({{ $item->id }})"
                                                         data-toggle="modal" data-target="#modalEditForm" class="tip"
                                                         data-original-title="Edit Special Category"><i
                                                             class="fa fa-edit"></i></a>
-
-
                                                 </div>
                                             </td>
+                                            @endcan
                                         </div>
                                     </tr>
                                 @endforeach
@@ -203,16 +204,16 @@
                                                     <i class="fa fa-long-arrow-up"></i>
                                                 </span>
                                             </td>
+                                             @can('home-categories-edit')
                                             <td class="">
                                                 <div class="text-center">
                                                     <a href="" onclick="editSpCatModal({{ $item->id }})"
                                                         data-toggle="modal" data-target="#modalEditForm" class="tip"
                                                         data-original-title="Edit Special Category"><i
                                                             class="fa fa-edit"></i></a>
-
-
                                                 </div>
                                             </td>
+                                            @endcan
                                         </div>
                                     </tr>
                                 @endforeach
@@ -310,7 +311,7 @@
         </div>
     </div>
     {{-- Add Category Modal --}}
-    @include('admin.pages.settings.category.category-add-modal');
+    @include('admin.pages.settings.category.category-add-modal')
 @endsection
 @push('scripts')
     <script>
