@@ -125,8 +125,6 @@ class PurchaseService
         });
     }
 
-
-
     private function updateSupplierPayment(Request $request, Purchase $purchase): void
     {
         $totalPaid = SupplierPayment::where('purchase_id', $purchase->id)->sum('amount');
