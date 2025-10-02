@@ -4,8 +4,7 @@ namespace App\Services;
 
 use App\Models\Product;
 use App\Models\ProductPrice;
-use App\Models\Common;
-use App\Models\PurchaseItem;
+use App\Models\Purchase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -98,6 +97,7 @@ class CartUpdateService
                     $historyData['change_quantity'] = $pOldQty - $oldQty;
                     $historyData['current_quantity'] = $pOldQty - $oldQty;
                     $historyData['action'] = 'delete';
+
 
                     if ($qtyToRemove > $pOldQty) {
                         return false;
