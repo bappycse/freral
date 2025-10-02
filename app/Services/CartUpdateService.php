@@ -57,18 +57,18 @@ class CartUpdateService
 
                 $match = collect($cartItems)->firstWhere('product_id', $purchaseItem->product_id);
 
-                $historyData['product_id'] = $match['product_id'];
 
                 $pOldQty = $product->productPrice->quantity;
                 $oldQty = convertToInt($purchaseItem->quantity);
 
                 if ($match) {
-
+                    $historyData['product_id'] = $match['product_id'];
                     $newQty = convertToInt($match['quantity']);
                     $diff   = $newQty - $oldQty;
                     $totalCost = convertToInt($match['quantity']) * convertToInt($match['price']);
 
 
+                    $historyData['sku'] = $product->sku;
                     $historyData['old_quantity'] = $oldQty;
                     $historyData['change_quantity'] = $diff;
                     $historyData['current_quantity'] = $pOldQty + $diff;
@@ -89,12 +89,19 @@ class CartUpdateService
                         ProductPrice::where('product_id', $purchaseItem->product_id)
                             ->where('warehouse_id', $this->purchase->warehouse_id)
                             ->increment('quantity', $diff);
-
-
                     }
                 } else {
                     $qtyToRemove = convertToInt($purchaseItem->quantity) ;
+                    $historyData['product_id'] = $purchaseItem->product_id;
+                    $historyData['sku'] = $product->sku;
+                    $historyData['old_quantity'] = convertToInt($purchaseItem->quantity);
+                    $historyData['change_quantity'] = $pOldQty - $oldQty;
                     $historyData['current_quantity'] = $pOldQty - $oldQty;
+                    $historyData['action'] = 'delete';
+
+                    if ($qtyToRemove > $pOldQty) {
+                        return false;
+                    }
 
                     StockHistoryService::log($historyData);
 
@@ -106,7 +113,13 @@ class CartUpdateService
             }
 
             foreach ($cartItems as $cartItem) {
+                $product =  Product::with(['productPrice' => function ($query) use ($cartItem) {
+                    $query->where('warehouse_id', $this->purchase->warehouse_id);
+                }])->find($cartItem['product_id']);
+
                 $exists = $purchaseItems->firstWhere('product_id', $cartItem['product_id']);
+                $historyData['product_id'] = $cartItem['product_id'];
+                $historyData['sku'] = $product->sku;
 
                 if (!$exists) {
                     $new = $this->purchase->purchase_items()->create([
@@ -122,6 +135,21 @@ class CartUpdateService
                         'status'           => 1,
                         'created_by'       => auth()->id(),
                     ]);
+
+                    $pOldQty = convertToInt($product->productPrice->quantity);
+                    $newQty = convertToInt($cartItem['quantity']);
+                    $currentQty = $pOldQty + $newQty;
+                    $totalCost = convertToInt($cartItem['quantity']) * convertToInt($cartItem['price']);
+
+                    $historyData['old_quantity'] = $oldQty;
+                    $historyData['change_quantity'] = $newQty;
+                    $historyData['current_quantity'] = $currentQty;
+                    $historyData['old_cost_price'] = $cartItem['ave_cost_price'];
+                    $historyData['cost_price'] = $cartItem['price'];
+                    $historyData['total_cost'] = $totalCost;
+                    $historyData['action'] = 'store';
+
+                    StockHistoryService::log($historyData);
 
                     ProductPrice::where('product_id', $new->product_id)
                         ->where('warehouse_id', $this->purchase->warehouse_id)

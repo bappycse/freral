@@ -24,12 +24,12 @@ class CreateStockHistoriesTable extends Migration
             $table->unsignedBigInteger('warehouse_id');
             $table->unsignedBigInteger('user_id');
             $table->enum('action', HistoryLogReference::values())->nullable();
-            $table->decimal('old_quantity', 12, 2)->default(0);
-            $table->decimal('change_quantity', 12, 2)->default(0);
-            $table->decimal('current_quantity', 12, 2)->default(0);
-            $table->decimal('old_cost_price', 12, 2)->default(0);
-            $table->decimal('cost_price', 12, 2)->default(0);
-            $table->decimal('total_cost', 14, 2)->default(0);
+            $table->integer('old_quantity')->default(0);
+            $table->integer('change_quantity')->default(0);
+            $table->integer('current_quantity')->default(0);
+            $table->integer('old_cost_price')->default(0);
+            $table->integer('cost_price')->default(0);
+            $table->integer('total_cost')->default(0);
             $table->text('note')->nullable();
             $table->timestamps();
         });

@@ -9,7 +9,7 @@ class ActionType
     public const RETURN    = 'return';
     public const ADJUSTMENT    = 'adjustment';
 
-    public const DELETE    = 'transfer';
+    public const DELETE    = 'delete';
 
     public static function values(): array
     {
