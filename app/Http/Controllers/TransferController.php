@@ -735,39 +735,43 @@ class TransferController extends Controller
         }
     }
     public function update_transfer_cart_product_delete(Request $request)
-    {
-        $product_id = $request->product_id;
-        $cart_list = $request->session()->get('update_session_transfer_list');
-        if (!$cart_list) {
-            $request->session()->forget('update_session_transfer_list');
-            return 0;
-        } else {
-            $update_session_transfer_list_pp = Session::get('update_session_transfer_list');
-            foreach ($cart_list as $key => $value) {
+	{
+		$product_id = $request->product_id;
+		$cart_list = $request->session()->get('update_session_transfer_list');
 
-                if ($update_session_transfer_list_pp[$key]['product_id'] == $product_id) {
-                } else {
+		if (!$cart_list) {
+			$request->session()->forget('update_session_transfer_list');
+			return 0;
+		} else {
+			$update_session_transfer_list_pp = Session::get('update_session_transfer_list');
+			
+			// ✅ Initialize the array before using it
+			$update_session_transfer_list = [];
 
-                    $update_session_transfer_list_ar = array(
-                        "product_id" => $update_session_transfer_list_pp[$key]['product_id'],
-                        "name" => $update_session_transfer_list_pp[$key]['name'],
-                        "sku" => $update_session_transfer_list_pp[$key]['sku'],
-                        "warehouse_id" => $update_session_transfer_list_pp[$key]['warehouse_id'],
-                        "product_quantity" => $update_session_transfer_list_pp[$key]['product_quantity'],
-                        "unit_quantity" => $update_session_transfer_list_pp[$key]['unit_quantity'],
-                    );
-                    $update_session_transfer_list[] = $update_session_transfer_list_ar;
-                }
-            }
+			foreach ($cart_list as $key => $value) {
+				if ($update_session_transfer_list_pp[$key]['product_id'] != $product_id) {
+					$update_session_transfer_list[] = [
+						"product_id"       => $update_session_transfer_list_pp[$key]['product_id'],
+						"name"             => $update_session_transfer_list_pp[$key]['name'],
+						"sku"              => $update_session_transfer_list_pp[$key]['sku'],
+						"warehouse_id"     => $update_session_transfer_list_pp[$key]['warehouse_id'],
+						"product_quantity" => $update_session_transfer_list_pp[$key]['product_quantity'],
+						"unit_quantity"    => $update_session_transfer_list_pp[$key]['unit_quantity'],
+					];
+				}
+			}
 
-            $request->session()->forget('update_session_transfer_list');
-            $request->session()->forget('update_transfer_from_warehouse_id');
-            $request->session()->forget('update_transfer_to_warehouse_id');
+			// Reset and update the session values
+			$request->session()->forget('update_session_transfer_list');
+			$request->session()->forget('update_transfer_from_warehouse_id');
+			$request->session()->forget('update_transfer_to_warehouse_id');
 
-            $request->session()->put('update_session_transfer_list', $update_session_transfer_list);
-            return response()->json($update_session_transfer_list);
-        }
-    }
+			$request->session()->put('update_session_transfer_list', $update_session_transfer_list);
+
+			return response()->json($update_session_transfer_list);
+		}
+	}
+
     public function transfer_modal(Request $request, $id)
     {
         $result = Transfer::with(['transfer_items' => function ($query) {
