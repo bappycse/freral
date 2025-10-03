@@ -12,6 +12,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use PDF;
 
 class TransferController extends Controller
@@ -48,27 +50,6 @@ class TransferController extends Controller
         $transfers = $transfers_query->orderBy('id', 'DESC')
             ->paginate($per_page)
             ->withQueryString();
-
-        //report_total_query
-        // $report_total_query = Transfer::with('transfer_items');
-        // if ($request->keyword) {
-        //     $report_total_query->where('id', 'LIKE', "%" . $request->keyword . '%');
-        // }
-        // if ($request->warehouse_id) {
-        //     $report_total_query->where('warehouse_id',  $request->warehouse_id);
-        // }
-        // if ($request->to_warehouse_id) {
-        //     $report_total_query->where('to_warehouse_id',  $request->to_warehouse_id);
-        // }
-        // if ($request->start_date) {
-        //     $report_total_query->where('date', '>=', $request->start_date);
-        // }
-        // if ($request->start_date) {
-        //     $report_total_query->where('date', '<=', $request->end_date);
-        // }
-        // // $report_total_quantity = $report_total_query->sum('quantity');
-        // $report_total_quantity = $report_total_query->transfer_items? $report_total_query->transfer_items->sum('unit_quantity') : 0;
-
         $report_total_query = Transfer::query()
             ->join('transfer_items', 'transfers.id', '=', 'transfer_items.transfer_id')
             ->selectRaw('SUM(transfer_items.unit_quantity) as total_quantity')
@@ -385,7 +366,7 @@ class TransferController extends Controller
         return redirect()->route('admin.transfer.index')->with('error', 'Transfer Deleted successfully!');
     }
 
-    public function changeStatus($id)
+    /*public function changeStatus($id)
     {
         try {
             DB::transaction(function () use ($id) {
@@ -454,7 +435,78 @@ class TransferController extends Controller
             return back()
                 ->with('error', 'Status change failed: ' . $e->getMessage());
         }
-    }
+    }*/
+	
+	public function changeStatus($id)
+	{
+		try {
+			DB::transaction(function () use ($id) {
+				$transfer = Transfer::with('transfer_items')->lockForUpdate()->findOrFail($id);
+
+				if ($transfer->transfer_status == 2) {
+					// Revert the transfer
+					foreach ($transfer->transfer_items as $item) {
+						$fromStock = ProductPrice::where('product_id', $item->product_id)
+							->where('warehouse_id', $item->warehouse_id)
+							->lockForUpdate()
+							->firstOrCreate(['product_id' => $item->product_id, 'warehouse_id' => $item->warehouse_id], ['quantity' => 0]);
+
+						$toStock = ProductPrice::where('product_id', $item->product_id)
+							->where('warehouse_id', $item->to_warehouse_id)
+							->lockForUpdate()
+							->firstOrCreate(['product_id' => $item->product_id, 'warehouse_id' => $item->to_warehouse_id], ['quantity' => 0]);
+
+						$fromStock->increment('quantity', $item->unit_quantity);
+						$toStock->decrement('quantity', $item->unit_quantity);
+
+						$this->resellerNotificationSend($item->product_id, $item->warehouse_id, 'return_transfer');
+
+						Log::channel('transfer')->info("Reverted transfer ID {$transfer->id} | Product {$item->product_id} | From WH {$item->warehouse_id} (+{$item->unit_quantity}) | To WH {$item->to_warehouse_id} (-{$item->unit_quantity})");
+					}
+
+					$transfer->update(['transfer_status' => 1]);
+				}
+
+				elseif ($transfer->transfer_status == 1) {
+					// Apply the transfer
+					foreach ($transfer->transfer_items as $item) {
+						$fromStock = ProductPrice::where('product_id', $item->product_id)
+							->where('warehouse_id', $item->warehouse_id)
+							->lockForUpdate()
+							->firstOrCreate(['product_id' => $item->product_id, 'warehouse_id' => $item->warehouse_id], ['quantity' => 0]);
+
+						$toStock = ProductPrice::where('product_id', $item->product_id)
+							->where('warehouse_id', $item->to_warehouse_id)
+							->lockForUpdate()
+							->firstOrCreate(['product_id' => $item->product_id, 'warehouse_id' => $item->to_warehouse_id], ['quantity' => 0]);
+
+						$prevQty = $fromStock->quantity;
+
+						$this->currentStockCheck($item->product_id, $item->warehouse_id, $item->unit_quantity);
+
+						$fromStock->decrement('quantity', $item->unit_quantity);
+						$toStock->increment('quantity', $item->unit_quantity);
+
+						$this->resellerNotificationSend($item->product_id, $item->warehouse_id, 'transfer', $prevQty);
+
+						Log::channel('transfer')->info("Applied transfer ID {$transfer->id} | Product {$item->product_id} | From WH {$item->warehouse_id} (-{$item->unit_quantity}) | To WH {$item->to_warehouse_id} (+{$item->unit_quantity}) | PrevQty: {$prevQty}");
+					}
+
+					$transfer->update(['transfer_status' => 2]);
+				}
+			});
+
+			return redirect()
+				->route('admin.transfer.index')
+				->with('success', 'Transfer Status changed successfully!');
+
+		} catch (\Throwable $e) {
+			Log::channel('transfer')->error("Transfer change failed: " . $e->getMessage());
+
+			return back()->with('error', 'Status change failed: ' . $e->getMessage());
+		}
+	}
+
 
     public function transfer_details(Request $request)
     {
