@@ -46,9 +46,11 @@
                                                 title="Click for Details">{{ $siteSetting->title }}</a></td>
                                         <td class="">{{ $siteSetting->slug }}</td>
                                         <td>
+                                            @can('sitesettings-edit')
                                             <a href="" onclick="editSiteModal({{ $siteSetting->id }})" data-toggle="modal"
                                                 data-target="#editSiteSettingModalForm" class="tip"
                                                 data-original-title="Edit Site Setting"><i class="fa fa-edit"></i></a>
+                                                @endcan
                                         </td>
                                 </tr>
                             @endforeach

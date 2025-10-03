@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('coupon-create')
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#addCouponModalForm">
                                     <i class="fa fa-plus"></i>Add Coupon </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-file-excel-o"></i>Export to Excel file
@@ -113,10 +115,13 @@
                                                 <a href="" title="" class="tip"
                                                     data-original-title="Print Barcodes"><i class="fa fa-print"></i>
                                                 </a>
+                                                @can('coupon-edit')
                                                 <a href="" onclick="editBrandModal({{ $coupon->id }})"
                                                     data-toggle="modal" data-target="#editCouponModalForm" class="tip"
                                                     data-original-title="Edit Category"><i class="fa fa-edit"></i>
                                                 </a>
+                                                @endcan
+                                                @can('coupon-delete')
                                                 <a class="" href="#"
                                                     onclick="
                                                 var result = confirm('Are you sure you want to delete this record?');
@@ -131,6 +136,7 @@
                                                     {{ csrf_field() }}
                                                     <input type="hidden" name="_method" value="DELETE">
                                                 </form>
+                                                @endcan
                                             </div>
                                         </td>
                                     </tr>

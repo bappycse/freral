@@ -13,10 +13,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="" data-toggle="modal" data-target="#modalEutubeADD">
-                                    <i class="fa fa-plus"></i> Add EuTube </a>
-                            </li>
+                            @can('eutube-create')
+                                <li>
+                                    <a href="" data-toggle="modal" data-target="#modalEutubeADD">
+                                        <i class="fa fa-plus"></i> Add EuTube </a>
+                                </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -64,25 +66,28 @@
                                         <td class="">
                                             <div class="text-center">
                                                 {{-- <a href="{{ route('admin.abcdefgh.edit', $blog->id) }}">Test</a> --}}
-                                                <a href="" onclick="editEuTubeModal({{ $eutube->id }})"
-                                                    data-toggle="modal" data-target="#modalEutubeEditForm" class="tip"
-                                                    data-original-title="Edit EuTube"><i class="fa fa-edit"></i>
-                                                </a>
-
-                                                <a class="" href="#"
-                                                    onclick="
+                                                @can('eutube-edit')
+                                                    <a href="" onclick="editEuTubeModal({{ $eutube->id }})"
+                                                        data-toggle="modal" data-target="#modalEutubeEditForm" class="tip"
+                                                        data-original-title="Edit EuTube"><i class="fa fa-edit"></i>
+                                                    </a>
+                                                @endcan
+                                                @can('eutube-delete')
+                                                    <a class="" href="#"
+                                                        onclick="
                                                     var result = confirm('Are you sure you want to delete this record?');
                                                     if(result){
                                                     event.preventDefault();
                                                     document.getElementById('delete-form-{{ $eutube->id }}').submit();
                                                     }">
-                                                    <i class="fa fa-trash-o"></i>
-                                                </a>
-                                                <form method="POST" id="delete-form-{{ $eutube->id }}"
-                                                    action="{{ route('admin.eutube.destroy', [$eutube->id]) }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+                                                        <i class="fa fa-trash-o"></i>
+                                                    </a>
+                                                    <form method="POST" id="delete-form-{{ $eutube->id }}"
+                                                        action="{{ route('admin.eutube.destroy', [$eutube->id]) }}">
+                                                        {{ csrf_field() }}
+                                                        <input type="hidden" name="_method" value="DELETE">
+                                                    </form>
+                                                @endcan
                                             </div>
                                         </td>
                                     </tr>
@@ -252,6 +257,7 @@
                 responsive: true
             });
         });
+
         function getStufID(eutubeID) {
             // console.log(eutubeID);
             $('#deactive_eutube_id').val(eutubeID);

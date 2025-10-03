@@ -51,13 +51,13 @@ class PosController extends Controller
     public function create()
     {
         $data['taxes'] = TaxRate::where('status', 1)->orderBy('name', 'ASC')->get();
-        $data['customers'] = Customer::where('status', 1)->orderBy('name', 'ASC')->get();
+        //$data['customers'] = Customer::where('status', 1)->orderBy('name', 'ASC')->get();
 
         $data['users'] = User::where('status', 1)->get();
         $data['warehouses'] = Warehouse::where('status', 1)->get();
         $data['brands'] = Brand::where('status', 1)->latest()->get();
-        $data['catgories'] = Category::where('status', 1)->where('parent_id', NULL)->latest()->get();
-        $data['sub_catgories'] = Category::where('status', 1)->whereNotNull('parent_id')->latest()->get();
+        //$data['catgories'] = Category::where('status', 1)->where('parent_id', NULL)->latest()->take(10);
+        //$data['sub_catgories'] = Category::where('status', 1)->whereNotNull('parent_id')->latest()->take(10);
 
         if (Auth::user()->warehouse_id) {
             $warehouse_id = Auth::user()->warehouse_id;
@@ -335,10 +335,14 @@ class PosController extends Controller
         $customer_id = $request->customer_id;
         $sale_price = $request->sale_price;
         $type = $request->type;
+        $web_id = $request->web_id;
 
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
+            ->when(!empty($web_id), function ($query) use ($web_id) {
+				return $query->where('product_prices.web_id', $web_id);
+			})
             ->where('product_prices.quantity', '>', 0)
             ->where('product_prices.deleted_at', NULL)
             ->first();
@@ -359,11 +363,22 @@ class PosController extends Controller
             if (!$pos_list) {
                 // return strtotime($product_details->offer_end_date);
                 if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
-                    $offer_price = $product_details->offer_price;
-                    $sale_price = $product_details->offer_price;
+                    if($web_id==2){
+						$offer_price = $product_details->offer_price_2;
+						$sale_price = $product_details->offer_price_2;
+					}else{
+						$offer_price = $product_details->offer_price;
+						$sale_price = $product_details->offer_price;
+					}
+					
                 } else {
-                    $sale_price = $product_details->price;
-                    $offer_price = 0;
+					if($web_id==2){
+						$sale_price = $product_details->price;
+						$offer_price = 0;
+					}else{
+						$sale_price = $product_details->price;
+						$offer_price = 0;
+					}
                 }
                 $pos_product_list[] = array(
                     "product_id" => $product_details->product_id,

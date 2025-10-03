@@ -10,7 +10,13 @@ use Illuminate\Support\Facades\Storage;
 class ProductSizeController extends Controller
 {
     use file;
-
+    function __construct()
+    {
+        $this->middleware('permission:product-size-list|product-size-create|product-size-edit|product-size-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:product-size-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:product-size-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:product-size-delete', ['only' => ['destroy']]);
+    }
     public function index(Request $request)
     {
         $per_page = \Request::get('per_page') ?: 5;

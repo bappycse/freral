@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('divisions-create')
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#modalDivisionADD">
                                     <i class="fa fa-plus"></i> Add Division </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#">
                                     <i class="fa fa-plus"></i> Add/Update Division by CSV </a>
@@ -39,11 +41,13 @@
                                     Excel file </a>
                             </li>
                             <li class="divider"></li>
+                            @can('divisions-delete')
                             <li>
                                 <a href="#" id="delete" data-action="delete">
                                     <i class="fa fa-trash-o"></i> Delete
                                     Division </a>
                             </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -82,10 +86,12 @@
                                         <td class="">{{ $division->url }}</td>
                                         <td class="">
                                             <div class="text-center">
+                                                @can('divisions-edit')
                                                 <a href="" onClick="editDivisionModal({{ $division->id }})"
                                                     data-toggle="modal" data-target="#editDivisionModalForm" class="tip"
                                                     data-original-title="Edit Division"><i class="fa fa-edit"></i>
                                                 </a>
+                                                @endcan
 
                                             </div>
                                         </td>

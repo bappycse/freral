@@ -11,7 +11,10 @@ use Maatwebsite\Excel\Facades\Excel;
 use PDF;
 
 class SupplierReportController extends Controller
-{
+{function __construct()
+    {
+        $this->middleware('permission:supplier-report', ['only' => ['getSupplierReport']]);
+    }
     public function getSupplierReport()
     {
         $data['supplier_report'] = Supplier::with(['purchas' => function ($query) {
