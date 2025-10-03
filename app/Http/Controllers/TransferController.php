@@ -366,7 +366,7 @@ class TransferController extends Controller
         return redirect()->route('admin.transfer.index')->with('error', 'Transfer Deleted successfully!');
     }
 
-    /*public function changeStatus($id)
+    public function changeStatus($id)
     {
         try {
             DB::transaction(function () use ($id) {
@@ -435,9 +435,9 @@ class TransferController extends Controller
             return back()
                 ->with('error', 'Status change failed: ' . $e->getMessage());
         }
-    }*/
+    }
 	
-	public function changeStatus($id)
+	/*public function changeStatus($id)
 	{
 		try {
 			DB::transaction(function () use ($id) {
@@ -505,7 +505,7 @@ class TransferController extends Controller
 
 			return back()->with('error', 'Status change failed: ' . $e->getMessage());
 		}
-	}
+	}*/
 
 
     public function transfer_details(Request $request)
