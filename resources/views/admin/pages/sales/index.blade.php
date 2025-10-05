@@ -224,7 +224,7 @@
                                                 @endphp
                                                 <td class="text-center" onClick="saleDetails({{ $item->id }})"
                                                     data-toggle="modal" data-target="#modalDetails">
-                                                    {{ $resellerstore->store_name }}
+                                                    {{ $resellerstore->store_name ?? null }}
                                                 </td>
                                             @else
                                                 <td class="text-center" onClick="saleDetails({{ $item->id }})"
