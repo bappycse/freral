@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\RedxController;
+use App\Http\Controllers\Sales\SalesEditController;
+use App\Http\Controllers\Sales\SalesUpdateController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['auth']], function () {
@@ -19,13 +21,13 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 
     Route::get('print-invoice/{id}', [SaleController::class, 'printInvoice'])
         ->name('sales.printInvoice');
-		
+
 	Route::get('print-store-invoice/{id}', [SaleController::class, 'printStoreInvoice'])
         ->name('sales.printStoreInvoice');
-		
+
 	Route::get('print-reseller-invoice/{id}', [SaleController::class, 'printResellerInvoice'])
         ->name('sales.printResellerInvoice');
-		
+
 	Route::get('print-customer-invoice/{id}', [SaleController::class, 'printCustomerInvoice'])
         ->name('sales.printCustomerInvoice');
 
@@ -37,13 +39,13 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
         ->name('sales.edit');
     Route::patch('update/{id}', [SaleController::class, 'update'])
         ->name('sales.update');
-		
+
 	Route::get('sales-orderaddressmodal/{id}', [SaleController::class, 'sales_orderaddressmodal'])
         ->name('sales.orderaddressmodal');
-		
+
 	Route::post('orderaddressupdate/{id}', [SaleController::class, 'orderaddressupdate'])
         ->name('sales.orderaddressupdate');
-		
+
     Route::delete('delete/{id}', [SaleController::class, 'destroy'])
         ->name('sales.destroy');
 
@@ -104,7 +106,11 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 
     Route::get('/warehouse/{id}', [SaleController::class, 'getDataByWarehouse'])
         ->name('sale.by_warehouse');
-		
+
 	Route::get('/resellersales/{id}', [SaleController::class, 'getDataByReseller'])
         ->name('sale.by_reseller');
+    Route::get('/{sales}/edit', SalesEditController::class)->name('sales.edit');
+    Route::put('/{sales}', SalesUpdateController::class)
+        ->name('sales.update');
+
 });

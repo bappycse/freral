@@ -159,5 +159,23 @@ class PurchaseService
 
         $purchase->update(['payment_status' => $status]);
     }
+
+    private function logStockHistory($referenceId, $referenceType, $sku, $productId, $warehouseId, $oldQty, $newQty, $changeQty, $action, $note = null)
+    {
+        StockHistory::create([
+            'reference_id'      => $referenceId,
+            'reference_type'    => $referenceType,
+            'sku'               => $sku,
+            'product_id'        => $productId,
+            'warehouse_id'      => $warehouseId,
+            'user_id'           => Auth::id(),
+            'action'            => $action,
+            'old_quantity'      => $oldQty,
+            'current_quantity'  => $newQty,
+            'change_quantity'   => $changeQty,
+            'note'              => $note ?? "Stock change for product #{$productId}",
+        ]);
+    }
+
 }
 
