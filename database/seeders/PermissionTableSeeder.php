@@ -14,7 +14,7 @@ class PermissionTableSeeder extends Seeder
     {
         $permissions = [
 
-            //Role 
+            //Role
             [
                 'group_name' => 'role',
                 'permissions' => [
@@ -25,7 +25,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //user 
+            //user
             [
                 'group_name' => 'user',
                 'permissions' => [
@@ -36,7 +36,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //customers 
+            //customers
             [
                 'group_name' => 'customers',
                 'permissions' => [
@@ -48,7 +48,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //suppliers 
+            //suppliers
             [
                 'group_name' => 'suppliers',
                 'permissions' => [
@@ -58,8 +58,17 @@ class PermissionTableSeeder extends Seeder
                     'suppliers-delete'
                 ]
             ],
-
-            //delivery 
+            //resellers
+            [
+                'group_name' => 'resellers',
+                'permissions' => [
+                    'resellers-list',
+                    'resellers-create',
+                    'resellers-edit',
+                    'resellers-delete'
+                ]
+            ],
+            //delivery
             [
                 'group_name' => 'delivery',
                 'permissions' => [
@@ -71,7 +80,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //calendar 
+            //calendar
             [
                 'group_name' => 'calendar',
                 'permissions' => [
@@ -82,7 +91,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //quotations 
+            //quotations
             [
                 'group_name' => 'quotations',
                 'permissions' => [
@@ -93,7 +102,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //transfer 
+            //transfer
             [
                 'group_name' => 'transfer',
                 'permissions' => [
@@ -104,7 +113,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //brands 
+            //brands
             [
                 'group_name' => 'brands',
                 'permissions' => [
@@ -115,7 +124,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //categories 
+            //categories
             [
                 'group_name' => 'categories',
                 'permissions' => [
@@ -170,7 +179,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //warehouses 
+            //warehouses
             [
                 'group_name' => 'warehouses',
                 'permissions' => [
@@ -181,7 +190,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //sitesettings 
+            //sitesettings
             [
                 'group_name' => 'sitesettings',
                 'permissions' => [
@@ -193,7 +202,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //logo 
+            //logo
             [
                 'group_name' => 'logo',
                 'permissions' => [
@@ -204,7 +213,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //promo 
+            //promo
             [
                 'group_name' => 'promo',
                 'permissions' => [
@@ -215,7 +224,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //expense_categories 
+            //expense_categories
             [
                 'group_name' => 'expense_categories',
                 'permissions' => [
@@ -226,7 +235,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //units 
+            //units
             [
                 'group_name' => 'units',
                 'permissions' => [
@@ -237,7 +246,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //currencies 
+            //currencies
             [
                 'group_name' => 'currencies',
                 'permissions' => [
@@ -248,7 +257,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //customer_groups 
+            //customer_groups
             [
                 'group_name' => 'customer_groups',
                 'permissions' => [
@@ -259,7 +268,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //coupon 
+            //coupon
             [
                 'group_name' => 'coupon',
                 'permissions' => [
@@ -270,7 +279,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //divisions 
+            //divisions
             [
                 'group_name' => 'divisions',
                 'permissions' => [
@@ -281,7 +290,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //districts 
+            //districts
             [
                 'group_name' => 'districts',
                 'permissions' => [
@@ -292,7 +301,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //areas 
+            //areas
             [
                 'group_name' => 'areas',
                 'permissions' => [
@@ -303,7 +312,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //sales 
+            //sales
             [
                 'group_name' => 'sales',
                 'permissions' => [
@@ -314,7 +323,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //Customers Payment 
+            //Customers Payment
             [
                 'group_name' => 'customers-payment',
                 'permissions' => [
@@ -325,7 +334,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //returns 
+            //returns
             [
                 'group_name' => 'returns',
                 'permissions' => [
@@ -337,7 +346,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //sliders 
+            //sliders
             [
                 'group_name' => 'sliders',
                 'permissions' => [
@@ -348,7 +357,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //blogs 
+            //blogs
             [
                 'group_name' => 'blogs',
                 'permissions' => [
@@ -359,7 +368,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //eutube 
+            //eutube
             [
                 'group_name' => 'eutube',
                 'permissions' => [
@@ -370,7 +379,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //social_events 
+            //social_events
             [
                 'group_name' => 'social_events',
                 'permissions' => [
@@ -381,7 +390,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //pages 
+            //pages
             [
                 'group_name' => 'pages',
                 'permissions' => [
@@ -403,7 +412,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //notifications 
+            //notifications
             [
                 'group_name' => 'notifications',
                 'permissions' => [
@@ -414,7 +423,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //chart_acounts 
+            //chart_acounts
             [
                 'group_name' => 'chart_acounts',
                 'permissions' => [
@@ -425,7 +434,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //income 
+            //income
             [
                 'group_name' => 'income',
                 'permissions' => [
@@ -436,7 +445,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //expense 
+            //expense
             [
                 'group_name' => 'expense',
                 'permissions' => [
@@ -447,7 +456,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //products 
+            //products
             [
                 'group_name' => 'products',
                 'permissions' => [
@@ -458,7 +467,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //group-products 
+            //group-products
             [
                 'group_name' => 'group-products',
                 'permissions' => [
@@ -469,7 +478,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //combo-products 
+            //combo-products
             [
                 'group_name' => 'combo-products',
                 'permissions' => [
@@ -491,7 +500,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //stock-notifications 
+            //stock-notifications
             [
                 'group_name' => 'stock-notifications',
                 'permissions' => [
@@ -502,7 +511,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //purchase 
+            //purchase
             [
                 'group_name' => 'purchase',
                 'permissions' => [
@@ -513,7 +522,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //supplier-payment 
+            //supplier-payment
             [
                 'group_name' => 'supplier-payment',
                 'permissions' => [
@@ -524,7 +533,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //purchase-return 
+            //purchase-return
             [
                 'group_name' => 'purchase-return',
                 'permissions' => [
@@ -536,7 +545,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //system_settings 
+            //system_settings
             [
                 'group_name' => 'system_settings',
                 'permissions' => [
@@ -547,7 +556,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //giftcard 
+            //giftcard
             [
                 'group_name' => 'giftcard',
                 'permissions' => [
@@ -558,7 +567,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //quantity_adjustments 
+            //quantity_adjustments
             [
                 'group_name' => 'quantity_adjustments',
                 'permissions' => [
@@ -569,7 +578,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //color 
+            //color
             [
                 'group_name' => 'color',
                 'permissions' => [
