@@ -77,6 +77,16 @@ class PermissionTableSeeder extends Seeder
                     'suppliers-delete'
                 ]
             ],
+            //resellers 
+            [
+                'group_name' => 'resellers',
+                'permissions' => [
+                    'resellers-list',
+                    'resellers-create',
+                    'resellers-edit',
+                    'resellers-delete'
+                ]
+            ],
             //delivery 
             [
                 'group_name' => 'delivery',
