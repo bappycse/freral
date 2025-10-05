@@ -1,5 +1,6 @@
 <?php
 
+use App\Constants\ActionType;
 use App\Constants\HistoryLogReference;
 use App\Constants\HistoryLogStatus;
 use Illuminate\Database\Migrations\Migration;
@@ -17,16 +18,16 @@ class CreateStockHistoriesTable extends Migration
     {
         Schema::create('stock_histories', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('reference_id')->nullable();
-            $table->enum('reference_type', HistoryLogReference::values())->nullable();
+            $table->unsignedBigInteger('reference_id');
+            $table->enum('reference_type', HistoryLogReference::values());
             $table->string('sku');
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('warehouse_id');
             $table->unsignedBigInteger('user_id');
-            $table->enum('action', HistoryLogReference::values())->nullable();
-            $table->integer('old_quantity')->default(0);
-            $table->integer('change_quantity')->default(0);
-            $table->integer('current_quantity')->default(0);
+            $table->enum('action', ActionType::values());
+            $table->integer('old_quantity');
+            $table->integer('change_quantity');
+            $table->integer('current_quantity');
             $table->integer('old_cost_price')->default(0);
             $table->integer('cost_price')->default(0);
             $table->integer('total_cost')->default(0);

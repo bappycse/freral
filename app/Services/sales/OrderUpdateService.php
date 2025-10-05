@@ -142,45 +142,81 @@ class OrderUpdateService
 
     private function syncInventory($productOrder, $productItems, $request)
     {
-        $orderDetails = ProductOrder::with('order_items')->find($productOrder->id);
-        foreach ($orderDetails->order_items as $item) {
+        $existingItems = $productOrder->order_items()->get();
 
+        // Track items for comparison
+        $existingItemMap = $existingItems->keyBy('product_id');
+        $newItemIds = collect($productItems)->pluck('product_id')->toArray();
 
-            $this->adjustProductStock($item->product_order_id,
-                $item->product_id,
-                $item->warehouse_id,
-                $item->quantity, 'increment',
-                $item->product_type
-            );
+        // Handle removed items (present before but not now)
+        foreach ($existingItems as $oldItem) {
+            if (!in_array($oldItem->product_id, $newItemIds)) {
+                // Stock back (increment)
+                $this->adjustProductStock(
+                    $productOrder->id,
+                    $oldItem->product_id,
+                    $oldItem->warehouse_id,
+                    $oldItem->quantity,
+                    'increment',
+                    $oldItem->product_type
+                );
+
+                // Delete this removed item
+                $oldItem->delete();
+            }
         }
 
-        $productOrder->order_items()->forceDelete();
-        $productOrder->order_items()->createMany($productItems);
-
+        // Handle new or updated items
         foreach ($productItems as $item) {
-            $this->adjustProductStock(
-                $productOrder->id,
-                $item['product_id'],
-                $productInfo->sku ?? null,
-                $item['warehouse_id'],
-                $item['quantity'],
-                'decrement',
-                $item['product_type']
-            );
+            $existingItem = $existingItemMap->get($item['product_id']);
+
+            if ($existingItem) {
+                // If quantity changed, adjust difference
+                $qtyDifference = $item['quantity'] - $existingItem->quantity;
+
+                if ($qtyDifference != 0) {
+                    $operation = $qtyDifference > 0 ? 'decrement' : 'increment';
+                    $this->adjustProductStock(
+                        $productOrder->id,
+                        $item['product_id'],
+                        $item['warehouse_id'],
+                        $item['cost_price'],
+                        $item['last_cost_price'],
+                        abs($qtyDifference),
+                        $operation,
+                        $item['product_type']
+                    );
+                }
+
+                // Update existing item
+                $existingItem->update($item);
+            } else {
+                // New item added → decrement stock
+                $this->adjustProductStock(
+                    $productOrder->id,
+                    $item['product_id'],
+                    $item['warehouse_id'],
+                    $item['cost_price'],
+                    $item['last_cost_price'],
+                    $item['quantity'],
+                    'decrement',
+                    $item['product_type']
+                );
+
+                $productOrder->order_items()->create($item);
+            }
         }
     }
 
-    private function adjustProductStock($orderId, $productId, $warehouseId, $quantity, $operation, $productType)
+
+    private function adjustProductStock($orderId, $productId, $warehouseId, $costPrice, $oldCostPrice, $quantity, $operation, $productType)
     {
         $productInfo = Product::find($productId);
-
         $product = ProductPrice::where('product_id', $productId)
             ->where('warehouse_id', $warehouseId)
             ->first();
 
         $oldQty = $product->quantity ?? 0;
-
-        //dd($operation);
 
         if ($operation === 'increment') {
             ProductPrice::where('product_id', $productId)
@@ -191,23 +227,20 @@ class OrderUpdateService
                 ->where('warehouse_id', $warehouseId)
                 ->decrement('quantity', $quantity);
         } else {
-            throw new \InvalidArgumentException("Invalid operation: $operation");
+            throw new \InvalidArgumentException("Invalid stock operation: $operation");
         }
-
-
 
         $newQty = $operation === 'increment'
             ? $oldQty + $quantity
             : $oldQty - $quantity;
 
-        //dd($oldQty, $newQty, $operation, $productType);
-
         $this->logStockHistory(
             $orderId,
-            'order_update',
             $productInfo->sku ?? null,
             $productId,
-           $warehouseId,
+            $warehouseId,
+            $costPrice,
+            $oldCostPrice,
             $oldQty,
             $newQty,
             $quantity,
@@ -215,26 +248,36 @@ class OrderUpdateService
             ucfirst($operation) . " stock during order update"
         );
 
+        // Handle combo products
         if ($productType == 3) {
             $comboProducts = ComboProduct::where('combo_product_id', $productId)->get();
             foreach ($comboProducts as $combo) {
-                ProductPrice::where('product_id', $combo->product_id)
-                    ->where('warehouse_id', $warehouseId)
-                    ->$operation('quantity', $quantity);
+                if ($operation === 'increment') {
+                    ProductPrice::where('product_id', $combo->product_id)
+                        ->where('warehouse_id', $warehouseId)
+                        ->increment('quantity', $quantity);
+                } else {
+                    ProductPrice::where('product_id', $combo->product_id)
+                        ->where('warehouse_id', $warehouseId)
+                        ->decrement('quantity', $quantity);
+                }
             }
         }
     }
 
-    private function logStockHistory($referenceId, $referenceType, $sku, $productId, $warehouseId, $oldQty, $newQty, $changeQty, $action, $note = null)
+
+    private function logStockHistory($referenceId, $sku, $productId, $warehouseId, $costPrice, $oldCostPrice, $oldQty, $newQty, $changeQty, $note = null)
     {
         StockHistory::create([
             'reference_id'      => $referenceId,
-            'reference_type'    => $referenceType,
+            'reference_type'    => 'sale',
+            'action'            => 'update',
             'sku'               => $sku,
             'product_id'        => $productId,
             'warehouse_id'      => $warehouseId,
+            'cost_price'        => $costPrice,
+            'old_cost_price'    => $oldCostPrice,
             'user_id'           => Auth::id(),
-            'action'            => $action,
             'old_quantity'      => $oldQty,
             'current_quantity'  => $newQty,
             'change_quantity'   => $changeQty,
