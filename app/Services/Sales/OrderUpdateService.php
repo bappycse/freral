@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\sales;
+namespace App\Services\Sales;
 
 use App\Models\{Common\StockHistory, Product, ProductOrder, ProductPrice, ComboProduct, Coupon, CustomerPayment};
 use Illuminate\Support\Facades\Auth;
