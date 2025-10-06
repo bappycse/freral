@@ -200,7 +200,6 @@
                                                     {{ $item->district->district_name }}
                                                 @endif
                                             </p>
-
                                         </td>
 
                                         @if ($item->web_id == 1)

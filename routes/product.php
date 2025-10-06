@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\GroupProductController;
 use App\Http\Controllers\ComboProductController;
+use App\Http\Controllers\Product\ProductAllDetailsController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductSearchController;
 use App\Http\Controllers\ProductStockNotifyController;
@@ -18,10 +19,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     ->name('product.create_csv');
     Route::post('/product/save/csv', [ProductController::class, 'importProduct'])
     ->name('product.store_csv');
-	
+
 	Route::post('/product/saleupdate/{id}', [SaleController::class, 'updateorder'])
     ->name('product.updateorder');
-	
+
     Route::get('/product/download/csv', [ProductController::class, 'downloadCsv'])
     ->name('product.download_csv');
 
@@ -44,7 +45,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('single.products');
     Route::post('/remove-product-image', [ProductController::class, 'remove_product_image'])
         ->name('remove.product.image');
-		
+
 	Route::resource('combo-products', ComboProductController::class);
 	Route::get('combo-products-modal', [ComboProductController::class, 'combo_products_modal'])
         ->name('combo.modal');
@@ -56,7 +57,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('product.search_combo_product_details');
 	Route::get('/product/product-excel-by-combo', [ComboProductController::class, 'comboExcel'])
         ->name('product.product_excel_by_combo');
-		
+
 
     Route::get('/product/all-details/{id}', [ProductController::class, 'all_details'])
         ->name('product.all_details');
@@ -106,8 +107,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('product.publish.eurasia');
     Route::get('/product/unpublish-for-eurasia/{id}', [ProductController::class, 'productUnPublishForEurasia'])
         ->name('product.unpublish.eurasia');
-		
-		
+
+
 	Route::get('/product/publishcombo/{id}', [ComboProductController::class, 'productPublish'])
         ->name('product.publishcombo');
     Route::get('/product/unpublishcombo/{id}', [ComboProductController::class, 'productUnPublish'])
@@ -176,4 +177,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('search.products');
     Route::get('/result-search-products', [ProductSearchController::class, 'getDataBySearch'])
         ->name('result.search.products');
+
+    Route::get('/product/all-details/{id}', ProductAllDetailsController::class)
+        ->name('product.all_details');
 });
