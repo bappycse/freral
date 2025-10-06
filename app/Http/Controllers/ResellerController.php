@@ -140,7 +140,7 @@ class ResellerController extends Controller
     }*/
 	public function show($id)
 	{
-		$reseller = Reseller::find($id);
+		return $reseller = Reseller::find($id);
 
 		if (!$reseller) {
 			return redirect()->route('admin.resellers.index')->with('error', 'Reseller not found!');
