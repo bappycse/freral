@@ -1841,6 +1841,11 @@
                                     <a href="{{ route('admin.page') }}"> <i class="fa fa-file"></i>
                                         <span class="text"> List Pages</span></a>
                                 </li>
+								
+								<li id="pages"  class="{{ request()->is('admin/frontend/home-offer') ? 'active' : '' }}">
+									<a href="{{ route('admin.homeoffer') }}" > <i class="fa fa-file"></i>
+										<span class="text"> Home Page Offer</span></a>
+								</li>
                                 {{-- <li id="shop_settings_pages">
                             <a href="admin/shop_settings/add_page"> <i class="fa fa-plus-circle"></i><span
                                     class="text"> Add Page</span> </a>
@@ -1861,7 +1866,7 @@
                             </ul>
                         </li>
                     @else
-                    @canany(['sliders-list', 'blogs-list', 'eutube-list', 'social_events-list','pages-list'])
+                    @canany(['sliders-list', 'blogs-list', 'eutube-list', 'social_events-list','pages-list','home-offer-list'])
                         <li class="{{ request()->is('admin/frontend*') ? 'active' : '' }}">
                             <a class="dropmenu" href="#"> <i class="fa fa-shopping-cart"></i>
                                 <span class="text">Front End </span> <span class="chevron closed"></span> </a>
@@ -1909,6 +1914,13 @@
                                         <span class="text"> List Pages</span></a>
                                 </li>
                                 @endcan
+								
+								@can('home-offer-list')
+								<li id="pages" class="{{ request()->is('admin/frontend/home-offer') ? 'active' : '' }}">
+									<a href="{{ route('admin.homeoffer') }}"> <i class="fa fa-file"></i>
+										<span class="text"> Home Page Offer</span></a>
+								</li>
+								@endcan
                                 {{-- <li id="shop_settings_pages">
                             <a href="admin/shop_settings/add_page"> <i class="fa fa-plus-circle"></i><span
                                     class="text"> Add Page</span> </a>
