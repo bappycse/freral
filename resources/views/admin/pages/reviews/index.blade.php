@@ -26,7 +26,7 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            @can('review-delete')
+                            @can('review-create')
                                 <li>
                                     <a href="#" data-toggle="modal" data-target="#addBrandModalForm">
                                         <i class="fa fa-plus"></i> Add reviews</a>

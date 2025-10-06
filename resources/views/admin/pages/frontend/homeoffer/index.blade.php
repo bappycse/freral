@@ -24,10 +24,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+						 @can('home-offer-create')
                             <li>
                                 <a href="{{ route('admin.homeoffer.create') }}"> <i class="fa fa-plus"></i> Add Offer </a>
                             </li>
                         </ul>
+						@endcan
                     </li>
                 </ul>
             </div>
@@ -84,10 +86,12 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
+											 @can('home-offer-edit')
                                                 <a href="{{ route('admin.homeoffer.edit', $offer->id) }}" class="tip"
                                                     data-original-title="Edit Ofer"><i class="fa fa-edit"></i>
                                                 </a>
-
+											@endcan
+											 @can('home-offer-delete')
                                                 <a class="" href="#"
                                                     onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $offer->id }}').submit(); }">
                                                     <i class="fa fa-trash-o"></i>
@@ -97,6 +101,7 @@
                                                     {{ csrf_field() }}
                                                     <input type="hidden" name="_method" value="DELETE">
                                                 </form>
+												@endcan
                                             </div>
                                         </td>
                                     </tr>
