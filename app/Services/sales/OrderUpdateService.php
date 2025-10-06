@@ -6,7 +6,6 @@ use App\Models\{Common\StockHistory, Product, ProductOrder, ProductPrice, ComboP
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 
-
 class OrderUpdateService
 {
     public function updateOrder($id, $request)
@@ -156,6 +155,8 @@ class OrderUpdateService
                     $productOrder->id,
                     $oldItem->product_id,
                     $oldItem->warehouse_id,
+                    $oldItem['cost_price'],
+                    $oldItem['last_cost_price'],
                     $oldItem->quantity,
                     'increment',
                     $oldItem->product_type
@@ -265,7 +266,6 @@ class OrderUpdateService
         }
     }
 
-
     private function logStockHistory($referenceId, $sku, $productId, $warehouseId, $costPrice, $oldCostPrice, $oldQty, $newQty, $changeQty, $note = null)
     {
         StockHistory::create([
@@ -284,5 +284,4 @@ class OrderUpdateService
             'note'              => $note ?? "Stock change for product #{$productId}",
         ]);
     }
-
 }
