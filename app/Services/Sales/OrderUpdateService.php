@@ -156,6 +156,8 @@ class OrderUpdateService
                     $productOrder->id,
                     $oldItem->product_id,
                     $oldItem->warehouse_id,
+                    $oldItem['cost_price'],
+                    $oldItem['last_cost_price'],
                     $oldItem->quantity,
                     'increment',
                     $oldItem->product_type
