@@ -4,6 +4,7 @@ namespace App\Services\Sales;
 
 use App\Models\{Common\StockHistory, Product, ProductOrder, ProductPrice, ComboProduct, Coupon, CustomerPayment};
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 
 class OrderUpdateService
@@ -147,9 +148,13 @@ class OrderUpdateService
         $existingItemMap = $existingItems->keyBy('product_id');
         $newItemIds = collect($productItems)->pluck('product_id')->toArray();
 
+        //dd($existingItemMap, $newItemIds);
+
         // Handle removed items (present before but not now)
         foreach ($existingItems as $oldItem) {
+            //dd($oldItem);
             if (!in_array($oldItem->product_id, $newItemIds)) {
+                //dd($oldItem);
                 // Stock back (increment)
                 $this->adjustProductStock(
                     $productOrder->id,
@@ -167,15 +172,22 @@ class OrderUpdateService
             }
         }
 
+        //dd('ddd');
+
         // Handle new or updated items
         foreach ($productItems as $item) {
             $existingItem = $existingItemMap->get($item['product_id']);
 
             if ($existingItem) {
+
                 // If quantity changed, adjust difference
                 $qtyDifference = $item['quantity'] - $existingItem->quantity;
 
+                Log::info('old Product', [$item['product_id'], $qtyDifference]);
+                //Log::info('Test', [$item['quantity'] - $existingItem->quantity]);
+
                 if ($qtyDifference != 0) {
+                    Log::info('old Product', [$item['product_id'], $qtyDifference]);
                     $operation = $qtyDifference > 0 ? 'decrement' : 'increment';
                     $this->adjustProductStock(
                         $productOrder->id,
@@ -193,6 +205,7 @@ class OrderUpdateService
                 $existingItem->update($item);
             } else {
                 // New item added → decrement stock
+                Log::info('old Product', [$item['product_id'], $item['quantity']]);
                 $this->adjustProductStock(
                     $productOrder->id,
                     $item['product_id'],
