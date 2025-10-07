@@ -153,10 +153,7 @@ class OrderUpdateService
 
         // Handle removed items (present before but not now)
         foreach ($existingItems as $oldItem) {
-            //dd($oldItem);
             if (!in_array($oldItem->product_id, $newItemIds)) {
-                dd('dd');
-                //dd($oldItem);
                 // Stock back (increment)
                 $this->adjustProductStock(
                     $productOrder->id,
@@ -177,14 +174,18 @@ class OrderUpdateService
         //dd('ddd');
 
         // Handle new or updated items
+
         foreach ($cProductItems as $item) {
             $existingItem = $existingItemMap->get($item['product_id']);
-            $existingItemsIds =collect($existingItemMap)->pluck('product_id')->toArray();
+            $existingItemsIds = collect($existingItemMap)->pluck('product_id')->toArray();
+
+            //dd($existingItem);
 
             if ($existingItem) {
-
                 // If quantity changed, adjust difference
                 $qtyDifference = $item['quantity'] - $existingItem->quantity;
+
+                //dd(abs($qtyDifference),);
 
                 Log::info('old Product', [$item['product_id'], $qtyDifference]);
                 //Log::info('Test', [$item['quantity'] - $existingItem->quantity]);
@@ -238,11 +239,11 @@ class OrderUpdateService
         if ($operation === 'increment') {
             ProductPrice::where('product_id', $productId)
                 ->where('warehouse_id', $warehouseId)
-                ->increment('quantity', $quantity);
+                ->increment('quantity', abs($quantity));
         } elseif ($operation === 'decrement') {
             ProductPrice::where('product_id', $productId)
                 ->where('warehouse_id', $warehouseId)
-                ->decrement('quantity', $quantity);
+                ->decrement('quantity', abs($quantity));
         } else {
             throw new \InvalidArgumentException("Invalid stock operation: $operation");
         }
@@ -260,23 +261,22 @@ class OrderUpdateService
             $oldCostPrice,
             $oldQty,
             $newQty,
-            $quantity,
+            abs($quantity),
             $operation === 'increment' ? 'stock_return' : 'stock_sale',
             ucfirst($operation) . " stock during order update"
         );
 
-        // Handle combo products
         if ($productType == 3) {
             $comboProducts = ComboProduct::where('combo_product_id', $productId)->get();
             foreach ($comboProducts as $combo) {
                 if ($operation === 'increment') {
                     ProductPrice::where('product_id', $combo->product_id)
                         ->where('warehouse_id', $warehouseId)
-                        ->increment('quantity', $quantity);
+                        ->increment('quantity', abs($quantity));
                 } else {
                     ProductPrice::where('product_id', $combo->product_id)
                         ->where('warehouse_id', $warehouseId)
-                        ->decrement('quantity', $quantity);
+                        ->decrement('quantity', abs($quantity));
                 }
             }
         }
