@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 
-
 class OrderUpdateService
 {
     public function updateOrder($id, $request)
@@ -150,7 +149,6 @@ class OrderUpdateService
         $existingItemsIds =collect($existingItems)->pluck('product_id')->toArray();
         $newItemIds = collect($cProductItems)->pluck('product_id')->toArray();
 
-
         // Handle removed items (present before but not now)
         foreach ($existingItems as $oldItem) {
             if (!in_array($oldItem->product_id, $newItemIds)) {
@@ -170,8 +168,6 @@ class OrderUpdateService
                 $oldItem->delete();
             }
         }
-
-        //dd('ddd');
 
         // Handle new or updated items
 
@@ -225,7 +221,6 @@ class OrderUpdateService
             }
         }
     }
-
 
     private function adjustProductStock($orderId, $productId, $warehouseId, $costPrice, $oldCostPrice, $quantity, $operation, $productType)
     {
@@ -281,7 +276,6 @@ class OrderUpdateService
             }
         }
     }
-
 
     private function logStockHistory($referenceId, $sku, $productId, $warehouseId, $costPrice, $oldCostPrice, $oldQty, $newQty, $changeQty, $note = null)
     {
