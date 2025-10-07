@@ -100,7 +100,7 @@ class RoleController extends Controller
         //     ->pluck('role_has_permissions.permission_id','role_has_permissions.permission_id')
         //     ->all();
 
-        return view('admin.pages.people.roles.edit',compact('role','all_permissions','permission_groups'));
+        return view('admin.pages.people.roles.edit', compact('role', 'all_permissions', 'permission_groups'));
     }
 
     /**
