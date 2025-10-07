@@ -56,7 +56,6 @@ class CartUpdateService
 
                 $match = collect($cartItems)->firstWhere('product_id', $purchaseItem->product_id);
 
-
                 $pOldQty = $product->productPrice->quantity;
                 $oldQty = convertToInt($purchaseItem->quantity);
 
@@ -97,7 +96,6 @@ class CartUpdateService
                     $historyData['change_quantity'] = $pOldQty - $oldQty;
                     $historyData['current_quantity'] = $pOldQty - $oldQty;
                     $historyData['action'] = 'delete';
-
 
                     if ($qtyToRemove > $pOldQty) {
                         return false;
@@ -158,11 +156,7 @@ class CartUpdateService
             }
         });
 
-
-        $cartItems = Session::get('update_cart_purchase_list', []);
-
-
-        return $cartItems;
+        return Session::get('update_cart_purchase_list', []);
     }
 
     /**

@@ -13,9 +13,9 @@ class OrderUpdateService
     public function updateOrder($id, $request)
     {
         $oldOrder = ProductOrder::findOrFail($id);
-        $products = Session::get('update_cart_product_list');
+        $cProducts = Session::get('update_cart_product_list');
 
-        if (!$products || empty($products)) {
+        if (!$cProducts || empty($cProducts)) {
             Session::forget('update_cart_product_list');
             return ['status' => false, 'message' => 'Please add at least one item!'];
         }
@@ -24,14 +24,14 @@ class OrderUpdateService
         $shipping = $request->shipping_charge ?? 0;
         $orderDiscount = $request->order_discount ?? 0;
 
-        $productItems = [];
+        $cProductItems = [];
         $totalPriceValue = 0;
 
-        foreach ($products as $index => $product) {
+        foreach ($cProducts as $index => $product) {
             $customerPrice = $request->input("customer_price.$index") ?? $product['customer_price'] ?? $product['sale_price'];
             $customerTotalAmount = $customerPrice * $product['quantity'];
 
-            $productItems[] = [
+            $cProductItems[] = [
                 'product_id' => $product['product_id'],
                 'warehouse_id' => $request->warehouse_id,
                 'customer_id' => $request->customer_id,
@@ -101,7 +101,7 @@ class OrderUpdateService
         $productOrder->update($orderData);
 
         $this->handlePayment($id, $request);
-        $this->syncInventory($productOrder, $productItems, $request);
+        $this->syncInventory($productOrder, $cProductItems, $request);
 
         Session::forget('update_cart_product_list');
         return ['status' => true, 'message' => 'Product Sale Updated Successfully!'];
@@ -141,20 +141,21 @@ class OrderUpdateService
         ]);
     }
 
-    private function syncInventory($productOrder, $productItems, $request)
+    private function syncInventory($productOrder, $cProductItems, $request)
     {
         $existingItems = $productOrder->order_items()->get();
 
         // Track items for comparison
         $existingItemMap = $existingItems->keyBy('product_id');
-        $newItemIds = collect($productItems)->pluck('product_id')->toArray();
+        $existingItemsIds =collect($existingItems)->pluck('product_id')->toArray();
+        $newItemIds = collect($cProductItems)->pluck('product_id')->toArray();
 
-        //dd($existingItemMap, $newItemIds);
 
         // Handle removed items (present before but not now)
         foreach ($existingItems as $oldItem) {
             //dd($oldItem);
             if (!in_array($oldItem->product_id, $newItemIds)) {
+                dd('dd');
                 //dd($oldItem);
                 // Stock back (increment)
                 $this->adjustProductStock(
@@ -176,8 +177,9 @@ class OrderUpdateService
         //dd('ddd');
 
         // Handle new or updated items
-        foreach ($productItems as $item) {
+        foreach ($cProductItems as $item) {
             $existingItem = $existingItemMap->get($item['product_id']);
+            $existingItemsIds =collect($existingItemMap)->pluck('product_id')->toArray();
 
             if ($existingItem) {
 
