@@ -91,9 +91,11 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::get('customer/all-details/{id}', [CustomerController::class, 'getAllDetails'])
         ->name('customer.details');
         
-    Route::get('customer/sales_report', [CustomerController::class, 'salesReport'])
+    Route::post('customer/sales_report', [CustomerController::class, 'salesReport'])
         ->name('customer.sales_report');
-
+	
+	Route::get('customer/sales_report', [CustomerController::class, 'salesReport'])
+        ->name('customer.sales_report');
 
     Route::get('customer/edit-details/{id}', [CustomerController::class, 'editDetails'])
         ->name('customer.customer_sales_edit');
