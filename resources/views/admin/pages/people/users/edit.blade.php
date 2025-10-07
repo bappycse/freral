@@ -164,116 +164,218 @@
     </div>
 @endsection
 @push('scripts')
-  
-    <script>
-        (function() {
-            // Expand the panel on next render only after a role change
-            let expandOnNextRender = false;
+<script>
+(function() {
+    function expandPanel() {
+        const $preview = $('#role-permissions-preview');
+        const $body = $('#role-permissions-body');
+        const $caret = $('#role-permissions-caret');
+        $preview.show();
+        $body.stop(true, true).slideDown(150);
+        $caret.removeClass('fa-chevron-down').addClass('fa-chevron-up');
+    }
 
-            function expandPanel() {
-                const $preview = $('#role-permissions-preview');
-                const $body = $('#role-permissions-body');
-                const $caret = $('#role-permissions-caret');
-                $preview.show();
-                $body.stop(true, true).slideDown(150, function() {
-                    this.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'nearest'
-                    });
-                });
-                $caret.removeClass('fa-chevron-down').addClass('fa-chevron-up');
-            }
+    function collapsePanel(hideCompletely = false) {
+        const $preview = $('#role-permissions-preview');
+        const $body = $('#role-permissions-body');
+        const $caret = $('#role-permissions-caret');
+        $body.stop(true, true).slideUp(120, function() {
+            if (hideCompletely) $preview.hide();
+        });
+        $caret.removeClass('fa-chevron-up').addClass('fa-chevron-down');
+        if (hideCompletely) $preview.hide();
+    }
 
-            function collapsePanel(hideCompletely = false) {
-                const $preview = $('#role-permissions-preview');
-                const $body = $('#role-permissions-body');
-                const $caret = $('#role-permissions-caret');
-                $body.stop(true, true).slideUp(120, function() {
-                    if (hideCompletely) $preview.hide();
-                });
-                $caret.removeClass('fa-chevron-up').addClass('fa-chevron-down');
-                if (hideCompletely) $preview.hide();
-            }
+    function renderRoles(res) {
+        const $wrap = $('#role-permissions-list').empty();
+        const roles = (res && res.roles) || [];
 
-            function renderRoles(res) {
-                const $wrap = $('#role-permissions-list').empty();
-                const roles = (res && res.roles) || [];
+        // Update the header text with role names
+        const $headerText = $('#selected-roles-text');
+        if (!roles.length) {
+            $headerText.text('Permissions of selected roles');
+            collapsePanel(true);
+            return;
+        }
 
-                if (!roles.length) {
-                    collapsePanel(true); // hide fully when no roles
-                    return;
-                }
+        // Show role names in the header
+        const roleNames = roles.map(role => role.name).join(', ');
+        $headerText.html('<i class="fa fa-users" style="margin-right:6px;"></i>Roles: ' + roleNames);
 
-                // Build grouped permissions per role
-                roles.forEach(function(role) {
-                    const perms = role.permissions || [];
-                    const groups = {};
-                    perms.forEach(function(p) {
-                        const g = p.group_name || 'General';
-                        (groups[g] = groups[g] || []).push(p);
-                    });
-
-                    let html = '<div style="margin-bottom:10px;"><strong>' + role.name + '</strong></div>';
-                    Object.keys(groups).forEach(function(g) {
-                        html += '<div style="margin:4px 0;"><em>' + g + '</em></div>';
-                        html += groups[g].map(function(p) {
-                            return '<span class="label label-info" style="margin:2px; display:inline-block;">' +
-                                p.name + '</span>';
-                        }).join(' ');
-                    });
-                    $wrap.append('<div style="margin-bottom:12px;">' + html + '</div>');
-                });
-
-                // Show header, keep body collapsed unless flagged to expand
-                $('#role-permissions-preview').show();
-
-                if (expandOnNextRender) {
-                    expandPanel();
-                    expandOnNextRender = false;
-                } else {
-                    // Ensure caret reflects collapsed state
-                    $('#role-permissions-caret')
-                        .removeClass('fa-chevron-up')
-                        .addClass('fa-chevron-down');
-                    $('#role-permissions-body').hide();
-                }
-            }
-
-            function fetchPermissions(ids) {
-                if (!ids || !ids.length) return renderRoles({
-                    roles: []
-                });
-                $.get("{{ route('admin.roles.permissions') }}", {
-                        ids: ids
-                    })
-                    .done(renderRoles)
-                    .fail(function() {
-                        /* no-op */ });
-            }
-
-            $(function() {
-                // Toggle by clicking the header
-                $('#toggle-role-permissions').on('click', function(e) {
-                    e.preventDefault();
-                    const $body = $('#role-permissions-body');
-                    if ($body.is(':visible')) {
-                        collapsePanel(false);
-                    } else {
-                        expandPanel();
-                    }
-                });
-
-                // Auto-expand when roles change
-                $('#role').on('change', function() {
-                    expandOnNextRender = true;
-                    fetchPermissions($(this).val() || []);
-                });
-
-                // Initial load: always collapsed (show header if roles exist)
-                const initialRoles = $('#role').val() || [];
-                expandOnNextRender = false; // force collapsed initially
-                fetchPermissions(initialRoles);
+        // Create horizontal role layout - roles displayed side by side
+        let html = '<div class="roles-horizontal-container" style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px;">';
+        
+        roles.forEach(function(role) {
+            const perms = role.permissions || [];
+            const groups = {};
+            perms.forEach(function(p) {
+                const g = p.group_name || 'General';
+                (groups[g] = groups[g] || []).push(p);
             });
-        })();
-    </script>
+
+            const roleId = 'role-' + role.id;
+            
+            // Role card - horizontal layout with consistent width
+            html += '<div class="role-card" style="flex: 1; min-width: 280px; max-width: 400px; border: 1px solid #ddd; border-radius: 4px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">';
+            
+            // Role header (clickable to expand/collapse)
+            html += '<div class="role-header" data-target="#' + roleId + '" style="cursor: pointer; padding: 12px 15px; background: #f5f5f5; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;">';
+            html += '<div style="display: flex; align-items: center;">';
+            html += '<i class="fa fa-user" style="margin-right: 8px; color: #337ab7;"></i>';
+            html += '<span style="font-weight: 500; font-size: 14px; color: #333;">' + role.name + '</span>';
+            html += '</div>';
+            html += '<i class="fa fa-chevron-down role-caret" style="font-size: 12px; color: #666; transition: transform 0.3s ease;"></i>';
+            html += '</div>';
+            
+            // Role permissions container (initially collapsed)
+            html += '<div id="' + roleId + '" class="role-permissions" style="display: none; max-height: 350px; overflow-y: auto;">';
+            
+            // Create expandable groups within the role
+            Object.keys(groups).forEach(function(groupName, index) {
+                const groupId = 'group-' + role.id + '-' + groupName.replace(/[^a-zA-Z0-9]/g, '');
+                
+                html += '<div class="permission-group" style="border-bottom: 1px solid #f0f0f0;">';
+                html += '<div class="group-header" data-target="#' + groupId + '" style="cursor: pointer; padding: 10px 15px; background: #fafafa; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s ease;">';
+                html += '<span style="font-weight: 400; color: #555; font-size: 13px;">';
+                html += '<i class="fa fa-folder-o" style="margin-right: 6px; color: #888;"></i>';
+                html += groupName + ' <span style="color: #999; font-size: 11px;">(' + groups[groupName].length + ')</span>';
+                html += '</span>';
+                html += '<i class="fa fa-chevron-right group-caret" style="color: #888; font-size: 10px; transition: transform 0.3s ease;"></i>';
+                html += '</div>';
+                
+                html += '<div id="' + groupId + '" class="group-permissions" style="display: none; padding: 12px 15px; background: #fff;">';
+                html += '<div style="display: flex; flex-wrap: wrap; gap: 4px;">';
+                html += groups[groupName].map(function(p) {
+                    return '<span class="permission-badge" style="display: inline-block; margin: 2px; padding: 3px 6px; background: #e8f4fd; color: #2c5aa0; border: 1px solid #bee5eb; border-radius: 3px; font-size: 10px; font-weight: normal; white-space: nowrap;">' +
+                        p.name + '</span>';
+                }).join('');
+                html += '</div>';
+                html += '</div>';
+                html += '</div>';
+            });
+            
+            html += '</div>'; // Close role-permissions
+            html += '</div>'; // Close role-card
+        });
+        
+        html += '</div>'; // Close roles-horizontal-container
+        $wrap.append(html);
+
+        // Show the preview panel
+        $('#role-permissions-preview').show();
+        expandPanel();
+
+        // Add click handlers for role expansion with auto-expand groups
+        $('.role-header').off('click').on('click', function(e) {
+            e.preventDefault();
+            const $this = $(this);
+            const target = $this.data('target');
+            const $permissions = $(target);
+            const $caret = $this.find('.role-caret');
+
+            if ($permissions.is(':visible')) {
+                // Collapse role and all its groups
+                $permissions.slideUp(250);
+                $caret.css('transform', 'rotate(0deg)');
+                $this.css('background', '#f5f5f5');
+                
+                // Also collapse all groups within this role
+                $permissions.find('.group-permissions').slideUp(200);
+                $permissions.find('.group-caret').css('transform', 'rotate(0deg)');
+                $permissions.find('.group-header').css('background', '#fafafa');
+            } else {
+                // Expand role
+                $permissions.slideDown(250, function() {
+                    // After role is expanded, auto-expand all groups
+                    $permissions.find('.group-permissions').slideDown(200);
+                    $permissions.find('.group-caret').css('transform', 'rotate(90deg)');
+                    $permissions.find('.group-header').css('background', '#f0f8ff');
+                });
+                $caret.css('transform', 'rotate(180deg)');
+                $this.css('background', '#e8f4fd');
+            }
+        });
+
+        // Add click handlers for individual group expansion within roles
+        $('.group-header').off('click').on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation(); // Prevent role header click
+            const $this = $(this);
+            const target = $this.data('target');
+            const $permissions = $(target);
+            const $caret = $this.find('.group-caret');
+
+            if ($permissions.is(':visible')) {
+                $permissions.slideUp(200);
+                $caret.css('transform', 'rotate(0deg)');
+                $this.css('background', '#fafafa');
+            } else {
+                $permissions.slideDown(200);
+                $caret.css('transform', 'rotate(90deg)');
+                $this.css('background', '#f0f8ff');
+            }
+        });
+
+        // Add hover effects
+        $('.role-header').hover(
+            function() {
+                if (!$($(this).data('target')).is(':visible')) {
+                    $(this).css('background', '#eeeeee');
+                }
+            },
+            function() {
+                if (!$($(this).data('target')).is(':visible')) {
+                    $(this).css('background', '#f5f5f5');
+                }
+            }
+        );
+
+        $('.group-header').hover(
+            function() {
+                if (!$($(this).data('target')).is(':visible')) {
+                    $(this).css('background', '#f0f0f0');
+                }
+            },
+            function() {
+                if (!$($(this).data('target')).is(':visible')) {
+                    $(this).css('background', '#fafafa');
+                }
+            }
+        );
+    }
+
+    function fetchPermissions(ids) {
+        if (!ids || !ids.length) return renderRoles({ roles: [] });
+        $.get("{{ route('admin.roles.permissions') }}", { ids: ids })
+            .done(renderRoles)
+            .fail(function() {
+                console.error('Failed to fetch permissions');
+            });
+    }
+
+    $(function() {
+        // Toggle main panel by clicking the header
+        $('#toggle-role-permissions').on('click', function(e) {
+            e.preventDefault();
+            const $body = $('#role-permissions-body');
+            if ($body.is(':visible')) {
+                collapsePanel(false);
+            } else {
+                expandPanel();
+            }
+        });
+
+        // Auto-expand when roles change
+        $('#role').on('change', function() {
+            fetchPermissions($(this).val() || []);
+        });
+
+        // Initial load: show all selected roles
+        const initialRoles = $('#role').val() || [];
+        if (initialRoles.length > 0) {
+            fetchPermissions(initialRoles);
+        }
+    });
+})();
+</script>
 @endpush
