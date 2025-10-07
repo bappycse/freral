@@ -90,14 +90,18 @@
                                 <input type="password" name="password" id="password" Class="form-control validate">
                             </div>
                             <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="password_confirmation">Confirm Password</label>
-                                <input type="password" name="confirm-password" id="password_confirmation" class="form-control validate">
+                                <label data-error="wrong" data-success="right" for="password_confirmation">Confirm
+                                    Password</label>
+                                <input type="password" name="confirm-password" id="password_confirmation"
+                                    class="form-control validate">
                             </div>
-                            <div class="md-form mb-4">
+                            <div class="md-form mb-4" style="height: auto;">
+                                {{-- <div class="md-form mb-4"> --}}
                                 <label data-error="wrong" data-success="right" for="role">User Roles</label>
 
                                 <span id="selectRole">
-                                    <select name="role[]" id="role" class="form-control select" multiple="">
+                                    <select name="role[]" id="role" class="form-control select" multiple=""
+                                        style="height: auto;">
                                         @forelse ($roles as $role)
                                             <option value="{{ $role->id }}"
                                                 {{ $user->hasRole($role->id) ? 'selected' : '' }}>
@@ -107,6 +111,19 @@
                                         @endforelse
                                     </select>
                                 </span>
+
+                                {{-- show permissions of a role --}}
+                                <div id="role-permissions-preview" class="well" style="margin-top:10px; display:none;">
+                                    <a href="#" id="toggle-role-permissions"
+                                        style="display:flex; align-items:center; gap:6px;">
+                                        <strong>Permissions of selected roles</strong>
+                                        <i class="fa fa-chevron-down" id="role-permissions-caret" aria-hidden="true"></i>
+                                    </a>
+                                    <div id="role-permissions-body" style="margin-top:6px; display:none;">
+                                        <div id="role-permissions-list"></div>
+                                    </div>
+                                </div>
+
                             </div>
                             <div class="md-form mb-4">
                                 <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
@@ -146,3 +163,117 @@
     </div>
     </div>
 @endsection
+@push('scripts')
+  
+    <script>
+        (function() {
+            // Expand the panel on next render only after a role change
+            let expandOnNextRender = false;
+
+            function expandPanel() {
+                const $preview = $('#role-permissions-preview');
+                const $body = $('#role-permissions-body');
+                const $caret = $('#role-permissions-caret');
+                $preview.show();
+                $body.stop(true, true).slideDown(150, function() {
+                    this.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'nearest'
+                    });
+                });
+                $caret.removeClass('fa-chevron-down').addClass('fa-chevron-up');
+            }
+
+            function collapsePanel(hideCompletely = false) {
+                const $preview = $('#role-permissions-preview');
+                const $body = $('#role-permissions-body');
+                const $caret = $('#role-permissions-caret');
+                $body.stop(true, true).slideUp(120, function() {
+                    if (hideCompletely) $preview.hide();
+                });
+                $caret.removeClass('fa-chevron-up').addClass('fa-chevron-down');
+                if (hideCompletely) $preview.hide();
+            }
+
+            function renderRoles(res) {
+                const $wrap = $('#role-permissions-list').empty();
+                const roles = (res && res.roles) || [];
+
+                if (!roles.length) {
+                    collapsePanel(true); // hide fully when no roles
+                    return;
+                }
+
+                // Build grouped permissions per role
+                roles.forEach(function(role) {
+                    const perms = role.permissions || [];
+                    const groups = {};
+                    perms.forEach(function(p) {
+                        const g = p.group_name || 'General';
+                        (groups[g] = groups[g] || []).push(p);
+                    });
+
+                    let html = '<div style="margin-bottom:10px;"><strong>' + role.name + '</strong></div>';
+                    Object.keys(groups).forEach(function(g) {
+                        html += '<div style="margin:4px 0;"><em>' + g + '</em></div>';
+                        html += groups[g].map(function(p) {
+                            return '<span class="label label-info" style="margin:2px; display:inline-block;">' +
+                                p.name + '</span>';
+                        }).join(' ');
+                    });
+                    $wrap.append('<div style="margin-bottom:12px;">' + html + '</div>');
+                });
+
+                // Show header, keep body collapsed unless flagged to expand
+                $('#role-permissions-preview').show();
+
+                if (expandOnNextRender) {
+                    expandPanel();
+                    expandOnNextRender = false;
+                } else {
+                    // Ensure caret reflects collapsed state
+                    $('#role-permissions-caret')
+                        .removeClass('fa-chevron-up')
+                        .addClass('fa-chevron-down');
+                    $('#role-permissions-body').hide();
+                }
+            }
+
+            function fetchPermissions(ids) {
+                if (!ids || !ids.length) return renderRoles({
+                    roles: []
+                });
+                $.get("{{ route('admin.roles.permissions') }}", {
+                        ids: ids
+                    })
+                    .done(renderRoles)
+                    .fail(function() {
+                        /* no-op */ });
+            }
+
+            $(function() {
+                // Toggle by clicking the header
+                $('#toggle-role-permissions').on('click', function(e) {
+                    e.preventDefault();
+                    const $body = $('#role-permissions-body');
+                    if ($body.is(':visible')) {
+                        collapsePanel(false);
+                    } else {
+                        expandPanel();
+                    }
+                });
+
+                // Auto-expand when roles change
+                $('#role').on('change', function() {
+                    expandOnNextRender = true;
+                    fetchPermissions($(this).val() || []);
+                });
+
+                // Initial load: always collapsed (show header if roles exist)
+                const initialRoles = $('#role').val() || [];
+                expandOnNextRender = false; // force collapsed initially
+                fetchPermissions(initialRoles);
+            });
+        })();
+    </script>
+@endpush
