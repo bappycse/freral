@@ -2,6 +2,8 @@
 
 namespace App\Services\Sales;
 
+use App\Jobs\SendResellerApiRequest;
+use App\Jobs\UpdateRokomariStock;
 use App\Models\{Common\StockHistory, Product, ProductOrder, ProductPrice, ComboProduct, Coupon, CustomerPayment};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -173,9 +175,6 @@ class OrderUpdateService
 
         foreach ($cProductItems as $item) {
             $existingItem = $existingItemMap->get($item['product_id']);
-            $existingItemsIds = collect($existingItemMap)->pluck('product_id')->toArray();
-
-            //dd($existingItem);
 
             if ($existingItem) {
                 // If quantity changed, adjust difference
@@ -225,27 +224,49 @@ class OrderUpdateService
     private function adjustProductStock($orderId, $productId, $warehouseId, $costPrice, $oldCostPrice, $quantity, $operation, $productType)
     {
         $productInfo = Product::find($productId);
+
         $product = ProductPrice::where('product_id', $productId)
             ->where('warehouse_id', $warehouseId)
             ->first();
 
         $oldQty = $product->quantity ?? 0;
 
+        $productQuantityInfo =  ProductPrice::where('product_id', $productId)
+            ->where('warehouse_id', $warehouseId);
+
         if ($operation === 'increment') {
-            ProductPrice::where('product_id', $productId)
-                ->where('warehouse_id', $warehouseId)
-                ->increment('quantity', abs($quantity));
+            $productQuantityInfo->increment('quantity', abs($quantity));
         } elseif ($operation === 'decrement') {
-            ProductPrice::where('product_id', $productId)
-                ->where('warehouse_id', $warehouseId)
-                ->decrement('quantity', abs($quantity));
+            $productQuantityInfo->decrement('quantity', abs($quantity));
         } else {
             throw new \InvalidArgumentException("Invalid stock operation: $operation");
         }
 
+        $qty = $productQuantityInfo->first()->quantity;
+
+        $payload = [
+            "product_id" => $productId,
+            "sku" => $productInfo->sku ?? '',
+            "supplier" => 'AzanWholeSale',
+            "name" => $productInfo->name ?? '',
+            "price" => $product->price_2 ?? '',
+            "wholesale_price" => $product->wholesale_price ?? '',
+            "stock" => $qty,
+        ];
+
         $newQty = $operation === 'increment'
             ? $oldQty + $quantity
             : $oldQty - $quantity;
+
+        if ($warehouseId == 1 && $qty <= 5) {
+            if ($qty == 0) {
+                SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
+                UpdateRokomariStock::dispatch('sales', $payload, 'Savers API')->onQueue('su_api');
+            } else {
+                SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
+                UpdateRokomariStock::dispatch('notify', $payload, 'Savers API')->onQueue('su_api');
+            }
+        }
 
         $this->logStockHistory(
             $orderId,
@@ -258,7 +279,6 @@ class OrderUpdateService
             $newQty,
             abs($quantity),
             $operation === 'increment' ? 'stock_return' : 'stock_sale',
-            ucfirst($operation) . " stock during order update"
         );
 
         if ($productType == 3) {
@@ -277,7 +297,18 @@ class OrderUpdateService
         }
     }
 
-    private function logStockHistory($referenceId, $sku, $productId, $warehouseId, $costPrice, $oldCostPrice, $oldQty, $newQty, $changeQty, $note = null)
+    private function logStockHistory(
+        $referenceId,
+        $sku,
+        $productId,
+        $warehouseId,
+        $costPrice,
+        $oldCostPrice,
+        $oldQty,
+        $newQty,
+        $changeQty,
+        $note = null
+    )
     {
         StockHistory::create([
             'reference_id'      => $referenceId,
@@ -295,5 +326,4 @@ class OrderUpdateService
             'note'              => $note ?? "Stock change for product #{$productId}",
         ]);
     }
-
 }

@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\RedxController;
+use App\Http\Controllers\Sales\SalesCreateController;
 use App\Http\Controllers\Sales\SalesEditController;
+use App\Http\Controllers\Sales\SalesStoreController;
 use App\Http\Controllers\Sales\SalesUpdateController;
 use Illuminate\Support\Facades\Route;
 
@@ -109,6 +111,9 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 
 	Route::get('/resellersales/{id}', [SaleController::class, 'getDataByReseller'])
         ->name('sale.by_reseller');
+
+    Route::get('create', SalesCreateController::class)->name('sales.create');
+    Route::post('/', SalesStoreController::class)->name('sales.store');
     Route::get('/{sales}/edit', SalesEditController::class)->name('sales.edit');
     Route::put('/{sales}', SalesUpdateController::class)
         ->name('sales.update');
