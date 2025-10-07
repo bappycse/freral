@@ -164,7 +164,7 @@
     </div>
 @endsection
 @push('scripts')
-  
+
     <script>
         (function() {
             // Expand the panel on next render only after a role change
