@@ -12,7 +12,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
+    
+    //show permissions of a role
+    Route::get('roles/permissions', [RoleController::class, 'permissions'])
+    ->name('roles.permissions');
+    
     Route::resource('roles', RoleController::class); /// for role
+        
     Route::resource('users', UserController::class); /// for  user
     /// for change user status...
     Route::post('/user-status', [UserController::class, 'activeInactive'])
@@ -85,9 +91,11 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::get('customer/all-details/{id}', [CustomerController::class, 'getAllDetails'])
         ->name('customer.details');
         
-    Route::get('customer/sales_report', [CustomerController::class, 'salesReport'])
+    Route::post('customer/sales_report', [CustomerController::class, 'salesReport'])
         ->name('customer.sales_report');
-
+	
+	Route::get('customer/sales_report', [CustomerController::class, 'salesReport'])
+        ->name('customer.sales_report');
 
     Route::get('customer/edit-details/{id}', [CustomerController::class, 'editDetails'])
         ->name('customer.customer_sales_edit');

@@ -17,10 +17,10 @@ class RoleController extends Controller
      */
     function __construct()
     {
-         $this->middleware('permission:role-list|role-create|role-edit|role-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:role-create', ['only' => ['create','store']]);
-         $this->middleware('permission:role-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:role-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:role-list|role-create|role-edit|role-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:role-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:role-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:role-delete', ['only' => ['destroy']]);
     }
 
     /**
@@ -30,11 +30,11 @@ class RoleController extends Controller
      */
     public function index(Request $request)
     {
-		$per_page = \Request::get('per_page') ?: 10;
-		$keyword = $request->keyword;
-        $roles = Role::orderBy('id','DESC')->paginate($per_page)
+        $per_page = \Request::get('per_page') ?: 10;
+        $keyword = $request->keyword;
+        $roles = Role::orderBy('id', 'DESC')->paginate($per_page)
             ->withQueryString();
-        return view('admin.pages.people.roles.index',compact('roles','per_page'));
+        return view('admin.pages.people.roles.index', compact('roles', 'per_page'));
     }
 
     /**
@@ -46,7 +46,7 @@ class RoleController extends Controller
     {
         // $permission = Permission::get();
         $permission_groups = User::getpermissionGroups();
-        return view('admin.pages.people.roles.create',compact('permission_groups'));
+        return view('admin.pages.people.roles.create', compact('permission_groups'));
     }
 
     /**
@@ -66,7 +66,7 @@ class RoleController extends Controller
         $role->syncPermissions($request->input('permissions'));
 
         return redirect()->route('admin.roles.index')
-                        ->with('success','Role created successfully');
+            ->with('success', 'Role created successfully');
     }
     /**
      * Display the specified resource.
@@ -77,11 +77,11 @@ class RoleController extends Controller
     public function show($id)
     {
         $role = Role::findOrFail($id);
-        $rolePermissions = Permission::join("role_has_permissions","role_has_permissions.permission_id","=","permissions.id")
-            ->where("role_has_permissions.role_id",$id)
+        $rolePermissions = Permission::join("role_has_permissions", "role_has_permissions.permission_id", "=", "permissions.id")
+            ->where("role_has_permissions.role_id", $id)
             ->get();
 
-        return view('admin.pages.people.roles.show',compact('role','rolePermissions'));
+        return view('admin.pages.people.roles.show', compact('role', 'rolePermissions'));
     }
 
     /**
@@ -99,8 +99,8 @@ class RoleController extends Controller
         // $rolePermissions = DB::table("role_has_permissions")->where("role_has_permissions.role_id",$id)
         //     ->pluck('role_has_permissions.permission_id','role_has_permissions.permission_id')
         //     ->all();
-		//return $permission_groups;
-        return view('admin.pages.people.roles.edit',compact('role','all_permissions','permission_groups'));
+
+        return view('admin.pages.people.roles.edit', compact('role', 'all_permissions', 'permission_groups'));
     }
 
     /**
@@ -123,7 +123,7 @@ class RoleController extends Controller
 
         $role->syncPermissions($request->input('permissions'));
 
-        return redirect()->route('admin.roles.index')->with('success','Role updated successfully');
+        return redirect()->route('admin.roles.index')->with('success', 'Role updated successfully');
         // return redirect()->back()->with('success','Role updated successfully');
     }
     /**
@@ -134,9 +134,39 @@ class RoleController extends Controller
      */
     public function destroy($id)
     {
-       return $id;
+        return $id;
         // DB::table("roles")->where('id',$id)->delete();
         // return redirect()->route('admin.roles.index')
         //                 ->with('success','Role deleted successfully');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function permissions(Request $request)
+    {
+        $ids = (array) $request->input('ids', []);
+        $roles = Role::with('permissions')->whereIn('id', $ids)->get(['id', 'name']);
+
+        $payload = $roles->map(function ($r) {
+            $perms = $r->permissions->map(function ($p) {
+                return [
+                    'id' => $p->id,
+                    'name' => $p->name,
+                    'group_name' => $p->group_name ?? 'General',
+                ];
+            })->values();
+
+            return [
+                'id' => $r->id,
+                'name' => $r->name,
+                'permissions' => $perms,
+            ];
+        })->values();
+
+        return response()->json(['roles' => $payload]);
     }
 }

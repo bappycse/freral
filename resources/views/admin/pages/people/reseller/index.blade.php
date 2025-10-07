@@ -214,542 +214,535 @@
                                                             <i class="fa fa-save"></i>Reseller Payment Out
                                                         </a>
                                                     </li>
-                                                    @can("resellers-delete")
-                                                    <li>
-                                                        <a class="" href="#"
-                                                            onclick="
+                                                    @can('resellers-delete')
+                                                        <li>
+                                                            <a class="" href="#"
+                                                                onclick="
                                                                 var result = confirm('Are you sure you want to delete this record?');
                                                                 if(result){
                                                                 event.preventDefault();
                                                                 document.getElementById('delete-form-{{ $reseller->id }}').submit();
                                                                 }">
-                                                            <i class="fa fa-trash-o"></i> Delete Reseller
-                                                        </a>
-                                                        <form method="POST" id="delete-form-{{ $reseller->id }}"
-                                                            action="{{ route('admin.resellers.destroy', [$reseller->id]) }}">
-                                                            {{ csrf_field() }}
-                                                            <input type="hidden" name="_method" value="DELETE">
-                                                        </form>
-                                                    </li>
-                                                @endcan
-                                            </ul>
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                    <div class="row">
-                        <div class="col-sm-6 col-md-6"></div>
-                        <div class="text-right col-sm-6 col-md-6"> {{ $resellers->links() }}</div>
+                                                                <i class="fa fa-trash-o"></i> Delete Reseller
+                                                            </a>
+                                                            <form method="POST" id="delete-form-{{ $reseller->id }}"
+                                                                action="{{ route('admin.resellers.destroy', [$reseller->id]) }}">
+                                                                {{ csrf_field() }}
+                                                                <input type="hidden" name="_method" value="DELETE">
+                                                            </form>
+                                                        </li>
+                                                    @endcan
+                                                </ul>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6"></div>
+                            <div class="text-right col-sm-6 col-md-6"> {{ $resellers->links() }}</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-{{-- Start Insert Modal --}}
-<div class="modal fade" id="modalResellerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Add Reseller</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body mx-6">
-                <p>Please update the information below. The field labels marked with * are required input fields.</p>
-            </div>
-            <form action="{{ route('admin.resellers.store') }}" method="POST" enctype="multipart/form-data">
-                @csrf
+    {{-- Start Insert Modal --}}
+    <div class="modal fade" id="modalResellerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Add Reseller</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body mx-6">
+                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
+                </div>
+                <form action="{{ route('admin.resellers.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
 
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="md-form mb-6">
-                                <label for="name">Name</label>
-                                <input type="text" name="name" id="name" class="form-control validate"
-                                    placeholder="Name" required>
-                                @error('name')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="md-form mb-6">
+                                    <label for="name">Name</label>
+                                    <input type="text" name="name" id="name" class="form-control validate"
+                                        placeholder="Name" required>
+                                    @error('name')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
 
-                            <div class="md-form mb-6">
-                                <label for="email">Email Address</label>
-                                <input type="email" name="email" id="email" class="form-control validate"
-                                    placeholder="Email">
-                                <span id="email_error"></span>
-                                @error('email')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="md-form mb-6">
-                                <label for="phone">Phone</label>
-                                <input type="text" name="phone" id="phone" class="form-control validate"
-                                    value="" placeholder="Phone" required>
-                                <span id="phone_error"></span>
-                                @error('phone')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="md-form mb-6">
-                                <label for="nid_no">NID No</label>
-                                <input type="text" name="nid_no" id="nid_no" class="form-control validate"
-                                    value="" placeholder="NID no" required>
-                                <span id="nid_no_error"></span>
-                                @error('nid_no')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="md-form mb-4">
-                                <label for="reseller_percentage">Reseller Percentage</label>
-                                <input type="number" name="reseller_percentage" id="reseller_percentage"
-                                    class="form-control validate" placeholder="Reseller Percentage" required>
-                            </div>
-                            <div class="md-form mb-6">
-                                <label for="password">Password</label>
-                                <input type="text" name="password" id="password" class="form-control validate"
-                                    value="" placeholder="Password">
-                            </div>
+                                <div class="md-form mb-6">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" name="email" id="email" class="form-control validate"
+                                        placeholder="Email">
+                                    <span id="email_error"></span>
+                                    @error('email')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-6">
+                                    <label for="phone">Phone</label>
+                                    <input type="text" name="phone" id="phone" class="form-control validate"
+                                        value="" placeholder="Phone" required>
+                                    <span id="phone_error"></span>
+                                    @error('phone')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-6">
+                                    <label for="nid_no">NID No</label>
+                                    <input type="text" name="nid_no" id="nid_no" class="form-control validate"
+                                        value="" placeholder="NID no" required>
+                                    <span id="nid_no_error"></span>
+                                    @error('nid_no')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label for="reseller_percentage">Reseller Percentage</label>
+                                    <input type="number" name="reseller_percentage" id="reseller_percentage"
+                                        class="form-control validate" placeholder="Reseller Percentage" required>
+                                </div>
+                                <div class="md-form mb-6">
+                                    <label for="password">Password</label>
+                                    <input type="text" name="password" id="password" class="form-control validate"
+                                        value="" placeholder="Password">
+                                </div>
 
-                        </div>
-                        <div class="col-md-6">
+                            </div>
+                            <div class="col-md-6">
 
-                            <div class="md-form mb-4">
-                                <label for="address">Store Name</label>
-                                <input type="text" name="store_name" id="store_name"
-                                    Class="form-control validate" placeholder="Store Name" required>
-                                @error('store_name')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="md-form mb-4">
-                                <label for="district_id">Store Phone</label>
-                                <input type="text" name="store_phone" id="store_phone"
-                                    Class="form-control validate" placeholder="Store Phone" required>
-                                @error('store_phone')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="md-form mb-4">
-                                <label for="district_id">Store Type</label>
-                                <select class="form-control" name="store_type" id="store_type" required>
-                                    <option value="">Select Type</option>
-                                    <option value="1">Facebook</option>
-                                    <option value="2">Youtube</option>
-                                    <option value="3">Instagram</option>
-                                    <option value="4">Website</option>
-                                    <option value="5">Other</option>
-                                </select>
-                                @error('district_id')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="md-form mb-4">
-                                <label for="district_id">Store Url</label>
-                                <input type="text" name="store_url" id="store_url" Class="form-control validate"
-                                    placeholder="Store Url" required>
-                                @error('store_phone')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="md-form mb-4">
-                                <label for="store_address">Store Address</label>
-                                <input type="text" name="store_address" id="store_address"
-                                    Class="form-control validate" placeholder="Store Address" required>
-                                @error('store_address')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="md-form mb-4">
-                                <label for="district_id">District</label>
-                                <select class="form-control" name="district_id" id="district_id"
-                                    onChange="getArea()" required>
-                                    <option value="">Select District</option>
-                                    @foreach ($districts as $item)
-                                        <option value="{{ $item->id }}">{{ $item->district_name }}</option>
-                                    @endforeach
-                                </select>
-                                @error('district_id')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="md-form mb-4">
-                                <label for="area_id">Area</label>
-                                <span id="ar">
-                                    <select class="form-control" id="area_id" name="area_id" required>
-                                        <option value="">Select Area</option>
+                                <div class="md-form mb-4">
+                                    <label for="address">Store Name</label>
+                                    <input type="text" name="store_name" id="store_name"
+                                        Class="form-control validate" placeholder="Store Name" required>
+                                    @error('store_name')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label for="district_id">Store Phone</label>
+                                    <input type="text" name="store_phone" id="store_phone"
+                                        Class="form-control validate" placeholder="Store Phone" required>
+                                    @error('store_phone')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label for="district_id">Store Type</label>
+                                    <select class="form-control" name="store_type" id="store_type" required>
+                                        <option value="">Select Type</option>
+                                        <option value="1">Facebook</option>
+                                        <option value="2">Youtube</option>
+                                        <option value="3">Instagram</option>
+                                        <option value="4">Website</option>
+                                        <option value="5">Other</option>
                                     </select>
-                                </span>
-                                <!--span id="area"></span-->
-                                @error('area_id')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
-                            </div>
+                                    @error('district_id')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label for="district_id">Store Url</label>
+                                    <input type="text" name="store_url" id="store_url" Class="form-control validate"
+                                        placeholder="Store Url" required>
+                                    @error('store_phone')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label for="store_address">Store Address</label>
+                                    <input type="text" name="store_address" id="store_address"
+                                        Class="form-control validate" placeholder="Store Address" required>
+                                    @error('store_address')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label for="district_id">District</label>
+                                    <select class="form-control" name="district_id" id="district_id"
+                                        onChange="getArea()" required>
+                                        <option value="">Select District</option>
+                                        @foreach ($districts as $item)
+                                            <option value="{{ $item->id }}">{{ $item->district_name }}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('district_id')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
 
-                            <div class="md-form mb-4">
-                                <label for="zip">Postal Code</label>
-                                <input type="text" name="zip" class="form-control validate"
-                                    placeholder="Zip Code">
-                            </div>
+                                <div class="md-form mb-4">
+                                    <label for="area_id">Area</label>
+                                    <span id="ar">
+                                        <select class="form-control" id="area_id" name="area_id" required>
+                                            <option value="">Select Area</option>
+                                        </select>
+                                    </span>
+                                    <!--span id="area"></span-->
+                                    @error('area_id')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
 
+                                <div class="md-form mb-4">
+                                    <label for="zip">Postal Code</label>
+                                    <input type="text" name="zip" class="form-control validate"
+                                        placeholder="Zip Code">
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-primary">Add Reseller</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {{-- End Insert Modal --}}
+
+
+    {{-- Start Edit Modal --}}
+    <div class="modal fade" id="modalResellerEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Update Reseller Information</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body mx-6">
+                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
+                </div>
+
+                {{-- Start Update Modal --}}
+                <div id="UpdateResellerFormModal">
+                </div>
+
+                {{-- End Update Modal --}}
+            </div>
+        </div>
+    </div>
+    {{-- End Edit Modal --}}
+    {{-- Start Show Modal --}}
+    <div class="modal fade" id="resellerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <span id="reseller_details_content"></span>
+                <script type="text/javascript">
+                    $(document).ready(function() {
+                        $('.tip').tooltip();
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+
+    </div>
+    <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.reseller.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="reseller_id" id="deactive_reseller_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to deactivate the reseller?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0" checked> Yes
+                            </label>
                         </div>
                     </div>
-
-                </div>
-
-                <div class="modal-footer">
-                    <button class="btn btn-primary">Add Reseller</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-{{-- End Insert Modal --}}
-
-
-{{-- Start Edit Modal --}}
-<div class="modal fade" id="modalResellerEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Update Reseller Information</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body mx-6">
-                <p>Please update the information below. The field labels marked with * are required input fields.</p>
-            </div>
-
-            {{-- Start Update Modal --}}
-            <div id="UpdateResellerFormModal">
-            </div>
-
-            {{-- End Update Modal --}}
-        </div>
-    </div>
-</div>
-{{-- End Edit Modal --}}
-{{-- Start Show Modal --}}
-<div class="modal fade" id="resellerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <span id="reseller_details_content"></span>
-            <script type="text/javascript">
-                $(document).ready(function() {
-                    $('.tip').tooltip();
-                });
-            </script>
-        </div>
-    </div>
-</div>
-
-</div>
-<div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.reseller.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="reseller_id" id="deactive_reseller_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to deactivate the reseller?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="0" checked> Yes
-                        </label>
+                    <div class="modal-footer">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Deactivate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
-        </div>
-    </div>
-</div>
-<div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Active</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                </form>
+                {{-- End  Deactive --}}
             </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.reseller.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="reseller_id" id="active_reseller_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to activate the reseller?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="1" checked> Yes
-                        </label>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Activate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
         </div>
     </div>
-</div>
-{{-- End Show Modal --}}
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.reseller.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="reseller_id" id="active_reseller_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the reseller?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1" checked> Yes
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
+        </div>
+    </div>
+    {{-- End Show Modal --}}
 @endsection
 @push('scripts')
-<script>
-    function editResellerModal(resellerId) {
-        // console.log(customerId);
-        $.ajax({
-                url: '{{ URL::route('admin.resellers.edit', 'resellerId') }}',
-                type: 'GET',
-                data: {
-                    id: resellerId
-                },
-
-            })
-
-            .done(function(data) {
-
-                $("#UpdateResellerFormModal").html(data.html);
-                // console.log(data);
-
-            })
-            .fail(function(jqXHR, ajaxOptions, thrownError) {
-                alert("server not responding....");
-            })
-
-    }
-
-    function showResellerModal(resellerId) {
-        $.ajax({
-                url: '{{ URL::route('admin.resellers.show', 'resellerId') }}',
-                type: 'GET',
-                data: {
-                    id: resellerId,
-
-                },
-
-            })
-
-            .done(function(data) {
-
-                $("#reseller_details_content").html(data.html);
-                // console.log(data);
-
-            })
-            .fail(function(jqXHR, ajaxOptions, thrownError) {
-                alert("server not responding....");
-            })
-    }
-
-    $(document).ready(function() {
-        var table = $('#example').DataTable({
-            responsive: true
-        });
-
-    });
-
-
-    function getArea() {
-        var district_id = $('#district_id').val();
-        // console.log(district_id);
-        $.ajax({
-            type: "get",
-            url: "{{ route('admin.people.getArea') }}",
-            data: {
-                district_id
-            },
-            dataType: "json",
-            success: function(response) {
-                // console.log(response.area);
-                var ht = `<select class="form-control" name="area_id" required>`;
-                $.each(response.area, function(key, value) {
-                    ht += `<option value="${value.id}">${value.name}</option>`;
-                    //console.log(value);
-                });
-                ht += '</select>';
-                //$('#ar').hide();
-                //$('#area').html(ht);
-                $('#ar').html(ht);
-
-            }
-        });
-    }
-
-    function getAreaEdit() {
-        var district_id = $('#edit_district_id').val();
-        // console.log(district_id_modal);
-        $.ajax({
-            type: "get",
-            url: "{{ route('admin.people.getArea') }}",
-            data: {
-                district_id
-            },
-            dataType: "json",
-            success: function(response) {
-                // console.log(response.area);
-                var ht = '<select class="form-control" name="area_id" id="edit_area_id" required>' +
-                    '<option value="">Selecet Area</option>';
-                $.each(response.area, function(key, value) {
-                    ht += `<option value="${value.id}">${value.name}</option>`;
-                    // console.log(value);
-                });
-                ht += '</select>';
-                $('#ar_modal').hide();
-                $('#area_modal').html(ht);
-
-            }
-        });
-    }
-
-    $("#email").keyup(function() {
-        var email = $(this).val();
-
-        $.ajax({
-            type: "POST",
-            url: "{{ route('admin.check.reseller_email') }}",
-            data: {
-                table_name: 'resellers',
-                colum_name: 'email',
-                colum_value: email
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-            },
-            success: function(res) {
-                // console.log(res);
-                if (res == 0) {
-                    $("#email_error").html(' ');
-                } else {
-                    $("#email_error").html('<b style="color:red;">' + 'It has already been used!' +
-                        '</b><br/>');
-                }
-
-            }
-        });
-
-    });
-
-    $("#phone").keyup(function() {
-        var phone = $(this).val();
-
-        $.ajax({
-            type: "POST",
-            url: "{{ route('admin.check.reseller_email') }}",
-            data: {
-                table_name: 'resellers',
-                colum_name: 'phone',
-                colum_value: phone
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-            },
-            success: function(res) {
-                // console.log(res);
-                if (res == 0) {
-                    $("#phone_error").html(' ');
-                } else {
-                    $("#phone_error").html('<b style="color:red;">' + 'It has already been used!' +
-                        '</b><br/>');
-                }
-
-            }
-        });
-
-    });
-
-    function getResellerID(resellerID) {
-        // console.log(resellerID);
-        $('#deactive_reseller_id').val(resellerID);
-        $('#active_reseller_id').val(resellerID);
-    }
-</script>
-<script type="text/javascript">
-    $(document).ready(function() {
-        // $('#form').hide();
-        $('.toggle_down').click(function() {
-            $("#form").slideDown();
-            return false;
-        });
-        $('.toggle_up').click(function() {
-            $("#form").slideUp();
-            return false;
-        });
-    });
-
-    $("#add_reseller").autocomplete({
-
-        minLength: 2,
-        source: function(request, response) {
+    <script>
+        function editResellerModal(resellerId) {
+            // console.log(customerId);
             $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.reseller.search_product_for_people') }}',
-                data: {
-                    term: request.term
-                },
-                success: response,
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
+                    url: '{{ URL::route('admin.resellers.edit', 'resellerId') }}',
+                    type: 'GET',
+                    data: {
+                        id: resellerId
+                    },
 
-        },
+                })
 
-        // response: function(event, ui){
-        // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
-        // },
-        //minLength: 2,
-        autoFocus: true,
-        open: function(event) {},
-        close: function() {},
-        focus: function(event, ui) {
+                .done(function(data) {
 
-        },
-        open: function() {
-            //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
-        },
-        select: function(event, ui) {
-            var product_id = ui.item.data;
-            // console.log(product_id);
-            $("#reseller_id").val(product_id);
-            // $.ajax({
-            //     type: "get",
-            //     url: '{{ URL::route('admin.report.report_by_product') }}',
-            //     data: {
-            //         product_id: product_id,
-            //     },
-            //     success: function(response) {
-            //         console.log(response.term);
-            //         // $("#add_item").val('');
-            //         $("#reportResult").html(response.html);
+                    $("#UpdateResellerFormModal").html(data.html);
+                    // console.log(data);
 
-            //     },
-            //     dataType: 'json',
-            //     maxResults: 10,
-            //     delay: 100
-            // });
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
 
         }
-    });
-</script>
+
+        function showResellerModal(resellerId) {
+            $.ajax({
+                    url: "{{ url('admin/resellers') }}/" + resellerId,
+                    type: 'GET'
+                })
+                .done(function(data) {
+                    const html = data && data.html ? data.html : data;
+                    $("#reseller_details_content").html(html);
+                    $('#resellerModalView').modal('show'); // ensure it opens even without data-toggle
+                })
+                .fail(function() {
+                    alert("server not responding....");
+                });
+        }
+
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+        });
+
+
+        function getArea() {
+            var district_id = $('#district_id').val();
+            // console.log(district_id);
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getArea') }}",
+                data: {
+                    district_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response.area);
+                    var ht = `<select class="form-control" name="area_id" required>`;
+                    $.each(response.area, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        //console.log(value);
+                    });
+                    ht += '</select>';
+                    //$('#ar').hide();
+                    //$('#area').html(ht);
+                    $('#ar').html(ht);
+
+                }
+            });
+        }
+
+        function getAreaEdit() {
+            var district_id = $('#edit_district_id').val();
+            // console.log(district_id_modal);
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getArea') }}",
+                data: {
+                    district_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response.area);
+                    var ht = '<select class="form-control" name="area_id" id="edit_area_id" required>' +
+                        '<option value="">Selecet Area</option>';
+                    $.each(response.area, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        // console.log(value);
+                    });
+                    ht += '</select>';
+                    $('#ar_modal').hide();
+                    $('#area_modal').html(ht);
+
+                }
+            });
+        }
+
+        $("#email").keyup(function() {
+            var email = $(this).val();
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.reseller_email') }}",
+                data: {
+                    table_name: 'resellers',
+                    colum_name: 'email',
+                    colum_value: email
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    // console.log(res);
+                    if (res == 0) {
+                        $("#email_error").html(' ');
+                    } else {
+                        $("#email_error").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
+                    }
+
+                }
+            });
+
+        });
+
+        $("#phone").keyup(function() {
+            var phone = $(this).val();
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.reseller_email') }}",
+                data: {
+                    table_name: 'resellers',
+                    colum_name: 'phone',
+                    colum_value: phone
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    // console.log(res);
+                    if (res == 0) {
+                        $("#phone_error").html(' ');
+                    } else {
+                        $("#phone_error").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
+                    }
+
+                }
+            });
+
+        });
+
+        function getResellerID(resellerID) {
+            // console.log(resellerID);
+            $('#deactive_reseller_id').val(resellerID);
+            $('#active_reseller_id').val(resellerID);
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // $('#form').hide();
+            $('.toggle_down').click(function() {
+                $("#form").slideDown();
+                return false;
+            });
+            $('.toggle_up').click(function() {
+                $("#form").slideUp();
+                return false;
+            });
+        });
+
+        $("#add_reseller").autocomplete({
+
+            minLength: 2,
+            source: function(request, response) {
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.reseller.search_product_for_people') }}',
+                    data: {
+                        term: request.term
+                    },
+                    success: response,
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+
+            },
+            open: function() {
+                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+            },
+            select: function(event, ui) {
+                var product_id = ui.item.data;
+                // console.log(product_id);
+                $("#reseller_id").val(product_id);
+                // $.ajax({
+                //     type: "get",
+                //     url: '{{ URL::route('admin.report.report_by_product') }}',
+                //     data: {
+                //         product_id: product_id,
+                //     },
+                //     success: function(response) {
+                //         console.log(response.term);
+                //         // $("#add_item").val('');
+                //         $("#reportResult").html(response.html);
+
+                //     },
+                //     dataType: 'json',
+                //     maxResults: 10,
+                //     delay: 100
+                // });
+
+            }
+        });
+    </script>
 @endpush
