@@ -2,6 +2,8 @@
 
 namespace App\Services\Sales;
 
+use App\Jobs\SendResellerApiRequest;
+use App\Jobs\UpdateRokomariStock;
 use App\Models\{Common\StockHistory, Product, ProductOrder, ProductPrice, ComboProduct, Coupon, CustomerPayment};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -12,9 +14,9 @@ class OrderUpdateService
     public function updateOrder($id, $request)
     {
         $oldOrder = ProductOrder::findOrFail($id);
-        $products = Session::get('update_cart_product_list');
+        $cProducts = Session::get('update_cart_product_list');
 
-        if (!$products || empty($products)) {
+        if (!$cProducts || empty($cProducts)) {
             Session::forget('update_cart_product_list');
             return ['status' => false, 'message' => 'Please add at least one item!'];
         }
@@ -23,14 +25,14 @@ class OrderUpdateService
         $shipping = $request->shipping_charge ?? 0;
         $orderDiscount = $request->order_discount ?? 0;
 
-        $productItems = [];
+        $cProductItems = [];
         $totalPriceValue = 0;
 
-        foreach ($products as $index => $product) {
+        foreach ($cProducts as $index => $product) {
             $customerPrice = $request->input("customer_price.$index") ?? $product['customer_price'] ?? $product['sale_price'];
             $customerTotalAmount = $customerPrice * $product['quantity'];
 
-            $productItems[] = [
+            $cProductItems[] = [
                 'product_id' => $product['product_id'],
                 'warehouse_id' => $request->warehouse_id,
                 'customer_id' => $request->customer_id,
@@ -100,7 +102,7 @@ class OrderUpdateService
         $productOrder->update($orderData);
 
         $this->handlePayment($id, $request);
-        $this->syncInventory($productOrder, $productItems, $request);
+        $this->syncInventory($productOrder, $cProductItems, $request);
 
         Session::forget('update_cart_product_list');
         return ['status' => true, 'message' => 'Product Sale Updated Successfully!'];
@@ -140,21 +142,18 @@ class OrderUpdateService
         ]);
     }
 
-    private function syncInventory($productOrder, $productItems, $request)
+    private function syncInventory($productOrder, $cProductItems, $request)
     {
         $existingItems = $productOrder->order_items()->get();
 
         // Track items for comparison
         $existingItemMap = $existingItems->keyBy('product_id');
-        $newItemIds = collect($productItems)->pluck('product_id')->toArray();
-
-        //dd($existingItemMap, $newItemIds);
+        $existingItemsIds =collect($existingItems)->pluck('product_id')->toArray();
+        $newItemIds = collect($cProductItems)->pluck('product_id')->toArray();
 
         // Handle removed items (present before but not now)
         foreach ($existingItems as $oldItem) {
-            //dd($oldItem);
             if (!in_array($oldItem->product_id, $newItemIds)) {
-                //dd($oldItem);
                 // Stock back (increment)
                 $this->adjustProductStock(
                     $productOrder->id,
@@ -172,16 +171,16 @@ class OrderUpdateService
             }
         }
 
-        //dd('ddd');
-
         // Handle new or updated items
-        foreach ($productItems as $item) {
+
+        foreach ($cProductItems as $item) {
             $existingItem = $existingItemMap->get($item['product_id']);
 
             if ($existingItem) {
-
                 // If quantity changed, adjust difference
                 $qtyDifference = $item['quantity'] - $existingItem->quantity;
+
+                //dd(abs($qtyDifference),);
 
                 Log::info('old Product', [$item['product_id'], $qtyDifference]);
                 //Log::info('Test', [$item['quantity'] - $existingItem->quantity]);
@@ -222,31 +221,52 @@ class OrderUpdateService
         }
     }
 
-
     private function adjustProductStock($orderId, $productId, $warehouseId, $costPrice, $oldCostPrice, $quantity, $operation, $productType)
     {
         $productInfo = Product::find($productId);
+
         $product = ProductPrice::where('product_id', $productId)
             ->where('warehouse_id', $warehouseId)
             ->first();
 
         $oldQty = $product->quantity ?? 0;
 
+        $productQuantityInfo =  ProductPrice::where('product_id', $productId)
+            ->where('warehouse_id', $warehouseId);
+
         if ($operation === 'increment') {
-            ProductPrice::where('product_id', $productId)
-                ->where('warehouse_id', $warehouseId)
-                ->increment('quantity', $quantity);
+            $productQuantityInfo->increment('quantity', abs($quantity));
         } elseif ($operation === 'decrement') {
-            ProductPrice::where('product_id', $productId)
-                ->where('warehouse_id', $warehouseId)
-                ->decrement('quantity', $quantity);
+            $productQuantityInfo->decrement('quantity', abs($quantity));
         } else {
             throw new \InvalidArgumentException("Invalid stock operation: $operation");
         }
 
+        $qty = $productQuantityInfo->first()->quantity;
+
+        $payload = [
+            "product_id" => $productId,
+            "sku" => $productInfo->sku ?? '',
+            "supplier" => 'AzanWholeSale',
+            "name" => $productInfo->name ?? '',
+            "price" => $product->price_2 ?? '',
+            "wholesale_price" => $product->wholesale_price ?? '',
+            "stock" => $qty,
+        ];
+
         $newQty = $operation === 'increment'
             ? $oldQty + $quantity
             : $oldQty - $quantity;
+
+        if ($warehouseId == 1 && $qty <= 5) {
+            if ($qty == 0) {
+                SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
+                UpdateRokomariStock::dispatch('sales', $payload, 'Savers API')->onQueue('su_api');
+            } else {
+                SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
+                UpdateRokomariStock::dispatch('notify', $payload, 'Savers API')->onQueue('su_api');
+            }
+        }
 
         $this->logStockHistory(
             $orderId,
@@ -257,29 +277,39 @@ class OrderUpdateService
             $oldCostPrice,
             $oldQty,
             $newQty,
-            $quantity,
+            abs($quantity),
             $operation === 'increment' ? 'stock_return' : 'stock_sale',
-            ucfirst($operation) . " stock during order update"
         );
 
-        // Handle combo products
         if ($productType == 3) {
             $comboProducts = ComboProduct::where('combo_product_id', $productId)->get();
             foreach ($comboProducts as $combo) {
                 if ($operation === 'increment') {
                     ProductPrice::where('product_id', $combo->product_id)
                         ->where('warehouse_id', $warehouseId)
-                        ->increment('quantity', $quantity);
+                        ->increment('quantity', abs($quantity));
                 } else {
                     ProductPrice::where('product_id', $combo->product_id)
                         ->where('warehouse_id', $warehouseId)
-                        ->decrement('quantity', $quantity);
+                        ->decrement('quantity', abs($quantity));
                 }
             }
         }
     }
 
-    private function logStockHistory($referenceId, $sku, $productId, $warehouseId, $costPrice, $oldCostPrice, $oldQty, $newQty, $changeQty, $note = null)
+    private function logStockHistory(
+        $referenceId,
+        $sku,
+        $productId,
+        $warehouseId,
+        $costPrice,
+        $oldCostPrice,
+        $oldQty,
+        $newQty,
+        $changeQty,
+
+        $note = null
+    )
     {
         StockHistory::create([
             'reference_id'      => $referenceId,
@@ -290,7 +320,7 @@ class OrderUpdateService
             'warehouse_id'      => $warehouseId,
             'cost_price'        => $costPrice,
             'old_cost_price'    => $oldCostPrice,
-            'user_id'           => Auth::id(),
+            'user_id'           => Auth::user()->id,
             'old_quantity'      => $oldQty,
             'current_quantity'  => $newQty,
             'change_quantity'   => $changeQty,

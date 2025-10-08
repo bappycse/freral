@@ -19,16 +19,16 @@ class CreateStockHistoriesTable extends Migration
             $table->id();
             $table->unsignedBigInteger('reference_id');
             $table->enum('reference_type', HistoryLogReference::values());
+            $table->enum('action', ActionType::values());
             $table->string('sku');
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('warehouse_id');
             $table->unsignedBigInteger('user_id');
-            $table->enum('action', ActionType::values());
             $table->integer('old_quantity');
             $table->integer('change_quantity');
             $table->integer('current_quantity');
-            $table->integer('old_cost_price')->default(0);
             $table->integer('cost_price')->default(0);
+            $table->integer('old_cost_price')->default(0);
             $table->integer('total_cost')->default(0);
             $table->text('note')->nullable();
             $table->timestamps();

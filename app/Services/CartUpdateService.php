@@ -56,16 +56,34 @@ class CartUpdateService
 
                 $match = collect($cartItems)->firstWhere('product_id', $purchaseItem->product_id);
 
-
                 $pOldQty = $product->productPrice->quantity;
-                $oldQty = convertToInt($purchaseItem->quantity);
+                $oldQty = convertToInt($purchaseItem->quantity) ?? null;
 
                 if ($match) {
-                    $historyData['product_id'] = $match['product_id'];
                     $newQty = convertToInt($match['quantity']);
-                    $diff   = $newQty - $oldQty;
+
+                    $historyData['product_id'] = $match['product_id'];
                     $totalCost = convertToInt($match['quantity']) * convertToInt($match['price']);
 
+                    if ($newQty >= $oldQty) {
+                        $stockAdd = true;
+                        $diff   = $newQty - $oldQty;
+                    } else {
+                        $stockAdd = false;
+                        $diff   = $oldQty - $newQty;
+                    }
+
+                    $query = ProductPrice::where('product_id', $purchaseItem->product_id)
+                        ->where('warehouse_id', $this->purchase->warehouse_id);
+
+                    if ($stockAdd) {
+                        $query->increment('quantity', $diff);
+                    } else {
+                        if($diff > $pOldQty){
+                            return false;
+                        }
+                        $query->decrement('quantity', $diff);
+                    }
 
                     $historyData['sku'] = $product->sku;
                     $historyData['old_quantity'] = $oldQty;
@@ -84,11 +102,6 @@ class CartUpdateService
                         'expire_date'   => $match['product_exp_date'] ?? null,
                     ]);
 
-                    if ($diff != 0) {
-                        ProductPrice::where('product_id', $purchaseItem->product_id)
-                            ->where('warehouse_id', $this->purchase->warehouse_id)
-                            ->increment('quantity', $diff);
-                    }
                 } else {
                     $qtyToRemove = convertToInt($purchaseItem->quantity) ;
                     $historyData['product_id'] = $purchaseItem->product_id;
@@ -97,7 +110,6 @@ class CartUpdateService
                     $historyData['change_quantity'] = $pOldQty - $oldQty;
                     $historyData['current_quantity'] = $pOldQty - $oldQty;
                     $historyData['action'] = 'delete';
-
 
                     if ($qtyToRemove > $pOldQty) {
                         return false;
@@ -141,7 +153,7 @@ class CartUpdateService
                     $currentQty = $pOldQty + $newQty;
                     $totalCost = convertToInt($cartItem['quantity']) * convertToInt($cartItem['price']);
 
-                    $historyData['old_quantity'] = $oldQty;
+                    $historyData['old_quantity'] = 0;
                     $historyData['change_quantity'] = $newQty;
                     $historyData['current_quantity'] = $currentQty;
                     $historyData['old_cost_price'] = $cartItem['ave_cost_price'];
@@ -158,11 +170,7 @@ class CartUpdateService
             }
         });
 
-
-        $cartItems = Session::get('update_cart_purchase_list', []);
-
-
-        return $cartItems;
+        return Session::get('update_cart_purchase_list', []);
     }
 
     /**
@@ -183,7 +191,7 @@ class CartUpdateService
     }
 
     /**
-     * Clear cart session data after update.
+     * Clear cart session data after update
      */
     public function clearSession(Request $request): void
     {

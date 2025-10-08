@@ -140,10 +140,10 @@
                                             <strong>{{ $item->offer_price ? $item->offer_price : '' }}</strong>
                                         </td>
                                         <td class="text-center">
-                                            <strong> {{ $item->offer_start_date ? \Carbon\Carbon::parse($item->offer_start_date)->format('d-m-Y') : '' }}</strong>
+                                            <strong> {{ $item->offer_start_date_2 ? \Carbon\Carbon::parse($item->offer_start_date_2)->format('d-m-Y') : '' }}</strong>
                                         </td>
                                         <td class="text-center">
-                                            <strong> {{ $item->offer_end_date ? \Carbon\Carbon::parse($item->offer_end_date)->format('d-m-Y') : '' }}</strong>
+                                            <strong> {{ $item->offer_end_date_2 ? \Carbon\Carbon::parse($item->offer_end_date_2)->format('d-m-Y') : '' }}</strong>
                                         </td>
                                     </tr>
                                 @endif
