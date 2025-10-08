@@ -341,9 +341,10 @@
                                                     <th>SL</th>
                                                     <th>Date </th>
                                                     <th>Customer </th>
+                                                    <th>Biller </th>
+                                                    <th>Reference Id </th>
                                                     <th>Reference Type </th>
                                                     <th>Action </th>
-                                                    <th>Customer </th>
                                                     <th>Old Quantity </th>
                                                     <th>Current Quantity </th>
                                                     <th>Change Quantity</th>
@@ -352,84 +353,23 @@
                                                 </thead>
 
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                                @forelse ($data['sales'] as $item)
-                                                    @if(isset($item->order->id))
-                                                        <tr class="" id="">
-                                                            <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center"
-                                                                onClick="saleDetails({{ $item->order->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->order->order_date }}</td>
-                                                            <td onClick="saleDetails({{ $item->order->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->order->reference_no }}</td>
-                                                            <td onClick="saleDetails({{ $item->order->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->order->user ? ucfirst($item->order->user->name) : '' }}
-                                                            </td>
-                                                            <td onClick="saleDetails({{ $item->order->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->order->customer ? ucfirst($item->order->customer->name) : '' }}
-                                                            </td>
-                                                            <td class="text-center">
-                                                                @php
-                                                                    $extrastr = $item->order->id;
-                                                                    if (strlen($item->order->id) < 6) {
-                                                                        $extrastr = substr(
-                                                                            '000000',
-                                                                            0,
-                                                                            floor(6 - strlen($item->order->id)),
-                                                                        );
-                                                                } @endphp
-                                                                <a
-                                                                    href="{{ route('admin.sales.view', $item->order->id) }}">
-                                                                    ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
-                                                                </a>
-                                                            </td>
-                                                            <td class="text-center"
-                                                                onClick="saleDetails({{ $item->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ (float) $item->quantity, 5, '.', '' }}</td>
-                                                            <td class="text-center"
-                                                                onClick="saleDetails({{ $item->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->price }}</td>
-                                                            <td class="" onClick="saleDetails({{ $item->id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                <div class="text-right">
-                                                                    {{ $item->order->grand_total }}</div>
-                                                            </td>
-                                                            <td>
-                                                                @if ($item->status == 0)
-                                                                    <div class="text-center"><span
-                                                                            class=" label label-danger">Returned</span>
-                                                                    </div>
-                                                                @elseif($item->status == 2)
-                                                                    <div class="text-center"><span
-                                                                            class=" label label-warning">Partial-Returned</span>
-                                                                    </div>
-                                                                @else
-                                                                    <div class="text-center"><span
-                                                                            class=" label label-success">In Order</span>
-                                                                    </div>
-                                                                @endif
-                                                            </td>
+                                                    @foreach($data['histories'] as $key => $history)
+                                                        <tr>
+                                                            <td>{{$key + 1 }}</td>
+                                                            <td>{{ $history->created_at->format('d-m-Y') }}</td>
+                                                            <td>{{ $history->customer->name ?? '-' }}</td>
+                                                            <td>{{ $history->biller->name ?? '-' }}</td>
+                                                            <td>{{ $history->reference_id }}</td>
+                                                            <td>{{ ucfirst($history->reference_type) }}</td>
+                                                            <td>{{ ucfirst($history->action) }}</td>
+                                                            <td>{{ $history->old_quantity }}</td>
+                                                            <td>{{ $history->change_quantity }}</td>
+                                                            <td>{{ $history->current_quantity }}</td>
+                                                            <td>{{ $history->warehouse->name ?? '-' }}</td>
                                                         </tr>
-                                                    @endif
-                                                @empty
-                                                    <tr>
-                                                        <td>No Date found</td>
-                                                    </tr>
-                                                @endforelse
+                                                    @endforeach
                                                 </tbody>
                                             </table>
-                                            <!-- Pagination Links -->
-                                            <!--div>
-												{{ $data['sales']->links() }}
-                                            </div-->
-                                            <div>
-                                                {{ $data['sales']->withQueryString()->fragment('sales')->links() }}
-                                            </div>
                                         </div>
                                     </div>
                                 </div>

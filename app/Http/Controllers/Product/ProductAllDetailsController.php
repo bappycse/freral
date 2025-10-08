@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Product;
 
 use App\Http\Controllers\Controller;
 use App\Models\ComboProduct;
+use App\Models\Common\StockHistory;
 use App\Models\Product;
 use App\Models\ProductOrderItem;
 use App\Models\ProductReturnItem;
@@ -36,6 +37,11 @@ class ProductAllDetailsController extends Controller
             $data['product']->avg_cost = $data['product']->cost_price;
         }
         $request->session()->put('sales', $data['product']);
+
+        $data['histories'] = StockHistory::with(['warehouse', 'customer', 'biller'])
+                ->where('product_id', $id)
+                ->orderBy('created_at', 'desc')
+                ->get();
 
         $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
             ->with(['order' => function ($query) {

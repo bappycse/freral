@@ -320,7 +320,7 @@ class OrderUpdateService
             'warehouse_id'      => $warehouseId,
             'cost_price'        => $costPrice,
             'old_cost_price'    => $oldCostPrice,
-            'user_id'           => Auth::id(),
+            'user_id'           => Auth::user()->id,
             'old_quantity'      => $oldQty,
             'current_quantity'  => $newQty,
             'change_quantity'   => $changeQty,
