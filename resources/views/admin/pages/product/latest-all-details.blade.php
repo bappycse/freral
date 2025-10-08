@@ -340,14 +340,13 @@
                                                 <tr role="row">
                                                     <th>SL</th>
                                                     <th>Date </th>
-                                                    <th>Customer </th>
                                                     <th>Biller </th>
                                                     <th>Reference Id </th>
                                                     <th>Reference Type </th>
                                                     <th>Action </th>
                                                     <th>Old Quantity </th>
-                                                    <th>Current Quantity </th>
                                                     <th>Change Quantity</th>
+                                                    <th>Current Quantity </th>
                                                     <th>Warehouse</th>
                                                 </tr>
                                                 </thead>
@@ -357,7 +356,6 @@
                                                         <tr>
                                                             <td>{{$key + 1 }}</td>
                                                             <td>{{ $history->created_at->format('d-m-Y') }}</td>
-                                                            <td>{{ $history->customer->name ?? '-' }}</td>
                                                             <td>{{ $history->biller->name ?? '-' }}</td>
                                                             <td>{{ $history->reference_id }}</td>
                                                             <td>{{ ucfirst($history->reference_type) }}</td>
