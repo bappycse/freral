@@ -54,12 +54,12 @@ class PurchaseService
 
                 StockHistory::create([
                     'reference_id'     => $purchase->id,
-                    'reference_type'     => $purchase->id,
+                    'reference_type'     => 'purchase',
                     'sku'             => $product->sku,
                     'product_id'      => $item['product_id'],
                     'warehouse_id'    => $item['warehouse_id'],
                     'user_id'         => Auth::id(),
-                    'action'          => 'purchase',
+                    'action'          => 'store',
                     'old_quantity'    => $oldQty,
                     'current_quantity'  => $newQty,
                     'change_quantity'   => $item['quantity'],
