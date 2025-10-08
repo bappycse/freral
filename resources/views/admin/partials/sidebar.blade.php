@@ -386,8 +386,8 @@
                             <a class="submenu" href="{{ route('admin.sales.index') }}"> <i class="fa fa-list"></i> <span
                                     class="text">List Sales</span> </a>
                         </li>
-                        <li id="" class="{{ request()->is('admin/sales/add') ? 'active' : '' }}">
-                            <a class="submenu" href="{{ route('admin.sales.add') }}"> <i class="fa fa-plus-circle"></i>
+                        <li id="" class="{{ request()->is('admin/sales/create') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.sales.create') }}"> <i class="fa fa-plus-circle"></i>
                                 <span class="text">Add Sale</span> </a>
                         </li>
                         <li id="" class="{{ request()->is('admin/people/customers-payment') ? 'active' : '' }}">
@@ -1747,7 +1747,7 @@
                             <a href="{{ route('admin.homeoffer') }}"> <i class="fa fa-file"></i>
                                 <span class="text"> Home Page Offer</span></a>
                         </li>
-						
+
 						<li id="pages">
                             <a href="{{ route('admin.page') }}"> <i class="fa fa-file"></i>
                                 <span class="text"> Home Page Offer</span></a>
@@ -1785,13 +1785,13 @@
 
                 </li>
             @else
-				
+
 				<li class="{{ request()->is('admin/reviews/list') ? 'active' : '' }}">
-					<a class="submenu" href="{{ route('admin.reviews.index') }}"> 
+					<a class="submenu" href="{{ route('admin.reviews.index') }}">
 						<i class="fa fa-comments-o"></i> <span class="text">Reviews</span>
 					</a>
 				</li>
-						
+
             @endhasanyrole
 
             @hasanyrole('Delivery-Man')
