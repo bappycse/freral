@@ -2,7 +2,6 @@
 
 namespace App\Models\Common;
 
-use App\Models\Customer;
 use App\Models\User;
 use App\Models\Warehouse;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -21,8 +20,7 @@ class StockHistory extends Model
 
     public function customer()
     {
-        // Only valid when reference_type = 'customer'
-        return $this->belongsTo(Customer::class, 'reference_id');
+
     }
 
     public function biller()
