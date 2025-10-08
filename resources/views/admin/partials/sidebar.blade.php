@@ -429,8 +429,8 @@
                         @endcan
 
                         @can('sales-create')
-                            <li id="" class="{{ request()->is('admin/sales/add') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.sales.add') }}"> <i class="fa fa-plus-circle"></i>
+                            <li id="" class="{{ request()->is('admin/sales/create') ? 'active' : '' }}">
+                                <a class="submenu" href="{{ route('admin.sales.create') }}"> <i class="fa fa-plus-circle"></i>
                                     <span class="text">Add Sale</span> </a>
                             </li>
                         @endcan
