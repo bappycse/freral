@@ -71,6 +71,12 @@ return [
                 'port' => env('PAPERTRAIL_PORT'),
             ],
         ],
+		
+		'transfer' => [
+			'driver' => 'single',
+			'path' => storage_path('logs/transfer.log'),
+			'level' => 'info',
+		],
 
         'stderr' => [
             'driver' => 'monolog',

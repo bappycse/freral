@@ -349,12 +349,14 @@
                             </div>
                             @if ($purchase_details->payment_status == 1 || $purchase_details->status == 2 || $purchase_details->status == 0)
                             @else
-                                <div class="btn-group">
-                                    <a href="{{ route('admin.purchase.edit', $purchase_details->id) }}"
-                                        class="tip btn btn-warning tip" title="" data-original-title="Edit">
-                                        <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
-                                    </a>
-                                </div>
+                            @can('purchase-edit')
+                            <div class="btn-group">
+                                <a href="{{ route('admin.purchase.edit', $purchase_details->id) }}"
+                                    class="tip btn btn-warning tip" title="" data-original-title="Edit">
+                                    <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
+                                </a>
+                            </div>
+                            @endcan
                             @endif
                             @if (
                                 $purchase_details->payment_status == 1 ||
@@ -362,6 +364,7 @@
                                     $purchase_details->status == 0 ||
                                     $purchase_details->status == 2)
                             @else
+                            @can('purchase-delete')
                                 <div class="btn-group">
                                     <a href="#" class="tip btn btn-danger bpo" title="Delete Purchase"
                                         rel="popover"
@@ -378,6 +381,7 @@
                                         <input type="hidden" name="_method" value="DELETE">
                                     </form>
                                 </div>
+                                @endcan
                             @endif
                         </div>
                     </div>

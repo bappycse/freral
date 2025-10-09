@@ -25,62 +25,77 @@
                                             aria-haspopup="true" role="textbox">
                                     </div>
                                     <div class="form-group">
-                                        <div class="input-group" style="z-index:1;">
-                                            <span id="replace_customer_section"></span>
-                                            <span id="customer_section">
-                                                <select name="customer_id" id="customer_id" onchange="getCustomer();"
-                                                    class="form-control pos-input-tip" required>
-                                                    @if (Session::has('pos_warehouse_customer'))
-                                                        @foreach (Session::get('pos_warehouse_customer') as $key => $value)
-                                                            @php
-                                                                $customer = Session::get('pos_warehouse_customer');
-                                                                $customer_id = $customer['customer_id'];
-                                                            @endphp
-                                                            @foreach ($data['customers'] as $item)
-                                                                @if ($customer_id == $item->id)
-                                                                    <option value="{{ $customer_id }}">
-                                                                        {{ ucfirst($item->name) }} -
-                                                                        {{ $item->phone }}
-                                                                    </option>
-                                                                @endif
-                                                            @endforeach
-                                                        @endforeach
-                                                    @else
-                                                        <option value="">Select Customer
-                                                        </option>
-                                                        @foreach ($data['customers'] as $item)
-                                                            <option value="{{ $item->id }}">
-                                                                {{ ucfirst($item->name) }} - {{ $item->phone }}
-                                                            </option>
-                                                        @endforeach
-                                                    @endif
-                                                </select>
-                                            </span>
-                                            <input type="hidden" id="getCustomerId" value="">
-                                            <div class="input-group-addon no-print"
-                                                style="padding: 2px 8px; border-left: 0;">
-                                                <a href="#" id="add-customer" class="external" data-toggle="modal"
-                                                    data-target="#modalCustomerEdit" tabindex="-1">
-                                                    <i class="fa fa-pencil" id="addIcon" style="font-size: 1.2em;"></i>
-                                                </a>
-                                            </div>
-                                            <div class="input-group-addon no-print"
-                                                style="padding: 2px 7px; border-left: 0;">
-                                                <a href="#" id="view-customer" class="external" data-toggle="modal"
-                                                    data-target="#customerModalView" tabindex="-1">
-                                                    <i class="fa fa-eye" id="addIcon" style="font-size: 1.2em;"></i>
-                                                </a>
-                                            </div>
-                                            <div class="input-group-addon no-print" style="padding: 2px 8px;">
-                                                <a href="" id="add-customer" class="external" data-toggle="modal"
-                                                    data-target="#modalCustomerADD" tabindex="-1">
-                                                    <i class="fa fa-plus-circle" id="addIcon"
-                                                        style="font-size: 1.5em;"></i>
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div style="clear:both;"></div>
-                                    </div>
+										<div class="input-group">
+											<span id="replace_customer_section"></span>
+											@if (Session::has('order_warehouse_customer'))
+												<span id="customer_section">
+													<select name="customer_id" id="customer_id"
+														onchange="getCustomer();" class="form-control select"
+														required>
+														@if (Session::has('order_warehouse_customer'))
+															@php
+																$customer = Session::get('order_warehouse_customer');
+																$customer_id = $customer['customer_id'];
+
+																$customer_find = App\Models\Customer::where('id',  $customer_id)->first();
+
+															@endphp
+
+																@if ($customer_find)
+																	<option value="{{ $customer_find->id }}">
+																		{{ ucfirst($customer_find->name) }} --
+																		{{ $customer_find->phone }}
+																	</option>
+																@endif
+														@else
+															<option value="">Select Customer
+															</option>
+															
+														@endif
+													</select>
+
+												</span>
+											@else
+											<span>
+
+													<input type="text" class="form-control" name="name" value="{{ request()->name }}"
+														id="add_customer" placeholder="Enter Customers Name/Phone " autocomplete="on">
+
+													
+
+
+											</span>
+											@endif
+											<input type="hidden" id="customer_id" name="customer_id" value="{{ request()->customer_id }}">
+											
+											<div class="input-group-addon no-print" style="padding: 2px 8px;">
+												<a href="" id="add-customer" class="external"
+													data-toggle="modal" data-target="#modalCustomerEdit"
+													tabindex="-1">
+													<i class="fa fa-pencil" id="addIcon"
+														style="font-size: 1.2em;">
+													</i>
+												</a>
+											</div>
+											<div class="input-group-addon no-print"
+												style="padding: 2px 7px; border-left: 0;">
+												<a href="#" onClick="" class="external"
+													data-toggle="modal" data-target="#customerModalView"
+													tabindex="-1"> <i class="fa fa-eye" id="addIcon"
+														style="font-size: 1.2em;"></i> </a>
+											</div>
+											<div class="input-group-addon no-print" style="padding: 2px 8px;">
+												<a href="" id="add-customer" class="external"
+													data-toggle="modal" data-target="#modalCustomerADD"
+													tabindex="-1"> <i class="fa fa-plus-circle"
+														id="addIcon" style="font-size: 1.2em;"></i> </a>
+											</div>
+										</div>
+
+										@error('customer_id')
+											<div class="alert alert-danger">{{ $message }}</div>
+										@enderror
+									</div>
                                     <div class="no-print">
                                         <div class="form-group">
                                             <select name="warehouse_id" onchange="show_online_option();" id="warehouse_id" required="required"
@@ -693,54 +708,7 @@
             </div>
         </div>
     </div>
-    <div id="category-slider">
-        <!--<button type="button" class="close open-category"><i class="fa fa-2x">&times;</i></button>-->
-        <div id="category-list" class="ps-container">
-            @foreach ($data['catgories'] as $item)
-                <button id="category" type="button" value="" class="btn-prni category active" tabindex="-1"
-                    onclick="productByChange({{ $item->id }},3)">
-                    @if ($item->cover_photo)
-                        <img src="{{ @App::make('url')->to('/') . $item->cover_photo }}"
-                            class="img-rounded img-thumbnail">
-                    @else
-                        <img src="{{ asset('admin/images') }}/no_image.png" class="img-rounded img-thumbnail">
-                    @endif
-                    <span>{{ $item->name }}</span>
-                </button>
-            @endforeach
-            <div class="ps-scrollbar-x-rail" style="width: 0px; display: none; left: 0px; bottom: 3px;">
-                <div class="ps-scrollbar-x" style="left: 0px; width: 0px;"></div>
-            </div>
-            <div class="ps-scrollbar-y-rail" style="top: 0px; height: 0px; display: none; right: 3px;">
-                <div class="ps-scrollbar-y" style="top: 0px; height: 0px;"></div>
-            </div>
-        </div>
-    </div>
-    <div id="subcategory-slider">
-        <!--<button type="button" class="close open-category"><i class="fa fa-2x">&times;</i></button>-->
-        <div id="subcategory-list" class="ps-container">
-            @foreach ($data['sub_catgories'] as $item)
-                <button id="subcategory" type="button" value="" class="btn-prni subcategory" tabindex="-1"
-                    onclick="productByChange({{ $item->id }},3)">
-                    @if ($item->cover_photo)
-                        <img src="{{ @App::make('url')->to('/') . $item->cover_photo }}"
-                            class="img-rounded img-thumbnail">
-                    @else
-                        <img src="{{ asset('admin/images') }}/no_image.png" class="img-rounded img-thumbnail">
-                    @endif
-                    <span>{{ $item->name }}</span>
-                </button>
-            @endforeach
-            <div class="ps-scrollbar-x-rail" style="width: 0px; display: none; left: 0px; bottom: 3px;">
-                <div class="ps-scrollbar-x" style="left: 0px; width: 0px;"></div>
-            </div>
-            <div class="ps-scrollbar-y-rail" style="top: 0px; height: 0px; display: none; right: 3px;">
-                <div class="ps-scrollbar-y" style="top: 0px; height: 0px;"></div>
-            </div>
-        </div>
-    </div>
-
-
+   
     <div class="modal" id="cmModal" tabindex="-1" role="dialog" aria-labelledby="cmModalLabel"
         aria-hidden="true">
         <div class="modal-dialog">
@@ -1330,7 +1298,7 @@
 
 @push('scripts')
     <script>
-        $("#customer_id").select2();
+        //$("#customer_id").select2();
 
         function productByChange(id, type) {
             // console.log(id);
@@ -2476,7 +2444,7 @@
             var district_id = $('#edit_district_id option:selected').val();
             var area_id = $('#edit_area_id option:selected').val();
             var zip = $('#edit_postal').val();
-            var customer_id = $('#getCustomerId').val();
+            var customer_id = $('#customer_id').val();
             $.ajax({
                 type: "POST",
                 url: "{{ route('admin.customer.update_store_from_sale') }}",
@@ -2545,5 +2513,42 @@
 				$('#show_web_option').html('');
 			}
 		}
+    </script>
+    <script>		
+	$("#add_customer").autocomplete({
+
+        minLength: 2,
+        source: function(request, response) {
+			
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.customer.search_product_for_people') }}',
+                data: {
+                    term: request.term
+                },
+                success: response,
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+
+        },
+
+        autoFocus: true,
+        open: function(event) {},
+        close: function() {},
+        focus: function(event, ui) {
+
+        },
+        open: function() {
+            
+        },
+        select: function(event, ui) {
+			
+            var customer_id = ui.item.data;
+			$("#customer_id").val(customer_id);
+           
+        }
+        });
     </script>
 @endpush

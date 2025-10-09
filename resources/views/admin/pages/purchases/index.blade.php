@@ -10,7 +10,7 @@
                 <li><a href="#">Purchases</a></li>
                 <li class="active">Purchase List</li>
                 <li class="right_log hidden-xs">
-                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span>
+
                 </li>
             </ul>
         </div>
@@ -27,9 +27,11 @@
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-tasks tip"
                                 data-placement="left" title="" data-original-title="Actions"></i></a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('purchase-create')
                             <li><a href="{{ route('admin.purchase.create') }}"><i class="fa fa-plus"></i>Add
                                     Purchase</a>
                             </li>
+                            @endcan
                             <li><a href="#"><i class="fa fa-file-excel-o"></i> Export
                                     to Excel file </a>
                             </li>
@@ -327,13 +329,15 @@
                                                         @endif
                                                         @if ($purchase->payment_status == 1 || $purchase->status == 0 || $purchase->status == 2)
                                                         @else
-                                                            <li>
-                                                                <a
-                                                                    href="{{ route('admin.purchase.edit', $purchase->id) }}">
-                                                                    <i class="fa fa-edit">
-                                                                    </i> Edit Purchase
-                                                                </a>
-                                                            </li>
+                                                        @can('purchase-edit') 
+                                                        <li>
+                                                            <a
+                                                            href="{{ route('admin.purchase.edit', $purchase->id) }}">
+                                                            <i class="fa fa-edit">
+                                                            </i> Edit Purchase
+                                                        </a>
+                                                    </li>
+                                                    @endcan
                                                         @endif
 
                                                         @php
@@ -387,6 +391,7 @@
                                                                 $purchase->status == 0 ||
                                                                 $purchase->status == 2)
                                                         @else
+                                                        @can('purchase-delete')
                                                             <li>
                                                                 <a class="" href="#" class="po"
                                                                     title="<b>Delete Purchase</b>" rel="popover"
@@ -399,6 +404,7 @@
                                                                     <input type="hidden" name="_method" value="DELETE">
                                                                 </form>
                                                             </li>
+                                                            @endcan
                                                         @endif
                                                     </ul>
                                                 </div>
@@ -791,12 +797,12 @@
                         </div>`;
                 $("#credit_card").html(ht);
             } else if (paid_by == 'Cheque') {
-                ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>   
+                ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>
                 <input name="cheque_no" type="number" id="cheque_no" class="form-control cheque_no" required placeholder="Enter Cheque Number">
                             </div>`;
                 $("#credit_card").html(ht);
             } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
-                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>   
+                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>
                 <input name="mobile_banking" type="number" id="mobile_banking" class="form-control" required placeholder="Enter Transaction Number">
                             </div>`;
                 $("#credit_card").html(ht);

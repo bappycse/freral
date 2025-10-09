@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-  Purchase  Return
+    Purchase Return
 @endsection
 @section('content')
     <div class="row">
@@ -21,20 +21,23 @@
                 <i class="fa fa-print"></i> Print </button>
             <div class="text-center" style="margin-bottom:20px;">
                 <img src="{{ @App::make('url')->to('/') . $purchase_return_details->warehouse->photo }}"
-                alt="{{ $purchase_return_details->warehouse->name }}">
+                    alt="{{ $purchase_return_details->warehouse->name }}">
             </div>
             <div class="well well-sm">
                 <div class="row bold">
                     <div class="col-xs-6">Date: {{ $purchase_return_details->purchase_return_date }} <br>Reference:</div>
                     <div class="col-xs-6">
                         @php
-                        $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
-                    @endphp
-                    <div class="row">
-                        <div class="col-xs-5">{!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_return_details->created_at)) . '-' . $purchase_return_details->id, $generator::TYPE_CODE_128) !!}</div>
-                        <div class="col-xs-2"><span>&nbsp;&nbsp;&nbsp;</span></div>
-                        <div class="col-xs-5">{!! QrCode::size(100)->generate(route('admin.purchase-return.show', $purchase_return_details->id)) !!}</div>
-                    </div>
+                            $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
+                        @endphp
+                        <div class="row">
+                            <div class="col-xs-5">{!! $generator->getBarcode(
+                                'ORD-' . date('Ymd', strtotime($purchase_return_details->created_at)) . '-' . $purchase_return_details->id,
+                                $generator::TYPE_CODE_128,
+                            ) !!}</div>
+                            <div class="col-xs-2"><span>&nbsp;&nbsp;&nbsp;</span></div>
+                            <div class="col-xs-5">{!! QrCode::size(100)->generate(route('admin.purchase-return.show', $purchase_return_details->id)) !!}</div>
+                        </div>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -76,7 +79,7 @@
                                 <td class="text-center">{{ $item->purchase_cost }}</td>
                                 <td class="text-right">{{ $item->quantity }}</td>
                                 <td class="text-right">
-                                    {{ $item->purchase_cost  * $item->quantity }}
+                                    {{ $item->purchase_cost * $item->quantity }}
                                 </td>
                             </tr>
                             @php
@@ -91,7 +94,8 @@
                             <td></td>
                             <td></td>
                             <td style="text-align:right; font-weight:bold;">{{ $totalItemQuantity }}</td>
-                            <td style="text-align:right; font-weight:bold;">{{ $purchase_return_details->total_amount }}</td>
+                            <td style="text-align:right; font-weight:bold;">{{ $purchase_return_details->total_amount }}
+                            </td>
                         </tr>
                     </tfoot>
                 </table>
@@ -117,15 +121,14 @@
             <div class="buttons">
                 <div class="btn-group btn-group-justified">
                     <div class="btn-group">
-                        <a href="" data-toggle="modal"
-                            data-target="#myModal2" class="tip btn btn-primary" title="" data-original-title="Email">
+                        <a href="" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary"
+                            title="" data-original-title="Email">
                             <i class="fa fa-envelope-o"></i>
                             <span class="hidden-sm hidden-xs">Email</span>
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="" class="tip btn btn-primary"
-                            title="" data-original-title="Download as PDF">
+                        <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                             <i class="fa fa-download"></i>
                             <span class="hidden-sm hidden-xs">PDF</span>
                         </a>
@@ -138,19 +141,21 @@
                             <span class="hidden-sm hidden-xs">Edit</span>
                         </a>
                     </div> --}}
-
-                    <div class="btn-group">
-                        <a href="#" class="tip btn btn-danger" title=""onclick="var result =confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $purchase_return_details->id }}').submit();}" 
-                            data-original-title="<b>Delete</b>">
-                            <i class="fa fa-trash-o"></i>
-                            <span class="hidden-sm hidden-xs">Delete</span>
-                        </a>
-                        <form method="POST" id="delete-form-{{ $purchase_return_details->id }}"
-                            action="{{ route('admin.purchase-return.destroy', [$purchase_return_details->id]) }}">
-                            {{ csrf_field() }}
-                            <input type="hidden" name="_method" value="DELETE">
-                        </form>
-                    </div>
+                    @can('purchase-return-delete')
+                        <div class="btn-group">
+                            <a href="#" class="tip btn btn-danger"
+                                title=""onclick="var result =confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $purchase_return_details->id }}').submit();}"
+                                data-original-title="<b>Delete</b>">
+                                <i class="fa fa-trash-o"></i>
+                                <span class="hidden-sm hidden-xs">Delete</span>
+                            </a>
+                            <form method="POST" id="delete-form-{{ $purchase_return_details->id }}"
+                                action="{{ route('admin.purchase-return.destroy', [$purchase_return_details->id]) }}">
+                                {{ csrf_field() }}
+                                <input type="hidden" name="_method" value="DELETE">
+                            </form>
+                        </div>
+                    @endcan
                 </div>
             </div>
         </div>
@@ -163,7 +168,7 @@
                 responsive: true
             });
 
-           
+
         });
     </script>
     <script>

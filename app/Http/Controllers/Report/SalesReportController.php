@@ -21,6 +21,14 @@ use PDF;
 
 class SalesReportController extends Controller
 {
+     function __construct()
+    {
+        $this->middleware('permission:report-by-sale', ['only' => ['saleReport']]);
+        $this->middleware('permission:sale-report-by-product', ['only' => ['getProductReport']]);
+        $this->middleware('permission:sale-report-by-item', ['only' => ['getItem']]);
+    }
+
+
     public function index()
     {
         //

@@ -40,10 +40,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#modalResellerADD">
-                                    <i class="fa fa-plus"></i>Add Resellers </a>
-                            </li>
+                            @can('resellers-create')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#modalResellerADD">
+                                        <i class="fa fa-plus"></i>Add Resellers </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-file-excel-o"></i>Export to Excel file
@@ -78,8 +80,8 @@
                                     <div class="form-group">
                                         <label for="add_reseller">Name</label>
                                         <input type="text" class="form-control" name="name"
-                                            value="{{ request()->name }}"
-                                            id="add_reseller" placeholder="Enter Resellers Name " autocomplete="on">
+                                            value="{{ request()->name }}" id="add_reseller"
+                                            placeholder="Enter Resellers Name " autocomplete="on">
 
                                         <input type="hidden" id="reseller_id" name="reseller_id"
                                             value="{{ request()->reseller_id }}">
@@ -179,14 +181,15 @@
                                                             <i class="fa fa-file-text-o"></i> Reseller Details
                                                         </a>
                                                     </li>
-
-                                                    <li>
-                                                        <a href=""
-                                                            onClick="editResellerModal({{ $reseller->id }})"
-                                                            data-toggle="modal" data-target="#modalResellerEditForm">
-                                                            <i class="fa fa-edit"></i>Edit Reseller
-                                                        </a>
-                                                    </li>
+                                                    @can('resellers-edit')
+                                                        <li>
+                                                            <a href=""
+                                                                onClick="editResellerModal({{ $reseller->id }})"
+                                                                data-toggle="modal" data-target="#modalResellerEditForm">
+                                                                <i class="fa fa-edit"></i>Edit Reseller
+                                                            </a>
+                                                        </li>
+                                                    @endcan
                                                     <li>
                                                         <a
                                                             href="{{ route('admin.reseller.create_invoice', $reseller->id) }}">
@@ -211,23 +214,24 @@
                                                             <i class="fa fa-save"></i>Reseller Payment Out
                                                         </a>
                                                     </li>
-                                                    <li>
-                                                        <a class="" href="#"
-                                                            onclick="
+                                                    @can('resellers-delete')
+                                                        <li>
+                                                            <a class="" href="#"
+                                                                onclick="
                                                                 var result = confirm('Are you sure you want to delete this record?');
                                                                 if(result){
                                                                 event.preventDefault();
                                                                 document.getElementById('delete-form-{{ $reseller->id }}').submit();
                                                                 }">
-                                                            <i class="fa fa-trash-o"></i> Delete Reseller
-                                                        </a>
-                                                        <form method="POST" id="delete-form-{{ $reseller->id }}"
-                                                            action="{{ route('admin.resellers.destroy', [$reseller->id]) }}">
-                                                            {{ csrf_field() }}
-                                                            <input type="hidden" name="_method" value="DELETE">
-                                                        </form>
-                                                    </li>
-
+                                                                <i class="fa fa-trash-o"></i> Delete Reseller
+                                                            </a>
+                                                            <form method="POST" id="delete-form-{{ $reseller->id }}"
+                                                                action="{{ route('admin.resellers.destroy', [$reseller->id]) }}">
+                                                                {{ csrf_field() }}
+                                                                <input type="hidden" name="_method" value="DELETE">
+                                                            </form>
+                                                        </li>
+                                                    @endcan
                                                 </ul>
                                             </div>
                                         </td>
@@ -538,24 +542,17 @@
 
         function showResellerModal(resellerId) {
             $.ajax({
-                    url: '{{ URL::route('admin.resellers.show', 'resellerId') }}',
-                    type: 'GET',
-                    data: {
-                        id: resellerId,
-
-                    },
-
+                    url: "{{ url('admin/resellers') }}/" + resellerId,
+                    type: 'GET'
                 })
-
                 .done(function(data) {
-
-                    $("#reseller_details_content").html(data.html);
-                    // console.log(data);
-
+                    const html = data && data.html ? data.html : data;
+                    $("#reseller_details_content").html(html);
+                    $('#resellerModalView').modal('show'); // ensure it opens even without data-toggle
                 })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                .fail(function() {
                     alert("server not responding....");
-                })
+                });
         }
 
         $(document).ready(function() {

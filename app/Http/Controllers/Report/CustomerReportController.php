@@ -11,6 +11,10 @@ use PDF;
 
 class CustomerReportController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('permission:customer-report', ['only' => ['getCustomerReport']]);
+    }
     public function getCustomerReport()
     {
         $per_page = 100;

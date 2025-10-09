@@ -25,8 +25,10 @@
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-tasks tip"
                                 data-placement="left" title="" data-original-title="Actions"></i></a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li><a href="{{ route('admin.pos.create') }}"><i class="fa fa-plus-circle"></i> Add
-                                    Sale</a></li>
+                            @can('pos-create')
+                                <li><a href="{{ route('admin.pos.create') }}"><i class="fa fa-plus-circle"></i> Add
+                                        Sale</a></li>
+                            @endcan
                             <li><a href="#" id="excel" data-action="export_excel"><i
                                         class="fa fa-file-excel-o"></i> Export to Excel file</a></li>
                             <li class="divider"></li>
@@ -96,15 +98,15 @@
                                             data-target="#modalDetails">{{ $item->reference_no }}</td>
                                         <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
-                                            
-											@if($item->web_id==1 && $item->warehouse_id==1)
-												{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}:SaversHall
-											@elseif($item->web_id==1 && $item->warehouse_id==1)
-												{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}:EursiaSupplies
-											@else
-												{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}
-											@endif
-											</td>
+
+                                            @if ($item->web_id == 1 && $item->warehouse_id == 1)
+                                                {{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}:SaversHall
+                                            @elseif($item->web_id == 1 && $item->warehouse_id == 1)
+                                                {{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}:EursiaSupplies
+                                            @else
+                                                {{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}
+                                            @endif
+                                        </td>
                                         <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">{{ ucfirst($item->name) }}</td>
                                         <td class="text-right" onClick="posSaleDetails({{ $item->id }})"
@@ -127,7 +129,7 @@
                                                 $balance += $item->due;
                                             @endphp
                                             {{ $item->due }}</td>
-                                        
+
                                         <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
                                             <div class="text-center">
@@ -201,19 +203,23 @@
                                                         <li><a href="" data-toggle="modal"
                                                                 data-target="#myModal"><i class="fa fa-truck"></i> Add
                                                                 Delivery</a></li>
-                                                        <li><a href="" class="sledit"><i class="fa fa-edit"></i>
-                                                                Edit Sale</a>
-                                                        </li>
+                                                        @can('pos-edit')
+                                                            <li><a href="" class="sledit"><i class="fa fa-edit"></i>
+                                                                    Edit Sale</a>
+                                                            </li>
+                                                        @endcan
                                                         <li><a href="" class="email_receipt" data-id="2277"
                                                                 data-email-address=""><i class="fa fa-envelope"></i> Email
                                                                 Sale</a></li>
                                                         <li><a href=""><i class="fa fa-angle-double-left"></i>
                                                                 Return Sale</a>
                                                         </li>
-                                                        <li><a href="#" class="po" title="<b>Delete Sale</b>"
-                                                                data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href=''>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                                                rel="popover"><i class="fa fa-trash-o"></i> Delete
-                                                                Sale</a></li>
+                                                        @can('pos-delete')
+                                                            <li><a href="#" class="po" title="<b>Delete Sale</b>"
+                                                                    data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href=''>Yes I'm sure</a> <button class='btn po-close'>No</button>"
+                                                                    rel="popover"><i class="fa fa-trash-o"></i> Delete
+                                                                    Sale</a></li>
+                                                        @endcan
                                                     </ul>
                                                 </div>
                                             </div>
@@ -446,6 +452,7 @@
                     alert("server not responding....");
                 })
         }
+
         function paymentDetails(salesId) {
             // console.log(salesId);
             $.ajax({
@@ -467,6 +474,7 @@
                     alert("server not responding....");
                 })
         }
+
         function addPayment(paymentId) {
             // console.log(paymentId);
             var paid_by = document.getElementById('paid_by').value;

@@ -12,6 +12,11 @@ use PDF;
 
 class ProductSearchController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('permission:search-history', ['only' => ['searchHistory']]);
+    }
+
     public function searchHistory()
     {
         $data = SearchHistory::latest()->get();

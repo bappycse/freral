@@ -26,11 +26,13 @@
                                 data-original-title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
+                            @can('purchase-return-create')
+                             <li>
                                 <a href="{{ route('admin.purchase-return.create') }}"><i class="fa fa-plus-circle"></i>
                                     Add Return
                                 </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-file-excel-o"></i> Export to Excel file </a>
@@ -194,6 +196,7 @@
                                                             data-original-title="Return Details">
                                                             <i class="fa fa-file-text-o"></i>
                                                         </a>
+                                                        @can('purchase-return-delete')
                                                         <a href="#" class="tip" title=""
                                                             data-original-title="Delete Return"
                                                             onclick="var result =confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $return->id }}').submit();}">
@@ -204,6 +207,7 @@
                                                             {{ csrf_field() }}
                                                             <input type="hidden" name="_method" value="DELETE">
                                                         </form>
+                                                        @endcan
                                                     </div>
                                                 </td>
 

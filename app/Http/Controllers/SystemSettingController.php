@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 
 class SystemSettingController extends Controller
 {
+    function __construct()
+    {
+         $this->middleware('permission:system_settings-list|system_settings-create|system_settings-edit|system_settings-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:system_settings-create', ['only' => ['create','store']]);
+         $this->middleware('permission:system_settings-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:system_settings-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $system_settings = SystemSetting::where('id',1)->first();

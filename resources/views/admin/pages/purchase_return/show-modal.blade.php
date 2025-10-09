@@ -10,7 +10,12 @@
                 $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
             @endphp
             <div class="row" style="display: flex; align-items: center;">
-                <div class="col-xs-5">{!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_return_details->created_at)) . '-' . $purchase_return_details->id, $generator::TYPE_CODE_128,1,50) !!}</div>
+                <div class="col-xs-5">{!! $generator->getBarcode(
+                    'ORD-' . date('Ymd', strtotime($purchase_return_details->created_at)) . '-' . $purchase_return_details->id,
+                    $generator::TYPE_CODE_128,
+                    1,
+                    50,
+                ) !!}</div>
                 <div class="col-xs-5">{!! QrCode::size(100)->generate(route('admin.purchase-return.show', $purchase_return_details->id)) !!}</div>
             </div>
         </div>
@@ -21,7 +26,7 @@
 <div class="row">
     <div class="col-xs-6">
         <h3 style="margin-top:10px;">
-            {{ ucfirst( $purchase_return_details->warehouse->name )}}
+            {{ ucfirst($purchase_return_details->warehouse->name) }}
         </h3>
         <p>Email: {{ $purchase_return_details->warehouse->email }}</p>
         <p>Tel: {{ $purchase_return_details->warehouse->phone }}</p>
@@ -97,15 +102,14 @@
 <div class="buttons">
     <div class="btn-group btn-group-justified">
         <div class="btn-group">
-            <a href="" data-toggle="modal"
-                data-target="#myModal2" class="tip btn btn-primary" title="" data-original-title="Email">
+            <a href="" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary" title=""
+                data-original-title="Email">
                 <i class="fa fa-envelope-o"></i>
                 <span class="hidden-sm hidden-xs">Email</span>
             </a>
         </div>
         <div class="btn-group">
-            <a href="" class="tip btn btn-primary" title=""
-                data-original-title="Download as PDF">
+            <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                 <i class="fa fa-download"></i>
                 <span class="hidden-sm hidden-xs">PDF</span>
             </a>
@@ -119,19 +123,21 @@
             </a>
         </div> --}}
 
-        <div class="btn-group">
-            <a href="#" class="tip btn btn-danger" title=""onclick="var result =confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $purchase_return_details->id }}').submit();}" 
-                data-original-title="<b>Delete</b>">
-                <i class="fa fa-trash-o"></i>
-                <span class="hidden-sm hidden-xs">Delete</span>
-            </a>
-            <form method="POST" id="delete-form-{{ $purchase_return_details->id }}"
-                action="{{ route('admin.purchase-return.destroy', [$purchase_return_details->id]) }}">
-                {{ csrf_field() }}
-                <input type="hidden" name="_method" value="DELETE">
-            </form>
-        </div>
-
+        @can('purchase-return-delete')
+            <div class="btn-group">
+                <a href="#" class="tip btn btn-danger"
+                    title=""onclick="var result =confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $purchase_return_details->id }}').submit();}"
+                    data-original-title="<b>Delete</b>">
+                    <i class="fa fa-trash-o"></i>
+                    <span class="hidden-sm hidden-xs">Delete</span>
+                </a>
+                <form method="POST" id="delete-form-{{ $purchase_return_details->id }}"
+                    action="{{ route('admin.purchase-return.destroy', [$purchase_return_details->id]) }}">
+                    {{ csrf_field() }}
+                    <input type="hidden" name="_method" value="DELETE">
+                </form>
+            </div>
+        @endcan
     </div>
 </div>
 </div>

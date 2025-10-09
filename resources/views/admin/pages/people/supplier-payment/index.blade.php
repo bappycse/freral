@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#addSupllierModalForm">
-                                    <i class="fa fa-plus"></i>Add Supplier Payment </a>
-                            </li>
+                            @can('supplier-payment-create')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#addSupllierModalForm">
+                                        <i class="fa fa-plus"></i>Add Supplier Payment </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-file-excel-o"></i>Export to Excel file
@@ -54,7 +56,8 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="">
-                        <table id="example" class="table table-bordered table-hover table-striped reports-table dataTable">
+                        <table id="example"
+                            class="table table-bordered table-hover table-striped reports-table dataTable">
                             <thead>
                                 <tr>
                                     <th>SL</th>
@@ -79,63 +82,61 @@
                                         </td>
                                         <td class="">
                                             @if ($item->paid_by == 'CC')
-                                            {{ 'Credit Card' }} <br>
-                                            <small>Card No: {{ $item->pcc_no }}</small><br>
-                                            <small>Holder Name: {{ $item->pcc_holder }}</small><br>
-                                            <small>Phone: {{ $item->phone }}</small><br>
-
-                                            @elseif( $item->paid_by == 'Bkash' || $item->paid_by == 'Nagad' || $item->paid_by == 'Rocket' )
-                                            {{ $item->paid_by }} <br>
-                                            <small>({{ $item->mobile_banking }})</small><br>
-
-                                            @elseif(  $item->paid_by == 'Cheque'  )
-                                            {{ $item->paid_by }} <br>
-                                            <small>({{ $item->cheque_no }})</small><br>
-
+                                                {{ 'Credit Card' }} <br>
+                                                <small>Card No: {{ $item->pcc_no }}</small><br>
+                                                <small>Holder Name: {{ $item->pcc_holder }}</small><br>
+                                                <small>Phone: {{ $item->phone }}</small><br>
+                                            @elseif($item->paid_by == 'Bkash' || $item->paid_by == 'Nagad' || $item->paid_by == 'Rocket')
+                                                {{ $item->paid_by }} <br>
+                                                <small>({{ $item->mobile_banking }})</small><br>
+                                            @elseif($item->paid_by == 'Cheque')
+                                                {{ $item->paid_by }} <br>
+                                                <small>({{ $item->cheque_no }})</small><br>
                                             @else
                                                 {{ $item->paid_by }}
-                                            
                                             @endif
-                                            
+
                                         </td>
                                         <td class="">{!! $item->note !!}</td>
                                         <td class="">
                                             <div class="btn-group text-left">
                                                 <button type="button"
                                                     class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                    data-toggle="dropdown">Actions <span
-                                                        class="caret"></span></button>
+                                                    data-toggle="dropdown">Actions <span class="caret"></span></button>
                                                 <ul class="dropdown-menu pull-right" role="menu">
                                                     <li>
-                                                        <a href="{{ route('admin.supplier.details', $item->supplier_id) }}">
+                                                        <a
+                                                            href="{{ route('admin.supplier.details', $item->supplier_id) }}">
                                                             <i class="fa fa-file-text-o"></i>Supplier Details
                                                         </a>
                                                     </li>
                                                     @if (!$item->purchase_id)
-                                                    <li>
-                                                        <a href="" onclick="editSupplier({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalEditSupplier"
-                                                            class="tip" data-original-title="Edit Supplier"> <i
-                                                                class="fa fa-edit"> Edit Supplier Payment</i></a>
-                                                    </li>
+                                                        <li>
+                                                            <a href="" onclick="editSupplier({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalEditSupplier"
+                                                                class="tip" data-original-title="Edit Supplier"> <i
+                                                                    class="fa fa-edit"> Edit Supplier Payment</i></a>
+                                                        </li>
                                                     @endif
-                                                    <li>
-                                                        <a class="" href="#" onclick="
+                                                    @can('supplier-payment-delete')
+                                                        <li>
+                                                            <a class="" href="#"
+                                                                onclick="
                                                                 var result = confirm('Are you sure you want to delete this record?');
                                                                 
                                                                 if(result){
                                                                     event.preventDefault();
                                                                     document.getElementById('delete-form-{{ $item->id }}').submit();
                                                                 }">
-                                                            <i class="fa fa-trash-o"> Supplier Payment Delete</i>
-                                                        </a>
-                                                        <form method="POST" id="delete-form-{{ $item->id }}"
-                                                            action="{{ route('admin.supplier-payment.destroy', [$item->id]) }}">
-                                                            {{ csrf_field() }}
-                                                            <input type="hidden" name="_method" value="DELETE">
-                                                        </form>
-                                                    </li>
-
+                                                                <i class="fa fa-trash-o"> Supplier Payment Delete</i>
+                                                            </a>
+                                                            <form method="POST" id="delete-form-{{ $item->id }}"
+                                                                action="{{ route('admin.supplier-payment.destroy', [$item->id]) }}">
+                                                                {{ csrf_field() }}
+                                                                <input type="hidden" name="_method" value="DELETE">
+                                                            </form>
+                                                        </li>
+                                                    @endcan
                                                 </ul>
                                             </div>
                                         </td>
@@ -179,25 +180,26 @@
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="amount">Amount</label>
-                                    <input type="text" name="amount" id="amount" class="form-control validate" required>
+                                    <input type="text" name="amount" id="amount" class="form-control validate"
+                                        required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="date">Payment Date</label>
                                     <input type="date" name="date" id="date" class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="payment_type">Payment Type</label>
-                                    <select name="paid_by" id="paid_by" class="form-control"
-                                    onchange="payingBy()">
-                                    <option value="cash">Cash</option>
-                                    <option value="Bkash">Bkash</option>
-                                    <option value="Nagad">Nagad</option>
-                                    <option value="Rocket">Rocket</option>
-                                    <option value="gift_card">Gift Card</option>
-                                    <option value="CC">Credit Card</option>
-                                    <option value="Cheque">Cheque</option>
-                                    <option value="other">Other</option>
-                                </select>
+                                    <label data-error="wrong" data-success="right" for="payment_type">Payment
+                                        Type</label>
+                                    <select name="paid_by" id="paid_by" class="form-control" onchange="payingBy()">
+                                        <option value="cash">Cash</option>
+                                        <option value="Bkash">Bkash</option>
+                                        <option value="Nagad">Nagad</option>
+                                        <option value="Rocket">Rocket</option>
+                                        <option value="gift_card">Gift Card</option>
+                                        <option value="CC">Credit Card</option>
+                                        <option value="Cheque">Cheque</option>
+                                        <option value="other">Other</option>
+                                    </select>
                                 </div>
                                 <span id="credit_card"></span>
                                 <div class="md-form mb-4">
@@ -205,10 +207,11 @@
                                     <input type="text" name="comment" id="comment" class="form-control validate">
                                 </div>
 
-                                
-                    <div class="modal-footer">
-                        <input type="submit" name="add_supplier" value="Add Supplier" class="btn btn-primary">
-                    </div>
+
+                                <div class="modal-footer">
+                                    <input type="submit" name="add_supplier" value="Add Supplier"
+                                        class="btn btn-primary">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -347,24 +350,24 @@
                                             </div>
                                         </div>
                                     </div>`;
-                                    $("#payment_method").hide();
-                                    $("#credit_card").html(ht);
-            } else if(paid_by == 'Cheque'){
+                $("#payment_method").hide();
+                $("#credit_card").html(ht);
+            } else if (paid_by == 'Cheque') {
                 ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>   
                 <input name="cheque_no" type="number" id="cheque_no" class="form-control cheque_no" required placeholder="Enter Cheque Number">
                             </div>`;
-                            $("#credit_card").html(ht);
-            }else if(paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket'){
+                $("#credit_card").html(ht);
+            } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
                 ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>   
                 <input name="mobile_banking" type="number" id="mobile_banking" class="form-control" required placeholder="Enter Transaction Number">
                             </div>`;
-                            $("#credit_card").html(ht);
-            }else{
+                $("#credit_card").html(ht);
+            } else {
                 ht = '';
                 $("#credit_card").html(ht);
             }
         }
-        
+
         function editPayingBy() {
             var paid_by = document.getElementById('edit_paid_by').value;
             // alert(paid_by);
@@ -396,13 +399,13 @@
                 ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>   
                 <input name="cheque_no" type="number" id="cheque_no" class="form-control cheque_no" value="" required placeholder="Enter Cheque Number">
                             </div>`;
-                            $("#edit_payment_method").hide();
+                $("#edit_payment_method").hide();
                 $("#edit_credit_card").html(ht);
             } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
                 ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>   
                 <input name="mobile_banking" type="number" id="mobile_banking" class="form-control" value="" required placeholder="Enter Transaction Number">
                             </div>`;
-                            $("#edit_payment_method").hide();
+                $("#edit_payment_method").hide();
                 $("#edit_credit_card").html(ht);
             } else {
                 ht = '';
@@ -410,13 +413,11 @@
                 $("#edit_credit_card").html(ht);
             }
         }
-        
+
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true
             });
         });
-        
     </script>
-
 @endpush

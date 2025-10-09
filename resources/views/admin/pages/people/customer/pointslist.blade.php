@@ -25,10 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#modalCustomerADD">
-                                    <i class="fa fa-plus"></i>Add Customers </a>
-                            </li>
+                            @can('customers-create')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#modalCustomerADD">
+                                        <i class="fa fa-plus"></i>Add Customers </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-file-excel-o"></i>Export to Excel file
@@ -67,7 +69,7 @@
                                     {{-- <th>Price Group</th>
                                     <th>Customer Group</th>
                                     <th>Vat Number</th>
-                                    <th>GST Number</th>--}}
+                                    <th>GST Number</th> --}}
                                     <th>Order Id</th>
                                     <th>Earned Points</th>
                                     <th>Used Points</th>
@@ -81,44 +83,55 @@
                                         <td class="">
                                             {{ $loop->iteration }}
                                         </td>
-                                        <td onClick="showCustomerModal({{ $points_data->customers->id }})" data-toggle="modal"
-                                            data-target="#customerModalView" tabindex="-1">
-                                            <span onClick="showCustomerModal({{ $points_data->customers->id }})" data-toggle="modal"
-                                                data-target="#customerModalView" class="row_status label label-primary">{{ $points_data->customers->name }}</span>
+                                        <td onClick="showCustomerModal({{ $points_data->customers->id }})"
+                                            data-toggle="modal" data-target="#customerModalView" tabindex="-1">
+                                            <span onClick="showCustomerModal({{ $points_data->customers->id }})"
+                                                data-toggle="modal" data-target="#customerModalView"
+                                                class="row_status label label-primary">{{ $points_data->customers->name }}</span>
                                         </td>
-                                        <td onClick="showCustomerModal({{ $points_data->customers->id }})" data-toggle="modal"
-                                            data-target="#customerModalView" tabindex="-1">
-                                            <span onClick="showCustomerModal({{ $points_data->customers->id }})" data-toggle="modal"
-                                                data-target="#customerModalView" class="row_status label label-primary">{{ $points_data->customers->email }}</span>
+                                        <td onClick="showCustomerModal({{ $points_data->customers->id }})"
+                                            data-toggle="modal" data-target="#customerModalView" tabindex="-1">
+                                            <span onClick="showCustomerModal({{ $points_data->customers->id }})"
+                                                data-toggle="modal" data-target="#customerModalView"
+                                                class="row_status label label-primary">{{ $points_data->customers->email }}</span>
                                         </td>
-                                        <td onClick="showCustomerModal({{ $points_data->customers->id }})" data-toggle="modal"
-                                            data-target="#customerModalView" tabindex="-1">{{ $points_data->customers->phone }}</td>
+                                        <td onClick="showCustomerModal({{ $points_data->customers->id }})"
+                                            data-toggle="modal" data-target="#customerModalView" tabindex="-1">
+                                            {{ $points_data->customers->phone }}</td>
                                         {{-- <td class="">Retailer</td>
                                         <td class="">Gold</td>
                                         <td class="">12345</td>
-                                        <td class="">54321</td>--}}
+                                        <td class="">54321</td> --}}
                                         <td onClick="saleDetails({{ $points_data->product_orders_id }})" data-toggle="modal"
                                             data-target="#modalDetails">
                                             @php
-                                            $extrastr = $points_data->product_orders_id;
-                                            if (strlen($points_data->product_orders_id) < 6) {
-                                                $extrastr = substr('000000', 0, floor(6 - strlen($points_data->product_orders_id)));
-                                        } @endphp
-                                       <span class="row_status label label-success" onClick="saleDetails({{ $points_data->product_orders_id }})" data-toggle="modal"
-                                        data-target="#modalDetails"> ORD-{{ date('Ymd', strtotime($points_data->product_orders->order_date)) . '-' . $extrastr . $points_data->product_orders_id }}</span>
+                                                $extrastr = $points_data->product_orders_id;
+                                                if (strlen($points_data->product_orders_id) < 6) {
+                                                    $extrastr = substr(
+                                                        '000000',
+                                                        0,
+                                                        floor(6 - strlen($points_data->product_orders_id)),
+                                                    );
+                                            } @endphp
+                                            <span class="row_status label label-success"
+                                                onClick="saleDetails({{ $points_data->product_orders_id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                ORD-{{ date('Ymd', strtotime($points_data->product_orders->order_date ?? '54654654654')) . '-' . $extrastr . $points_data->product_orders_id }}</span>
 
                                         </td>
-                                        <td class="">{{$points_data->earned_point}}</td>
-                                        <td class="">{{$points_data->used_point}}</td>
+                                        <td class="">{{ $points_data->earned_point }}</td>
+                                        <td class="">{{ $points_data->used_point }}</td>
                                         <td class="text-center">
                                             @if ($points_data->customers->status == 0)
-                                                <span onclick="getCustomerID({{ $points_data->customers->id }})" data-toggle="modal"
-                                                    data-target="#activeModal" class="row_status label label-danger">
+                                                <span onclick="getCustomerID({{ $points_data->customers->id }})"
+                                                    data-toggle="modal" data-target="#activeModal"
+                                                    class="row_status label label-danger">
                                                     <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
                                                 </span>
                                             @elseif ($points_data->customers->status == 1)
-                                                <span onclick="getCustomerID({{ $points_data->customers->id }})" data-toggle="modal"
-                                                    data-target="#deactiveModal" class="row_status label label-success">
+                                                <span onclick="getCustomerID({{ $points_data->customers->id }})"
+                                                    data-toggle="modal" data-target="#deactiveModal"
+                                                    class="row_status label label-success">
                                                     <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
                                                 </span>
                                             @endif
@@ -130,34 +143,39 @@
                                                     data-toggle="dropdown">Actions <span class="caret"></span></button>
                                                 <ul class="dropdown-menu pull-right" role="menu">
                                                     <li>
-                                                        <a href="{{ route('admin.customer.details', $points_data->customers->id) }}">
+                                                        <a
+                                                            href="{{ route('admin.customer.details', $points_data->customers->id) }}">
                                                             <i class="fa fa-file-text-o"></i> Customer Details
                                                         </a>
                                                     </li>
-
-                                                    <li>
-                                                        <a href="" onClick="editCustomerModal({{ $points_data->customers->id }})"
-                                                            data-toggle="modal" data-target="#modalCustomerEditForm">
-                                                            <i class="fa fa-edit"></i>Edit Customer
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a class="" href="#"
-                                                            onclick="
+                                                    @can('customers-edit')
+                                                        <li>
+                                                            <a href=""
+                                                                onClick="editCustomerModal({{ $points_data->customers->id }})"
+                                                                data-toggle="modal" data-target="#modalCustomerEditForm">
+                                                                <i class="fa fa-edit"></i>Edit Customer
+                                                            </a>
+                                                        </li>
+                                                    @endcan
+                                                    @can('customers-delete')
+                                                        <li>
+                                                            <a class="" href="#"
+                                                                onclick="
                                                                 var result = confirm('Are you sure you want to delete this record?');
                                                                 if(result){
                                                                 event.preventDefault();
                                                                 document.getElementById('delete-form-{{ $points_data->customers->id }}').submit();
                                                                 }">
-                                                            <i class="fa fa-trash-o"></i> Delete Customer
-                                                        </a>
-                                                        <form method="POST" id="delete-form-{{ $points_data->customers->id }}"
-                                                            action="{{ route('admin.customers.destroy', [$points_data->customers->id]) }}">
-                                                            {{ csrf_field() }}
-                                                            <input type="hidden" name="_method" value="DELETE">
-                                                        </form>
-                                                    </li>
-
+                                                                <i class="fa fa-trash-o"></i> Delete Customer
+                                                            </a>
+                                                            <form method="POST"
+                                                                id="delete-form-{{ $points_data->customers->id }}"
+                                                                action="{{ route('admin.customers.destroy', [$points_data->customers->id]) }}">
+                                                                {{ csrf_field() }}
+                                                                <input type="hidden" name="_method" value="DELETE">
+                                                            </form>
+                                                        </li>
+                                                    @endcan
                                                 </ul>
                                             </div>
                                         </td>
@@ -335,65 +353,65 @@
 
     </div>
     <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.customer.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="customer_id" id="deactive_customer_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to deactivate the customer?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="0"  checked> Yes
-                        </label>
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.customer.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="customer_id" id="deactive_customer_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to deactivate the customer?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Deactivate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
-<div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Active</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.customer.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="customer_id" id="active_customer_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to activate the customer?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="1"  checked> Yes
-                        </label>
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.customer.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="customer_id" id="active_customer_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the customer?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Activate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
     {{-- End Show Modal --}}
 @endsection
 @push('scripts')

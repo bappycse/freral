@@ -25,11 +25,12 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-
-                            <li>
-                                <a href="{{ route('admin.combo-products.create') }}">
-                                    <i class="fa fa-plus"></i> Add Combo Products </a>
-                            </li>
+                            @can('combo-products-create')
+                                <li>
+                                    <a href="{{ route('admin.combo-products.create') }}">
+                                        <i class="fa fa-plus"></i> Add Combo Products </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="{{ route('admin.product.product_excel_by_combo') }}" target="_blank">
                                     <i class="fa fa-file-excel-o"></i> Export to
@@ -137,250 +138,254 @@
                                             data-toggle="modal" data-target="#modalDetails">
                                             @foreach ($product->categories as $item)
                                                 @if ($loop->index == 2)
-                                                @break
+                                                    @break
+                                                @endif
+                                                <span class="label label-info">{{ $item->name }}</span><br>
+                                            @endforeach
+                                        </td>
+                                        <td class="text-center" onClick="comboProductDetails({{ $product->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            @php
+                                                $group_product_id = \App\Models\GroupProduct::where(
+                                                    'group_product_id',
+                                                    $product->id,
+                                                )
+                                                    ->pluck('product_id')
+                                                    ->toArray();
+                                                $data['min_price'] = \App\Models\ProductPrice::whereIn(
+                                                    'product_id',
+                                                    $group_product_id,
+                                                )->min('price');
+                                                $data['max_price'] = \App\Models\ProductPrice::whereIn(
+                                                    'product_id',
+                                                    $group_product_id,
+                                                )->max('price');
+
+                                            @endphp
+                                            <strong> {{ $data['min_price'] }} </strong> -
+                                            <strong>{{ $data['max_price'] }}</strong>
+                                        </td>
+
+                                        <td class="text-center">
+                                            @if ($product->status == 1)
+                                                <span class="label label-info">Published</span>
+                                            @else
+                                                <span class="label label-warning">Unpublish</span>
                                             @endif
-                                            <span class="label label-info">{{ $item->name }}</span><br>
-                                        @endforeach
-                                    </td>
-                                    <td class="text-center" onClick="comboProductDetails({{ $product->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        @php
-                                            $group_product_id = \App\Models\GroupProduct::where(
-                                                'group_product_id',
-                                                $product->id,
-                                            )
-                                                ->pluck('product_id')
-                                                ->toArray();
-                                            $data['min_price'] = \App\Models\ProductPrice::whereIn(
-                                                'product_id',
-                                                $group_product_id,
-                                            )->min('price');
-                                            $data['max_price'] = \App\Models\ProductPrice::whereIn(
-                                                'product_id',
-                                                $group_product_id,
-                                            )->max('price');
-
-                                        @endphp
-                                        <strong> {{ $data['min_price'] }} </strong> -
-                                        <strong>{{ $data['max_price'] }}</strong>
-                                    </td>
-
-                                    <td class="text-center">
-                                        @if ($product->status == 1)
-                                            <span class="label label-info">Published</span>
-                                        @else
-                                            <span class="label label-warning">Unpublish</span>
-                                        @endif
-                                    </td>
-                                    <td class="text-center">
-                                        @if ($product->status_2 == 1)
-                                            <span class="label label-info">Published</span>
-                                        @else
-                                            <span class="label label-warning">Unpublish</span>
-                                        @endif
-                                    </td>
-                                    <td class="">
-                                        <div class="text-center">
-                                            <div class="text-left btn-group">
-                                                <button type="button"
-                                                    class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                    data-toggle="dropdown">Actions <span
-                                                        class="caret"></span></button>
-                                                <ul class="dropdown-menu pull-right" role="menu">
-                                                    <li>
-                                                        <a
-                                                            href="{{ route('admin.combo-products.show', $product->id) }}"><i
-                                                                class="fa fa-file-text"></i>Product Details
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('admin.combo-products.edit', $product->id) }}"
-                                                            class="tip" data-original-title="Edit Product"><i
-                                                                class="fa fa-edit"></i>Edit Product
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        @if ($product->status == 0)
+                                        </td>
+                                        <td class="text-center">
+                                            @if ($product->status_2 == 1)
+                                                <span class="label label-info">Published</span>
+                                            @else
+                                                <span class="label label-warning">Unpublish</span>
+                                            @endif
+                                        </td>
+                                        <td class="">
+                                            <div class="text-center">
+                                                <div class="text-left btn-group">
+                                                    <button type="button"
+                                                        class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                        data-toggle="dropdown">Actions <span
+                                                            class="caret"></span></button>
+                                                    <ul class="dropdown-menu pull-right" role="menu">
+                                                        <li>
                                                             <a
-                                                                href="{{ route('admin.product.publishcombo', $product->id) }}">
-                                                                <i class="fa fa-toggle-off"></i> Publish
+                                                                href="{{ route('admin.combo-products.show', $product->id) }}"><i
+                                                                    class="fa fa-file-text"></i>Product Details
                                                             </a>
-                                                        @else
-                                                            <a
-                                                                href="{{ route('admin.product.unpublishcombo', $product->id) }}">
-                                                                <i class="fa fa-toggle-on"></i> UnPublish
+                                                        </li>
+                                                        @can('combo-products-edit')
+                                                        <li>
+                                                            <a href="{{ route('admin.combo-products.edit', $product->id) }}"
+                                                                class="tip" data-original-title="Edit Product"><i
+                                                                    class="fa fa-edit"></i>Edit Product
                                                             </a>
-                                                        @endif
-                                                    </li>
-                                                    <li>
-                                                        @if ($product->status_2 == 0)
-                                                            <a
-                                                                href="{{ route('admin.product.publishcombo.eurasia', $product->id) }}">
-                                                                <i class="fa fa-toggle-off"></i>
-                                                                Publish<small>(Eurasia)</small>
-                                                            </a>
-                                                        @else
-                                                            <a
-                                                                href="{{ route('admin.product.unpublishcombo.eurasia', $product->id) }}">
-                                                                <i class="fa fa-toggle-on"></i>
-                                                                UnPublish<small>(Eurasia)</small>
-                                                            </a>
-                                                        @endif
-                                                    </li>
-                                                    <li>
-                                                        <a class="" href="#"
-                                                            onclick="
+                                                        </li>
+                                                        @endcan
+                                                        <li>
+                                                            @if ($product->status == 0)
+                                                                <a
+                                                                    href="{{ route('admin.product.publishcombo', $product->id) }}">
+                                                                    <i class="fa fa-toggle-off"></i> Publish
+                                                                </a>
+                                                            @else
+                                                                <a
+                                                                    href="{{ route('admin.product.unpublishcombo', $product->id) }}">
+                                                                    <i class="fa fa-toggle-on"></i> UnPublish
+                                                                </a>
+                                                            @endif
+                                                        </li>
+                                                        <li>
+                                                            @if ($product->status_2 == 0)
+                                                                <a
+                                                                    href="{{ route('admin.product.publishcombo.eurasia', $product->id) }}">
+                                                                    <i class="fa fa-toggle-off"></i>
+                                                                    Publish<small>(Eurasia)</small>
+                                                                </a>
+                                                            @else
+                                                                <a
+                                                                    href="{{ route('admin.product.unpublishcombo.eurasia', $product->id) }}">
+                                                                    <i class="fa fa-toggle-on"></i>
+                                                                    UnPublish<small>(Eurasia)</small>
+                                                                </a>
+                                                            @endif
+                                                        </li>
+                                                        @can('combo-products-delete')
+                                                            <li>
+                                                                <a class="" href="#"
+                                                                    onclick="
                                                                     var result = confirm('Are you sure you want to delete this record?');
                                                                     if(result){
                                                                     event.preventDefault();
                                                                     document.getElementById('delete-form-{{ $product->id }}').submit();
                                                                     }">
-                                                            <i class="fa fa-trash-o"></i>Delete Product
-                                                        </a>
-                                                        <form method="POST" id="delete-form-{{ $product->id }}"
-                                                            action="{{ route('admin.group-products.destroy', [$product->id]) }}">
-                                                            {{ csrf_field() }}
-                                                            <input type="hidden" name="_method" value="DELETE">
-                                                        </form>
-                                                    </li>
-                                                </ul>
+                                                                    <i class="fa fa-trash-o"></i>Delete Product
+                                                                </a>
+                                                                <form method="POST" id="delete-form-{{ $product->id }}"
+                                                                    action="{{ route('admin.group-products.destroy', [$product->id]) }}">
+                                                                    {{ csrf_field() }}
+                                                                    <input type="hidden" name="_method" value="DELETE">
+                                                                </form>
+                                                            </li>
+                                                        @endcan
+                                                    </ul>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
 
-                    </table>
-                    <div class="row">
-                        <div class="col-sm-6 col-md-6"></div>
-                        <div class="text-right col-sm-6 col-md-6"> {{ $products->links() }}</div>
+                        </table>
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6"></div>
+                            <div class="text-right col-sm-6 col-md-6"> {{ $products->links() }}</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
-<div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-                <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                    onclick="window.print();">
-                    <i class="fa fa-print"></i> Print </button>
-                <h4 class="modal-title" id="myModalLabel">Group Product Details</h4>
-            </div>
-            <div class="modal-body">
+    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();">
+                        <i class="fa fa-print"></i> Print </button>
+                    <h4 class="modal-title" id="myModalLabel">Group Product Details</h4>
+                </div>
+                <div class="modal-body">
 
-                <span id="details_content"></span>
+                    <span id="details_content"></span>
 
 
-                <script type="text/javascript">
-                    $(document).ready(function() {
-                        $('.tip').tooltip();
-                    });
-                </script>
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
             </div>
         </div>
     </div>
-</div>
 @endsection
 @push('scripts')
-<script>
-    function comboProductDetails(gProductId) {
-        console.log(gProductId);
-        $.ajax({
-                url: '{{ URL::route('admin.combo.modal') }}',
-                type: 'GET',
-                data: {
-                    id: gProductId
-                },
-
-            })
-
-            .done(function(data) {
-
-                $("#details_content").html(data.html);
-                // console.log(data);
-
-            })
-            .fail(function(jqXHR, ajaxOptions, thrownError) {
-                alert("server not responding....");
-            })
-    };
-
-    $("#keyword").autocomplete({
-
-        minLength: 2,
-        source: function(request, response) {
-
+    <script>
+        function comboProductDetails(gProductId) {
+            console.log(gProductId);
             $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.product.search_combo_product') }}',
-                data: {
-                    term: request.term
-                },
-                success: response,
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
-        },
+                    url: '{{ URL::route('admin.combo.modal') }}',
+                    type: 'GET',
+                    data: {
+                        id: gProductId
+                    },
 
-        // response: function(event, ui){
-        // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
-        // },
-        //minLength: 2,
-        autoFocus: true,
-        open: function(event) {},
-        close: function() {},
-        focus: function(event, ui) {
+                })
 
-        },
-        open: function() {
-            //
-        },
-        select: function(event, ui) {
-            var keyword = ui.item.value;
-            $('#keyword').val(keyword);
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        };
+
+        $("#keyword").autocomplete({
+
+            minLength: 2,
+            source: function(request, response) {
+
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_combo_product') }}',
+                    data: {
+                        term: request.term
+                    },
+                    success: response,
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+
+            },
+            open: function() {
+                //
+            },
+            select: function(event, ui) {
+                var keyword = ui.item.value;
+                $('#keyword').val(keyword);
+                $('#filter-form').submit();
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.products.index') }}',
+                    data: {
+                        keyword: keyword
+                    },
+                    success: function(response) {
+                        $('#tbody').html(response.html);
+
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            }
+        });
+
+        function getProductsByFilter() {
             $('#filter-form').submit();
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.products.index') }}',
-                data: {
-                    keyword: keyword
-                },
-                success: function(response) {
-                    $('#tbody').html(response.html);
-
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
-
         }
-    });
 
-    function getProductsByFilter() {
-        $('#filter-form').submit();
-    }
+        // function set_null() {
+        document.getElementById("add_item").value = "";
+        // }
 
-    // function set_null() {
-    document.getElementById("add_item").value = "";
-    // }
-
-    $(document).ready(function() {
-        // var table = $('#example').DataTable({
-        //     responsive: true
-        // });
+        $(document).ready(function() {
+            // var table = $('#example').DataTable({
+            //     responsive: true
+            // });
 
 
-    });
-</script>
-<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+        });
+    </script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

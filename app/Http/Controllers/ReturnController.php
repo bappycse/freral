@@ -24,10 +24,14 @@ class ReturnController extends Controller
 {
     function __construct()
     {
+        // Middleware permissions for returns
         $this->middleware('permission:returns-list|returns-create|returns-edit|returns-delete', ['only' => ['index', 'show']]);
         $this->middleware('permission:returns-create', ['only' => ['create', 'store']]);
         $this->middleware('permission:returns-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:returns-delete', ['only' => ['destroy']]);
+
+        // Middleware permissions for return single product
+        $this->middleware('permission:return-product', ['only' => ['return_product']]);
     }
     public function index(Request $request)
     {
@@ -295,7 +299,7 @@ class ReturnController extends Controller
 
             DB::commit();
             $request->session()->forget('product_order_data');
-            return redirect()->route('admin.sales.index')->with('success', 'Product Return Processed Successfully!');
+            return redirect()->route('admin.return.index')->with('success', 'Product Return Processed Successfully!');
 
         } catch (\Illuminate\Validation\ValidationException $e) {
 			DB::rollBack();

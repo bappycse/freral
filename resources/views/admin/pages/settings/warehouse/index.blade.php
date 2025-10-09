@@ -25,21 +25,25 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#addWareHouseModalForm">
-                                    <i class="fa fa-plus"></i> Add Warehouse </a>
-                            </li>
+                            @can('warehouses-create')
+                                <li>
+                                    <a href="#" data-toggle="modal" data-target="#addWareHouseModalForm">
+                                        <i class="fa fa-plus"></i> Add Warehouse </a>
+                                </li>
+                            @endcan
                             <li>
                                 <a href="#" id="excel" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
                                     Excel file </a>
                             </li>
                             <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Warehouse </a>
-                            </li>
+                            @can('warehouses-delete')
+                                <li>
+                                    <a href="#" id="delete" data-action="delete">
+                                        <i class="fa fa-trash-o"></i> Delete
+                                        Warehouse </a>
+                                </li>
+                            @endcan
                         </ul>
                     </li>
                 </ul>
@@ -100,11 +104,12 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" onclick="editWarehouseModal({{ $warehouse->id }})"
-                                                    data-toggle="modal" data-target="#editWareHouseModalForm" class="tip"
-                                                    data-original-title="Edit Warehouse"><i class="fa fa-edit"></i>
-                                                </a>
-
+                                                @can('warehouses-edit')
+                                                    <a href="" onclick="editWarehouseModal({{ $warehouse->id }})"
+                                                        data-toggle="modal" data-target="#editWareHouseModalForm" class="tip"
+                                                        data-original-title="Edit Warehouse"><i class="fa fa-edit"></i>
+                                                    </a>
+                                                @endcan
                                                 {{-- <a class="" href="#" onclick="
                                                 var result = confirm('Are you sure you want to delete this record?');
                                                 if(result){
@@ -218,65 +223,65 @@
     </div>
     {{-- End Edit Modal --}}
     <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.warehouse.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="warehouse_id" id="deactive_warehouse_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to deactivate the warehouse?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="0"  checked> Yes
-                        </label>
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.warehouse.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="warehouse_id" id="deactive_warehouse_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to deactivate the warehouse?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Deactivate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
-<div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Active</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.warehouse.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="warehouse_id" id="active_warehouse_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to activate the warehouse?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="1"  checked> Yes
-                        </label>
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.warehouse.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="warehouse_id" id="active_warehouse_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the warehouse?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Activate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
 @endsection
 
 @push('scripts')
@@ -302,6 +307,7 @@
                     alert("server not responding....");
                 })
         }
+
         function getWarehouseID(warehouseID) {
             // console.log(warehouseID);
             $('#deactive_warehouse_id').val(warehouseID);

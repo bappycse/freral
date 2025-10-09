@@ -9,33 +9,12 @@ class PermissionTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
-        // $permissions = [
-        //     'role-list',
-        //     'role-create',
-        //     'role-edit',
-        //     'role-delete',
-        //     'user-list',
-        //     'user-create',
-        //     'user-edit',
-        //     'user-delete',
-        //     'blog-list',
-        //     'blog-create',
-        //     'blog-edit',
-        //     'blog-delete'
-        // ];
-
-        // foreach ($permissions as $permission) {
-        //     Permission::create(['name' => $permission]);
-        // }
-
         $permissions = [
 
-            //Role 
+            //Role
             [
                 'group_name' => 'role',
                 'permissions' => [
@@ -46,7 +25,7 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //user 
+            //user
             [
                 'group_name' => 'user',
                 'permissions' => [
@@ -56,18 +35,21 @@ class PermissionTableSeeder extends Seeder
                     'user-delete',
                 ]
             ],
-            //customers 
+
+            //customers
             [
                 'group_name' => 'customers',
                 'permissions' => [
                     'customers-list',
                     'customers-create',
                     'customers-edit',
-                    'customers-delete'
+                    'customers-delete',
+                    'customer-points'
                 ]
             ],
-             //suppliers 
-             [
+
+            //suppliers
+            [
                 'group_name' => 'suppliers',
                 'permissions' => [
                     'suppliers-list',
@@ -76,17 +58,29 @@ class PermissionTableSeeder extends Seeder
                     'suppliers-delete'
                 ]
             ],
-            //delivery 
+            //resellers
+            [
+                'group_name' => 'resellers',
+                'permissions' => [
+                    'resellers-list',
+                    'resellers-create',
+                    'resellers-edit',
+                    'resellers-delete'
+                ]
+            ],
+            //delivery
             [
                 'group_name' => 'delivery',
                 'permissions' => [
                     'delivery-list',
                     'delivery-create',
                     'delivery-edit',
-                    'delivery-delete'
+                    'delivery-delete',
+                    'status'
                 ]
             ],
-            //calendar 
+
+            //calendar
             [
                 'group_name' => 'calendar',
                 'permissions' => [
@@ -96,7 +90,8 @@ class PermissionTableSeeder extends Seeder
                     'calendar-delete'
                 ]
             ],
-            //quotations 
+
+            //quotations
             [
                 'group_name' => 'quotations',
                 'permissions' => [
@@ -106,7 +101,8 @@ class PermissionTableSeeder extends Seeder
                     'quotations-delete'
                 ]
             ],
-            //transfer 
+
+            //transfer
             [
                 'group_name' => 'transfer',
                 'permissions' => [
@@ -116,7 +112,8 @@ class PermissionTableSeeder extends Seeder
                     'transfer-delete'
                 ]
             ],
-            //brands 
+
+            //brands
             [
                 'group_name' => 'brands',
                 'permissions' => [
@@ -126,7 +123,8 @@ class PermissionTableSeeder extends Seeder
                     'brands-delete'
                 ]
             ],
-            //categories 
+
+            //categories
             [
                 'group_name' => 'categories',
                 'permissions' => [
@@ -137,7 +135,51 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //warehouses 
+            //slider categories
+            [
+                'group_name' => 'slider-categories',
+                'permissions' => [
+                    'slider-categories-list',
+                    'slider-categories-create',
+                    'slider-categories-edit',
+                    'slider-categories-delete'
+                ]
+            ],
+
+            //promo categories
+            [
+                'group_name' => 'promo-categories',
+                'permissions' => [
+                    'promo-categories-list',
+                    'promo-categories-create',
+                    'promo-categories-edit',
+                    'promo-categories-delete'
+                ]
+            ],
+
+            //special categories
+            [
+                'group_name' => 'special-categories',
+                'permissions' => [
+                    'special-categories-list',
+                    'special-categories-create',
+                    'special-categories-edit',
+                    'special-categories-delete'
+                ]
+            ],
+
+            //home categories
+            [
+                'group_name' => 'home-categories',
+                'permissions' => [
+                    'home-categories-list',
+                    'home-categories-create',
+                    'home-categories-edit',
+                    'home-categories-delete'
+                ]
+            ],
+
+            //warehouses
             [
                 'group_name' => 'warehouses',
                 'permissions' => [
@@ -147,17 +189,20 @@ class PermissionTableSeeder extends Seeder
                     'warehouses-delete'
                 ]
             ],
-            //sitesettings 
+
+            //sitesettings
             [
                 'group_name' => 'sitesettings',
                 'permissions' => [
                     'sitesettings-list',
                     'sitesettings-create',
                     'sitesettings-edit',
-                    'sitesettings-delete'
+                    'sitesettings-delete',
+                    'site-update'
                 ]
             ],
-            //logo 
+
+            //logo
             [
                 'group_name' => 'logo',
                 'permissions' => [
@@ -167,7 +212,8 @@ class PermissionTableSeeder extends Seeder
                     'logo-delete'
                 ]
             ],
-            //promo 
+
+            //promo
             [
                 'group_name' => 'promo',
                 'permissions' => [
@@ -177,7 +223,8 @@ class PermissionTableSeeder extends Seeder
                     'promo-delete'
                 ]
             ],
-            //expense_categories 
+
+            //expense_categories
             [
                 'group_name' => 'expense_categories',
                 'permissions' => [
@@ -187,7 +234,8 @@ class PermissionTableSeeder extends Seeder
                     'expense_categories-delete'
                 ]
             ],
-            //units 
+
+            //units
             [
                 'group_name' => 'units',
                 'permissions' => [
@@ -197,7 +245,8 @@ class PermissionTableSeeder extends Seeder
                     'units-delete'
                 ]
             ],
-            //currencies 
+
+            //currencies
             [
                 'group_name' => 'currencies',
                 'permissions' => [
@@ -207,7 +256,8 @@ class PermissionTableSeeder extends Seeder
                     'currencies-delete'
                 ]
             ],
-            //customer_groups 
+
+            //customer_groups
             [
                 'group_name' => 'customer_groups',
                 'permissions' => [
@@ -217,7 +267,8 @@ class PermissionTableSeeder extends Seeder
                     'customer_groups-delete'
                 ]
             ],
-            //coupon 
+
+            //coupon
             [
                 'group_name' => 'coupon',
                 'permissions' => [
@@ -227,7 +278,8 @@ class PermissionTableSeeder extends Seeder
                     'coupon-delete'
                 ]
             ],
-            //divisions 
+
+            //divisions
             [
                 'group_name' => 'divisions',
                 'permissions' => [
@@ -237,7 +289,8 @@ class PermissionTableSeeder extends Seeder
                     'divisions-delete'
                 ]
             ],
-            //districts 
+
+            //districts
             [
                 'group_name' => 'districts',
                 'permissions' => [
@@ -247,7 +300,8 @@ class PermissionTableSeeder extends Seeder
                     'districts-delete'
                 ]
             ],
-            //areas 
+
+            //areas
             [
                 'group_name' => 'areas',
                 'permissions' => [
@@ -257,7 +311,8 @@ class PermissionTableSeeder extends Seeder
                     'areas-delete'
                 ]
             ],
-            //sales 
+
+            //sales
             [
                 'group_name' => 'sales',
                 'permissions' => [
@@ -267,17 +322,31 @@ class PermissionTableSeeder extends Seeder
                     'sales-delete'
                 ]
             ],
-            //returns 
+
+            //Customers Payment
+            [
+                'group_name' => 'customers-payment',
+                'permissions' => [
+                    'customers-payment-list',
+                    'customers-payment-create',
+                    'customers-payment-edit',
+                    'customers-payment-delete'
+                ]
+            ],
+
+            //returns
             [
                 'group_name' => 'returns',
                 'permissions' => [
                     'returns-list',
                     'returns-create',
                     'returns-edit',
-                    'returns-delete'
+                    'returns-delete',
+                    'return-product'
                 ]
             ],
-            //sliders 
+
+            //sliders
             [
                 'group_name' => 'sliders',
                 'permissions' => [
@@ -287,7 +356,8 @@ class PermissionTableSeeder extends Seeder
                     'sliders-delete'
                 ]
             ],
-            //blogs 
+
+            //blogs
             [
                 'group_name' => 'blogs',
                 'permissions' => [
@@ -297,7 +367,8 @@ class PermissionTableSeeder extends Seeder
                     'blogs-delete'
                 ]
             ],
-            //eutube 
+
+            //eutube
             [
                 'group_name' => 'eutube',
                 'permissions' => [
@@ -307,7 +378,8 @@ class PermissionTableSeeder extends Seeder
                     'eutube-delete'
                 ]
             ],
-            //social_events 
+
+            //social_events
             [
                 'group_name' => 'social_events',
                 'permissions' => [
@@ -317,6 +389,18 @@ class PermissionTableSeeder extends Seeder
                     'social_events-delete'
                 ]
             ],
+
+            //pages
+            [
+                'group_name' => 'pages',
+                'permissions' => [
+                    'pages-list',
+                    'pages-create',
+                    'pages-edit',
+                    'pages-delete'
+                ]
+            ],
+
             //pos
             [
                 'group_name' => 'pos',
@@ -327,7 +411,8 @@ class PermissionTableSeeder extends Seeder
                     'pos-delete'
                 ]
             ],
-            //notifications 
+
+            //notifications
             [
                 'group_name' => 'notifications',
                 'permissions' => [
@@ -337,7 +422,8 @@ class PermissionTableSeeder extends Seeder
                     'notifications-delete'
                 ]
             ],
-            //chart_acounts 
+
+            //chart_acounts
             [
                 'group_name' => 'chart_acounts',
                 'permissions' => [
@@ -347,7 +433,8 @@ class PermissionTableSeeder extends Seeder
                     'chart_acounts-delete'
                 ]
             ],
-            //income 
+
+            //income
             [
                 'group_name' => 'income',
                 'permissions' => [
@@ -357,7 +444,8 @@ class PermissionTableSeeder extends Seeder
                     'income-delete'
                 ]
             ],
-            //expense 
+
+            //expense
             [
                 'group_name' => 'expense',
                 'permissions' => [
@@ -367,7 +455,8 @@ class PermissionTableSeeder extends Seeder
                     'expense-delete'
                 ]
             ],
-            //products 
+
+            //products
             [
                 'group_name' => 'products',
                 'permissions' => [
@@ -377,7 +466,8 @@ class PermissionTableSeeder extends Seeder
                     'products-delete'
                 ]
             ],
-            //group-products 
+
+            //group-products
             [
                 'group_name' => 'group-products',
                 'permissions' => [
@@ -387,7 +477,41 @@ class PermissionTableSeeder extends Seeder
                     'group-products-delete'
                 ]
             ],
-            //purchase 
+
+            //combo-products
+            [
+                'group_name' => 'combo-products',
+                'permissions' => [
+                    'combo-products-list',
+                    'combo-products-create',
+                    'combo-products-edit',
+                    'combo-products-delete'
+                ]
+            ],
+
+            //otp-adjustments
+            [
+                'group_name' => 'otp-adjustments',
+                'permissions' => [
+                    'otp-adjustments-list',
+                    'otp-adjustments-create',
+                    'otp-adjustments-edit',
+                    'otp-adjustments-delete'
+                ]
+            ],
+
+            //stock-notifications
+            [
+                'group_name' => 'stock-notifications',
+                'permissions' => [
+                    'stock-notifications-list',
+                    'stock-notifications-create',
+                    'stock-notifications-edit',
+                    'stock-notifications-delete'
+                ]
+            ],
+
+            //purchase
             [
                 'group_name' => 'purchase',
                 'permissions' => [
@@ -397,17 +521,31 @@ class PermissionTableSeeder extends Seeder
                     'purchase-delete'
                 ]
             ],
-            //purchase-return 
+
+            //supplier-payment
+            [
+                'group_name' => 'supplier-payment',
+                'permissions' => [
+                    'supplier-payment-list',
+                    'supplier-payment-create',
+                    'supplier-payment-edit',
+                    'supplier-payment-delete'
+                ]
+            ],
+
+            //purchase-return
             [
                 'group_name' => 'purchase-return',
                 'permissions' => [
                     'purchase-return-list',
                     'purchase-return-create',
                     'purchase-return-edit',
-                    'purchase-return-delete'
+                    'purchase-return-delete',
+                    'add-purchase-return-by-single-product'
                 ]
             ],
-            //system_settings 
+
+            //system_settings
             [
                 'group_name' => 'system_settings',
                 'permissions' => [
@@ -417,7 +555,8 @@ class PermissionTableSeeder extends Seeder
                     'system_settings-delete'
                 ]
             ],
-            //giftcard 
+
+            //giftcard
             [
                 'group_name' => 'giftcard',
                 'permissions' => [
@@ -427,7 +566,8 @@ class PermissionTableSeeder extends Seeder
                     'giftcard-delete'
                 ]
             ],
-            //quantity_adjustments 
+
+            //quantity_adjustments
             [
                 'group_name' => 'quantity_adjustments',
                 'permissions' => [
@@ -438,16 +578,187 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
+            //color
+            [
+                'group_name' => 'color',
+                'permissions' => [
+                    'color-list',
+                    'color-create',
+                    'color-edit',
+                    'color-delete'
+                ]
+            ],
 
+            //size
+            [
+                'group_name' => 'size',
+                'permissions' => [
+                    'product-size-list',
+                    'product-size-create',
+                    'product-size-edit',
+                    'product-size-delete'
+                ]
+            ],
+
+            //packet size
+            [
+                'group_name' => 'packet-size',
+                'permissions' => [
+                    'packet-size-list',
+                    'packet-size-create',
+                    'packet-size-edit',
+                    'packet-size-delete'
+                ]
+            ],
+
+            //tax
+            [
+                'group_name' => 'tax',
+                'permissions' => [
+                    'tax-list',
+                    'tax-create',
+                    'tax-edit',
+                    'tax-delete'
+                ]
+            ],
+
+            //inventory-reports
+            [
+                'group_name' => 'inventory-reports',
+                'permissions' => [
+                    'inventory-summary',
+                    'low-inventory',
+                ]
+            ],
+
+            //balance-reports
+            [
+                'group_name' => 'balance-reports',
+                'permissions' => [
+                    'income',
+                    'expense',
+                    'total-balance'
+                ]
+            ],
+
+            //purchase-reports
+            [
+                'group_name' => 'purchase-reports',
+                'permissions' => [
+                    'report-by-purchase',
+                    'report-by-product',
+                    'report-by-item'
+                ]
+            ],
+
+            //transfer-report
+            [
+                'group_name' => 'transfer-report',
+                'permissions' => [
+                    'transfer-report'
+                ]
+            ],
+
+            //sales-reports
+            [
+                'group_name' => 'sales-reports',
+                'permissions' => [
+                    'report-by-sale',
+                    'sale-report-by-product',
+                    'sale-report-by-item'
+                ]
+            ],
+
+            //product-quantity-alert
+            [
+                'group_name' => 'product-quantity-alert',
+                'permissions' => [
+                    'product-quantity-alert'
+                ]
+            ],
+
+            //product-reports
+            [
+                'group_name' => 'product-reports',
+                'permissions' => [
+                    'product-reports'
+                ]
+            ],
+
+            //adjustments-report
+            [
+                'group_name' => 'adjustments-report',
+                'permissions' => [
+                    'adjustments-report'
+                ]
+            ],
+
+            //categories-report
+            [
+                'group_name' => 'categories-report',
+                'permissions' => [
+                    'categories-report'
+                ]
+            ],
+
+            //brands-report
+            [
+                'group_name' => 'brands-report',
+                'permissions' => [
+                    'brands-report'
+                ]
+            ],
+
+            //customer-report
+            [
+                'group_name' => 'customer-report',
+                'permissions' => [
+                    'customer-report'
+                ]
+            ],
+
+            //supplier-report
+            [
+                'group_name' => 'supplier-report',
+                'permissions' => [
+                    'supplier-report'
+                ]
+            ],
+
+            //search-history
+            [
+                'group_name' => 'search-history',
+                'permissions' => [
+                    'search-history'
+                ]
+            ],
+
+            //review
+            [
+                'group_name' => 'review',
+                'permissions' => [
+                    'review-list',
+                    'review-create',
+                    'review-edit',
+                    'review-delete'
+                ]
+            ],
         ];
 
-        for ($i = 0; $i < count($permissions); $i++) {
-            $permissionGroup = $permissions[$i]['group_name'];
+        // 🔄 Loop through and create/update permissions
+        foreach ($permissions as $permissionGroup) {
+            $groupName = $permissionGroup['group_name'];
 
-            for ($p = 0; $p < count($permissions[$i]['permissions']); $p++) {
-
-                // Create Permissions
-                Permission::create(['name' => $permissions[$i]['permissions'][$p], 'group_name' => $permissionGroup]);
+            foreach ($permissionGroup['permissions'] as $perm) {
+                Permission::firstOrCreate(
+                    [
+                        'name'       => $perm,
+                        'guard_name' => 'web',   // ✅ important
+                    ],
+                    [
+                        'group_name' => $groupName,
+                    ]
+                );
             }
         }
     }

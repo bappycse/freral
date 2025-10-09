@@ -26,10 +26,12 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
 
+                            @can('group-products-create')
                             <li>
                                 <a href="{{ route('admin.group-products.create') }}">
                                     <i class="fa fa-plus"></i> Add Products </a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#" id="excel" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
@@ -163,12 +165,15 @@
                                                                 class="fa fa-file-text"></i>Product Details
                                                         </a>
                                                     </li>
+                                                    @can('group-products-edit')
                                                     <li>
                                                         <a href="{{ route('admin.group-products.edit', $product->id) }}"
                                                             class="tip" data-original-title="Edit Product"><i
                                                                 class="fa fa-edit"></i>Edit Product
                                                         </a>
                                                     </li>
+                                                    @endcan
+                                                    @can('group-products-delete')
                                                     <li>
                                                         <a class="" href="#"
                                                             onclick="
@@ -185,6 +190,7 @@
                                                             <input type="hidden" name="_method" value="DELETE">
                                                         </form>
                                                     </li>
+                                                    @endcan
                                                 </ul>
                                             </div>
                                         </div>

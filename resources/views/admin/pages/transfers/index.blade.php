@@ -25,10 +25,12 @@
                                 data-original-title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            @can('transfer-create')
                             <li>
                                 <a href="{{ route('admin.transfer.create') }}">
                                     <i class="fa fa-plus-circle"></i> Add Transfer</a>
                             </li>
+                            @endcan
                             <li>
                                 <a href="#">
                                     <i class="fa fa-file-excel-o"></i> Export to Excel file</a>

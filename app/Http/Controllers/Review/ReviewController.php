@@ -10,6 +10,14 @@ use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\JsonResponse;
 class ReviewController extends Controller {
+
+      function __construct()
+    {
+        $this->middleware('permission:review-list|review-create|review-edit|review-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:review-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:review-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:review-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $data['reviews'] = Review::with('product')->get();

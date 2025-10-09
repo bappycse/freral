@@ -13,6 +13,10 @@ use PDF;
 
 class BrandReportController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('permission:brands-report', ['only' => ['getBrandReport']]);
+    }
     public function getBrandReport(Request $request)
     {
         // return $request->all();

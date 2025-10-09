@@ -8,6 +8,13 @@ use Illuminate\Http\Request;
 
 class CustomerPaymentController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:customers-payment-list|customers-payment-create|customers-payment-edit|customers-payment-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:customers-payment-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:customers-payment-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:customers-payment-delete', ['only' => ['destroy']]);
+    }
     public function index(Request $request)
     {
         $per_page = \Request::get('per_page') ?: 100;

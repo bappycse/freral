@@ -17,6 +17,13 @@ use Carbon\Carbon;
 
 class ProductReportController extends Controller
 {
+     function __construct()
+    {
+        $this->middleware('permission:product-quantity-alert', ['only' => ['getProductQuantityAlerts']]);
+        $this->middleware('permission:product-reports', ['only' => ['getProductReport']]);
+    }
+
+
     public function getProductReport(Request $request)
     {
         $categories = Category::orderby('name', 'ASC')->get();
