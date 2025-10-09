@@ -28,7 +28,7 @@ class CreateStockHistoriesTable extends Migration
             $table->integer('change_quantity');
             $table->integer('current_quantity');
             $table->integer('cost_price')->default(0);
-            $table->integer('old_cost_price')->default(0);
+            $table->integer('old_cost_price')->nullable();
             $table->integer('total_cost')->default(0);
             $table->text('note')->nullable();
             $table->timestamps();
