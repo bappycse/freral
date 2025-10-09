@@ -148,7 +148,6 @@ class OrderUpdateService
 
         // Track items for comparison
         $existingItemMap = $existingItems->keyBy('product_id');
-        $existingItemsIds =collect($existingItems)->pluck('product_id')->toArray();
         $newItemIds = collect($cProductItems)->pluck('product_id')->toArray();
 
         // Handle removed items (present before but not now)
@@ -177,13 +176,7 @@ class OrderUpdateService
             $existingItem = $existingItemMap->get($item['product_id']);
 
             if ($existingItem) {
-                // If quantity changed, adjust difference
                 $qtyDifference = $item['quantity'] - $existingItem->quantity;
-
-                //dd(abs($qtyDifference),);
-
-                Log::info('old Product', [$item['product_id'], $qtyDifference]);
-                //Log::info('Test', [$item['quantity'] - $existingItem->quantity]);
 
                 if ($qtyDifference != 0) {
                     Log::info('old Product', [$item['product_id'], $qtyDifference]);
@@ -203,8 +196,13 @@ class OrderUpdateService
                 // Update existing item
                 $existingItem->update($item);
             } else {
+                if (!$this->stockQuantityCheck($item['product_id'], $item['warehouse_id'])) {
+                    return;
+                }
+
                 // New item added → decrement stock
                 Log::info('old Product', [$item['product_id'], $item['quantity']]);
+
                 $this->adjustProductStock(
                     $productOrder->id,
                     $item['product_id'],
@@ -307,7 +305,6 @@ class OrderUpdateService
         $oldQty,
         $newQty,
         $changeQty,
-
         $note = null
     )
     {
@@ -326,5 +323,18 @@ class OrderUpdateService
             'change_quantity'   => $changeQty,
             'note'              => $note ?? "Stock change for product #{$productId}",
         ]);
+    }
+
+    public function stockQuantityCheck($productId, $warehouseId): bool
+    {
+        $productPriceStock = ProductPrice::where('product_id', $productId)
+            ->where('warehouse_id', $warehouseId)
+            ->first()->quantity;
+
+        if($productPriceStock > 0){
+            return true;
+        }
+
+        return false;
     }
 }
