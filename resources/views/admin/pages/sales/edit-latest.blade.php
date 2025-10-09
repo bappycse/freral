@@ -711,7 +711,6 @@
 
                             </div>
                             <div class="modal-footer">
-
                                 <div class="modal-footer d-flex justify-content-center">
                                     <button class="btn btn-primary">Update Customer</button>
                                 </div>
@@ -872,7 +871,7 @@
 
                 // Prevent duplicates
                 if ($(`#quantity_${product_id}`).length) {
-                    alert("This product is already in the cart!");
+                    alert("This product is already in the cart");
                     $(this).val('');
                     return;
                 }
@@ -888,8 +887,10 @@
                     data: { id: product_id, warehouse_id, web_id, sale_quantity: 1, customer_id, type: 1 },
                     dataType: "json",
                     success: function(response) {
-                        if (response.quantity <= 0) return alert("Product out of stock!");
-
+                        if (response.quantity <= 0){
+                            alert("Product out of stock");
+                            return;
+                        }
                         const product = {
                             id: response.product_id,
                             sku: response.sku,
@@ -918,9 +919,9 @@
         });
 
         $("#add_item").keypress(function(event) {
-            if (event.which === 13) { // Enter key
+            if (event.which === 13) {
                 event.preventDefault();
-                $(this).val(''); // clear search bar
+                $(this).val('');
             }
         });
 
