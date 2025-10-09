@@ -73,13 +73,13 @@ class ResellerController extends Controller
 
     public function create()
     {
-       return "testing reseller for pipeline"; 
+       return "testing reseller for pipeline";
     }
 
 
     public function store(Request $request)
     {
-		
+
         $this->validate($request, [
             'name' => 'required',
             'phone' => 'required|unique:resellers',
@@ -101,12 +101,12 @@ class ResellerController extends Controller
             'reseller_percentage' => $request->reseller_percentage,
             'password' => bcrypt($request->password),
 			'status' => 0
-            
+
         ];
-		
+
 		$created_reseller = Reseller::create($reseller_details);
 		$reseller_id=$created_reseller->id;
-		
+
 		$reseller_store_details =[
 			'store_name' => $request->store_name,
 			'store_address' => $request->store_address,
@@ -119,10 +119,10 @@ class ResellerController extends Controller
             'reseller_id' => $reseller_id
 		];
 
-        
-		
+
+
 		$created_reseller = ResellerStore::create($reseller_store_details);
-		
+
         return redirect()->route('admin.resellers.index')->with('success', 'Customer Added Successfully');
     }
 
@@ -156,7 +156,6 @@ class ResellerController extends Controller
             $reseller = Reseller::with('resellerStores', 'resellerStores.division', 'resellerStores.district')
                 ->findOrFail($id);
             $districts = District::orderBy('district_name', 'ASC')->get();
-			return $reseller;
             $view = view('admin.pages.people.reseller.updateform', compact('reseller', 'districts'))->render();
             return response()->json(['html' => $view]);
         }
@@ -188,7 +187,7 @@ class ResellerController extends Controller
 				'reseller_percentage' => $request->reseller_percentage,
 				'password' => $password,
 				'status' => 0
-				
+
 			];
 		}else{
 			$reseller_details = [
@@ -198,7 +197,7 @@ class ResellerController extends Controller
 				'nid' => $request->nid_no,
 				'reseller_percentage' => $request->reseller_percentage,
 				'status' => 0
-				
+
 			];
 		}
 
@@ -206,7 +205,7 @@ class ResellerController extends Controller
 
         $reseller = Reseller::find($id);
         $reseller->update($reseller_details);
-		
+
 		$reseller_store_details =[
 			'store_name' => $request->store_name,
 			'store_address' => $request->store_address,
@@ -218,9 +217,9 @@ class ResellerController extends Controller
             'zip' => $request->zip,
             'reseller_id' => $id
 		];
-		
+
         $reseller_store = ResellerStore::where('reseller_id', $id)->update($reseller_store_details);
-        
+
         return redirect()->route('admin.reseller.index')->with('info', 'Reseller and store info Updated Successfully!');
     }
 
@@ -246,12 +245,12 @@ class ResellerController extends Controller
         return redirect()->back()
             ->with('info', 'Reseller Status change successfully');
     }
-    
+
     /*public function getAllDetails(Request $request, $id)
     {
         $reseller = Reseller::find($id);
 
-  
+
 
         $data['sales'] = ProductOrder::where('reseller_id', $id)
             ->with(['product_return' => function ($q) {
@@ -279,7 +278,7 @@ class ResellerController extends Controller
         // ->with('warehouse', 'user')->get();
         $data['total_amount'] =  $data['sales']->where('order_status', '!=', 0)->sum('grand_total');
         $data['total_sales'] =  $data['sales']->where('order_status', '!=', 0)->count('reseller_id');
-		
+
 		$data_all=  DB::table('product_order_items')
         ->join('product_orders', 'product_orders.id', '=', 'product_order_items.product_order_id')
         ->select(
@@ -298,14 +297,14 @@ class ResellerController extends Controller
 
         $data['return'] = ProductReturn::where('reseller_id', $id)
             ->with('order', 'warehouse')->get();
-        
+
         $data['reseller_payment'] = ResellerPayment::where('reseller_id', $id);
-        
-       
-            
+
+
+
         return view('admin.pages.people.reseller.all-details', compact('data', 'reseller'));
     }*/
-	
+
 	public function getAllDetails(Request $request, $id)
 	{
 		$reseller = Reseller::findOrFail($id);
@@ -324,11 +323,11 @@ class ResellerController extends Controller
 		$summary['total_amount'] = ProductOrder::where('reseller_id', $id)
 			->where('order_status', '!=', 0)
 			->sum('grand_total');
-		
+
 		$summary['total_paid_amount'] = ProductOrder::where('reseller_id', $id)
 			->where('order_status', '!=', 0)
 			->sum('paid');
-			
+
 		$summary['total_due_amount'] = ProductOrder::where('reseller_id', $id)
 			->where('order_status', '!=', 0)
 			->sum('due');
@@ -344,7 +343,7 @@ class ResellerController extends Controller
 			// ->where('product_orders.reseller_id', $id)
 			// ->where('product_orders.order_status', '!=', 0)
 			// ->first();
-			
+
 		$data_all = DB::table('product_order_items')
 		->join('product_orders', 'product_orders.id', '=', 'product_order_items.product_order_id')
 		->select(
@@ -445,7 +444,7 @@ class ResellerController extends Controller
     {
         // Fetch customer details (optional)
         $customer = Reseller::find($request->customer_id);
-    
+
         // Filter sales data from the ProductOrder table
         $reseller_sales = ProductOrder::where('customer_id', $request->customer_id)
             ->when($request->start_date && $request->end_date, function ($query) use ($request) {
@@ -453,14 +452,14 @@ class ResellerController extends Controller
                 $endDate = Carbon::parse($request->end_date)->endOfDay();
                 $query->whereBetween('created_at', [$startDate, $endDate]);
             })
-            ->with('warehouse', 'user') 
+            ->with('warehouse', 'user')
             ->where('order_status', '!=', 0)
             ->where('reseller_payment_status', 0)
             ->get();
-    
+
         return response()->json(['reseller_sales' => $reseller_sales, 'customer' => $customer]);
     }
-    
+
     public function returnReport(Request $request)
     {
         $customer = Reseller::find($request->customer_id);
@@ -503,7 +502,7 @@ class ResellerController extends Controller
 
         return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
     }
-    
+
     public function getDistrict(Request $request)
     {
         if ($request->ajax()) {
@@ -623,7 +622,7 @@ class ResellerController extends Controller
         $view = view('admin.pages.people.customer.updatelist', compact('customers', 'customer_id'))->render();
         return response()->json(['html' => $view]);
     }
-    
+
     public function storeFromPos(Request $request)
     {
         $this->validate($request, [
@@ -653,7 +652,7 @@ class ResellerController extends Controller
         $view = view('admin.pages.people.customer.updatelist', compact('customers', 'customer_id'))->render();
         return response()->json(['html' => $view]);
     }
-    
+
     public function editStoreFromPos(request $request)
     {
         if ($request->ajax()) {
@@ -785,7 +784,7 @@ class ResellerController extends Controller
             return response()->json($results);
         }
     }
-	
+
 	public function reseller_paymentout_list($reseller_id){
 		$per_page = \Request::get('per_page') ?: 100;
 		$paymentoutlist = ResellerPaymentout::where('reseller_id',$reseller_id)
@@ -793,8 +792,8 @@ class ResellerController extends Controller
         ->paginate($per_page);
 		return view('admin.pages.people.reseller.paymentoutlist', compact('paymentoutlist','reseller_id'));
 	}
-	
-    
+
+
     // public function resellerPDF(Request $request, $id)
     // {
     //     // Fetch data
@@ -849,9 +848,9 @@ class ResellerController extends Controller
     public function resellerPDF(Request $request, $id)
     {
         $paymentoutlist = ResellerPaymentout::find($id);
-     
+
         // Fetch the specific Reseller Payment Out entry
-        
+
 
         if (!$paymentoutlist) {
             return back()->with('error', 'No payment record found.');
@@ -893,7 +892,7 @@ class ResellerController extends Controller
     // public function resellerXLXS(Request $request, $id)
     // {
 
-        
+
     //     $paymentoutlist = ResellerPaymentout::where('id', $id)
     //     ->get();
 
@@ -902,7 +901,7 @@ class ResellerController extends Controller
     //     ob_end_clean();
     //     return $exl;
     // }
-    
+
     public function resellerXLXS(Request $request, $id)
     {
         $paymentoutlist = ResellerPaymentout::where('id', $id)
@@ -921,15 +920,15 @@ class ResellerController extends Controller
             ->with('warehouse', 'user')->get();
 		return view('admin.pages.people.reseller.paymentoutcreate', compact('paymentoutlist','reseller_id','reseller_sales','reseller_payment_info'));
 	}
-		
+
 
 
 	public function reseller_paymentout_store(Request $request)
     {
 
         //return $request->all();
-      
-        
+
+
 		 $this->validate($request, [
             'payment_number' => 'required',
             'amount' => 'required'
@@ -943,9 +942,9 @@ class ResellerController extends Controller
             'payment_info' => $request->payment_info,
             'status' => $request->status,
         ];
-       
+
         // return $paymentOuts_data;
-       
+
 
         $created_paymentout = ResellerPaymentout::create($paymentOuts_data);
         $paymentout_id=$created_paymentout->id;
@@ -975,16 +974,16 @@ class ResellerController extends Controller
 
 
     //invoice all method start
-    public function reseller_invoice_list($reseller_id){    
- 
+    public function reseller_invoice_list($reseller_id){
+
         $per_page = \Request::get('per_page') ?: 100;
 		$reseller_info=Reseller::where('id',$reseller_id)->first();
         $invoices = ResellerInvoice::where('reseller_id', $reseller_id)
         ->with('reseller', 'resellerStore')  // Eager load both reseller and resellerStore
         ->orderBy('id', 'DESC')
         ->paginate($per_page);
-    
-        
+
+
         return view('admin.pages.people.reseller.indexInvoice', compact('invoices','reseller_id','reseller_info'));
     }
 
@@ -1003,7 +1002,7 @@ class ResellerController extends Controller
             ->with('warehouse', 'user')->get();
 		return view('admin.pages.people.reseller.createinvoice', compact('paymentoutlist','reseller_id','reseller_sales','reseller_payment_info'));
 	}
-   
+
     public function sales_show_date_wise(Request $request,$reseller_id){
 		$per_page = \Request::get('per_page') ?: 100;
 		$startDate = $request->startDate.' 00:00:00'; // 5 days ago, start of the day
@@ -1016,7 +1015,7 @@ class ResellerController extends Controller
 		$view = view('admin.pages.people.reseller.reseller-details-date-wise', compact('reseller_id','reseller_sales',))->render();
         return response()->json(['html' => $view]);
 	}
-    
+
 
     /*public function reseller_store_invoice(Request $request)
     {
@@ -1044,12 +1043,12 @@ class ResellerController extends Controller
                 ];
                 $reseller_payment= ResellerInvoice::create($invoices_data);
 
-                
+
             }
         }
         return redirect()->route('admin.reseller.invoice_list',$request->reseller_id)->with('success', 'Invoice Added Successfully');
     }*/
-	
+
 	public function reseller_store_invoice(Request $request)
     {
         //return $request;
@@ -1063,7 +1062,7 @@ class ResellerController extends Controller
             ->filter(fn($value) => $value === 'on') // Filter only checked boxes
             ->keys() // Get the keys (order IDs)
             ->implode(','); // Convert to a comma-separated string
-		
+
 		// Prepare the payment data
         $payment_data = [
             'reseller_id' => $request->reseller_id,
@@ -1071,17 +1070,17 @@ class ResellerController extends Controller
             'date' => Carbon::today()->toDateString(),
             'delivery_amount' => $request->delivery_amount
         ];
-		
+
 		//return $payment_data;
-		
+
 		// Create the reseller payment entry
         ResellerInvoice::create($payment_data);
-		
+
 		// Redirect back with success message
         return redirect()->route('admin.reseller.invoice_list', $request->reseller_id)
                         ->with('success', 'Invoice Added Successfully');
 	}
-    
+
 
     public function reseller_invoice_details(Request $request, $id)
     {
@@ -1089,10 +1088,10 @@ class ResellerController extends Controller
         // ->find($id);
         $invoice = ResellerInvoice::with(['order.warehouse', 'order.items'])->find($id);
         // dd($invoice);
-        
+
         return view('admin.pages.people.reseller.invoice-details', compact('invoice'));
     }
-    
+
    public function reseller_invoice_show(Request $request, $id)
 	{
 		$orderDetails = []; // Initialize an empty array
@@ -1117,13 +1116,13 @@ class ResellerController extends Controller
 
 		//return response()->json($orderDetails); // Return the result as JSON
 
-    
+
         // Render the modal view with invoice details
         $view = view('admin.pages.people.reseller.show-modal', compact('invoice','orderDetails'))->render();
         return response()->json(['html' => $view]);
     }
-    
-    
+
+
     public function reseller_invoice_print(Request $request, $id)
     {
         $orderDetails = [];
@@ -1133,15 +1132,15 @@ class ResellerController extends Controller
         $sale_ids = $invoice->sale_ids = explode(',', $invoice->sale_ids);
 
 		foreach ($sale_ids as $orders_ids) {
-		
+
 			$orderDetails_data = ProductOrderItem::where('product_order_id', $orders_ids)->get()->toArray();
 
 			$orderDetails = array_merge($orderDetails, $orderDetails_data);
 		}
-        
+
         $pdf = PDF::loadView('admin.pages.people.reseller.invoice-print', compact('invoice','orderDetails','sale_ids'));
-        return $pdf->stream('invoice.pdf'); 
+        return $pdf->stream('invoice.pdf');
     }
 
-    
+
 }
