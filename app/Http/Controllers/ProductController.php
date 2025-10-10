@@ -771,7 +771,7 @@ class ProductController extends Controller
 		// First, check if there's a full match for the SKU
 		$product = Product::select("id", "name", "sku")
 			->where('status', 1)
-			->where('product_type', 1)
+			->whereIn('product_type', [1, 3])
 			->where('sku', $search_result)
 			->first();
 
@@ -780,7 +780,7 @@ class ProductController extends Controller
 			// Check if SKU contains the last 5 characters of the search result
 			$products = Product::select("id", "name", "sku")
 				->where('status', 1)
-				->where('product_type', 1)
+                ->whereIn('product_type', [1, 3])
 				->where(function ($query) use ($search_result) {
 					$query->where('sku', 'like', '%' . substr($search_result, -5)) // Last 5 characters
 						  ->orWhere('sku', 'like', '%' . $search_result . '-%'); // SKU with -1,-2, etc.
@@ -792,7 +792,7 @@ class ProductController extends Controller
 		if (!$product && $products->isEmpty()) {
 			$products = Product::select("id", "name", "sku")
 				->where('status', 1)
-				->where('product_type', 1)
+                ->whereIn('product_type', [1, 3])
 				->where('name', 'LIKE', "%$search_result%")
 				->orWhere('sku', 'LIKE', "%$search_result%")
 				->get();
