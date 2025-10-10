@@ -376,11 +376,11 @@
 
             @hasanyrole('SuperAdmin')
                 <li
-                    class="{{ (request()->is('admin/sales/list') || request()->is('admin/sales/add') || request()->is('admin/people/customers-payment') ? 'active' : '' || request()->is('admin/pos*')) ? 'active' : '' }} ">
+                    class="{{ (request()->is('admin/sales/list') || request()->is('admin/sales/create') || request()->is('admin/people/customers-payment') ? 'active' : '' || request()->is('admin/pos*')) ? 'active' : '' }} ">
                     <a class="dropmenu" href="#"> <i class="fa fa-heart"></i>
                         <span class="text">Sales</span><span class="chevron closed"></span> </a>
                     <ul
-                        style="{{ request()->is('admin/sales/list') || request()->is('admin/sales/add') || request()->is('admin/people/customers-payment') || request()->is('admin/pos*') ? 'display: block' : 'display: none' }}">
+                        style="{{ request()->is('admin/sales/list') || request()->is('admin/sales/create') || request()->is('admin/people/customers-payment') || request()->is('admin/pos*') ? 'display: block' : 'display: none' }}">
                         <li id=""
                             class="{{ request()->is('admin/sales/list') || request()->is('admin/sales/view/' . Request::segment(4)) ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.sales.index') }}"> <i class="fa fa-list"></i> <span
@@ -414,11 +414,11 @@
                 </li>
             @else
                 <li
-                    class="{{ (request()->is('admin/sales/list') || request()->is('admin/sales/add') || request()->is('admin/people/customers-payment') ? 'active' : '' || request()->is('admin/pos*')) ? 'active' : '' }} ">
+                    class="{{ (request()->is('admin/sales/list') || request()->is('admin/sales/create') || request()->is('admin/people/customers-payment') ? 'active' : '' || request()->is('admin/pos*')) ? 'active' : '' }} ">
                     <a class="dropmenu" href="#"> <i class="fa fa-heart"></i>
                         <span class="text">Sales</span><span class="chevron closed"></span> </a>
                     <ul
-                        style="{{ request()->is('admin/sales/list') || request()->is('admin/sales/add') || request()->is('admin/people/customers-payment') || request()->is('admin/pos*') ? 'display: block' : 'display: none' }}">
+                        style="{{ request()->is('admin/sales/list') || request()->is('admin/sales/create') || request()->is('admin/people/customers-payment') || request()->is('admin/pos*') ? 'display: block' : 'display: none' }}">
 
                         @can('sales-list')
                             <li id=""
@@ -1316,8 +1316,7 @@
                         </li>
 						<li class="{{ request()->is('admin/report/transfers-report') ? 'active' : '' }}">
                             <a href="{{ route('admin.report.transfers_report') }}"> <i class="fa fa-exchange"></i><span
-                                    class="text"> Transfers Report</span> </a>
-                        </li>
+                                    class="text"> Transfers Report</span> </a></li>
                         <li
                             class="{{ request()->is('admin/report/sales-report') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
                             <a class="dropmenu" href="#"> <i class="fa fa-heart"></i>
