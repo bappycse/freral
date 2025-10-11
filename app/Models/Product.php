@@ -194,4 +194,9 @@ class Product extends Model
             ->where('warehouse_id', 1)
             ->whereNull('deleted_at');
     }
+
+    public function isCombo(): bool
+    {
+        return $this->product_type === 3;
+    }
 }

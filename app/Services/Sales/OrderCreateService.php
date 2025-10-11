@@ -194,14 +194,9 @@ class OrderCreateService
     {
         foreach ($productItems as $item) {
             $product = Product::find($item['product_id']);
-
             if (!$product) continue;
-
-            if (!$product->product_type == 1) {
-                $this->decrementComboStock($orderId, $item, $product);
-            }
-
-            $this->decrementStock($orderId, $item, $product);
+            $method = $product->isCombo() ? 'decrementComboStock' : 'decrementStock';
+            $this->$method($orderId, $item, $product);
         }
     }
 
