@@ -631,7 +631,8 @@ class ComboProductController extends Controller
     }
     public function combo_products_modal(Request $request)
     {
-        //echo $request->id;
+        $comboProductId = $request->id;
+
         $data['product_details'] = Product::with([
             'productImages',
             'categories' => function ($q) {
@@ -644,10 +645,12 @@ class ComboProductController extends Controller
                     $q->with('brand');
                 }]);
             }
-        ])->findOrFail($request->id);
+        ])->findOrFail($comboProductId);
 
-        //dd($data['product_details']->productPrice->quantity);
-        //echo '<pre>';print_r($data);echo '</pre>';exit;
+        $data['product'] = Product::combo()
+            ->with(['brand', 'comboItems.prices'])
+            ->find($comboProductId);
+
         $view = view('admin.pages.product.combo.combo-product-modal', compact('data'))->render();
         return response()->json(['html' => $view]);
     }

@@ -171,4 +171,27 @@ class Product extends Model
         return $this->hasMany(Review::class);
     }
 
+    public function scopeCombo($query)
+    {
+        return $query->where('product_type', 3);
+    }
+
+    public function comboItems()
+    {
+        return $this->belongsToMany(
+            Product::class,
+            'combo_products',
+            'combo_product_id', // parent combo
+            'product_id'        // child product
+        )
+            ->whereNull('combo_products.deleted_at')
+            ->withPivot(['status', 'created_at', 'updated_at']);
+    }
+
+    public function prices()
+    {
+        return $this->hasMany(ProductPrice::class)
+            ->where('warehouse_id', 1)
+            ->whereNull('deleted_at');
+    }
 }

@@ -12,7 +12,7 @@ class ComboProduct extends Model
     use SoftDeletes, HasFactory;
 	protected $guarded = [];
 	protected $table = 'combo_products';
-	
+
 	public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class,'product_id');

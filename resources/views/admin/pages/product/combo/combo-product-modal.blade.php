@@ -114,25 +114,30 @@
                                             <th>SL</th>
                                             <th>SKU</th>
                                             <th>Product Name</th>
+                                            <th>Quantity</th>
                                             <th>Brand</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @forelse ($data['product_details']->comboProducts as $item)
+                                        @forelse ($data['product']->comboItems as $key => $item)
                                             <tr>
                                                 <td class="text-center">{{ $loop->iteration }}</td>
-                                                <td class="text-center" onclick="productDetails({{ $item->product->id }})"
+                                                <td class="text-center" onclick="productDetails({{ $item->id }})"
                                                     data-toggle="modal" data-target="#modalDetails"
-                                                    data-original-title="Details Product">{{ $item->product->sku }}
+                                                    data-original-title="Details Product">{{ $item->sku }}
                                                 </td>
-                                                <td onclick="productDetails({{ $item->product->id }})"
+                                                <td onclick="productDetails({{ $item->id }})"
                                                     data-toggle="modal" data-target="#modalDetails"
                                                     data-original-title="Details Product">
-                                                    {{ $item->product->name }}</td>
-                                                <td class="text-center" onclick="productDetails({{ $item->product->id }})"
+                                                    {{ $item->name }}</td>
+                                                <td onclick="productDetails({{ $item->id }})"
                                                     data-toggle="modal" data-target="#modalDetails"
                                                     data-original-title="Details Product">
-                                                    {{ $item->product->brand ? $item->product->brand->brand_name : 'No Brand Found!' }}
+                                                    {{ $item->prices[0]->quantity }}</td>
+                                                <td class="text-center" onclick="productDetails({{ $item->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails"
+                                                    data-original-title="Details Product">
+                                                    {{ $item->brand ? $item->brand->brand_name : 'No Brand Found!' }}
                                                 </td>
                                             </tr>
                                         @empty
