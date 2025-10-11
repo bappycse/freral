@@ -645,6 +645,8 @@ class ComboProductController extends Controller
                 }]);
             }
         ])->findOrFail($request->id);
+
+        //dd($data['product_details']->productPrice->quantity);
         //echo '<pre>';print_r($data);echo '</pre>';exit;
         $view = view('admin.pages.product.combo.combo-product-modal', compact('data'))->render();
         return response()->json(['html' => $view]);

@@ -27,7 +27,6 @@ class OrderCreateService
         $orderData = $this->prepareOrderData($request, $customer, $customerAddress);
 
         $this->validateStock($productItems);
-        //dd($this->validateStock($productItems));
 
         $order = ProductOrder::create($orderData);
         $order->order_items()->createMany($productItems);
@@ -198,21 +197,11 @@ class OrderCreateService
 
             if (!$product) continue;
 
-            if(!$product->product_type == 3) {
-                $this->decrementStock($orderId, $item, $product);
+            if (!$product->product_type == 1) {
+                $this->decrementComboStock($orderId, $item, $product);
             }
 
-            $this->decrementComboStock($orderId, $item, $product);
-
-
-           /* if ($item['product_type'] == 3) {
-                $comboItems = ComboProduct::where('combo_product_id', $item['product_id'])->get();
-                foreach ($comboItems as $combo) {
-                    ProductPrice::where('product_id', $combo->product_id)
-                        ->where('warehouse_id', $item['warehouse_id'])
-                        ->decrement('quantity', $item['quantity']);
-                }
-            }*/
+            $this->decrementStock($orderId, $item, $product);
         }
     }
 
@@ -251,7 +240,7 @@ class OrderCreateService
             $item['product_id'],
             $item['warehouse_id'],
             $item['cost_price'],
-            22,
+            0,
             $oldPrice->quantity,
             $price->quantity,
             $changeQty,
@@ -346,8 +335,8 @@ class OrderCreateService
                     $comboProduct->product_id,
                     $item['warehouse_id'],
                     $item['cost_price'],
-                    22,
-                    $comboPrice->quantity,
+                    0,
+                    $comboStock->quantity,
                     $comboPrice->quantity,
                     $changeQty,
                     $note = null

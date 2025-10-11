@@ -2,7 +2,7 @@
     <div class="box-content">
         <div class="row">
             <div class="row">
-                <div class="col-xs-5">
+                <div class="col-xs-4">
                     @if ($data['product_details']->productImages->isNotEmpty())
                         <img id="pr-image"
                             src="{{ @App::make('url')->to('/') . $data['product_details']->productImages[0]->image }}"
@@ -20,7 +20,7 @@
                         <div class="clearfix"></div>
                     </div>
                 </div>
-                <div class="col-xs-7">
+                <div class="col-xs-8">
                     <div class="table-responsive">
                         <table class="table table-borderless table-striped dfTable table-right-left">
                             <tbody>
@@ -91,6 +91,12 @@
                                     </td>
                                 </tr>
 
+                                <tr>
+                                    <td>Eurasiasupplies Quantity</td>
+                                    <td>
+                                        <strong> {{ $data['product_details']->productPrice->quantity}} </strong>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
