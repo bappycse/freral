@@ -286,10 +286,11 @@ class OrderCreateService
 
     private function decrementComboStock($orderId, $item, $product)
     {
-        $comboInfo =  ProductPrice::where('product_id', $item['product_id'])
+        $combo =  ProductPrice::where('product_id', $item['product_id'])
             ->where('warehouse_id', $item['warehouse_id'])
-            ->whereNull('deleted_at')
-            ->first();
+            ->whereNull('deleted_at');
+
+        $comboInfo = $combo->first();
 
         if ($comboInfo->quantity > $item['quantity']) {
             $comboProducts = ComboProduct::where('combo_product_id', $item['product_id'])
@@ -349,7 +350,7 @@ class OrderCreateService
                 }
             }
 
-            $comboInfo->decrement('quantity', $item['quantity']);
+            $combo->decrement('quantity', $item['quantity']);
         }
     }
 }
