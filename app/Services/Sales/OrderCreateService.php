@@ -98,6 +98,7 @@ class OrderCreateService
         $grandTotal = $total - $orderDiscount;
 
         return [
+            'reference_no' => $request->reference_no,
             'customer_id' => $request->customer_id,
             'biller_id' => Auth::id(),
             'warehouse_id' => $request->warehouse_id,
@@ -287,7 +288,7 @@ class OrderCreateService
 
         $comboInfo = $combo->first();
 
-        if ($comboInfo->quantity > $item['quantity']) {
+        if ($comboInfo->quantity >= $item['quantity']) {
             $comboProducts = ComboProduct::where('combo_product_id', $item['product_id'])
                 ->whereNull('deleted_at')
                 ->get();
