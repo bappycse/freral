@@ -141,7 +141,7 @@ class OrderCreateService
                         ->whereNull('deleted_at')
                         ->first();
 
-                    if ($price->quantity > $item['quantity']) {
+                    if ($price->quantity >= $item['quantity']) {
                         $comboProducts = ComboProduct::where('combo_product_id', $item['product_id'])
                             ->whereNull('deleted_at')
                             ->get();
