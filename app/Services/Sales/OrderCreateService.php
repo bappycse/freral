@@ -27,6 +27,7 @@ class OrderCreateService
         $orderData = $this->prepareOrderData($request, $customer, $customerAddress);
 
         $this->validateStock($productItems);
+        //dd($this->validateStock($productItems));
 
         $order = ProductOrder::create($orderData);
         $order->order_items()->createMany($productItems);
@@ -131,6 +132,36 @@ class OrderCreateService
         $outOfStock = [];
 
         foreach ($productItems as $item) {
+            $product = Product::find($item['product_id']);
+
+            if ($product) {
+                if ($product->product_type == 3) {
+                    $price = ProductPrice::where('product_id', $item['product_id'])
+                        ->where('warehouse_id', $item['warehouse_id'])
+                        ->whereNull('deleted_at')
+                        ->first();
+
+                    if ($price->quantity > $item['quantity']) {
+                        $comboProducts = ComboProduct::where('combo_product_id', $item['product_id'])
+                            ->whereNull('deleted_at')
+                            ->get();
+
+                        foreach ($comboProducts as $comboProduct) {
+                            $comboStock = ProductPrice::where('product_id', $comboProduct->product_id)
+                                ->where('warehouse_id', $item['warehouse_id'])
+                                ->whereNull('deleted_at')
+                                ->first();
+
+                            if ($comboStock && $item['quantity'] > $comboStock->quantity) {
+                                $outOfStock[] = $comboProduct->product_id;
+                            }
+                        }
+                    } else {
+                        $outOfStock[] = $item['product_sku'];
+                    }
+                }
+            }
+
             $price = ProductPrice::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $item['warehouse_id'])
                 ->first();
@@ -164,18 +195,24 @@ class OrderCreateService
     {
         foreach ($productItems as $item) {
             $product = Product::find($item['product_id']);
+
             if (!$product) continue;
 
-            if ($item['product_type'] == 3) {
+            if(!$product->product_type == 3) {
+                $this->decrementStock($orderId, $item, $product);
+            }
+
+            $this->decrementComboStock($orderId, $item, $product);
+
+
+           /* if ($item['product_type'] == 3) {
                 $comboItems = ComboProduct::where('combo_product_id', $item['product_id'])->get();
                 foreach ($comboItems as $combo) {
                     ProductPrice::where('product_id', $combo->product_id)
                         ->where('warehouse_id', $item['warehouse_id'])
                         ->decrement('quantity', $item['quantity']);
                 }
-            } else {
-                $this->decrementStock($orderId, $item, $product);
-            }
+            }*/
         }
     }
 
@@ -256,5 +293,74 @@ class OrderCreateService
             'change_quantity'   => $changeQty,
             'note'              => $note ?? "Stock change for product #{$productId}",
         ]);
+    }
+
+    private function decrementComboStock($orderId, $item, $product)
+    {
+        $comboInfo =  ProductPrice::where('product_id', $item['product_id'])
+            ->where('warehouse_id', $item['warehouse_id'])
+            ->whereNull('deleted_at')
+            ->first();
+
+        if ($comboInfo->quantity > $item['quantity']) {
+            $comboProducts = ComboProduct::where('combo_product_id', $item['product_id'])
+                ->whereNull('deleted_at')
+                ->get();
+
+            foreach ($comboProducts as $comboProduct) {
+
+                $product = Product::find($comboProduct->product_id);
+
+                $comboStock = ProductPrice::where('product_id', $comboProduct->product_id)
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->whereNull('deleted_at')
+                    ->first();
+
+
+                $comboPrice =  ProductPrice::where('product_id', $comboProduct->product_id)
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->whereNull('deleted_at');
+
+                $comboPrice->decrement('quantity', $item['quantity']);
+
+                $comboPrice = ProductPrice::where('product_id', $comboProduct->product_id)
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->whereNull('deleted_at')
+                    ->first();
+
+                $changeQty = $comboStock->quantity - $comboPrice->quantity;
+
+                $data = [
+                    'product_id' => $item['product_id'],
+                    'sku' => $comboStock->sku,
+                    'supplier' => 'AzanWholeSale',
+                    'name' => $product->name,
+                    'price' => $comboPrice->price_2,
+                    'wholesale_price' => $product->wholesale_price,
+                    'stock' => $comboPrice->quantity,
+                ];
+
+                $this->logStockHistory(
+                    $orderId,
+                    $product->sku,
+                    $comboProduct->product_id,
+                    $item['warehouse_id'],
+                    $item['cost_price'],
+                    22,
+                    $comboPrice->quantity,
+                    $comboPrice->quantity,
+                    $changeQty,
+                    $note = null
+                );
+
+                if ($item['warehouse_id'] == 1 && $comboPrice->quantity <= 5) {
+                    $action = $comboPrice->quantity == 0 ? 'sales' : 'notify';
+                    SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+                    UpdateRokomariStock::dispatch($action, $data, 'Savers API')->onQueue('su_api');
+                }
+            }
+
+            $comboInfo->decrement('quantity', $item['quantity']);
+        }
     }
 }
