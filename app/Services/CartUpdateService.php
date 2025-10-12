@@ -8,6 +8,7 @@ use App\Models\Purchase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 
 class CartUpdateService
@@ -56,8 +57,9 @@ class CartUpdateService
 
                 $match = collect($cartItems)->firstWhere('product_id', $purchaseItem->product_id);
 
-                $pOldQty = $product->productPrice->quantity;
-                $oldQty = convertToInt($purchaseItem->quantity) ?? null;
+                $productOldQty = $product->productPrice->quantity;
+
+                $purchaseOldQty = convertToInt($purchaseItem->quantity) ?? null;
 
                 if ($match) {
                     $newQty = convertToInt($match['quantity']);
@@ -65,53 +67,67 @@ class CartUpdateService
                     $historyData['product_id'] = $match['product_id'];
                     $totalCost = convertToInt($match['quantity']) * convertToInt($match['price']);
 
-                    if ($newQty >= $oldQty) {
+                    if ($newQty > $purchaseOldQty) {
+                        Log::info('Qty increased');
                         $stockAdd = true;
-                        $diff   = $newQty - $oldQty;
-                    } else {
+                        $diff = $newQty - $purchaseOldQty;
+                    } elseif ($newQty < $purchaseOldQty) {
+                        Log::info('Qty decreased');
                         $stockAdd = false;
-                        $diff   = $oldQty - $newQty;
+                        $diff = $purchaseOldQty - $newQty;
+                    } else {
+                        // Quantities are the same
+                        Log::info('Qty unchanged, skipping stock adjustment');
+                        continue; // skip rest of iteration (optional)
                     }
 
                     $query = ProductPrice::where('product_id', $purchaseItem->product_id)
                         ->where('warehouse_id', $this->purchase->warehouse_id);
 
-                    if ($stockAdd) {
-                        $query->increment('quantity', $diff);
-                    } else {
-                        if($diff > $pOldQty){
-                            return false;
-                        }
-                        $query->decrement('quantity', $diff);
-                    }
-
                     $historyData['sku'] = $product->sku;
-                    $historyData['old_quantity'] = $oldQty;
-                    $historyData['change_quantity'] = $diff;
-                    $historyData['current_quantity'] = $pOldQty + $diff;
                     $historyData['old_cost_price'] = $match['ave_cost_price'];
                     $historyData['cost_price'] = $match['price'];
                     $historyData['total_cost'] = $totalCost;
+                    $historyData['old_quantity'] = $productOldQty;
+                    $historyData['change_quantity'] = $diff;
 
-                    StockHistoryService::log($historyData);
-
-                    $purchaseItem->update([
-                        'quantity'      => $newQty,
-                        'purchase_cost' => $match['price'],
-                        'total_cost'    => $totalCost,
-                        'expire_date'   => $match['product_exp_date'] ?? null,
-                    ]);
-
+                    if ($diff > 0) {
+                        if ($stockAdd) {
+                            $query->increment('quantity', $diff);
+                            $historyData['current_quantity'] = $query->first()->quantity;
+                            StockHistoryService::log($historyData);
+                            $purchaseItem->update([
+                                'quantity'      => $newQty,
+                                'purchase_cost' => $match['price'],
+                                'total_cost'    => $totalCost,
+                                'expire_date'   => $match['product_exp_date'] ?? null,
+                            ]);
+                        } else {
+                            if ($diff > $productOldQty) {
+                                Log::warning("Skip decrement: diff={$diff} > stock={$productOldQty}");
+                                continue;
+                            }
+                            $query->decrement('quantity', $diff);
+                            $historyData['current_quantity'] = $query->first()->quantity;
+                            StockHistoryService::log($historyData);
+                            $purchaseItem->update([
+                                'quantity'      => $newQty,
+                                'purchase_cost' => $match['price'],
+                                'total_cost'    => $totalCost,
+                                'expire_date'   => $match['product_exp_date'] ?? null,
+                            ]);
+                        }
+                    }
                 } else {
                     $qtyToRemove = convertToInt($purchaseItem->quantity) ;
                     $historyData['product_id'] = $purchaseItem->product_id;
                     $historyData['sku'] = $product->sku;
                     $historyData['old_quantity'] = convertToInt($purchaseItem->quantity);
-                    $historyData['change_quantity'] = $pOldQty - $oldQty;
-                    $historyData['current_quantity'] = $pOldQty - $oldQty;
+                    $historyData['change_quantity'] = $productOldQty - $purchaseOldQty;
+                    $historyData['current_quantity'] = $productOldQty - $purchaseOldQty;
                     $historyData['action'] = 'delete';
 
-                    if ($qtyToRemove > $pOldQty) {
+                    if ($qtyToRemove > $productOldQty) {
                         return false;
                     }
 
@@ -171,23 +187,6 @@ class CartUpdateService
         });
 
         return Session::get('update_cart_purchase_list', []);
-    }
-
-    /**
-     * Update stock and last cost price for all cart items.
-     */
-    public function updateStock(Request $request, array $cartItems): void
-    {
-        foreach ($cartItems as $item) {
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $request->warehouse_id)
-                ->increment('quantity', $item['quantity']);
-
-
-
-            Product::where('id', $item['product_id'])
-                ->update(['last_cost_price' => $item['price']]);
-        }
     }
 
     /**
