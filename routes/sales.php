@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\RedxController;
+use App\Http\Controllers\Sales\CancelOrderController;
 use App\Http\Controllers\Sales\SalesCreateController;
 use App\Http\Controllers\Sales\SalesEditController;
 use App\Http\Controllers\Sales\SalesStoreController;
@@ -117,5 +118,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
     Route::get('/{sales}/edit', SalesEditController::class)->name('sales.edit');
     Route::put('/{sales}', SalesUpdateController::class)
         ->name('sales.update');
+
+    Route::get('/cancel-order', CancelOrderController::class)->name('sales.cancel-order');
 
 });

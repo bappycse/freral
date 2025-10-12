@@ -858,7 +858,7 @@
             var result = confirm("Are You Sure?");
             if (result) {
                 $.ajax({
-                        url: '{{ URL::route('admin.change.order_status') }}',
+                        url: '{{ URL::route('admin.sales.cancel-order') }}',
                         type: 'GET',
                         data: {
                             order_id: orderId,
