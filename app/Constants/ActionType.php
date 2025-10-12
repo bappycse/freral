@@ -7,6 +7,7 @@ class ActionType
     public const STORE   = 'store';
     public const UPDATE = 'update';
     public const RETURN    = 'return';
+    public const CANCEL    = 'cancel';
     public const ADJUSTMENT    = 'adjustment';
 
     public const DELETE    = 'delete';
@@ -16,6 +17,7 @@ class ActionType
         return [
             self::STORE,
             self::UPDATE,
+            self::CANCEL,
             self::RETURN,
             self::ADJUSTMENT,
             self::DELETE,

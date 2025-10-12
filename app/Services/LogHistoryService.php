@@ -6,9 +6,8 @@ use App\Models\Common\StockHistory;
 
 class LogHistoryService
 {
-    public static function buildHistoryLog($action, array $data): void
+    public static function buildHistoryLog(array $data): void
     {
-        $data['action'] = $action;
         StockHistory::create($data);
     }
 }
