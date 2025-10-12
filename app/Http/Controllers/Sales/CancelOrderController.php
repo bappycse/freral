@@ -62,7 +62,6 @@ class CancelOrderController extends Controller
                             $historyData['user_id'] = Auth::id();
                             $historyData['old_quantity'] = $productPrice->quantity;
                             $historyData['current_quantity'] = $product_quantity;
-                            $historyData['change_quantity'] = $item->quantity;
 
                             StockHistory::create($historyData);
 
@@ -99,7 +98,6 @@ class CancelOrderController extends Controller
                         $historyData['user_id'] = Auth::id();
                         $historyData['old_quantity'] = $productPrice->quantity;
                         $historyData['current_quantity'] = $product_quantity;
-                        $historyData['change_quantity'] = $product_quantity;
 
                         StockHistory::create($historyData);
 
