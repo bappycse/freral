@@ -356,18 +356,18 @@
                                                         <tr>
                                                             <td>{{$key + 1 }}</td>
                                                             <td>{{ $history->created_at->format('d-m-Y') }}</td>
-                                                            <td>
-                                                                @if($history->reference_type == 'purchase' && $history->purchase)
-                                                                    {{ optional($history->purchase->supplier)->name }}
-                                                                @elseif($history->reference_type == 'sale' && $history->sale)
-                                                                    {{ optional($history->sale->customer)->name }}
-                                                                @else
-                                                                    -
-                                                                @endif
-                                                            </td>
-                                                            <td>{{ ucfirst($history->reference_type) }}</td>
-                                                            <td>{{ $history->biller->name ?? '-' }}</td>
                                                             <td>{{ $history->reference_id }}</td>
+                                                            <td>{{ ucfirst($history->reference_type) }}</td>
+                                                            <td>
+                                                        @if($history->reference_type == 'purchase' && $history->purchase)
+                                                                {{ optional($history->purchase->supplier)->name }}
+                                                            @elseif($history->reference_type == 'sale' && $history->sale)
+                                                                {{ optional($history->sale->customer)->name }}
+                                                            @else
+                                                                -
+                                                            @endif
+                                                            </td>
+                                                            <td>{{ $history->biller->name ?? '-' }}</td>
                                                             <td>{{ ucfirst($history->action) }}</td>
                                                             <td>{{ $history->old_quantity }}</td>
                                                             <td>{{ $history->change_quantity }}</td>
