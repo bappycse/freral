@@ -41,7 +41,10 @@ class PurchaseService
                 $oldQty = $price->quantity ?? 0;
                 $newQty = $oldQty + $item['quantity'];
 
-                $product->update(['cost_price' => $productAvgCost]);
+                $product->update([
+                    'cost_price' => $productAvgCost,
+                    'last_cost_price' => $item['purchase_cost']
+                ]);
 
                 $productData = StockService::buildProductData($item['product_id'], $item['warehouse_id']);
 
