@@ -49,14 +49,15 @@ class SaleController extends Controller
         $resellerstore = ResellerStore::whereNull('deleted_at')->get();
         $per_page = \Request::get('per_page') ?: 20;
         $keyword = $request->keyword;
-        $orders = ProductOrder::latest()
+        $orders = ProductOrder::orderBy('updated_at', 'desc')
+            ->orderBy('id', 'desc')
             ->with(['order_items', 'user', 'billing_area',  'customer' => function ($query) {
                 $query->with('customer_address');
             }])
             ->WithSaleFilters($keyword)
             ->paginate($per_page)
             ->withQueryString();
-		//return $orders;
+
         return view('admin.pages.sales.index', compact('orders', 'warehouses', 'resellers', 'resellerstore','per_page', 'keyword'));
     }
 
