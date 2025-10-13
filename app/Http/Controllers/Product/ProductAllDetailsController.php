@@ -38,10 +38,15 @@ class ProductAllDetailsController extends Controller
         }
         $request->session()->put('sales', $data['product']);
 
-        $data['histories'] = StockHistory::with(['warehouse', 'biller'])
-                ->where('product_id', $id)
-                ->orderBy('created_at', 'desc')
-                ->get();
+        $data['histories'] = StockHistory::with([
+            'product',
+            'warehouse',
+            'user',
+            'purchase.supplier',
+            'sale.customer',
+        ])
+        ->orderBy('id', 'desc')
+        ->get();
 
         $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
             ->with(['order' => function ($query) {

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Common\StockHistory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -133,5 +134,11 @@ class Purchase extends Model
                     $query->where('status', $status);
                 }
             });
+    }
+
+    public function stockHistories()
+    {
+        return $this->hasMany(StockHistory::class, 'reference_id')
+            ->where('reference_type', 'purchase');
     }
 }

@@ -2,6 +2,9 @@
 
 namespace App\Models\Common;
 
+use App\Models\Product;
+use App\Models\ProductOrder;
+use App\Models\Purchase;
 use App\Models\User;
 use App\Models\Warehouse;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,15 +16,44 @@ class StockHistory extends Model
 
     protected $guarded = [];
 
+    public function purchase()
+    {
+        return $this->belongsTo(Purchase::class, 'reference_id');
+    }
+
+    public function sale()
+    {
+        return $this->belongsTo(ProductOrder::class, 'reference_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+
+    public function getReferenceAttribute()
+    {
+        if ($this->reference_type == 'purchase') {
+            return $this->purchase;
+        } elseif ($this->reference_type == 'sale') {
+            return $this->sale;
+        }
+
+        return null;
+    }
+
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
+    }
+
+
     public function warehouse()
     {
         return $this->belongsTo(Warehouse::class);
     }
 
-    public function customer()
-    {
-
-    }
 
     public function biller()
     {

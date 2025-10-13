@@ -11,9 +11,6 @@ use Illuminate\Support\Facades\DB;
 
 class PurchaseService
 {
-    /**
-     * Store purchase with items, stock update & payment
-     */
     public function store(array $purchaseData, array $purchaseItems): Purchase
     {
         return DB::transaction(function () use ($purchaseData, $purchaseItems) {
@@ -66,7 +63,7 @@ class PurchaseService
                     'old_quantity'    => $oldQty,
                     'current_quantity'  => $newQty,
                     'change_quantity'   => $item['quantity'],
-                    'old_cost_price'    => $item['previous_average_cost'],
+                    'old_cost_price'    => $item['purchase_cost'],
                     'cost_price'        => $productAvgCost,
                     'total_cost'        => $item['total_cost'],
                     'note'              => "Purchase #{$purchase->id}",

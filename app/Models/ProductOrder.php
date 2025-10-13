@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Common\StockHistory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -42,7 +43,7 @@ class ProductOrder extends Model
     {
         return $this->hasOne(CustomerPayment::class, 'sales_id');
     }
-	
+
 	public function reseller_payments(): HasMany
     {
         return $this->hasMany(ResellerPayment::class, 'sales_id');
@@ -68,10 +69,6 @@ class ProductOrder extends Model
     {
         return $this->belongsTo(Customer::class, 'customer_id');
     }
-    // public function product_order_details(): HasMany
-    // {
-    //     return $this->hasMany(ProductOrderItem::class);
-    // }
     public function warehouse(): BelongsTo
     {
         return $this->belongsTo(Warehouse::class, 'warehouse_id');
@@ -109,7 +106,7 @@ class ProductOrder extends Model
     {
         return $this->hasOne(ProductDelivery::class);
     }
-	
+
 	public function packetsize(): BelongsTo
 	{
 		return $this->belongsTo(PacketSize::class, 'packet_size_id');
@@ -169,9 +166,9 @@ class ProductOrder extends Model
         // 	return $query->when($keyword, function ($query) use ($keyword) {
         //         $query->where("id", $keyword);
         //     });
-        // } 
+        // }
         else {
-            
+
             if (ctype_digit($keyword) && strlen($keyword) >= 3 && strlen($keyword) <= 6) {
                 // Filter by numeric ID
                 return $query->where("id", $keyword);
@@ -184,5 +181,11 @@ class ProductOrder extends Model
                 });
             }
         }
+    }
+
+    public function stockHistories()
+    {
+        return $this->hasMany(StockHistory::class, 'reference_id')
+            ->where('reference_type', 'sale');
     }
 }
