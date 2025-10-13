@@ -21,7 +21,7 @@ class OrderCreateService
         $this->validateCart();
 
         $customer = Customer::findOrFail($request->customer_id);
-        $customerAddress = CustomerAddress::where('customer_id', $request->customer_id)->first();
+        $customerAddress = CustomerAddress::where('customer_id', $customer->id)->first();
 
         $productItems = $this->prepareProducts($request);
         $orderData = $this->prepareOrderData($request, $customer, $customerAddress);
@@ -89,7 +89,7 @@ class OrderCreateService
             : $product['sale_price'];
     }
 
-    private function prepareOrderData($request, $customer, $address)
+    private function prepareOrderData($request, $customer, $customerAddress)
     {
         $taxesValue = $request->taxes_value ?? 0;
         $shipping = $request->shipping_charge ?? 0;
@@ -103,13 +103,9 @@ class OrderCreateService
             'biller_id' => Auth::id(),
             'warehouse_id' => $request->warehouse_id,
             'web_id' => $request->web_id,
-            'division_id' => $address->division_id ?? null,
-            'district_id' => $address->district_id ?? null,
-            'area_id' => $address->area_id ?? null,
             'name' => $customer->name,
             'phone' => $customer->phone,
             'email' => $customer->email,
-            'address' => $address->address ?? null,
             'total_qty' => $request->quantity1,
             'total_amount' => $request->sub_total_amount,
             'shipping_charge' => $shipping,
@@ -124,6 +120,17 @@ class OrderCreateService
             'order_date' => $request->order_date,
             'sale_note' => $request->sale_note,
             'staff_note' => $request->staff_note,
+            'division_id' => $customerAddress->division_id ?? null,
+            'district_id' => $customerAddress->district_id ?? null,
+            'area_id' => $customerAddress->area_id ?? null,
+            'billing_division_id' => $customerAddress->division_id ?? null,
+            'billing_district_id' => $customerAddress->district_id ?? null,
+            'billing_area_id' => $customerAddress->area_id ?? null,
+            'address' => $customerAddress->address ?? null,
+            'billing_name' => $customerAddress->name ?? null,
+            'billing_phone' => $customerAddress->phone ?? null,
+            'billing_email' => $customerAddress->email ?? null,
+            'billing_address' => $customerAddress->address ?? null
         ];
     }
 
