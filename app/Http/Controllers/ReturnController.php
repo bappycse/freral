@@ -299,7 +299,7 @@ class ReturnController extends Controller
 
             DB::commit();
             $request->session()->forget('product_order_data');
-            return redirect()->route('admin.return.index')->with('success', 'Product Return Processed Successfully!');
+            return redirect()->route('admin.returns.index')->with('success', 'Product Return Processed Successfully!');
 
         } catch (\Illuminate\Validation\ValidationException $e) {
 			DB::rollBack();
