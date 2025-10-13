@@ -44,7 +44,7 @@ class ProductAllDetailsController extends Controller
             'user',
             'purchase.supplier',
             'sale.customer',
-        ])
+        ])->where('product_id', $id)
         ->orderBy('id', 'desc')
         ->get();
 
