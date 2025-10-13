@@ -464,34 +464,30 @@
 
             @hasanyrole('SuperAdmin')
                 <li
-                    class="{{ request()->is('admin/returns*') || request()->is('admin/return-product') ? 'active' : '' }}">
+                    class="{{ request()->is('admin/returns*') || request()->is('admin/sales/return/invoice') || request()->is('admin/return-product') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-random"></i>
                         <span class="text">Sales Returns </span>
                         <span class="chevron closed"></span> </a>
                     <ul
-                        style="{{ request()->is('admin/returns*') || request()->is('admin/return-product') ? 'display: block' : 'display: none' }}">
+                        style="{{ request()->is('admin/returns*') || request()->is('admin/sales/return/invoice') || request()->is('admin/return-product') ? 'display: block' : 'display: none' }}">
                         <li id="" class="{{ request()->is('admin/returns') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.returns.index') }}"> <i
                                     class="fa fa-random"></i><span class="text">List Returns</span> </a>
                         </li>
-                        <li id="" class="{{ request()->is('admin/returns/create') ? 'active' : '' }}">
-                            <a class="submenu" href="{{ route('admin.returns.create') }}"> <i
+                        <li id="" class="{{ request()->is('admin/sales/return/invoice') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.sales.return.invoice') }}"> <i
                                     class="fa fa-plus-circle"></i><span class="text">Invoice Return</span> </a>
-                        </li>
-                        <li id="" class="{{ request()->is('admin/return-product') ? 'active' : '' }}">
-                            <a class="submenu" href="{{ route('admin.product.return') }}"> <i
-                                    class="fa fa-plus-circle"></i><span class="text">Add Product Return</span> </a>
                         </li>
                     </ul>
                 </li>
             @else
                 <li
-                    class="{{ request()->is('admin/returns*') || request()->is('admin/return-product') ? 'active' : '' }}">
+                    class="{{ request()->is('admin/returns*') || request()->is('admin/sales/return/invoice') || request()->is('admin/return-product') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-random"></i>
                         <span class="text">Sales Returns </span>
                         <span class="chevron closed"></span> </a>
                     <ul
-                        style="{{ request()->is('admin/returns*') || request()->is('admin/return-product') ? 'display: block' : 'display: none' }}">
+                        style="{{ request()->is('admin/returns*') || request()->is('admin/sales/return/invoice') || request()->is('admin/return-product') ? 'display: block' : 'display: none' }}">
 
                         @can('returns-list')
                             <li id="" class="{{ request()->is('admin/returns') ? 'active' : '' }}">
@@ -500,16 +496,9 @@
                             </li>
                         @endcan
                         @can('returns-create')
-                            <li id="" class="{{ request()->is('admin/returns/create') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.returns.create') }}"> <i
+                            <li id="" class="{{ request()->is('admin/sales/return/invoice') ? 'active' : '' }}">
+                                <a class="submenu" href="{{ route('admin.sales.return.invoice') }}"> <i
                                         class="fa fa-plus-circle"></i><span class="text">Invoice Return</span> </a>
-                            </li>
-                        @endcan
-
-                        @can('returns-list')
-                            <li id="" class="{{ request()->is('admin/return-product') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.product.return') }}"> <i
-                                        class="fa fa-plus-circle"></i><span class="text">Add Product Return</span> </a>
                             </li>
                         @endcan
                     </ul>

@@ -439,12 +439,6 @@
                                                                 data-target="#myModal"><i class="fa fa-envelope"></i>
                                                                 Email Sale </a>
                                                         </li>
-                                                        @if ($item->order_status == 4 || $item->order_status == 5 || $item->order_status == 0 || $item->total_qty <= 0)
-                                                        @else
-                                                            <li><a href="{{ route('admin.sales.return', $item->id) }}">
-                                                                    <i class="fa fa-angle-double-left"></i> Return Sale</a>
-                                                            </li>
-                                                        @endif
                                                         @if (
                                                                 $item->order_status == 0 ||
                                                                 $item->payment_status == 1 ||

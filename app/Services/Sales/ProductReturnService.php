@@ -5,6 +5,7 @@ namespace App\Services\Sales;
 use App\Jobs\SendResellerApiRequest;
 use App\Jobs\UpdateRokomariStock;
 use App\Models\ComboProduct;
+use App\Models\Common\StockHistory;
 use App\Models\CustomerPayment;
 use App\Models\Product;
 use App\Models\ProductOrder;
@@ -52,7 +53,7 @@ class ProductReturnService
 
             $productReturn->product_return_item()->createMany($returnItems);
 
-            $this->updateInventory($returnItems, $order->id);
+            $this->syncInventory($returnItems, $order->id);
             $this->updateOrderTotals($order, $totalQty, $totalAmount, $request, $shippingCharge);
             $this->updateCustomerPayments($request, $order, $totalAmount);
         });
@@ -99,7 +100,7 @@ class ProductReturnService
     }
 
 
-    private function updateInventory(array $returnItems, int $orderId): void
+    private function syncInventory(array $returnItems, int $orderId): void
     {
         foreach ($returnItems as $item) {
             $orderItem = ProductOrderItem::where('product_id', $item['product_id'])
@@ -124,6 +125,24 @@ class ProductReturnService
                     ->where('warehouse_id', $item['warehouse_id'])
                     ->increment('quantity', $item['quantity']);
 
+
+                $currentPrice = ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->first();
+
+
+                $this->logStockHistory(
+                    $orderId,
+                    $product->sku ?? null,
+                    $item['product_id'],
+                    $item['warehouse_id'],
+                    $product->cost_price,
+                    $product->last_cost_price,
+                    $productPrice->quantity,
+                    $item['quantity'],
+                    $currentPrice->quantity,
+                );
+
                 $this->dispatchStockUpdateJobs($product, $productPrice, $item);
             }
 
@@ -143,7 +162,7 @@ class ProductReturnService
             'sku' => $product->sku,
             'supplier' => 'AzanWholeSale',
             'name' => $product->name,
-            'price' => $product->price_2,
+            'price' => $productPrice->price_2,
             'wholesale_price' => $product->wholesale_price,
             'stock' => $productPrice->quantity,
         ];
@@ -185,7 +204,6 @@ class ProductReturnService
     }
 
 
-
     private function updateCustomerPayments($request, ProductOrder $order, float $totalAmount): void
     {
         if ($totalAmount <= 0) {
@@ -216,5 +234,34 @@ class ProductReturnService
         }
 
         $order->update(['edit_status' => 0]);
+    }
+
+    private function logStockHistory(
+        $referenceId,
+        $sku,
+        $productId,
+        $warehouseId,
+        $costPrice,
+        $oldCostPrice,
+        $oldQty,
+        $changeQty,
+        $newQty
+    )
+    {
+        StockHistory::create([
+            'reference_id'      => $referenceId,
+            'reference_type'    => 'sale',
+            'action'            => 'return',
+            'sku'               => $sku,
+            'product_id'        => $productId,
+            'warehouse_id'      => $warehouseId,
+            'cost_price'        => $costPrice,
+            'old_cost_price'    => $oldCostPrice,
+            'user_id'           => Auth::id(),
+            'old_quantity'      => $oldQty,
+            'change_quantity'   => $changeQty,
+            'current_quantity'  => $newQty,
+            'note'              => $note ?? "Stock change for product #{$productId}",
+        ]);
     }
 }
