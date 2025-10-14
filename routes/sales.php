@@ -4,6 +4,7 @@ use App\Http\Controllers\SaleController;
 use App\Http\Controllers\RedxController;
 use App\Http\Controllers\Sales\CancelOrderController;
 use App\Http\Controllers\Sales\InvoiceReturnController;
+use App\Http\Controllers\Sales\SaleDeleteController;
 use App\Http\Controllers\Sales\SalesCreateController;
 use App\Http\Controllers\Sales\SalesEditController;
 use App\Http\Controllers\Sales\SalesStoreController;
@@ -51,8 +52,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 	Route::post('orderaddressupdate/{id}', [SaleController::class, 'orderaddressupdate'])
         ->name('sales.orderaddressupdate');
 
-    Route::delete('delete/{id}', [SaleController::class, 'destroy'])
-        ->name('sales.destroy');
+
 
     Route::get('add-sale-by-quotation/{id}', [SaleController::class, 'add_sale_by_quotation'])
         ->name('add_sale_by_quotation');
@@ -123,4 +123,6 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
     Route::get('/cancel-order', CancelOrderController::class)->name('sales.cancel-order');
     Route::get('/return/invoice', InvoiceReturnController::class)->name('sales.return.invoice');
     Route::post('/return/invoice', StoreInvoiceReturnController::class)->name('sales.return.invoice.store');
+    Route::delete('/{sales}', SaleDeleteController::class)
+        ->name('sales.destroy');
 });
