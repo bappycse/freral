@@ -765,12 +765,19 @@ class ProductController extends Controller
     public function search_product(Request $request)
 	{
 		$search_result = $request->term;
+        $warehouse_id = $request->warehouse_id ?? 1; // Default to warehouse 1 if not provided
+        $web_id = $request->web_id ?? 1; // Default to web_id 1 if not provided
+        $products = collect(); // Start with an empty collection
+        $results = [];
+
+        // Determine which status column to use based on $web_id
+        $statusColumn = ($web_id == 2) ? 'status_2' : 'status';
 		$products = collect(); // Start with an empty collection
 		$results = [];
 
 		// First, check if there's a full match for the SKU
 		$product = Product::select("id", "name", "sku")
-			->where('status', 1)
+			->where($statusColumn, 1)
 			->whereIn('product_type', [1, 3])
 			->where('sku', $search_result)
 			->first();
@@ -779,7 +786,7 @@ class ProductController extends Controller
 		if (!$product && strlen($search_result) >= 5) {
 			// Check if SKU contains the last 5 characters of the search result
 			$products = Product::select("id", "name", "sku")
-				->where('status', 1)
+				->where($statusColumn, 1)
                 ->whereIn('product_type', [1, 3])
 				->where(function ($query) use ($search_result) {
 					$query->where('sku', 'like', '%' . substr($search_result, -5)) // Last 5 characters
@@ -791,7 +798,7 @@ class ProductController extends Controller
 		// If no product yet, check if it's a name match
 		if (!$product && $products->isEmpty()) {
 			$products = Product::select("id", "name", "sku")
-				->where('status', 1)
+				->where($statusColumn, 1)
                 ->whereIn('product_type', [1, 3])
 				->where('name', 'LIKE', "%$search_result%")
 				->orWhere('sku', 'LIKE', "%$search_result%")

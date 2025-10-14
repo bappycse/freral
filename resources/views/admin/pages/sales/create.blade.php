@@ -282,7 +282,7 @@
                                                     <tr>
                                                         <th>SL</th>
                                                         <th style="width: 40%">Product (Code - Name)</th>
-                                                     
+
                                                         <th style="width: 100px">L.&nbsp;P.Price</th>
                                                         <th >Unit&nbsp;Price</th>
                                                         <th style="width: 120px">Sale Price</th>
@@ -325,7 +325,7 @@
                                                                 $warehouse_id = $value['warehouse_id'];
                                                                 $quantity = $value['quantity'];
                                                                 $sale_quantity = $value['sale_quantity'];
-                                                            if($value['warehouse_id'] != 2 || $value['warehouse_id'] != 3){ 
+                                                            if($value['warehouse_id'] != 2 || $value['warehouse_id'] != 3){
                                                                 if($value['adminsaleing_price'] > 0) {
                                                                     $total_sale = $value['adminsaleing_price'] * $value['sale_quantity'];
                                                                     $sub_total = $total_sale;
@@ -856,7 +856,7 @@
 
 @push('scripts')
     <script>
-        
+
 
 
         $("#add_item").autocomplete({
@@ -864,6 +864,7 @@
             minLength: 5,
             source: function(request, response) {
                 var warehouse_id = $('#warehouse_id').val();
+                var web_id = $('#web_id').val();
                 var customer_id = $('#customer_id').val();
                 if (warehouse_id == '') {
 
@@ -877,7 +878,9 @@
                         type: "get",
                         url: '{{ URL::route('admin.product.search_product') }}',
                         data: {
-                            term: request.term
+                            term: request.term,
+                            web_id: web_id,
+                            warehouse_id: warehouse_id
                         },
                         success: response,
                         dataType: 'json',
@@ -914,7 +917,8 @@
                             type: 1
                         },
                         success: function(response) {
-                            // console.log(response);
+                            $('#warehouse_id').prop('disabled', true);
+                            $('#web_id').prop('disabled', true);
                             $("#add_item").val('');
                             if (response.data == 0) {
                                 alert(response.msg);
@@ -1082,7 +1086,8 @@
                         type: 1
                     },
                     success: function(response) {
-                        //console.log('response',response.last_sl);
+                        $('#warehouse_id').prop('disabled', true);
+                        $('#web_id').prop('disabled', true);
                         $("#add_item").val('');
                         if (response.data == 0) {
                             alert(response.msg);
@@ -1604,7 +1609,7 @@
             }
         }
 
-       
+
 
         function getArea() {
             var district_id = $('#district_id').val();
