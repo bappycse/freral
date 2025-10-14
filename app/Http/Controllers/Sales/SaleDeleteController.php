@@ -12,87 +12,86 @@ use Illuminate\Support\Facades\DB;
 
 class SaleDeleteController extends Controller
 {
-    public function __invoke(ProductOrder $order)
+    public function __invoke($order)
     {
         DB::transaction(function () use ($order) {
-            // Load order items *before* delete
-            $order->load('order_items');
-
-            $orderItems = $order; // store separately
-
-           dd($orderItems);
+            $order = ProductOrder::with('order_items')->findOrFail($order);
+            $orderItems = $order->order_items;
 
             $order->delete();
 
             foreach ($orderItems as $item) {
-                dump($item->product_type);
-                $item->product_type == 3
-                    ? $this->handleComboProductRestock($item)
-                    : $this->handleNormalProductRestock($item);
+                if ($item->product_type == 3) {
+                    $this->handleComboProductRestock($item);
+                } else {
+                    $this->restockProduct($item);
+                }
             }
-
-            dd('done');
         });
-
 
         return redirect()->back()->with('success', 'Sale deleted successfully.');
     }
 
     private function handleComboProductRestock($item): void
     {
-        $comboItems = ComboProduct::where('combo_product_id', $item->product_id)
-            ->get(['product_id']);
+        $comboItems = ComboProduct::where('combo_product_id', $item->product_id)->get(['product_id']);
 
         foreach ($comboItems as $comboItem) {
-            ProductPrice::where('product_id', $comboItem->product_id)
-                ->where('warehouse_id', $item->warehouse_id)
-                ->increment('quantity', $item->quantity);
+            $this->restockProduct($item, $comboItem->product_id);
         }
     }
 
-    private function handleNormalProductRestock($item): void
+    private function restockProduct($item, $productId = null): void
     {
-        $historyData['reference_id'] = $item->product_order_id;
-        $historyData['reference_type'] = 'sale';
-        $historyData['action'] = 'delete';
-        $historyData['warehouse_id'] = $item->warehouse_id;
-        $historyData['product_id'] = $item->product_id;
-        $historyData['user_id'] = Auth::user()->id;
+        $productId = $productId ?? $item->product_id;
 
-        $product = Product::select(['id', 'sku', 'name', 'wholesale_price', 'cost_price', 'old_cost_price'])
-            ->find($item->product_id);
+        $product = Product::select(['id', 'sku', 'name', 'wholesale_price', 'cost_price', 'last_cost_price'])
+            ->find($productId);
 
-        $historyData['sku'] = $product->sku;
-        $historyData['old_cost_price'] = $product->old_cost_price;
-        $historyData['cost_price'] = $product->old_cost_price;
+        if (!$product) {
+            return;
+        }
 
-        $historyData['change_quantity'] = $item->quantity;
+        $oldProductPrice = ProductPrice::where('product_id', $productId)
+            ->where('warehouse_id', $item->warehouse_id)
+            ->first();
 
-        if (!$product) return;
+        if (!$oldProductPrice) {
+            return;
+        }
 
-        $productPrice = ProductPrice::where('product_id', $item->product_id)
+        $productPrice = ProductPrice::where('product_id', $productId)
             ->where('warehouse_id', $item->warehouse_id)
             ->lockForUpdate()
             ->first();
 
-        $historyData['old_quantity'] = $productPrice->quantity;
+        $historyData = [
+            'reference_id'      => $item->product_order_id,
+            'reference_type'    => 'sale',
+            'action'            => 'delete',
+            'warehouse_id'      => $item->warehouse_id,
+            'product_id'        => $productId,
+            'user_id'           => Auth::id(),
+            'sku'               => $product->sku,
+            'old_cost_price'    => $product->last_cost_price,
+            'cost_price'        => $product->cost_price,
+            'change_quantity'   => $item->sale_quantity,
+            'old_quantity'      => $oldProductPrice->quantity,
+        ];
 
-        if (!$productPrice) return;
-
-        $productPrice->increment('quantity', $item->quantity);
-
+        // Update quantity
+        $productPrice->increment('quantity', $item->sale_quantity);
         $historyData['current_quantity'] = $productPrice->quantity;
 
         $data = [
-            'product_id' => $product->id,
-            'sku' => $product->sku,
-            'supplier' => 'AzanWholeSale',
-            'name' => $product->name,
-            'price' => $productPrice->price_2,
-            'wholesale_price' => $product->wholesale_price,
-            'stock' => $productPrice->quantity,
+            'product_id'        => $product->id,
+            'sku'               => $product->sku,
+            'supplier'          => 'AzanWholeSale',
+            'name'              => $product->name,
+            'price'             => $productPrice->price_2,
+            'wholesale_price'   => $product->wholesale_price,
+            'stock'             => $productPrice->quantity,
         ];
-        dd($historyData);
 
         StockHistoryService::log($historyData);
 
