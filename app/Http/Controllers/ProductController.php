@@ -217,45 +217,45 @@ class ProductController extends Controller
                 $pp = [];
                 $warehouses = Warehouse::where('status', 1)->get();
                 foreach ($warehouses as $key => $value) {
-					if($value->id==3){
-						$price = [
-							'warehouse_id' => $value->id,
-							'price' => $request->price[$key],
-							'price_2' => $request->price_2[$key],
-							'offer_price' => $request->offer_price[$key],
-							'offer_price_2' => $request->offer_price_2[$key],
-							'quantity' => $request->quantity[$key],
-							'offer_start_date' => '2024-12-10',
-							'offer_start_date_2' => '2024-12-10',
-							'offer_end_date' => '2024-12-31',
-							'offer_end_date_2' => '2024-12-31',
-							'tier_price_one' => $request->tier_price_one[$key],
-							'tier_quantity_one' => $request->tier_quantity_one[$key],
-							'tier_price_two' => $request->tier_price_two[$key],
-							'tier_quantity_two' => $request->tier_quantity_two[$key],
-							'tier_price_three' => $request->tier_price_three[$key],
-							'tier_quantity_three' => $request->tier_quantity_three[$key],
-						];
-					}else{
-						$price = [
-							'warehouse_id' => $value->id,
-							'price' => $request->price[$key],
-							'price_2' => $request->price_2[$key],
-							'offer_price' => $request->offer_price[$key],
-							'offer_price_2' => $request->offer_price_2[$key],
-							'quantity' => $request->quantity[$key],
-							'offer_start_date' => $request->offer_start_date[$key],
-							'offer_start_date_2' => $request->offer_start_date_2[$key],
-							'offer_end_date' => $request->offer_end_date[$key],
-							'offer_end_date_2' => $request->offer_end_date_2[$key],
-							'tier_price_one' => $request->tier_price_one[$key],
-							'tier_quantity_one' => $request->tier_quantity_one[$key],
-							'tier_price_two' => $request->tier_price_two[$key],
-							'tier_quantity_two' => $request->tier_quantity_two[$key],
-							'tier_price_three' => $request->tier_price_three[$key],
-							'tier_quantity_three' => $request->tier_quantity_three[$key],
-						];
-					}
+                    if($value->id==3){
+                        $price = [
+                            'warehouse_id' => $value->id,
+                            'price' => $request->price[$key],
+                            'price_2' => $request->price_2[$key],
+                            'offer_price' => $request->offer_price[$key],
+                            'offer_price_2' => $request->offer_price_2[$key],
+                            'quantity' => $request->quantity[$key],
+                            'offer_start_date' => '2024-12-10',
+                            'offer_start_date_2' => '2024-12-10',
+                            'offer_end_date' => '2024-12-31',
+                            'offer_end_date_2' => '2024-12-31',
+                            'tier_price_one' => $request->tier_price_one[$key],
+                            'tier_quantity_one' => $request->tier_quantity_one[$key],
+                            'tier_price_two' => $request->tier_price_two[$key],
+                            'tier_quantity_two' => $request->tier_quantity_two[$key],
+                            'tier_price_three' => $request->tier_price_three[$key],
+                            'tier_quantity_three' => $request->tier_quantity_three[$key],
+                        ];
+                    }else{
+                        $price = [
+                            'warehouse_id' => $value->id,
+                            'price' => $request->price[$key],
+                            'price_2' => $request->price_2[$key],
+                            'offer_price' => $request->offer_price[$key],
+                            'offer_price_2' => $request->offer_price_2[$key],
+                            'quantity' => $request->quantity[$key],
+                            'offer_start_date' => $request->offer_start_date[$key],
+                            'offer_start_date_2' => $request->offer_start_date_2[$key],
+                            'offer_end_date' => $request->offer_end_date[$key],
+                            'offer_end_date_2' => $request->offer_end_date_2[$key],
+                            'tier_price_one' => $request->tier_price_one[$key],
+                            'tier_quantity_one' => $request->tier_quantity_one[$key],
+                            'tier_price_two' => $request->tier_price_two[$key],
+                            'tier_quantity_two' => $request->tier_quantity_two[$key],
+                            'tier_price_three' => $request->tier_price_three[$key],
+                            'tier_quantity_three' => $request->tier_quantity_three[$key],
+                        ];
+                    }
 
                     array_push($pp, $price);
                 }
@@ -539,16 +539,16 @@ class ProductController extends Controller
 
         $data = $sdata;
         if(isset($sdata['nameeditcheck']) && $sdata['nameeditcheck']==1 && $sdata['nameeditcheck']!=''){
-			$data['name'] = $sdata['name'];
-		}else{
-			$data['name'] = $product_model->name;
-		}
+            $data['name'] = $sdata['name'];
+        }else{
+            $data['name'] = $product_model->name;
+        }
 
-		if(isset($sdata['skueditcheck']) && $sdata['skueditcheck']==1 && $sdata['skueditcheck']!=''){
-			$data['sku'] = $sdata['sku'];
-		}else{
-			$data['sku'] = $product_model->sku;
-		}
+        if(isset($sdata['skueditcheck']) && $sdata['skueditcheck']==1 && $sdata['skueditcheck']!=''){
+            $data['sku'] = $sdata['sku'];
+        }else{
+            $data['sku'] = $product_model->sku;
+        }
         $data['visibility'] = $request->visibility;
         $data['group_display_type'] = $request->group_display_type;
         $data['product_created_date'] = $request->product_created_date;
@@ -763,67 +763,60 @@ class ProductController extends Controller
 
     /* product search result by product sku or name for sale or like that.. */
     public function search_product(Request $request)
-	{
-		$search_result = $request->term;
-        $warehouse_id = $request->warehouse_id ?? 1; // Default to warehouse 1 if not provided
-        $web_id = $request->web_id ?? 1; // Default to web_id 1 if not provided
+    {
+        $search_result = $request->term;
         $products = collect(); // Start with an empty collection
         $results = [];
 
-        // Determine which status column to use based on $web_id
-        $statusColumn = ($web_id == 2) ? 'status_2' : 'status';
-		$products = collect(); // Start with an empty collection
-		$results = [];
+        // First, check if there's a full match for the SKU
+        $product = Product::select("id", "name", "sku")
+            ->where('status', 1)
+            ->whereIn('product_type', [1, 3])
+            ->where('sku', $search_result)
+            ->first();
 
-		// First, check if there's a full match for the SKU
-		$product = Product::select("id", "name", "sku")
-			->where($statusColumn, 1)
-			->whereIn('product_type', [1, 3])
-			->where('sku', $search_result)
-			->first();
-
-		// If no full match, check for other conditions
-		if (!$product && strlen($search_result) >= 5) {
-			// Check if SKU contains the last 5 characters of the search result
-			$products = Product::select("id", "name", "sku")
-				->where($statusColumn, 1)
+        // If no full match, check for other conditions
+        if (!$product && strlen($search_result) >= 5) {
+            // Check if SKU contains the last 5 characters of the search result
+            $products = Product::select("id", "name", "sku")
+                ->where('status', 1)
                 ->whereIn('product_type', [1, 3])
-				->where(function ($query) use ($search_result) {
-					$query->where('sku', 'like', '%' . substr($search_result, -5)) // Last 5 characters
-						  ->orWhere('sku', 'like', '%' . $search_result . '-%'); // SKU with -1,-2, etc.
-				})
-				->get();
-		}
+                ->where(function ($query) use ($search_result) {
+                    $query->where('sku', 'like', '%' . substr($search_result, -5)) // Last 5 characters
+                    ->orWhere('sku', 'like', '%' . $search_result . '-%'); // SKU with -1,-2, etc.
+                })
+                ->get();
+        }
 
-		// If no product yet, check if it's a name match
-		if (!$product && $products->isEmpty()) {
-			$products = Product::select("id", "name", "sku")
-				->where($statusColumn, 1)
+        // If no product yet, check if it's a name match
+        if (!$product && $products->isEmpty()) {
+            $products = Product::select("id", "name", "sku")
+                ->where('status', 1)
                 ->whereIn('product_type', [1, 3])
-				->where('name', 'LIKE', "%$search_result%")
-				->orWhere('sku', 'LIKE', "%$search_result%")
-				->get();
-		}
+                ->where('name', 'LIKE', "%$search_result%")
+                ->orWhere('sku', 'LIKE', "%$search_result%")
+                ->get();
+        }
 
-		// If we have a single product (from full match), return it
-		if ($product) {
-			$results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => 1);
-		} elseif (!$products->isEmpty()) {
-			// If multiple products, return the list
-			$total_items = $products->count();
-			foreach ($products as $product) {
-				$results[] = array('value' => $product->sku . ' - ' . $product->name, 'data' => $product->id, 'total_item' => $total_items);
-			}
-		} else {
-			// No products found
-			$results[] = array('value' => "Product Not Found!", 'data' => 0, 'total_item' => 0);
-		}
+        // If we have a single product (from full match), return it
+        if ($product) {
+            $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => 1);
+        } elseif (!$products->isEmpty()) {
+            // If multiple products, return the list
+            $total_items = $products->count();
+            foreach ($products as $product) {
+                $results[] = array('value' => $product->sku . ' - ' . $product->name, 'data' => $product->id, 'total_item' => $total_items);
+            }
+        } else {
+            // No products found
+            $results[] = array('value' => "Product Not Found!", 'data' => 0, 'total_item' => 0);
+        }
 
-		return response()->json($results);
-	}
+        return response()->json($results);
+    }
 
 
-	/* product search result by product sku or name for sale or like that.. */
+    /* product search result by product sku or name for sale or like that.. */
     public function search_product_list(Request $request)
     {
         $products = [];
@@ -1022,164 +1015,164 @@ class ProductController extends Controller
     }
 
 
-	public function search_product_details(Request $request)
-	{
-		$product_id = $request->id;
-		$warehouse_id = $request->warehouse_id;
-		$web_id = $request->web_id;
-		$sale_quantity = $request->sale_quantity;
-		$customer_id = $request->customer_id;
-		$sale_price = $request->sale_price;
-		$type = $request->type;
+    public function search_product_details(Request $request)
+    {
+        $product_id = $request->id;
+        $warehouse_id = $request->warehouse_id;
+        $web_id = $request->web_id;
+        $sale_quantity = $request->sale_quantity;
+        $customer_id = $request->customer_id;
+        $sale_price = $request->sale_price;
+        $type = $request->type;
 
-		$product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-			->where('products.id', $product_id)
-			->where('product_prices.warehouse_id', $warehouse_id)
-			->where('product_prices.quantity', '>', 0)
-			->whereNull('product_prices.deleted_at')
-			->first();
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+            ->where('products.id', $product_id)
+            ->where('product_prices.warehouse_id', $warehouse_id)
+            ->where('product_prices.quantity', '>', 0)
+            ->whereNull('product_prices.deleted_at')
+            ->first();
 
-		if ($product_details) {
-			$cart_product_list = $request->session()->get('cart_product_list', []);
+        if ($product_details) {
+            $cart_product_list = $request->session()->get('cart_product_list', []);
 
-			$product_found = false;
+            $product_found = false;
 
-			foreach ($cart_product_list as &$item) {
-				if ($item['product_id'] == $product_id && $item['warehouse_id'] == $warehouse_id) {
-					$product_found = true;
+            foreach ($cart_product_list as &$item) {
+                if ($item['product_id'] == $product_id && $item['warehouse_id'] == $warehouse_id) {
+                    $product_found = true;
 
-					// Update quantity or price
-					if ($type == 1) {
-						$item['sale_quantity'] += $sale_quantity;
-					} elseif ($type == 2) {
-						$item['sale_quantity'] = $sale_quantity;
-					} elseif ($type == 3) {
-						$item['sale_price'] = $sale_price;
-						$item['adminsaleing_price'] = $sale_price;
-						$item['offer_price'] = 0; // Disable offer price
-					}
+                    // Update quantity or price
+                    if ($type == 1) {
+                        $item['sale_quantity'] += $sale_quantity;
+                    } elseif ($type == 2) {
+                        $item['sale_quantity'] = $sale_quantity;
+                    } elseif ($type == 3) {
+                        $item['sale_price'] = $sale_price;
+                        $item['adminsaleing_price'] = $sale_price;
+                        $item['offer_price'] = 0; // Disable offer price
+                    }
 
-					// Update tier-based sale price
-					if ($type != 3) {
-						if ($web_id == 2) {
-							$item['sale_price'] = $this->getTierPrice($product_details, $item['sale_quantity'], true);
-						} else {
-							$item['sale_price'] = $this->getTierPrice($product_details, $item['sale_quantity'], false);
-						}
-					}
-					break;
-				}
-			}
+                    // Update tier-based sale price
+                    if ($type != 3) {
+                        if ($web_id == 2) {
+                            $item['sale_price'] = $this->getTierPrice($product_details, $item['sale_quantity'], true);
+                        } else {
+                            $item['sale_price'] = $this->getTierPrice($product_details, $item['sale_quantity'], false);
+                        }
+                    }
+                    break;
+                }
+            }
 
-			// Add product to cart if not found
-			if (!$product_found) {
-				$product_details['last_sl'] = $cart_product_list ? count($cart_product_list) : 0;
-				//$new_product['last_sl'] = $cart_product_list ? count($cart_product_list) : 0;
-				$order_warehouse_customer = $request->session()->get('order_warehouse_customer');
-				if (!$order_warehouse_customer) {
-					$order_warehouse_customers = array(
+            // Add product to cart if not found
+            if (!$product_found) {
+                $product_details['last_sl'] = $cart_product_list ? count($cart_product_list) : 0;
+                //$new_product['last_sl'] = $cart_product_list ? count($cart_product_list) : 0;
+                $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
+                if (!$order_warehouse_customer) {
+                    $order_warehouse_customers = array(
 
-						"warehouse_id" => $warehouse_id,
-						"customer_id" => $customer_id,
-						"web_id" =>  $web_id ?? '',
+                        "warehouse_id" => $warehouse_id,
+                        "customer_id" => $customer_id,
+                        "web_id" =>  $web_id ?? '',
 
-					);
-					$request->session()->put('order_warehouse_customer', $order_warehouse_customers);
-				}
-				$new_product = $this->prepareProductData($product_details, $sale_quantity, $sale_price, $web_id, $type, $customer_id, $warehouse_id);
-				$cart_product_list[] = $new_product;
+                    );
+                    $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
+                }
+                $new_product = $this->prepareProductData($product_details, $sale_quantity, $sale_price, $web_id, $type, $customer_id, $warehouse_id);
+                $cart_product_list[] = $new_product;
 
-                 $request->session()->put('cart_product_list', $cart_product_list);
-               return response()->json($new_product);
-			}else{
-				$item['last_sl'] = $cart_product_list ? count($cart_product_list) : 0;
+                $request->session()->put('cart_product_list', $cart_product_list);
+                return response()->json($new_product);
+            }else{
+                $item['last_sl'] = $cart_product_list ? count($cart_product_list) : 0;
                 $request->session()->put('cart_product_list', $cart_product_list);
                 return response()->json($item);
 
             }
 
-		} else {
-			return response()->json(['msg' => "Quantity not found!", 'data' => 0]);
-		}
-	}
-
-	private function prepareProductData($product_details, $sale_quantity, $sale_price, $web_id, $type, $customer_id, $warehouse_id)
-	{
-		//$is_web_2 = ($web_id == 2);
-		$is_web_2 = ($web_id === 2 || $web_id === "2");
-       if ($warehouse_id == 1) {
-
-			$sales_price = $type == 3 ? $sale_price : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
-
-			$offer_price = $type == 3 ? 0 : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
-			$price=$is_web_2 ? $product_details->price_2 : $product_details->price;
-			$last_cost_price = $product_details->last_cost_price;
-       } else {
-
-			$price = 0;//$product_details->price;
-			$sales_price = 0;//$product_details->price;
-			$offer_price = 0;//$product_details->offer_price;
-			$last_cost_price = $product_details->last_cost_price;
-       }
-
-
-		return [
-			"product_id" => $product_details->product_id,
-			"warehouse_id" => $product_details->warehouse_id,
-			"name" => $product_details->name,
-			"brand_id" => $product_details->brand_id,
-			"sku" => $product_details->sku,
-			"product_type" => $product_details->product_type,
-			"product_size_id" => $product_details->product_size_id,
-			"product_color_id" => $product_details->product_color_id,
-			"cost_price" => $product_details->cost_price,
-			"last_cost_price" => $last_cost_price,
-			"price" => $price,
-			"unit_price" => $is_web_2 ? $product_details->price_2 : $product_details->price,
-			"sale_price" => $sales_price,
-			"adminsaleing_price" => $type == 3 ? $sale_price : 0,
-			"offer_price" => $offer_price,
-			"quantity" => $product_details->quantity,
-			"sale_quantity" => $sale_quantity,
-			"tax_rate" => $product_details->tax_rate,
-			"offer_start_date" => $is_web_2 ? $product_details->offer_start_date_2 : $product_details->offer_start_date,
-			"offer_end_date" => $is_web_2 ? $product_details->offer_end_date_2 : $product_details->offer_end_date,
-			"customer_id" => $customer_id,
-			"last_sl" => $product_details->last_sl,
-		];
-	}
-
-
-
-
-
-
-
-	/**
-	 * Get tier price based on the quantity.
-	 */
-	private function getTierPrice($product_details, $quantity, $is_web_2)
-	{
-		if ($is_web_2) {
-			if ($quantity >= $product_details->tier_quantity_three_2 && $product_details->tier_quantity_three_2 > 0) {
-				return $product_details->tier_price_three_2;
-			} elseif ($quantity >= $product_details->tier_quantity_two_2 && $product_details->tier_quantity_two_2 > 0) {
-				return $product_details->tier_price_two_2;
-			} elseif ($quantity >= $product_details->tier_quantity_one_2 && $product_details->tier_quantity_one_2 > 0) {
-				return $product_details->tier_price_one_2;
-			}
-			return $product_details->price_2;
-		} else {
-			if ($quantity >= $product_details->tier_quantity_three && $product_details->tier_quantity_three > 0) {
-				return $product_details->tier_price_three;
-			} elseif ($quantity >= $product_details->tier_quantity_two && $product_details->tier_quantity_two > 0) {
-				return $product_details->tier_price_two;
-			} elseif ($quantity >= $product_details->tier_quantity_one && $product_details->tier_quantity_one > 0) {
-				return $product_details->tier_price_one;
-			}
-			return $product_details->price;
+        } else {
+            return response()->json(['msg' => "Quantity not found!", 'data' => 0]);
+        }
     }
-}
+
+    private function prepareProductData($product_details, $sale_quantity, $sale_price, $web_id, $type, $customer_id, $warehouse_id)
+    {
+        //$is_web_2 = ($web_id == 2);
+        $is_web_2 = ($web_id === 2 || $web_id === "2");
+        if ($warehouse_id == 1) {
+
+            $sales_price = $type == 3 ? $sale_price : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
+
+            $offer_price = $type == 3 ? 0 : ($is_web_2 ? $product_details->offer_price_2 : $product_details->offer_price);
+            $price=$is_web_2 ? $product_details->price_2 : $product_details->price;
+            $last_cost_price = $product_details->last_cost_price;
+        } else {
+
+            $price = 0;//$product_details->price;
+            $sales_price = 0;//$product_details->price;
+            $offer_price = 0;//$product_details->offer_price;
+            $last_cost_price = $product_details->last_cost_price;
+        }
+
+
+        return [
+            "product_id" => $product_details->product_id,
+            "warehouse_id" => $product_details->warehouse_id,
+            "name" => $product_details->name,
+            "brand_id" => $product_details->brand_id,
+            "sku" => $product_details->sku,
+            "product_type" => $product_details->product_type,
+            "product_size_id" => $product_details->product_size_id,
+            "product_color_id" => $product_details->product_color_id,
+            "cost_price" => $product_details->cost_price,
+            "last_cost_price" => $last_cost_price,
+            "price" => $price,
+            "unit_price" => $is_web_2 ? $product_details->price_2 : $product_details->price,
+            "sale_price" => $sales_price,
+            "adminsaleing_price" => $type == 3 ? $sale_price : 0,
+            "offer_price" => $offer_price,
+            "quantity" => $product_details->quantity,
+            "sale_quantity" => $sale_quantity,
+            "tax_rate" => $product_details->tax_rate,
+            "offer_start_date" => $is_web_2 ? $product_details->offer_start_date_2 : $product_details->offer_start_date,
+            "offer_end_date" => $is_web_2 ? $product_details->offer_end_date_2 : $product_details->offer_end_date,
+            "customer_id" => $customer_id,
+            "last_sl" => $product_details->last_sl,
+        ];
+    }
+
+
+
+
+
+
+
+    /**
+     * Get tier price based on the quantity.
+     */
+    private function getTierPrice($product_details, $quantity, $is_web_2)
+    {
+        if ($is_web_2) {
+            if ($quantity >= $product_details->tier_quantity_three_2 && $product_details->tier_quantity_three_2 > 0) {
+                return $product_details->tier_price_three_2;
+            } elseif ($quantity >= $product_details->tier_quantity_two_2 && $product_details->tier_quantity_two_2 > 0) {
+                return $product_details->tier_price_two_2;
+            } elseif ($quantity >= $product_details->tier_quantity_one_2 && $product_details->tier_quantity_one_2 > 0) {
+                return $product_details->tier_price_one_2;
+            }
+            return $product_details->price_2;
+        } else {
+            if ($quantity >= $product_details->tier_quantity_three && $product_details->tier_quantity_three > 0) {
+                return $product_details->tier_price_three;
+            } elseif ($quantity >= $product_details->tier_quantity_two && $product_details->tier_quantity_two > 0) {
+                return $product_details->tier_price_two;
+            } elseif ($quantity >= $product_details->tier_quantity_one && $product_details->tier_quantity_one > 0) {
+                return $product_details->tier_price_one;
+            }
+            return $product_details->price;
+        }
+    }
 
 
     public function search_purchase_product_details(Request $request)
@@ -1342,81 +1335,81 @@ class ProductController extends Controller
 
 
     public function all_details(Request $request, $id)
-	{
-		$data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
-			$query->with('parent');
-		}, 'productPrices' => function ($query) {
-			$query->with('warehouse');
-		}, 'purchase_item'])->find($id);
+    {
+        $data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
+            $query->with('parent');
+        }, 'productPrices' => function ($query) {
+            $query->with('warehouse');
+        }, 'purchase_item'])->find($id);
 
-		if ($data['product']->purchase_item->sum('quantity') > 0) {
-			$data['product']->avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));
-		} else {
-			$data['product']->avg_cost = $data['product']->cost_price;
-		}
-		$request->session()->put('sales', $data['product']);
+        if ($data['product']->purchase_item->sum('quantity') > 0) {
+            $data['product']->avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));
+        } else {
+            $data['product']->avg_cost = $data['product']->cost_price;
+        }
+        $request->session()->put('sales', $data['product']);
 
-		$data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
-			->with(['order' => function ($query) {
-				$query->with(['warehouse', 'customer', 'user']);
-			}])
-			->where('product_id', $id)
-			->where('deleted_at', NULL)
-			->paginate(50, ['*'], 'sales');
+        $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
+            ->with(['order' => function ($query) {
+                $query->with(['warehouse', 'customer', 'user']);
+            }])
+            ->where('product_id', $id)
+            ->where('deleted_at', NULL)
+            ->paginate(50, ['*'], 'sales');
 
-		$data['purchase'] = PurchaseItem::orderBy('purchase_id', 'DESC')
-			->with('purchase', 'warehouse')
-			->where('product_id', $id)
-			->where('deleted_at', NULL)
-			->paginate(50, ['*'], 'purchase');
+        $data['purchase'] = PurchaseItem::orderBy('purchase_id', 'DESC')
+            ->with('purchase', 'warehouse')
+            ->where('product_id', $id)
+            ->where('deleted_at', NULL)
+            ->paginate(50, ['*'], 'purchase');
 
-		$data['purchase_return'] = PurchaseReturnItem::orderBy('id', 'DESC')
-			->with('purchase_return', 'warehouse')
-			->where('product_id', $id)
-			->where('deleted_at', NULL)
-			->paginate(50, ['*'], 'purchase_return');
+        $data['purchase_return'] = PurchaseReturnItem::orderBy('id', 'DESC')
+            ->with('purchase_return', 'warehouse')
+            ->where('product_id', $id)
+            ->where('deleted_at', NULL)
+            ->paginate(50, ['*'], 'purchase_return');
 
-		$data['return'] = ProductReturnItem::orderBy('id', 'DESC')
-			->with('product_return', 'customer', 'biller')
-			->where('product_id', $id)
-			->where('deleted_at', NULL)
-			->paginate(50, ['*'], 'return');
+        $data['return'] = ProductReturnItem::orderBy('id', 'DESC')
+            ->with('product_return', 'customer', 'biller')
+            ->where('product_id', $id)
+            ->where('deleted_at', NULL)
+            ->paginate(50, ['*'], 'return');
 
-		$data['transfer'] = TransferItem::orderBy('id', 'DESC')
-			->with(['transfer' => function ($q) {
-				$q->with(['warehouse', 'toWarehouse']);
-			}])
-			->where('product_id', $id)
-			->where('deleted_at', NULL)
-			->paginate(50, ['*'], 'transfer');
+        $data['transfer'] = TransferItem::orderBy('id', 'DESC')
+            ->with(['transfer' => function ($q) {
+                $q->with(['warehouse', 'toWarehouse']);
+            }])
+            ->where('product_id', $id)
+            ->where('deleted_at', NULL)
+            ->paginate(50, ['*'], 'transfer');
 
-		$data['quotations'] = QuotationItem::orderBy('id', 'DESC')
-			->with(['quotation' => function ($query) {
-				$query->with('biller', 'customer');
-			}])
-			->where('product_id', $id)
-			->where('deleted_at', NULL)
-			->paginate(50, ['*'], 'quotations');
+        $data['quotations'] = QuotationItem::orderBy('id', 'DESC')
+            ->with(['quotation' => function ($query) {
+                $query->with('biller', 'customer');
+            }])
+            ->where('product_id', $id)
+            ->where('deleted_at', NULL)
+            ->paginate(50, ['*'], 'quotations');
 
-		$data['quantity_adjustment'] = QuantityAdjustmentItem::orderBy('id', 'DESC')
-			->with(['product', 'quantity_adjustment' => function ($query) {
-				$query->with('user', 'warehouse');
-			}])
-			->where('product_id', $id)
-			->where('deleted_at', NULL)
-			->paginate(50, ['*'], 'quantity_adjustment');
+        $data['quantity_adjustment'] = QuantityAdjustmentItem::orderBy('id', 'DESC')
+            ->with(['product', 'quantity_adjustment' => function ($query) {
+                $query->with('user', 'warehouse');
+            }])
+            ->where('product_id', $id)
+            ->where('deleted_at', NULL)
+            ->paginate(50, ['*'], 'quantity_adjustment');
 
-		$comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('combo_product_id');
+        $comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('combo_product_id');
 
-		$data['ComboSales'] = ProductOrderItem::orderBy('id', 'DESC')
-			->with(['order' => function ($query) {
-				$query->with(['warehouse', 'customer', 'user']);
-			}])
-			->whereIn('product_id', $comboProductId)
-			->paginate(50, ['*'], 'combosales');
+        $data['ComboSales'] = ProductOrderItem::orderBy('id', 'DESC')
+            ->with(['order' => function ($query) {
+                $query->with(['warehouse', 'customer', 'user']);
+            }])
+            ->whereIn('product_id', $comboProductId)
+            ->paginate(50, ['*'], 'combosales');
 
-		return view('admin.pages.product.all-details', compact('data'));
-	}
+        return view('admin.pages.product.all-details', compact('data'));
+    }
 
 
     public function product_details_pdf($id)
