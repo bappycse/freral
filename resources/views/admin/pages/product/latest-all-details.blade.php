@@ -342,9 +342,10 @@
                                                     <th>Date </th>
                                                     <th>Reference Id </th>
                                                     <th>Reference Type </th>
-                                                    <th>Supplier Or Customer Name</th>
-                                                    <th>Biller </th>
                                                     <th>Action </th>
+                                                    <th>Customer Name</th>
+                                                    <th>Biller </th>
+                                                    <th>SKU </th>
                                                     <th>Old Quantity </th>
                                                     <th>Change Quantity</th>
                                                     <th>Current Quantity </th>
@@ -358,17 +359,14 @@
                                                             <td>{{ $history->created_at->format('d-m-Y') }}</td>
                                                             <td>{{ $history->reference_id }}</td>
                                                             <td>{{ ucfirst($history->reference_type) }}</td>
+                                                            <td>{{ $history->action == 'store' ? 'Create' :  ucfirst($history->action)}}</td>
                                                             <td>
-                                                        @if($history->reference_type == 'purchase' && $history->purchase)
-                                                                {{ optional($history->purchase->supplier)->name }}
-                                                            @elseif($history->reference_type == 'sale' && $history->sale)
+                                                            @if($history->reference_type != 'purchase' && !$history->purchase)
                                                                 {{ optional($history->sale->customer)->name }}
-                                                            @else
-                                                                -
                                                             @endif
                                                             </td>
                                                             <td>{{ $history->biller->name ?? '-' }}</td>
-                                                            <td>{{ ucfirst($history->action) }}</td>
+                                                            <td>{{ $history->sku }}</td>
                                                             <td>{{ $history->old_quantity }}</td>
                                                             <td>{{ $history->change_quantity }}</td>
                                                             <td>{{ $history->current_quantity }}</td>
@@ -2426,6 +2424,9 @@
         text-align: center;
         width: calc(100% / 6); /* 6 columns → 100/6 = ~16.66% */
         white-space: nowrap;   /* prevents text wrapping */
+    }
+    #stockHistories table tr td {
+        text-align: center;
     }
 </style>
 
