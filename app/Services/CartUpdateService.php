@@ -66,7 +66,10 @@ class CartUpdateService
 
                     $historyData['product_id'] = $match['product_id'];
                     $totalCost = convertToInt($match['quantity']) * convertToInt($match['price']);
+
                     $diff = 0;
+                    $stockAdd = false;
+
                     if ($newQty > $purchaseOldQty) {
                         Log::info('Qty increased');
                         $stockAdd = true;
@@ -124,7 +127,6 @@ class CartUpdateService
                         }
                     }
                 } else {
-                    dd('2');
                     $qtyToRemove = convertToInt($purchaseItem->quantity) ;
                     $historyData['product_id'] = $purchaseItem->product_id;
                     $historyData['sku'] = $product->sku;
