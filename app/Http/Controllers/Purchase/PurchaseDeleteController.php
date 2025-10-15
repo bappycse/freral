@@ -18,28 +18,14 @@ class PurchaseDeleteController extends Controller
             $purchase = Purchase::with('purchase_items')->findOrFail($purchase);
             $purchaseItems = $purchase->purchase_items;
 
-
             $purchaseItems->delete();
 
             foreach ($purchaseItems as $item) {
-                if ($item->product_type == 3) {
-                    $this->handleComboProductRestock($item);
-                } else {
-                    $this->restockProduct($item);
-                }
+                $this->restockProduct($item);
             }
         });
 
-        return redirect()->back()->with('success', 'Sale deleted successfully.');
-    }
-
-    private function handleComboProductRestock($item): void
-    {
-        $comboItems = ComboProduct::where('combo_product_id', $item->product_id)->get(['product_id']);
-
-        foreach ($comboItems as $comboItem) {
-            $this->restockProduct($item, $comboItem->product_id);
-        }
+        return redirect()->back()->with('success', 'Purchase deleted successfully.');
     }
 
     private function restockProduct($item, $productId = null): void
@@ -96,9 +82,9 @@ class PurchaseDeleteController extends Controller
 
         StockHistoryService::log($historyData);
 
-        if ($item->warehouse_id == 1 && $productPrice->quantity == 0) {
+        if ($oldProductPrice->quantity == 0) {
             SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
-            UpdateRokomariStock::dispatch('sales_delete', $data, 'Savers API')->onQueue('su_api');
+            UpdateRokomariStock::dispatch('purchase_delete', $data, 'Savers API')->onQueue('su_api');
         }
     }
 }

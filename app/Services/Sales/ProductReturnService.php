@@ -71,10 +71,11 @@ class ProductReturnService
                 continue;
             }
 
-            $quantity = (int) $request->quantity[$index];
-            $salePrice = (float) $request->price[$index];
-            $unitPrice = (float) $request->unit_price[$index];
+            $quantity = convertToInt($request->quantity[$index]);
+            $salePrice = convertToInt($request->price[$index]);
+            $unitPrice = ($request->unit_price[$index]);
             $lineTotal = $quantity * $salePrice;
+            //dd($quantity, $salePrice, $lineTotal);
 
             $items[] = [
                 'warehouse_id' => $sessionData[0]['warehouse_id'],
@@ -174,6 +175,7 @@ class ProductReturnService
 
     private function updateOrderItemStatus(ProductOrderItem $orderItem, array $item): void
     {
+        //dd('fully retur')
         $orderItem->decrement('quantity', $item['quantity']);
         $orderItem->decrement('total_amount', $item['total_amount']);
         $orderItem->increment('return_quantity', $item['quantity']);
@@ -189,6 +191,7 @@ class ProductReturnService
     private function updateOrderTotals(ProductOrder $order, int $totalQty, float $totalAmount, $request, float $shippingCharge): void
     {
         // Decrease main totals
+        //dd($order->toArray(), $totalAmount);
         $order->decrement('total_qty', $totalQty);
         $order->decrement('total_amount', $totalAmount);
         $order->decrement('sub_total', $totalAmount);
