@@ -67,8 +67,9 @@ class CartUpdateService
                     $historyData['product_id'] = $match['product_id'];
                     $totalCost = convertToInt($match['quantity']) * convertToInt($match['price']);
 
-                    $diff = 0;
-                    $stockAdd = false;
+                    $purchaseItem->update([
+                        'purchase_cost' => $match['price'],
+                    ]);
 
                     if ($newQty > $purchaseOldQty) {
                         Log::info('Qty increased');
@@ -79,14 +80,9 @@ class CartUpdateService
                         $stockAdd = false;
                         $diff = $purchaseOldQty - $newQty;
                     } else {
+                        // Quantities are the same
                         Log::info('Qty unchanged, skipping stock adjustment');
-                        if ($purchaseItem['purchase_cost'] != $match['price']) {
-                            continue; // skip rest of iteration (optional)
-                        }
-
-                        $purchaseItem->update([
-                            'purchase_cost' => $match['price']
-                        ]);
+                        continue; // skip rest of iteration (optional)
                     }
 
                     $query = ProductPrice::where('product_id', $purchaseItem->product_id)
@@ -98,6 +94,7 @@ class CartUpdateService
                     $historyData['total_cost'] = $totalCost;
                     $historyData['old_quantity'] = $productOldQty;
                     $historyData['change_quantity'] = $diff;
+
 
                     if ($diff > 0) {
                         if ($stockAdd) {
