@@ -294,7 +294,7 @@ class PurchaseController extends Controller
             return redirect()->back()->with('error', 'Purchase failed: ' . $e->getMessage());
         }
     }*/
-	
+
 	public function store(Request $request)
 	{
 		$products = session()->get('cart_purchase_list', []);

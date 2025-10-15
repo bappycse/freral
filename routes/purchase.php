@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Purchase\PurchaseCreateController;
+use App\Http\Controllers\Purchase\PurchaseDeleteController;
 use App\Http\Controllers\Purchase\PurchaseEditController;
 use App\Http\Controllers\Purchase\PurchaseStoreController;
 use App\Http\Controllers\Purchase\PurchaseUpdateController;
@@ -61,4 +62,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/purchase/{purchase}/edit', PurchaseEditController::class)->name('purchase.edit');
     Route::put('/purchase/{purchase}', PurchaseUpdateController::class)
         ->name('purchase.update');
+    Route::delete('/purchase/{purchase}', PurchaseDeleteController::class)
+        ->name('admin.purchase.destroy');
 });
