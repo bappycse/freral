@@ -457,10 +457,9 @@
                                 value
                             </small>
                         </div>
+                    </form>
                 </div>
             </div>
-
-            </form>
         </div>
     </div>
     {{-- Start Edit Modal --}}
