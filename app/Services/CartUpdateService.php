@@ -69,6 +69,7 @@ class CartUpdateService
 
                     $purchaseItem->update([
                         'purchase_cost' => $match['price'],
+                        'total_cost' => $totalCost
                     ]);
 
                     if ($newQty > $purchaseOldQty) {
