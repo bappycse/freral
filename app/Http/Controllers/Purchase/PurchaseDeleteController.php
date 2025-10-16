@@ -12,15 +12,16 @@ use Illuminate\Support\Facades\DB;
 
 class PurchaseDeleteController extends Controller
 {
-    public function __invoke($purchase)
+    public function __invoke($purchaseId)
     {
-        DB::transaction(function () use ($purchase) {
-            $purchase = Purchase::with('purchase_items')->findOrFail($purchase);
-            $purchaseItems = $purchase->purchase_items;
+        DB::transaction(function () use ($purchaseId) {
+            $purchase = Purchase::with('purchase_items')->findOrFail($purchaseId);
 
-            $purchaseItems->delete();
+            $deletedItems = $purchase->purchase_items();
 
-            foreach ($purchaseItems as $item) {
+            $purchase->purchase_items()->delete();
+
+            foreach ($deletedItems as $item) {
                 $this->restockProduct($item);
             }
         });
@@ -28,9 +29,11 @@ class PurchaseDeleteController extends Controller
         return redirect()->back()->with('success', 'Purchase deleted successfully.');
     }
 
-    private function restockProduct($item, $productId = null): void
+    private function restockProduct($item): void
     {
-        $productId = $productId ?? $item->product_id;
+        dd($item);
+        $productId = $itemproduct_id;
+        dd($productId);
 
         $product = Product::select(['id', 'sku', 'name', 'wholesale_price', 'cost_price', 'last_cost_price'])
             ->find($productId);

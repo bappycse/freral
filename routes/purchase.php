@@ -63,5 +63,5 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::put('/purchase/{purchase}', PurchaseUpdateController::class)
         ->name('purchase.update');
     Route::delete('/purchase/{purchase}', PurchaseDeleteController::class)
-        ->name('admin.purchase.destroy');
+        ->name('purchase.destroy');
 });
