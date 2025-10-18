@@ -36,7 +36,7 @@ class PurchaseService
 
                 $product = Product::find($item['product_id']);
                 $product->update([
-                    'cost_price' => $productAvgCost,
+                    'cost_price' => convertToInt($productAvgCost),
                     'last_cost_price' => $item['purchase_cost']
                 ]);
 
@@ -61,7 +61,7 @@ class PurchaseService
                     'current_quantity'  => $newQty,
                     'change_quantity'   => $item['quantity'],
                     'old_cost_price'    => $item['purchase_cost'],
-                    'cost_price'        => $productAvgCost,
+                    'cost_price'        => convertToInt($productAvgCost),
                     'total_cost'        => $item['total_cost'],
                     'note'              => "Purchase #{$purchase->id}",
                 ]);

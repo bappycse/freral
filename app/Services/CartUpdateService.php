@@ -76,7 +76,7 @@ class CartUpdateService
                     ]);
 
                     $product->update([
-                        'cost_price' => $productAvgCost,
+                        'cost_price' => convertToInt($productAvgCost),
                         'last_cost_price' => $match['price']
                     ]);
 
@@ -194,7 +194,7 @@ class CartUpdateService
                     [$productAvgCost] = $this->calculateAverageCost($cartItem['product_id'], $cartItem['quantity'], $cartItem['price']);
 
                     $product->update([
-                        'cost_price' => $productAvgCost,
+                        'cost_price' => convertToInt($productAvgCost),
                         'last_cost_price' => $cartItem['price']
                     ]);
 
