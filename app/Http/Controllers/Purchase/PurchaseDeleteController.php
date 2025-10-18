@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Jobs\SendResellerApiRequest;
 use App\Jobs\UpdateRokomariStock;
 use App\Services\StockHistoryService;
-use App\Models\{ComboProduct, Product, ProductPrice, Purchase};
+use App\Models\{Product, ProductPrice, Purchase, PurchaseItem};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -14,16 +14,14 @@ class PurchaseDeleteController extends Controller
 {
     public function __invoke($purchaseId)
     {
-        DB::transaction(function () use ($purchaseId) {
-            $purchase = Purchase::with('purchase_items')->findOrFail($purchaseId);
+        $purchase = Purchase::with('purchase_items')->findOrFail($purchaseId);
 
-            $deletedItems = $purchase->purchase_items();
-
-            $purchase->purchase_items()->delete();
-
-            foreach ($deletedItems as $item) {
+        DB::transaction(function () use ($purchase) {
+            foreach ($purchase->purchase_items as $item) {
                 $this->restockProduct($item);
             }
+
+            $purchase->purchase_items()->delete();
         });
 
         return redirect()->back()->with('success', 'Purchase deleted successfully.');
@@ -31,18 +29,14 @@ class PurchaseDeleteController extends Controller
 
     private function restockProduct($item): void
     {
-        dd($item);
-        $productId = $itemproduct_id;
-        dd($productId);
-
         $product = Product::select(['id', 'sku', 'name', 'wholesale_price', 'cost_price', 'last_cost_price'])
-            ->find($productId);
+            ->find($item->product_id);
 
         if (!$product) {
             return;
         }
 
-        $oldProductPrice = ProductPrice::where('product_id', $productId)
+        $oldProductPrice = ProductPrice::where('product_id', $item->product_id)
             ->where('warehouse_id', $item->warehouse_id)
             ->first();
 
@@ -50,27 +44,34 @@ class PurchaseDeleteController extends Controller
             return;
         }
 
-        $productPrice = ProductPrice::where('product_id', $productId)
+        [$productAvgCost] = $this->calculateAverageCost($item['product_id'], $item->quantity, $item['purchase_cost']);
+
+        $productPrice = ProductPrice::where('product_id', $item->product_id)
             ->where('warehouse_id', $item->warehouse_id)
             ->lockForUpdate()
             ->first();
 
         $historyData = [
-            'reference_id'      => $item->product_order_id,
-            'reference_type'    => 'sale',
+            'reference_id'      => $item->purchase_id,
+            'reference_type'    => 'purchase',
             'action'            => 'delete',
             'warehouse_id'      => $item->warehouse_id,
-            'product_id'        => $productId,
+            'product_id'        => $item->product_id,
             'user_id'           => Auth::id(),
             'sku'               => $product->sku,
-            'old_cost_price'    => $product->last_cost_price,
-            'cost_price'        => $product->cost_price,
-            'change_quantity'   => $item->sale_quantity,
+            'old_cost_price'    => $product->cost_price,
+            'cost_price'        => convertToInt($productAvgCost),
+            'change_quantity'   => $item->quantity,
             'old_quantity'      => $oldProductPrice->quantity,
         ];
 
+        $product->update([
+            'cost_price' => convertToInt($productAvgCost),
+            'last_cost_price' => $item['purchase_cost']
+        ]);
+
         // Update quantity
-        $productPrice->increment('quantity', $item->sale_quantity);
+        $productPrice->decrement('quantity', $item->quantity);
         $historyData['current_quantity'] = $productPrice->quantity;
 
         $data = [
@@ -89,5 +90,25 @@ class PurchaseDeleteController extends Controller
             SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
             UpdateRokomariStock::dispatch('purchase_delete', $data, 'Savers API')->onQueue('su_api');
         }
+    }
+
+    public function calculateAverageCost($productId, $quantity, $purchaseCost): array
+    {
+        $totals = PurchaseItem::where('product_id', $productId)
+                ->whereNull('deleted_at')
+                ->selectRaw('
+            SUM(quantity) as total_qty,
+            SUM(purchase_cost * quantity) as total_cost
+        ')->first();
+
+        $previousQty  = convertToInt($totals->total_qty) ?? 0;
+        $previousCost = convertToInt($totals->total_cost) ?? 0;
+        $currentTotalCost =  $purchaseCost * $quantity;
+
+        $totalQty = $previousQty + $quantity;
+        $totalCost = $previousCost + $currentTotalCost;
+        $averageCost = $totalQty > 0 ? round($totalCost / $totalQty, 2) : 0;
+
+        return [$averageCost];
     }
 }
