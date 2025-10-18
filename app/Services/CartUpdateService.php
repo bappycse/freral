@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Product;
 use App\Models\ProductPrice;
 use App\Models\Purchase;
+use App\Models\PurchaseItem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -67,9 +68,16 @@ class CartUpdateService
                     $historyData['product_id'] = $match['product_id'];
                     $totalCost = convertToInt($match['quantity']) * convertToInt($match['price']);
 
+                    [$productAvgCost] = $this->calculateAverageCost($match['product_id'], $match['quantity'], $match['price']);
+
                     $purchaseItem->update([
                         'purchase_cost' => $match['price'],
                         'total_cost' => $totalCost
+                    ]);
+
+                    $product->update([
+                        'cost_price' => convertToInt($productAvgCost),
+                        'last_cost_price' => $match['price']
                     ]);
 
                     if ($newQty > $purchaseOldQty) {
@@ -140,7 +148,7 @@ class CartUpdateService
                     StockHistoryService::log($historyData);
 
                     $purchaseItem->delete();
-                    ProductPrice::where('product_id', $purchaseItem->product_id)
+                     ProductPrice::where('product_id', $purchaseItem->product_id)
                         ->where('warehouse_id', $this->purchase->warehouse_id)
                         ->decrement('quantity', $qtyToRemove);
                 }
@@ -183,6 +191,13 @@ class CartUpdateService
                     $historyData['total_cost'] = $totalCost;
                     $historyData['action'] = 'store';
 
+                    [$productAvgCost] = $this->calculateAverageCost($cartItem['product_id'], $cartItem['quantity'], $cartItem['price']);
+
+                    $product->update([
+                        'cost_price' => convertToInt($productAvgCost),
+                        'last_cost_price' => $cartItem['price']
+                    ]);
+
                     StockHistoryService::log($historyData);
 
                     ProductPrice::where('product_id', $new->product_id)
@@ -202,6 +217,26 @@ class CartUpdateService
     {
         $request->session()->forget('update_cart_purchase_list');
         $request->session()->forget('update_purchase_warehouse_supplier');
+    }
+
+    public function calculateAverageCost($productId, $quantity, $purchaseCost): array
+    {
+        $totals = PurchaseItem::where('product_id', $productId)
+            ->whereNull('deleted_at') // optional, if you use soft deletes
+            ->selectRaw('
+        SUM(quantity) as total_qty,
+        SUM(purchase_cost * quantity) as total_cost
+    ')->first();
+
+        $previousQty  = convertToInt($totals->total_qty) ?? 0;
+        $previousCost = convertToInt($totals->total_cost) ?? 0;
+        $currentTotalCost =  $purchaseCost * $previousQty;
+
+        //$averageCost = $previousQty > 0 ? round($previousCost / $previousQty, 2) : 0;
+        $totalQty = $previousQty + $quantity;
+        $totalCost = $previousCost + $currentTotalCost;
+        $averageCost = $totalQty > 0 ? round($totalCost / $totalQty, 2) : 0;
+        return [$averageCost];
     }
 }
 

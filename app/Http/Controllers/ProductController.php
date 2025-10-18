@@ -606,6 +606,7 @@ class ProductController extends Controller
             $data['images'] = [];
         }
 
+        $data['cost_price'] = convertToInt($data['cost_price']);
         $product = Arr::only($data, [
             'product_type',
             'name',

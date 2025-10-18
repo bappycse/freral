@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Jobs\SendResellerApiRequest;
 use App\Jobs\UpdateRokomariStock;
 use Illuminate\Http\Request;
-use App\Models\{Product, ProductPrice, Common\StockHistory, Purchase, SupplierPayment};
+use App\Models\{Product, ProductPrice, Common\StockHistory, Purchase, PurchaseItem, SupplierPayment};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -25,21 +25,18 @@ class PurchaseService
                     'warehouse_id' => $item['warehouse_id'],
                 ]);
 
-                $product = Product::with('purchase_item')->find($item['product_id']);
-
-                $previousQty  = $product->purchase_item->sum('quantity');
-                $previousCost = $product->purchase_item->sum('total_cost');
                 $newQty  = $item['quantity'];
-                $newCost = $item['total_cost'];
-                $totalQty  = $previousQty + $newQty;
-                $totalCost = $previousCost + $newCost;
-                $productAvgCost = $totalQty > 0 ? ceil($totalCost / $totalQty) : $item['purchase_cost'];
+
+                //dd($item['product_id'], $newQty, $item['purchase_cost']);
+
+                [$productAvgCost] = $this->calculateAverageCost($item['product_id'], $newQty, $item['purchase_cost']);
 
                 $oldQty = $price->quantity ?? 0;
                 $newQty = $oldQty + $item['quantity'];
 
+                $product = Product::find($item['product_id']);
                 $product->update([
-                    'cost_price' => $productAvgCost,
+                    'cost_price' => convertToInt($productAvgCost),
                     'last_cost_price' => $item['purchase_cost']
                 ]);
 
@@ -64,7 +61,7 @@ class PurchaseService
                     'current_quantity'  => $newQty,
                     'change_quantity'   => $item['quantity'],
                     'old_cost_price'    => $item['purchase_cost'],
-                    'cost_price'        => $productAvgCost,
+                    'cost_price'        => convertToInt($productAvgCost),
                     'total_cost'        => $item['total_cost'],
                     'note'              => "Purchase #{$purchase->id}",
                 ]);
@@ -175,6 +172,27 @@ class PurchaseService
             'change_quantity'   => $changeQty,
             'note'              => $note ?? "Stock change for product #{$productId}",
         ]);
+    }
+
+    public function calculateAverageCost($productId, $quantity, $purchaseCost): array
+    {
+        $totals = PurchaseItem::where('product_id', $productId)
+            ->whereNull('deleted_at') // optional, if you use soft deletes
+            ->selectRaw('
+        SUM(quantity) as total_qty,
+        SUM(purchase_cost * quantity) as total_cost
+    ')->first();
+
+        $previousQty  = convertToInt($totals->total_qty) ?? 0;
+        $previousCost = convertToInt($totals->total_cost) ?? 0;
+        $currentTotalCost =  $purchaseCost * $quantity;
+        //$averageCost = $previousQty > 0 ? round($previousCost / $previousQty, 2) : 0;
+
+        $totalQty = $previousQty + $quantity;
+        $totalCost = $previousCost + $currentTotalCost;
+        $averageCost = $totalQty > 0 ? round($totalCost / $totalQty, 2) : 0;
+
+        return [$averageCost];
     }
 
 }
