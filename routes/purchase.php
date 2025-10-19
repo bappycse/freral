@@ -3,8 +3,10 @@
 use App\Http\Controllers\Purchase\PurchaseCreateController;
 use App\Http\Controllers\Purchase\PurchaseDeleteController;
 use App\Http\Controllers\Purchase\PurchaseEditController;
+use App\Http\Controllers\Purchase\PurchaseReturnController;
 use App\Http\Controllers\Purchase\PurchaseStoreController;
 use App\Http\Controllers\Purchase\PurchaseUpdateController;
+use App\Http\Controllers\Purchase\StorePurchaseReturnController;
 use App\Http\Controllers\PurchaseController;
 use Illuminate\Support\Facades\Route;
 
@@ -64,4 +66,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('purchase.update');
     Route::delete('/purchase/{purchase}', PurchaseDeleteController::class)
         ->name('purchase.destroy');
+    Route::get('/purchase/return/invoice', PurchaseReturnController::class)->name('purchase.return.invoice');
+    Route::post('/purchase/return/invoice', StorePurchaseReturnController::class)->name('purchase.return.invoice');
 });
