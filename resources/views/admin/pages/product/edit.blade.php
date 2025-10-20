@@ -136,7 +136,7 @@
                             <label for="stock_aleart">Stock aleart</label>
                             <input class="form-control set_null" type="number" min="1"
                                 value="{{ $product->stock_aleart }}" name="stock_aleart" id="stock_aleart" required>
-								
+
 							<label for="top_selling">Buy With Points</label>
                             <select class="form-control" name="buy_with_point" id="buy_with_point" required>
                                 <option value="0" {{ $product->buy_with_point == '0' ? 'selected' : '' }}>No</option>
@@ -251,12 +251,12 @@
                                 @endforelse
                             </select>
                             <div class="error-msg" id="manufacture_country_error"></div>
-							
+
                             <label for="cost_price">Cost Price </label>
-                            <input class="form-control set_null" name="cost_price" value="{{ $product->cost_price }}"
+                            <input class="form-control set_null" readonly name="cost_price" value="{{ $product->cost_price }}"
                                 id="cost_price" />
                             {{-- <div class="error-msg" id="cost_price_error"></div> --}}
-							
+
                             <label for="wholesale_price">WholeSale Price </label>
                             <input class="form-control set_null" name="wholesale_price" value="{{ $product->wholesale_price }}"
                                 id="wholesale_price" />
@@ -1036,7 +1036,7 @@
             // alert(totalImage);
             if(totalImage > 1) {
 				//alert('here');
-			
+
                 $.ajax({
                     type: "POST",
                     url: "{{ route('admin.remove.product.image') }}",
@@ -1055,7 +1055,7 @@
                 $("#oldImage_" + Id).remove();
             }
         }
-		
+
     </script>
-	
+
 @endpush

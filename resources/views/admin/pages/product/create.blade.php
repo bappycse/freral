@@ -218,7 +218,7 @@
                             </select>
                             <div class="error-msg" id="manufacture_country_error"></div>
                             <label for="cost_price">Cost Price </label>
-                            <input class="form-control set_null" type="number" value="0" name="cost_price"
+                            <input class="form-control set_null" readonly type="number" value="0" name="cost_price"
                                 id="cost_price" />
                             {{-- <div class="error-msg" id="cost_price_error"></div> --}}
 							<label for="wholesale_price">WholeSale Price </label>
