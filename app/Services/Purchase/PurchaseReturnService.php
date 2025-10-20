@@ -2,15 +2,9 @@
 
 namespace App\Services\Purchase;
 
+use App\Services\StockHistoryService;
 use Illuminate\Support\Facades\Log;
-use App\Models\{
-    PurchaseReturn,
-    PurchaseItem,
-    Purchase,
-    SupplierPayment,
-    ProductPrice,
-    Product
-};
+use App\Models\{Common\StockHistory, PurchaseReturn, PurchaseItem, Purchase, SupplierPayment, ProductPrice, Product};
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Jobs\{SendResellerApiRequest, UpdateRokomariStock};
@@ -105,10 +99,27 @@ class PurchaseReturnService
                 ->lockForUpdate()
                 ->first();
 
-            if ($priceRow) {
-                $priceRow->quantity = max(0, $priceRow->quantity - $item['quantity']);
-                $priceRow->save();
+            $productOldQty = $priceRow->quantity;
+
+            $historyData['reference_id'] = $purchaseId;
+            $historyData['reference_type'] = 'purchase';
+            $historyData['action'] = 'return';
+            $historyData['warehouse_id'] =  $item['warehouse_id'];
+            $historyData['user_id'] = Auth::user()->id;
+            $historyData['product_id'] = $item['product_id'];
+
+            if (!$priceRow) {
+                throw new \Exception("Product not found for warehouse!");
             }
+
+            if ($priceRow->quantity < $item['quantity']) {
+                throw new \Exception("Not enough stock available!");
+            }
+
+            $priceRow->decrement('quantity', $item['quantity']);
+
+            [$productAvgCost] = $this->calculateAverageCost($item['product_id'], $priceRow->quantity, convertToInt($item['purchase_cost']));
+            // Handle Purchase Item
 
             $purchaseItem = PurchaseItem::where('purchase_id', $purchaseId)
                 ->where('product_id', $item['product_id'])
@@ -116,9 +127,9 @@ class PurchaseReturnService
                 ->first();
 
             if ($purchaseItem) {
-                $purchaseItem->quantity -= $item['quantity'];
-                $purchaseItem->return_quantity += $item['quantity'];
-                $purchaseItem->total_cost -= $item['total_cost'];
+                $purchaseItem->decrement('quantity', $item['quantity']);
+                $purchaseItem->increment('return_quantity', $item['quantity']);
+                $purchaseItem->decrement('total_cost', $item['total_cost']);
                 $purchaseItem->status = ($purchaseItem->quantity <= 0) ? 0 : 2;
                 $purchaseItem->save();
             }
@@ -126,12 +137,24 @@ class PurchaseReturnService
             $product = Product::find($item['product_id']);
             $data = [
                 "product_id" => $item['product_id'],
-                "sku" => $product->sku ?? '',
-                "name" => $product->name ?? '',
-                "stock" => $priceRow->quantity ?? 0,
+                "sku"        => $product->sku ?? '',
+                "supplier"   => "AzanWholeSale",
+                "name"       => $product->name ?? '',
+                "price"      => $priceRow->price2 ?? '',
+                "stock"      => $priceRow->quantity
             ];
 
-            if (($priceRow->quantity ?? 0) <= 0) {
+            $historyData['sku'] = $product->sku;
+            $historyData['old_cost_price'] = $item['purchase_cost'];
+            $historyData['cost_price'] = $productAvgCost;
+            $historyData['total_cost'] = $item['total_cost'];
+            $historyData['old_quantity'] = $productOldQty;
+            $historyData['current_quantity'] = $priceRow->quantity;
+            $historyData['change_quantity'] = $item['quantity'];
+
+            StockHistoryService::log($historyData);
+
+            if ($priceRow->quantity <= 0) {
                 SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
                 UpdateRokomariStock::dispatch('purchase_return', $data, 'Savers API')->onQueue('su_api');
             }
@@ -180,6 +203,55 @@ class PurchaseReturnService
     private function generateReferenceNo()
     {
         return 'RET-' . strtoupper(uniqid());
+    }
+
+    private function logStockHistory(
+        $referenceId,
+        $sku,
+        $productId,
+        $warehouseId,
+        $costPrice,
+        $oldCostPrice,
+        $oldQty,
+        $changeQty,
+        $newQty
+    )
+    {
+        StockHistory::create([
+            'reference_id'      => $referenceId,
+            'reference_type'    => 'purchase',
+            'action'            => 'return',
+            'sku'               => $sku,
+            'product_id'        => $productId,
+            'warehouse_id'      => $warehouseId,
+            'cost_price'        => $costPrice,
+            'old_cost_price'    => $oldCostPrice,
+            'user_id'           => Auth::id(),
+            'old_quantity'      => $oldQty,
+            'change_quantity'   => $changeQty,
+            'current_quantity'  => $newQty,
+            'note'              => $note ?? "Stock change for product #{$productId}",
+        ]);
+    }
+
+    public function calculateAverageCost($productId, $quantity, $purchaseCost): array
+    {
+        $totals = PurchaseItem::where('product_id', $productId)
+            ->whereNull('deleted_at') // optional, if you use soft deletes
+            ->selectRaw('
+        SUM(quantity) as total_qty,
+        SUM(purchase_cost * quantity) as total_cost
+    ')->first();
+
+        $previousQty  = convertToInt($totals->total_qty) ?? 0;
+        $previousCost = convertToInt($totals->total_cost) ?? 0;
+        $currentTotalCost =  $purchaseCost * $quantity;
+
+        $totalQty = $previousQty + $quantity;
+        $totalCost = $previousCost + $currentTotalCost;
+        $averageCost = $totalQty > 0 ? round($totalCost / $totalQty, 2) : 0;
+
+        return [$averageCost];
     }
 }
 
