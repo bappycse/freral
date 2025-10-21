@@ -271,7 +271,7 @@
             @endhasanyrole
 
             @hasanyrole('SuperAdmin')
-                <li class="{{ request()->is('admin/purchase-return*') ? 'active' : '' }}">
+                <li class="{{ request()->is('admin/purchase-return*') || request()->is('admin/purchase/return/invoice') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-star-o"></i>
                         <span class="text">Purchase Returns</span>
                         <span class="chevron closed"></span> </a>
@@ -281,8 +281,8 @@
                                     class="fa fa-list-ul"></i> <span class="text">List Purchase Returns</span>
                             </a>
                         </li>
-                        <li class="{{ request()->is('admin/purchase-return/create') ? 'active' : '' }}">
-                            <a class="submenu" href="{{ route('admin.purchase-return.create') }}"> <i
+                        <li class="{{ request()->is('admin/purchase/return/invoice') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.purchase.return.invoice') }}"> <i
                                     class="fa fa-plus-circle"></i> <span class="text">Add Purchase
                                     Return</span> </a>
                         </li>
@@ -295,7 +295,7 @@
                     </ul>
                 </li>
             @else
-                <li class="{{ request()->is('admin/purchase-return*') ? 'active' : '' }}">
+                <li class="{{ request()->is('admin/purchase-return*') || request()->is('admin/purchase/return/invoice')? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-star-o"></i>
                         <span class="text">Purchase Returns</span>
                         <span class="chevron closed"></span> </a>
@@ -309,8 +309,8 @@
                             </li>
                         @endcan
                         @can('purchase-return-create')
-                            <li class="{{ request()->is('admin/purchase-return/create') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.purchase-return.create') }}"> <i
+                            <li class="{{ request()->is('admin/purchase/return/invoice') ? 'active' : '' }}">
+                                <a class="submenu" href="{{ route('admin.purchase.return.invoice') }}"> <i
                                         class="fa fa-plus-circle"></i> <span class="text">Add Purchase
                                         Return</span> </a>
                             </li>

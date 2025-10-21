@@ -51,7 +51,12 @@ class CartUpdateService
         DB::transaction(function () use ($cartItems, $historyData) {
             $purchaseItems = $this->purchase->purchase_items()->get();
 
-            foreach ($purchaseItems as $purchaseItem) {
+            $previousItem = null;
+            foreach ($purchaseItems as $index => $purchaseItem) {
+                if ($index > 0) {
+                    $previousItem = $purchaseItems[$index - 1];
+                }
+
                 $product =  Product::with(['productPrice' => function ($query) use ($purchaseItem) {
                     $query->where('warehouse_id', $purchaseItem->warehouse_id);
                 }])->find($purchaseItem->product_id);
@@ -68,17 +73,11 @@ class CartUpdateService
                     $historyData['product_id'] = $match['product_id'];
                     $totalCost = convertToInt($match['quantity']) * convertToInt($match['price']);
 
-                    [$productAvgCost] = $this->calculateAverageCost($match['product_id'], $match['quantity'], $match['price']);
-
                     $purchaseItem->update([
                         'purchase_cost' => $match['price'],
                         'total_cost' => $totalCost
                     ]);
 
-                    $product->update([
-                        'cost_price' => convertToInt($productAvgCost),
-                        'last_cost_price' => $match['price']
-                    ]);
 
                     if ($newQty > $purchaseOldQty) {
                         Log::info('Qty increased');
@@ -132,6 +131,14 @@ class CartUpdateService
                             ]);
                         }
                     }
+
+                    [$productAvgCost] = $this->calculateAverageCost($match['product_id']);
+
+                    $product->update([
+                        'cost_price' => convertToInt($productAvgCost),
+                        'last_cost_price' => $match['price']
+                    ]);
+
                 } else {
                     $qtyToRemove = convertToInt($purchaseItem->quantity) ;
                     $historyData['product_id'] = $purchaseItem->product_id;
@@ -151,6 +158,18 @@ class CartUpdateService
                      ProductPrice::where('product_id', $purchaseItem->product_id)
                         ->where('warehouse_id', $this->purchase->warehouse_id)
                         ->decrement('quantity', $qtyToRemove);
+
+                    [$productAvgCost] = $this->calculateAverageCost($purchaseItem->product_id);
+
+                    $lastCostPrice = 0;
+                    if ($previousItem) {
+                        $lastCostPrice  = $previousItem->purchase_cost;
+                    }
+
+                    $product->update([
+                        'cost_price' => convertToInt($productAvgCost),
+                        'last_cost_price' => $lastCostPrice
+                    ]);
                 }
             }
 
@@ -219,22 +238,18 @@ class CartUpdateService
         $request->session()->forget('update_purchase_warehouse_supplier');
     }
 
-    public function calculateAverageCost($productId, $quantity, $purchaseCost): array
+    public function calculateAverageCost($productId): array
     {
         $totals = PurchaseItem::where('product_id', $productId)
             ->whereNull('deleted_at') // optional, if you use soft deletes
             ->selectRaw('
-        SUM(quantity) as total_qty,
-        SUM(purchase_cost * quantity) as total_cost
-    ')->first();
+            SUM(quantity) as total_qty,
+            SUM(purchase_cost * quantity) as total_cost
+        ')->first();
 
-        $previousQty  = convertToInt($totals->total_qty) ?? 0;
-        $previousCost = convertToInt($totals->total_cost) ?? 0;
-        $currentTotalCost =  $purchaseCost * $previousQty;
+        $totalQty  = convertToInt($totals->total_qty) ?? 0;
+        $totalCost = convertToInt($totals->total_cost) ?? 0;
 
-        //$averageCost = $previousQty > 0 ? round($previousCost / $previousQty, 2) : 0;
-        $totalQty = $previousQty + $quantity;
-        $totalCost = $previousCost + $currentTotalCost;
         $averageCost = $totalQty > 0 ? round($totalCost / $totalQty, 2) : 0;
         return [$averageCost];
     }
