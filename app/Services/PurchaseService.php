@@ -179,11 +179,9 @@ class PurchaseService
         SUM(purchase_cost * quantity) as total_cost
     ')->first();
 
-        $previousQty  = convertToInt($totals->total_qty) ?? 0;
-        $previousCost = convertToInt($totals->total_cost) ?? 0;
+        $totalQty  = convertToInt($totals->total_qty) ?? 0;
+        $totalCost = convertToInt($totals->total_cost) ?? 0;
 
-        $totalQty = $previousQty;
-        $totalCost = $previousCost;
         $averageCost = $totalQty > 0 ? round($totalCost / $totalQty, 2) : 0;
 
         return [$averageCost];
