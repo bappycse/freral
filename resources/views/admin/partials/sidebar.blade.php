@@ -274,8 +274,9 @@
                 <li class="{{ request()->is('admin/purchase-return*') || request()->is('admin/purchase/return/invoice') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-star-o"></i>
                         <span class="text">Purchase Returns</span>
-                        <span class="chevron closed"></span> </a>
-                    <ul style="{{ request()->is('admin/purchase-return*') ? 'display: block' : 'display: none' }}">
+                        <span class="chevron closed"></span>
+                    </a>
+                    <ul style="{{ request()->is('admin/purchase-return*') || request()->is('admin/purchase/return/invoice') ? 'display: block' : 'display: none' }}">
                         <li class="{{ request()->is('admin/purchase-return') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.purchase-return.index') }}"> <i
                                     class="fa fa-list-ul"></i> <span class="text">List Purchase Returns</span>
@@ -286,20 +287,15 @@
                                     class="fa fa-plus-circle"></i> <span class="text">Add Purchase
                                     Return</span> </a>
                         </li>
-                        <li class="{{ request()->is('admin/purchase-return-single-product') ? 'active' : '' }}">
-                            <a class="submenu" href="{{ route('admin.add.purchase_return_by_single_product') }}"> <i
-                                    class="fa fa-plus-circle"></i> <span class="text">Add Product Purchase
-                                    Return</span> </a>
-                        </li>
-
                     </ul>
                 </li>
             @else
-                <li class="{{ request()->is('admin/purchase-return*') || request()->is('admin/purchase/return/invoice')? 'active' : '' }}">
+              <li class="{{ request()->is('admin/purchase-return*') || request()->is('admin/purchase/return/invoice') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-star-o"></i>
                         <span class="text">Purchase Returns</span>
-                        <span class="chevron closed"></span> </a>
-                    <ul style="{{ request()->is('admin/purchase-return*') ? 'display: block' : 'display: none' }}">
+                        <span class="chevron closed"></span>
+                    </a>
+                    <ul style="{{ request()->is('admin/purchase-return*') || request()->is('admin/purchase/return/invoice') ? 'display: block' : 'display: none' }}">
 
                         @can('purchase-return-list')
                             <li class="{{ request()->is('admin/purchase-return') ? 'active' : '' }}">
@@ -315,14 +311,6 @@
                                         Return</span> </a>
                             </li>
                         @endcan
-                        @can('purchase-return-create')
-                            <li class="{{ request()->is('admin/purchase-return-single-product') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.add.purchase_return_by_single_product') }}"> <i
-                                        class="fa fa-plus-circle"></i> <span class="text">Add Product Purchase
-                                        Return</span> </a>
-                            </li>
-                        @endcan
-
                     </ul>
                 </li>
             @endhasanyrole

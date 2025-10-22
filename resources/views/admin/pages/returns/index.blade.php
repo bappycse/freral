@@ -235,7 +235,7 @@
                                                     </td>
                                                     <td class="">
                                                         <div class="text-center">
-                                                            
+
                                                             <a href="{{ route('admin.returns.show', $return->id) }}"
                                                                 class="tip" title=""
                                                                 data-original-title="Return Details">
@@ -309,7 +309,7 @@
                 </div>
             </div>
         </div>
-        
+
     @endsection
     @push('scripts')
         <script>

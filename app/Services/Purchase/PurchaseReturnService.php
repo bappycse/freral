@@ -4,7 +4,7 @@ namespace App\Services\Purchase;
 
 use App\Services\StockHistoryService;
 use Illuminate\Support\Facades\Log;
-use App\Models\{Common\StockHistory, PurchaseReturn, PurchaseItem, Purchase, SupplierPayment, ProductPrice, Product};
+use App\Models\{PurchaseReturn, PurchaseItem, Purchase, SupplierPayment, ProductPrice, Product};
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Jobs\{SendResellerApiRequest, UpdateRokomariStock};
@@ -203,35 +203,6 @@ class PurchaseReturnService
     private function generateReferenceNo()
     {
         return 'RET-' . strtoupper(uniqid());
-    }
-
-    private function logStockHistory(
-        $referenceId,
-        $sku,
-        $productId,
-        $warehouseId,
-        $costPrice,
-        $oldCostPrice,
-        $oldQty,
-        $changeQty,
-        $newQty
-    )
-    {
-        StockHistory::create([
-            'reference_id'      => $referenceId,
-            'reference_type'    => 'purchase',
-            'action'            => 'return',
-            'sku'               => $sku,
-            'product_id'        => $productId,
-            'warehouse_id'      => $warehouseId,
-            'cost_price'        => $costPrice,
-            'old_cost_price'    => $oldCostPrice,
-            'user_id'           => Auth::id(),
-            'old_quantity'      => $oldQty,
-            'change_quantity'   => $changeQty,
-            'current_quantity'  => $newQty,
-            'note'              => $note ?? "Stock change for product #{$productId}",
-        ]);
     }
 
     public function calculateAverageCost($productId, $quantity, $purchaseCost): array
