@@ -124,6 +124,7 @@
                                     <th>Color</th>
                                     <th>Size</th>
                                     <th>Warehouse</th>
+                                    <th>Wholesale Price</th>
                                     <th>Sale Price</th>
                                     <th>Cost Price</th>
                                     <th>Quantity</th>
@@ -148,6 +149,7 @@
                                         <td class="text-center">
                                             {{ ucfirst($item->size_name) }}</td>
                                         <td>{{ ucfirst($item->warehouse_name) }}</td>
+                                        <td class="text-right">{{ $item->wholesale_price }}</td>
                                         <td class="text-right">{{ $item->price }}</td>
                                         <td class="text-right">{{ $item->cost_price }}</td>
                                         <td class="text-right">{{ $item->quantity }}</td>
