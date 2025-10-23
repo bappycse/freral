@@ -6,7 +6,7 @@ use App\Services\StockHistoryService;
 use App\Models\{PurchaseReturn, PurchaseItem, Purchase, SupplierPayment, ProductPrice, Product};
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-use App\Jobs\{SendResellerApiRequest, UpdateRokomariStock};
+
 
 class PurchaseReturnService
 {
@@ -152,12 +152,6 @@ class PurchaseReturnService
 
             StockHistoryService::log($historyData);
 
-            if ($priceRow->quantity <= 0) {
-                DB::afterCommit(function () use ($data) {
-                    SendResellerApiRequest::dispatch('update-stock', $data)->onQueue('su_api');
-                    UpdateRokomariStock::dispatch('purchase_return', $data)->onQueue('su_api');
-                });
-            }
         }
     }
 
