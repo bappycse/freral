@@ -3,7 +3,6 @@
 namespace App\Services\Purchase;
 
 use App\Services\StockHistoryService;
-use Illuminate\Support\Facades\Log;
 use App\Models\{PurchaseReturn, PurchaseItem, Purchase, SupplierPayment, ProductPrice, Product};
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
@@ -13,51 +12,46 @@ class PurchaseReturnService
 {
     public function processReturn(array $validated, $request)
     {
-        //dd($validated);
-        $session = $request->session()->get('return_purchase_data');
-        if (!$session || !isset($session[0])) {
-            Log::warning('Invalid session data.');
+        try {
+            DB::transaction(function () use ($validated, $request) {
+
+                $session = $request->session()->get('return_purchase_data')[0];
+
+                $items = $this->prepareItems($validated, $session);
+                if (!$items) {
+                    throw new \Exception("No items found for return.");
+                }
+
+                $purchaseReturn = PurchaseReturn::create([
+                    'purchase_id'          => $session['purchase_id'],
+                    'biller_id'            => $validated['biller_id'],
+                    'warehouse_id'         => $session['warehouse_id'],
+                    'supplier_id'          => $session['supplier_id'],
+                    'purchase_return_date' => $validated['purchase_return_date'],
+                    'reference_no'         => $validated['reference_no'] ?? $this->generateReferenceNo(),
+                    'purchase_return_note' => $validated['purchase_return_note'] ?? null,
+                    'total_qty'            => array_sum(array_column($items, 'quantity')),
+                    'total_amount'         => array_sum(array_column($items, 'total_cost')),
+                    'created_by'           => Auth::id(),
+                ]);
+
+                $purchaseReturn->purchase_return_item()->createMany($items);
+
+                $this->updateStockAndPurchaseItems($items, $session['purchase_id']);
+
+                $this->updatePurchaseSummary($items, $session['purchase_id']);
+
+                if ($request->filled('payment_id')) {
+                    $this->adjustSupplierPayments($validated, $session['purchase_id']);
+                }
+            });
+
+            return response()->json(['success' => true]);
+
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 422);
         }
-        $session = $session[0];
 
-        // Prepare items
-        $items = $this->prepareItems($validated, $session);
-        if (empty($items)) {
-            Log::warning("No valid products selected for return.");
-        }
-
-        DB::transaction(function () use ($validated, $session, $items, $request) {
-
-            // Create Purchase Return
-            $purchaseReturn = PurchaseReturn::create([
-                'purchase_id'          => $session['purchase_id'],
-                'biller_id'            => $validated['biller_id'],
-                'warehouse_id'         => $session['warehouse_id'],
-                'supplier_id'          => $session['supplier_id'],
-                'purchase_return_date' => $validated['purchase_return_date'],
-                'reference_no'         => $validated['reference_no'] ?? $this->generateReferenceNo(),
-                'purchase_return_note' => $validated['purchase_return_note'] ?? null,
-                'total_qty'            => array_sum(array_column($items, 'quantity')),
-                'total_amount'         => array_sum(array_column($items, 'total_cost')),
-                'created_by'           => Auth::id(),
-            ]);
-
-            // Create child items
-            $purchaseReturn->purchase_return_item()->createMany($items);
-
-            // Update stock & original purchase items
-            $this->updateStockAndPurchaseItems($items, $session['purchase_id']);
-
-            // Update purchase totals
-            $this->updatePurchaseSummary($items, $session['purchase_id']);
-
-            // Optional Supplier Payment Adjustments
-            if ($request->filled('payment_id')) {
-                $this->adjustSupplierPayments($validated, $session['purchase_id']);
-            }
-        });
-
-        $request->session()->forget('return_purchase_data');
     }
 
     private function prepareItems($validated, $session)
@@ -155,8 +149,10 @@ class PurchaseReturnService
             StockHistoryService::log($historyData);
 
             if ($priceRow->quantity <= 0) {
-                SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
-                UpdateRokomariStock::dispatch('purchase_return', $data, 'Savers API')->onQueue('su_api');
+                DB::afterCommit(function () use ($data) {
+                    SendResellerApiRequest::dispatch('update-stock', $data)->onQueue('su_api');
+                    UpdateRokomariStock::dispatch('purchase_return', $data)->onQueue('su_api');
+                });
             }
         }
     }

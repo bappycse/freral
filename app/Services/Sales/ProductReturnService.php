@@ -18,7 +18,10 @@ use Exception;
 
 class ProductReturnService
 {
-    public function process($request): void
+    /**
+     * @throws Exception
+     */
+    public function process($request)
     {
         $sessionData = $request->session()->get('product_order_data');
 
@@ -36,27 +39,35 @@ class ProductReturnService
             throw new Exception('Please select at least one product for return.');
         }
 
-        DB::transaction(function () use ($request, $order, $returnItems, $totalQty, $totalAmount, $shippingCharge) {
-            $productReturn = ProductReturn::create([
-                'order_id' => $order->id,
-                'biller_id' => $request->biller_id,
-                'warehouse_id' => $order->warehouse_id,
-                'customer_id' => $order->customer_id,
-                'product_return_publish' => 1,
-                'total_qty' => $totalQty,
-                'total_amount' => $totalAmount,
-                'return_date' => $request->return_date,
-                'return_note' => $request->return_note,
-                'reson_for_cancellation' => $request->reson_for_cancellation,
-                'created_by' => Auth::id(),
-            ]);
+        try {
+            DB::transaction(function () use ($request, $order, $returnItems, $totalQty, $totalAmount, $shippingCharge) {
 
-            $productReturn->product_return_item()->createMany($returnItems);
+                $productReturn = ProductReturn::create([
+                    'order_id'       => $order->id,
+                    'biller_id'      => $request->biller_id,
+                    'warehouse_id'   => $order->warehouse_id,
+                    'customer_id'    => $order->customer_id,
+                    'product_return_publish' => 1,
+                    'total_qty'      => $totalQty,
+                    'total_amount'   => $totalAmount,
+                    'return_date'    => $request->return_date,
+                    'return_note'    => $request->return_note,
+                    'reson_for_cancellation' => $request->reson_for_cancellation,
+                    'created_by'     => Auth::id(),
+                ]);
 
-            $this->syncInventory($returnItems, $order->id);
-            $this->updateOrderTotals($order, $totalQty, $totalAmount, $request, $shippingCharge);
-            $this->updateCustomerPayments($request, $order, $totalAmount);
-        });
+                $productReturn->product_return_item()->createMany($returnItems);
+
+                $this->syncInventory($returnItems, $order->id);
+                $this->updateOrderTotals($order, $totalQty, $totalAmount, $request, $shippingCharge);
+                $this->updateCustomerPayments($request, $order, $totalAmount);
+            });
+
+            return response()->json(['message' => 'Product return saved successfully!'], 200);
+
+        } catch (Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 422);
+        }
     }
 
 
@@ -75,7 +86,7 @@ class ProductReturnService
             $salePrice = convertToInt($request->price[$index]);
             $unitPrice = ($request->unit_price[$index]);
             $lineTotal = $quantity * $salePrice;
-            //dd($quantity, $salePrice, $lineTotal);
+
 
             $items[] = [
                 'warehouse_id' => $sessionData[0]['warehouse_id'],
@@ -99,7 +110,6 @@ class ProductReturnService
 
         return [$items, $totalQty, $totalAmount];
     }
-
 
     private function syncInventory(array $returnItems, int $orderId): void
     {
@@ -126,7 +136,6 @@ class ProductReturnService
                     ->where('warehouse_id', $item['warehouse_id'])
                     ->increment('quantity', $item['quantity']);
 
-
                 $currentPrice = ProductPrice::where('product_id', $item['product_id'])
                     ->where('warehouse_id', $item['warehouse_id'])
                     ->first();
@@ -150,7 +159,6 @@ class ProductReturnService
             $this->updateOrderItemStatus($orderItem, $item);
         }
     }
-
 
     private function dispatchStockUpdateJobs($product, $productPrice, array $item): void
     {
@@ -191,7 +199,6 @@ class ProductReturnService
     private function updateOrderTotals(ProductOrder $order, int $totalQty, float $totalAmount, $request, float $shippingCharge): void
     {
         // Decrease main totals
-        //dd($order->toArray(), $totalAmount);
         $order->decrement('total_qty', $totalQty);
         $order->decrement('total_amount', $totalAmount);
         $order->decrement('sub_total', $totalAmount);
