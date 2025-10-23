@@ -110,15 +110,19 @@ class PurchaseReturnService
                 throw new \Exception("Not enough stock available!");
             }
 
-            $priceRow->decrement('quantity', $item['quantity']);
-
-            [$productAvgCost] = $this->calculateAverageCost($item['product_id'], $priceRow->quantity, convertToInt($item['purchase_cost']));
-            // Handle Purchase Item
-
             $purchaseItem = PurchaseItem::where('purchase_id', $purchaseId)
                 ->where('product_id', $item['product_id'])
                 ->lockForUpdate()
                 ->first();
+
+            if (!$purchaseItem->quantity >= $item['quantity']) {
+                throw new \Exception("Not enough stock available!");
+            }
+
+            $priceRow->decrement('quantity', $item['quantity']);
+
+            [$productAvgCost] = $this->calculateAverageCost($item['product_id'], $priceRow->quantity, convertToInt($item['purchase_cost']));
+            // Handle Purchase Item
 
             if ($purchaseItem) {
                 $purchaseItem->decrement('quantity', $item['quantity']);
