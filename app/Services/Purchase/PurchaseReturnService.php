@@ -2,10 +2,13 @@
 
 namespace App\Services\Purchase;
 
+use App\Jobs\SendResellerApiRequest;
+use App\Jobs\UpdateRokomariStock;
 use App\Services\StockHistoryService;
 use App\Models\{PurchaseReturn, PurchaseItem, Purchase, SupplierPayment, ProductPrice, Product};
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use function Symfony\Component\String\s;
 
 
 class PurchaseReturnService
@@ -133,14 +136,20 @@ class PurchaseReturnService
             }
 
             $product = Product::find($item['product_id']);
+
             $data = [
                 "product_id" => $item['product_id'],
                 "sku"        => $product->sku ?? '',
                 "supplier"   => "AzanWholeSale",
                 "name"       => $product->name ?? '',
-                "price"      => $priceRow->price2 ?? '',
+                "price"      => $priceRow->price_2 ?? '',
                 "stock"      => $priceRow->quantity
             ];
+
+            if ($priceRow->quantity < 5 && $item['warehouse_id'] == 1) {
+                SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
+                UpdateRokomariStock::dispatch('purchase_return', $data, 'Savers API')->onQueue('su_api');
+            }
 
             $historyData['sku'] = $product->sku;
             $historyData['old_cost_price'] = $item['purchase_cost'];
