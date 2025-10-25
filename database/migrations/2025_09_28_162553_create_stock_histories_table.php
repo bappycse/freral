@@ -19,7 +19,7 @@ class CreateStockHistoriesTable extends Migration
             $table->id();
             $table->unsignedBigInteger('reference_id');
             $table->enum('reference_type', HistoryLogReference::values());
-            $table->enum('action', ActionType::values());
+            $table->enum('action', TransferStatus::values());
             $table->string('sku');
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('warehouse_id');
