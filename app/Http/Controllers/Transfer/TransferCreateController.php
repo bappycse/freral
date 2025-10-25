@@ -23,6 +23,6 @@ class TransferCreateController extends Controller
         $billers = Auth::user();
         $warehouses = Warehouse::where('status', 1)->orderBy('id', 'ASC')->get();
 
-        return view('admin.pages.transfers.add', compact('warehouses', 'billers'));
+        return view('admin.pages.transfers.create', compact('warehouses', 'billers'));
     }
 }

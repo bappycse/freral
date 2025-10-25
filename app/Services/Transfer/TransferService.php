@@ -23,7 +23,7 @@ class TransferService
 
             $transferData = $this->prepareTransferData($request);
 
-            if ($request->transfer_status == '2') {
+            if ($request->transfer_status == 'complete') {
                 $this->processCompletedTransfer($transferItems);
             }
 
@@ -42,8 +42,6 @@ class TransferService
         foreach ($products as $product) {
             $items[] = [
                 'product_id'       => $product['product_id'],
-                'warehouse_id'     => intval($product['warehouse_id']),
-                'to_warehouse_id'  => intval($request->to_warehouse_id),
                 'unit_quantity'    => $product['unit_quantity'],
             ];
         }
@@ -58,7 +56,7 @@ class TransferService
             'to_warehouse_id' => $request->to_warehouse_id,
             'reference_no'    => $request->reference_no,
             'quantity'        => $request->total_transfer_quantity,
-            'transfer_status' => $request->transfer_status,
+            'action'          => $request->transfer_status,
             'date'            => $request->order_date,
             'note'            => $request->note,
         ];
@@ -67,11 +65,13 @@ class TransferService
     private function processCompletedTransfer($items)
     {
         foreach ($items as $item) {
-            $this->currentStockCheck(
+            if (!$this->currentStockCheck(
                 $item['product_id'],
                 $item['warehouse_id'],
                 $item['unit_quantity']
-            );
+            )) {
+                throw new \Exception("Quantity exceeds available stock.");
+            }
 
             // Deduct stock
             ProductPrice::where('product_id', $item['product_id'])
@@ -102,11 +102,73 @@ class TransferService
     // You can move these to dedicated services later
     private function currentStockCheck($productId, $warehouseId, $quantity)
     {
-        // Your existing logic
+        $productPriceStock = ProductPrice::where('product_id', $productId)
+            ->where('warehouse_id', $warehouseId)
+            ->first()->quantity;
+
+        if($productPriceStock >= $quantity) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public function loadTransferForEdit($id)
+    {
+        // Remove old session values
+        Session::forget('update_session_transfer_list');
+        Session::forget('update_transfer_from_warehouse_id');
+        Session::forget('update_transfer_to_warehouse_id');
+
+        // Get transfer details with relations
+        $transfer = Transfer::with([
+            'transfer_items.product',
+            'warehouse',
+            'toWarehouse'
+        ])->findOrFail($id);
+
+        // Store From Warehouse in session (if empty)
+        if (!Session::has('update_transfer_from_warehouse_id')) {
+            Session::put('update_transfer_from_warehouse_id', [
+                'warehouse_id' => $transfer->warehouse_id
+            ]);
+        }
+
+        // Store To Warehouse in session (if empty)
+        if (!Session::has('update_transfer_to_warehouse_id')) {
+            Session::put('update_transfer_to_warehouse_id', [
+                'warehouse_id' => $transfer->to_warehouse_id
+            ]);
+        }
+
+        // Prepare transfer items for session
+        $transferItems = [];
+        foreach ($transfer->transfer_items as $item) {
+
+            $productPrice = ProductPrice::where('product_id', $item->product_id)
+                ->where('warehouse_id', $transfer->warehouse_id)
+                ->first();
+
+            $transferItems[] = [
+                "product_id"       => $item->product_id,
+                "name"             => $item->product->name,
+                "sku"              => $item->product->sku,
+                "warehouse_id"     => $item->warehouse_id,
+                "product_quantity" => $productPrice?->quantity ?? 0,
+                "unit_quantity"    => $item->unit_quantity,
+            ];
+        }
+
+        // Save items to session only once
+        Session::put('update_session_transfer_list', $transferItems);
+
+        return $transfer;
     }
 
     private function resellerNotificationSend($productId, $warehouseId, $type)
     {
         // Your existing logic
     }
+
+
 }
