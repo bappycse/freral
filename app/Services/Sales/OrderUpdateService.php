@@ -193,8 +193,8 @@ class OrderUpdateService
                 if ($qtyDifference != 0) {
                     $operation = $qtyDifference > 0 ? 'decrement' : 'increment';
 
-                    if (!$this->stockQuantityCheck($item['product_id'], $item['warehouse_id'], $item['quantity'], $operation)) {
-                        throw new \Exception("No items found for return.");
+                    if (!$this->stockQuantityCheck($item['product_id'], $item['warehouse_id'], $qtyDifference, $operation)) {
+                        throw new \Exception("Product stock no available");
                     }
 
                     $this->adjustProductStock(
@@ -213,7 +213,7 @@ class OrderUpdateService
                 $existingItem->update($item);
             } else {
                 if (!$this->stockQuantityCheck($item['product_id'], $item['warehouse_id'], $item['quantity'], 'decrement')) {
-                    throw new \Exception("No items found for return.");
+                    throw new \Exception("Product stock no available");
                 }
 
                 $this->adjustProductStock(
