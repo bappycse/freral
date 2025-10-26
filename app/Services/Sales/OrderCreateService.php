@@ -55,7 +55,7 @@ class OrderCreateService
 
             $productItems[] = [
                 'product_id' => $product['product_id'],
-                'warehouse_id' => intval($product['warehouse_id']),
+                'warehouse_id' => intval($request->warehouse_id),
                 'customer_id' => $request->customer_id,
                 'brand_id' => $product['brand_id'],
                 'product_name' => $product['name'],
