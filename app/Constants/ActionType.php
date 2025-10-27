@@ -12,6 +12,9 @@ class ActionType
 
     public const DELETE    = 'delete';
 
+    public const Departure    = 'departure';
+    public const ENTRANCE    = 'entrance';
+
     public static function values(): array
     {
         return [

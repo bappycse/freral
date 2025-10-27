@@ -83,6 +83,21 @@ class TransferService
                 ->where('warehouse_id', $item['to_warehouse_id'])
                 ->increment('quantity', $item['unit_quantity']);
 
+
+            $deductHistoryData = [
+                'reference_id'      => $item->purchase_id,
+                'reference_type'    => 'transfer',
+                'action'            => 'store',
+                'warehouse_id'      => $item['warehouse_id'],
+                'product_id'        =>  $item['product_id'],
+                'user_id'           => Auth::id(),
+                'sku'               => $product->sku,
+                'old_cost_price'    => $product->cost_price,
+                'cost_price'        => convertToInt($productAvgCost),
+                'change_quantity'   => $item->quantity,
+                'old_quantity'      => $oldProductPrice->quantity,
+            ];
+
             // Notify reseller
             $this->resellerNotificationSend(
                 $item['product_id'],
@@ -120,7 +135,6 @@ class TransferService
         Session::forget('update_transfer_from_warehouse_id');
         Session::forget('update_transfer_to_warehouse_id');
 
-        // Get transfer details with relations
         $transfer = Transfer::with([
             'transfer_items.product',
             'warehouse',
