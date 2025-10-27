@@ -189,16 +189,10 @@
                                                         @endcan
                                                         <li>
                                                             @if ($product->status == 0)
-                                                                @if ($product->cost_price == 0)
-                                                                    <a onclick="aleartCostPrice()">
-                                                                        <i class="fa fa-toggle-off"></i> Publish
-                                                                    </a>
-                                                                @else
-                                                                    <a
-                                                                        href="{{ route('admin.product.publish', $product->id) }}">
-                                                                        <i class="fa fa-toggle-off"></i> Publish
-                                                                    </a>
-                                                                @endif
+                                                                <a
+                                                                    href="{{ route('admin.product.publish', $product->id) }}">
+                                                                    <i class="fa fa-toggle-off"></i> Publish
+                                                                </a>
                                                             @else
                                                                 <a
                                                                     href="{{ route('admin.product.unpublish', $product->id) }}">
@@ -208,18 +202,11 @@
                                                         </li>
                                                         <li>
                                                             @if ($product->status_2 == 0)
-                                                                @if ($product->cost_price == 0)
-                                                                    <a onclick="aleartCostPrice()">
-                                                                        <i class="fa fa-toggle-off"></i>
-                                                                        Publish<small>(Eurasia)</small>
-                                                                    </a>
-                                                                @else
-                                                                    <a
-                                                                        href="{{ route('admin.product.publish.eurasia', $product->id) }}">
-                                                                        <i class="fa fa-toggle-off"></i>
-                                                                        Publish<small>(Eurasia)</small>
-                                                                    </a>
-                                                                @endif
+                                                                <a
+                                                                    href="{{ route('admin.product.publish.eurasia', $product->id) }}">
+                                                                    <i class="fa fa-toggle-off"></i>
+                                                                    Publish<small>(Eurasia)</small>
+                                                                </a>
                                                             @else
                                                                 <a
                                                                     href="{{ route('admin.product.unpublish.eurasia', $product->id) }}">
