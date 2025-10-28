@@ -900,8 +900,6 @@
                 const customer_id = $('#customer_id').val();
                 const isReseller =  "{{ $productOrder->reseller_id }}";
 
-                alert(web_id);
-
                 $.ajax({
                     type: "GET",
                     url: updateSearchProductUrl, // product details route
@@ -966,7 +964,6 @@
             const sale_price = $("#net_price_" + id).val();
 
             setTimeout(() => {
-                alert('etete');
                 $.ajax({
                     type: "get",
                     url: updateSearchProductUrl,
