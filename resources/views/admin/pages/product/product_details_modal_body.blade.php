@@ -119,11 +119,12 @@
                     <table class="table table-bordered table-striped table-condensed warehous-info-table three-columns">
                         <thead>
                             <tr>
-                                <th>Warehouse Name</th>
-                                <th>Quantity (Racks)</th>
-                                <th>Sale Price</th>
-                                <th>Sale&nbsp;Price <small>(Eurasia)</small></th>
-                                <th>Offer Price</th>
+                                <th>Warehouse</th>
+                                <th>Quantity</th>
+                                <th>SH Price</th>
+                                <th>SH Offer</th>
+                                <th>EU&nbsp;Price</th>
+                                <th>EU Offer</th>
                                 <th>Offer Start Date</th>
                                 <th>Offer End Date</th>
                             </tr>
@@ -135,9 +136,12 @@
                                         <td>{{ ucfirst($item->warehouse->name) }}</td>
                                         <td class="text-center"><strong>{{ $item->quantity }}</strong></td>
                                         <td class="text-center"><strong>{{ $item->price }}</strong></td>
-                                        <td class="text-center"><strong>{{ $item->price_2 }}</strong></td>
                                         <td class="text-center">
                                             <strong>{{ $item->offer_price ? $item->offer_price : '' }}</strong>
+                                        </td>
+                                        <td class="text-center"><strong>{{ $item->price_2 }}</strong></td>
+                                        <td class="text-center">
+                                            <strong>{{ $item->offer_price_2 ? $item->offer_price_2 : '' }}</strong>
                                         </td>
                                         <td class="text-center">
                                             <strong> {{ $item->offer_start_date_2 ? \Carbon\Carbon::parse($item->offer_start_date_2)->format('d-m-Y') : '' }}</strong>

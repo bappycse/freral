@@ -1,3 +1,4 @@
+@php use App\Models\Product; @endphp
 @extends('admin.layouts.master')
 @section('title')
     Edit Sale
@@ -214,6 +215,9 @@
                                                                 round($value['customer_total_amount'] ?? 0);
                                                             $last_cost_price = $value['last_cost_price'] ?? 0;
                                                             $sale_price = round($value['sale_price']);
+
+
+
                                                             $cost_price = $value['cost_price'];
                                                             $product_tax_rate = $value['tax_rate'];
                                                             $quantity = $value['quantity'];
@@ -223,6 +227,13 @@
                                                             // $discount = $value['unit_discount'] * $sale_quantity;
                                                             // $tax_value = ceil(($value['price'] / 100) * $value['tax_rate'] * $value['sale_quantity']);
                                                             $sub_total = round($sale_price * $quantity);
+
+                                                            if ($productOrder->reseller_id != null) {
+                                                                $wholesalePrice = Product::find($value['product_id'])->wholesale_price;
+                                                                $sale_price = round($wholesalePrice);
+                                                                $sub_total = round($sale_price * $quantity);
+                                                            }
+
                                                             $s_total += round($sub_total);
 
                                                             $pr += $value['sale_price'];
@@ -752,13 +763,9 @@
         const searchProductUrl = "{{ route('admin.product.search_product') }}";
 
         function renderProductRow(product, reseller_id = null) {
-            const salePrice = "${productOrder->reseller_id}" ? product.wholesale_price : product.sale_price;
-            const subTotal = "${productOrder->reseller_id}" ? product.wholesale_price  : product.sub_total;
-            //alert(reseller_price);
-
-            alert(salePrice);
-
             const isResellerId = "{{ $productOrder->reseller_id ?? '' }}";
+            const salePrice = isResellerId ? product.wholesale_price : product.sale_price;
+            const subTotal = isResellerId ? product.wholesale_price  : product.sub_total;
 
             const customerPriceColumn =  isResellerId
                 ? `<th class="text-center">
@@ -889,24 +896,25 @@
 
                 // Fetch product details and add to cart
                 const warehouse_id = $('#warehouse_id').val();
-                const web_id = $('#web_id').val();
+                const web_id = parseInt($('#web_id').val());
                 const customer_id = $('#customer_id').val();
+                const isReseller =  "{{ $productOrder->reseller_id }}";
+
+                alert(web_id);
 
                 $.ajax({
                     type: "GET",
                     url: updateSearchProductUrl, // product details route
-                    data: { id: product_id, warehouse_id, web_id, sale_quantity: 1, customer_id, type: 1 },
+                    data: { id: product_id, warehouse_id, web_id, sale_quantity: 1, customer_id, type: 1, isReseller: isReseller },
                     dataType: "json",
                     success: function(response) {
                         if (response.quantity <= 0){
                             alert("Product out of stock");
                             return;
                         }
-                        const sale_price = response.offer_price > 0
-                            ? response.offer_price
-                            : (web_id == 2 ? response.offer_price_2 : response.offer_price);
 
-                        const unit_price = web_id == 2 ? response.price_2 : response.price;
+                        const sale_price = response[`offer_price${web_id === 1 ? '' : '_2'}`];
+                        const unit_price = response[`price${web_id === 1 ? '' : '_2'}`];
 
                         const product = {
                             id: response.product_id,
@@ -918,10 +926,11 @@
                             quantity: 1,
                             max_quantity: response.quantity,
                             warehouse_id: response.warehouse_id,
-                            // Make sub_total same as sale_price
                             sub_total: sale_price,
                             wholesale_price: response.wholesale_price
                         };
+
+                        console.log(product);
 
                         addProductRow(product);
                         update_sales_get_total_amount_quantity();
@@ -957,6 +966,7 @@
             const sale_price = $("#net_price_" + id).val();
 
             setTimeout(() => {
+                alert('etete');
                 $.ajax({
                     type: "get",
                     url: updateSearchProductUrl,
@@ -1063,5 +1073,20 @@
             else $("#payment_status").html('<option value="2">Partial</option>');
         }
 
+        function checkPrice(product_id, cost_price, sale_price, new_price, warehouse_id) {
+            if (cost_price > new_price) {
+                let confirmChange = confirm('Sale price is less than the cost price. Do you want to proceed?');
+                if (!confirmChange) {
+                    document.getElementById('net_price_' + product_id).value = sale_price;
+                    salePriceCheck(product_id, warehouse_id);
+
+                }
+            }
+
+        }
+
+        function set_null() {
+            document.getElementById("add_item").value = "";
+        }
     </script>
 @endpush

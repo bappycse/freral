@@ -35,10 +35,6 @@ class OrderUpdateService
                     $customerPrice = $request->input("customer_price.$index") ?? $product['customer_price'] ?? $product['sale_price'];
                     $customerTotalAmount = $customerPrice * $product['quantity'];
 
-                    if($product['product_id'] == 146){
-                        dd($cProducts);
-                        dd($product['sale_price'], $product['price']);
-                    }
                     $cProductItems[] = [
                         'product_id' => $product['product_id'],
                         'warehouse_id' => $request->warehouse_id,
@@ -70,8 +66,6 @@ class OrderUpdateService
                 $subTotal = $request->sub_total_amount + $taxValue;
                 $dueTotal = $request->due;
                 $couponDiscount = $this->calculateCouponDiscount($oldOrder, $totalPriceValue);
-
-                dd($cProductItems);
 
                 if ($couponDiscount > 0) {
                     $subTotal -= $couponDiscount;
