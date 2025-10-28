@@ -114,6 +114,7 @@ class OrderUpdateService
 
         } catch (\Exception $e) {
             // Automatic rollback happens here due to exception
+            Session::forget('update_cart_product_list');
             return ['status' => false, 'message' => $e->getMessage()];
         }
     }
@@ -166,6 +167,7 @@ class OrderUpdateService
         // Handle removed items (present before but not now)
         foreach ($existingItems as $oldItem) {
             if (!in_array($oldItem->product_id, $newItemIds)) {
+
                 // Stock back (increment)
                 $this->adjustProductStock(
                     $productOrder->id,
@@ -215,7 +217,6 @@ class OrderUpdateService
                 if (!$this->stockQuantityCheck($item['product_id'], $item['warehouse_id'], $item['quantity'], 'decrement')) {
                     throw new \Exception("Product stock no available");
                 }
-
                 $this->adjustProductStock(
                     $productOrder->id,
                     $item['product_id'],
