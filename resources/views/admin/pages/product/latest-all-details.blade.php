@@ -193,11 +193,12 @@
                                                                 <tr>
                                                                     <th>Warehouse Name dd</th>
                                                                     <th>Quantity (Racks)</th>
-                                                                    <th>Sale Price</th>
+                                                                    <th>SH Price</th>
+                                                                    <th>SH Offer Price</th>
                                                                     <th>Sale&nbsp;Price (for&nbsp;Eurasia)</th>
-                                                                    <th>Offer Price</th>
-                                                                    <th>Offer Start Date</th>
-                                                                    <th>Offer End Date</th>
+                                                                    <th>EU Offer Price</th>
+                                                                    <th>EU Offer Start Date</th>
+                                                                    <th>EU Offer End Date</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -213,16 +214,19 @@
                                                                                 <strong>{{ number_format($item->price, 2) }}</strong>
                                                                             </td>
                                                                             <td class="text-center">
-                                                                                <strong>{{ $item->price_2 }}</strong>
-                                                                            </td>
-                                                                            <td class="text-center">
                                                                                 <strong>{{ $item->offer_price ? $item->offer_price : '' }}</strong>
                                                                             </td>
                                                                             <td class="text-center">
-                                                                                <strong> {{ $item->offer_start_date ? \Carbon\Carbon::parse($item->offer_start_date)->format('d-m-Y') : '' }}</strong>
+                                                                                <strong>{{ $item->price_2 }}</strong>
                                                                             </td>
                                                                             <td class="text-center">
-                                                                                <strong> {{ $item->offer_end_date ? \Carbon\Carbon::parse($item->offer_end_date)->format('d-m-Y') : '' }}</strong>
+                                                                                <strong>{{ $item->offer_price_2 ? $item->offer_price_2 : '' }}</strong>
+                                                                            </td>
+                                                                            <td class="text-center">
+                                                                                <strong> {{ $item->offer_start_date_2 ? \Carbon\Carbon::parse($item->offer_start_date_2)->format('d-m-Y') : '' }}</strong>
+                                                                            </td>
+                                                                            <td class="text-center">
+                                                                                <strong> {{ $item->offer_end_date_2 ? \Carbon\Carbon::parse($item->offer_end_date_2)->format('d-m-Y') : '' }}</strong>
                                                                             </td>
                                                                         </tr>
                                                                     @endif
