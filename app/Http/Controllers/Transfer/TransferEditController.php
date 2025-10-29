@@ -18,8 +18,8 @@ class TransferEditController extends Controller
      */
     public function __invoke($id, TransferService $transferService)
     {
-        $transfer_details = $transferService->loadTransferForEdit($id);
+        $transferDetails = $transferService->loadTransferForEdit($id);
 
-        return view('admin.pages.transfers.edit', compact('transfer_details'));
+        return view('admin.pages.transfers.latest-edit', compact('transferDetails'));
     }
 }

@@ -74,7 +74,8 @@ class TransferController extends Controller
 
         $warehouses = Warehouse::where('status', 1)->orderBy('id', 'ASC')->get();
 
-        return view('admin.pages.transfers.index', compact('transfers', 'per_page', 'report_total_quantity', 'warehouses'));
+
+        return view('admin.pages.transfers.latest-index', compact('transfers', 'per_page', 'report_total_quantity', 'warehouses'));
     }
 
     public function create(Request $request)
@@ -365,7 +366,7 @@ class TransferController extends Controller
         return redirect()->route('admin.transfer.index')->with('error', 'Transfer Deleted successfully!');
     }
 
-	
+
 	public function changeStatus($id)
 	{
 		try {
@@ -744,7 +745,7 @@ class TransferController extends Controller
 			return 0;
 		} else {
 			$update_session_transfer_list_pp = Session::get('update_session_transfer_list');
-			
+
 			// ✅ Initialize the array before using it
 			$update_session_transfer_list = [];
 

@@ -49,5 +49,5 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/transfer/create', TransferCreateController::class)->name('transfer.create');
     Route::post('/transfer', TransferStoreController::class)->name('transfer.store');
     Route::get('/transfer/{transfer}/edit', TransferEditController::class)->name('transfer.edit');
-    Route::put('/transfer/{transfer}', TransferUpdateController::class)->name('purchase.update');
+    Route::put('/transfer/{transfer}', TransferUpdateController::class)->name('transfer.update');
 });

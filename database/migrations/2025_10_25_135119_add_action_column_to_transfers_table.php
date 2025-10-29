@@ -11,7 +11,7 @@ return new class extends Migration
     {
         Schema::table('transfers', function (Blueprint $table) {
             $table->enum('action', TransferStatus::values())
-                ->default(TransferStatus::PENDING->value)
+                ->default(TransferStatus::PENDING)
                 ->after('transfer_status');
         });
     }

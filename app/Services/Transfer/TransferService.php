@@ -2,8 +2,12 @@
 
 namespace App\Services\Transfer;
 
+use App\Jobs\SendResellerApiRequest;
+use App\Jobs\UpdateRokomariStock;
+use App\Models\Product;
 use App\Models\Transfer;
 use App\Models\ProductPrice;
+use App\Services\StockHistoryService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
@@ -23,11 +27,12 @@ class TransferService
 
             $transferData = $this->prepareTransferData($request);
 
-            if ($request->transfer_status == 'complete') {
-                $this->processCompletedTransfer($transferItems);
-            }
-
             $transfer = Transfer::create($transferData);
+            $transferData['id'] = $transfer->id;
+
+            if ($request->transfer_status == 'complete') {
+                $this->processCompletedTransfer($transferData, $transferItems);
+            }
             $transfer->transfer_items()->createMany($transferItems);
 
             $this->clearTransferSession();
@@ -62,49 +67,99 @@ class TransferService
         ];
     }
 
-    private function processCompletedTransfer($items)
+    private function processCompletedTransfer($transferData, $items)
     {
+        $fromWarehouseId = $transferData['warehouse_id'];
+        $toWarehouseId = $transferData['to_warehouse_id'];
+        $productIds = collect($items)->pluck('product_id')->unique();
+
+        $productPrices = ProductPrice::whereIn('product_id', $productIds)
+            ->whereIn('warehouse_id', [$fromWarehouseId, $toWarehouseId])
+            ->get()
+            ->groupBy(function ($p) {
+                return "{$p->product_id}-{$p->warehouse_id}";
+            });
+
+        $products = Product::whereIn('id', $productIds)->get()->keyBy('id');
+
         foreach ($items as $item) {
-            if (!$this->currentStockCheck(
-                $item['product_id'],
-                $item['warehouse_id'],
-                $item['unit_quantity']
-            )) {
-                throw new \Exception("Quantity exceeds available stock.");
+            $productId = $item['product_id'];
+            $quantity = (float) $item['unit_quantity'];
+
+            //Stock check before transfer
+            if (!$this->currentStockCheck($productId, $fromWarehouseId, $quantity)) {
+                throw new \Exception("Quantity exceeds available stock for product ID: {$productId}");
             }
 
-            // Deduct stock
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
-                ->decrement('quantity', $item['unit_quantity']);
+            $product = $products[$productId];
 
-            // Add to destination warehouse
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['to_warehouse_id'])
-                ->increment('quantity', $item['unit_quantity']);
+            // Get product price entries for both warehouses
+            $fromPrice = $productPrices["{$productId}-{$fromWarehouseId}"]->first() ?? null;
+
+            $toPrice = $productPrices["{$productId}-{$toWarehouseId}"]->first() ?? null;
+
+            if (!$fromPrice || !$toPrice) {
+                throw new \Exception("Product price record missing for product ID: {$productId}");
+            }
+
+            $fromOldQty = $fromPrice->quantity;
+            $toOldQty = $toPrice->quantity;
+
+            //Update quantities
+            $fromPrice->decrement('quantity', $quantity);
+            $toPrice->increment('quantity', $quantity);
 
 
-            $deductHistoryData = [
-                'reference_id'      => $item->purchase_id,
-                'reference_type'    => 'transfer',
-                'action'            => 'store',
-                'warehouse_id'      => $item['warehouse_id'],
-                'product_id'        =>  $item['product_id'],
-                'user_id'           => Auth::id(),
-                'sku'               => $product->sku,
-                'old_cost_price'    => $product->cost_price,
-                'cost_price'        => convertToInt($productAvgCost),
-                'change_quantity'   => $item->quantity,
-                'old_quantity'      => $oldProductPrice->quantity,
+            $fromPrice->refresh();
+            $toPrice->refresh();
+
+            //Prepare common log data
+            $baseLogData = [
+                'reference_id'    => $transferData['id'],
+                'reference_type'  => 'transfer',
+                'product_id'      => $productId,
+                'user_id'         => Auth::id(),
+                'sku'             => $product->sku,
+                'old_cost_price'  => $product->cost_price,
+                'cost_price'      => convertToInt($product->cost_price),
+                'change_quantity' => $quantity,
             ];
 
-            // Notify reseller
-            $this->resellerNotificationSend(
-                $item['product_id'],
-                $item['warehouse_id'],
-                'transfer'
-            );
+            //Log departure (from warehouse)
+            StockHistoryService::log(array_merge($baseLogData, [
+                'action'           => 'departure',
+                'warehouse_id'     => $fromWarehouseId,
+                'old_quantity'     => $fromOldQty,
+                'current_quantity' => $fromPrice->quantity,
+            ]));
+
+            //Log received (to warehouse)
+            StockHistoryService::log(array_merge($baseLogData, [
+                'action'           => 'received',
+                'warehouse_id'     => $toWarehouseId,
+                'old_quantity'     => $toOldQty,
+                'current_quantity' => $toPrice->quantity,
+            ]));
+
+            if ($fromPrice->quantity <= 5 && $fromWarehouseId == 1) {
+                $this->resellerNotificationSend(
+                    $product,
+                    $fromPrice,
+                    'transfer_departure',
+                    $fromPrice->quantity
+                );
+            }
+
+            if ($toOldQty <= 5 && $toWarehouseId == 1) {
+                $this->resellerNotificationSend(
+                    $product,
+                    $toPrice,
+                    'transfer_receive',
+                    $toPrice->quantity
+                );
+            }
         }
+
     }
 
     private function clearTransferSession()
@@ -179,10 +234,20 @@ class TransferService
         return $transfer;
     }
 
-    private function resellerNotificationSend($productId, $warehouseId, $type)
+
+    private function resellerNotificationSend($product, $productPrice, $type, $quantity)
     {
-        // Your existing logic
+        $payload = [
+            "product_id" => $product->id ?? '',
+            "sku" => $product->sku ?? '',
+            "supplier" => 'AzanWholeSale',
+            "name" => $product->name ?? '',
+            "price" => $productPrice->price_2 ?? '',
+            "wholesale_price" => $product->wholesale_price ?? '',
+            "stock" => $quantity ?? '',
+        ];
+
+        SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
+        UpdateRokomariStock::dispatch($type, $payload, 'Savers API')->onQueue('su_api');
     }
-
-
 }
