@@ -41,7 +41,26 @@ class TransferService
         });
     }
 
-    private function prepareTransferItems($products, $request)
+    public function updateTransfer($id, $request)
+    {
+        $transfer = Transfer::with('transfer_items')->findOrFail($id);
+        $transferItems = $this->buildTransferItems($request->warehouse_id, $request->to_warehouse_id);
+
+        // Handle transfer state logic
+        if ($request->transfer_status == '2') {
+            $this->processCompletedTransfer($transfer, $transferItems);
+        } elseif ($request->transfer_status == '1') {
+            $this->validatePendingTransfer($transferItems);
+        }
+
+        // Update transfer and items
+        $this->updateTransferRecord($transfer, $request, $transferItems);
+
+        // Clear session data
+        $this->clearTransferSession();
+    }
+
+    private function prepareTransferItems($products): array
     {
         $items = [];
         foreach ($products as $product) {
@@ -53,7 +72,7 @@ class TransferService
         return $items;
     }
 
-    private function prepareTransferData($request)
+    private function prepareTransferData($request): array
     {
         return [
             'created_by'      => Auth::id(),
@@ -162,11 +181,22 @@ class TransferService
 
     }
 
-    private function clearTransferSession()
+    private function updateTransferRecord($transfer, $request, array $transferItems): void
     {
-        Session::forget('session_transfer_list');
-        Session::forget('from_warehouse_id');
-        Session::forget('to_warehouse_id');
+        $transfer->transfer_items()->forceDelete();
+
+        $transfer->update([
+            'created_by'       => Auth::id(),
+            'warehouse_id'     => $request->warehouse_id,
+            'to_warehouse_id'  => $request->to_warehouse_id,
+            'reference_no'     => $request->reference_no,
+            'quantity'         => $request->total_transfer_quantity,
+            'transfer_status'  => $request->transfer_status,
+            'date'             => $request->order_date,
+            'note'             => $request->note,
+        ]);
+
+        $transfer->transfer_items()->createMany($transferItems);
     }
 
     // You can move these to dedicated services later
@@ -223,7 +253,7 @@ class TransferService
                 "name"             => $item->product->name,
                 "sku"              => $item->product->sku,
                 "warehouse_id"     => $item->warehouse_id,
-                "product_quantity" => $productPrice?->quantity ?? 0,
+                "product_quantity" => $productPrice->quantity ?? 0,
                 "unit_quantity"    => $item->unit_quantity,
             ];
         }
@@ -249,5 +279,37 @@ class TransferService
 
         SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
         UpdateRokomariStock::dispatch($type, $payload, 'Savers API')->onQueue('su_api');
+    }
+
+    public function buildTransferItems($warehouseId, $toWarehouseId): array
+    {
+        $sessionData = Session::get('update_session_transfer_list', []);
+
+        if (!is_iterable($sessionData)) {
+            throw new \RuntimeException('Invalid transfer session data.');
+        }
+
+        return collect($sessionData)->map(function ($item) use ($warehouseId, $toWarehouseId) {
+            return [
+                'product_id' => $item['product_id'],
+                'warehouse_id' => $warehouseId,
+                'to_warehouse_id' => $toWarehouseId,
+                'unit_quantity' => $item['unit_quantity'],
+            ];
+        })->values()->all();
+    }
+
+    private function validatePendingTransfer(array $transferItems): void
+    {
+        foreach ($transferItems as $item) {
+            $this->currentStockCheck($item['product_id'], $item['warehouse_id'], $item['unit_quantity']);
+        }
+    }
+
+    private function clearTransferSession()
+    {
+        Session::forget('session_transfer_list');
+        Session::forget('from_warehouse_id');
+        Session::forget('to_warehouse_id');
     }
 }
