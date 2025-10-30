@@ -76,27 +76,11 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="warehouse_id">From Warehouse</label>
-                                                    @if (Session::has('from_warehouse_id'))
-                                                        @foreach (Session::get('from_warehouse_id') as $key => $value)
-                                                            @php
-                                                                $warehouse = Session::get('from_warehouse_id');
-                                                                $warehouse_id = $warehouse['warehouse_id'];
-                                                            @endphp
-                                                            @foreach ($warehouses as $item)
-                                                                @if ($warehouse_id == $item->id)
-                                                                    <option value="{{ $warehouse_id }}">
-                                                                        {{ ucfirst($item->name) }}</option>
-                                                                @endif
-                                                            @endforeach
-                                                        @endforeach
-                                                    @else
-                                                        <option value="">Select Warehouse</option>
-                                                        @foreach ($warehouses as $item)
-                                                            <option value="{{ $item->id }}">
-                                                                {{ ucfirst($item->name) }}
-                                                            </option>
-                                                        @endforeach
-                                                    @endif
+                                                    <select name="warehouse_id" id="warehouse_id"
+                                                            class="form-control select" required>
+                                                        <option value="{{ $transferDetails->warehouse_id }}">
+                                                            {{ ucfirst($transferDetails->warehouse->name) }}</option>
+                                                    </select>
 
                                                 </div>
                                             </div>
