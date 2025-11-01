@@ -308,7 +308,7 @@ class TransferService
         $transfer->transfer_items()->forceDelete();
 
         $transfer->update([
-            'created_by'       => Auth::id(),
+            'updated_by'       => Auth::id(),
             'warehouse_id'     => $request->warehouse_id,
             'to_warehouse_id'  => $request->to_warehouse_id,
             'reference_no'     => $request->reference_no,
