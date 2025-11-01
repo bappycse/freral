@@ -232,7 +232,7 @@
                                             <div class="form-group">
                                                 <label for="note">Note</label>
                                                 <div>
-                                                    <textarea name="note" cols="5" rows="5" class="form-control" id="note" dir="ltr"></textarea>
+                                                    <textarea name="note" cols="5" rows="5" class="form-control" id="note" dir="ltr"> {{ $transferDetails->note }}</textarea>
                                                 </div>
                                             </div>
                                         </div>

@@ -23,7 +23,7 @@ class TransferService
                 throw new \Exception("Invalid product list in session");
             }
 
-            $transferItems = $this->prepareTransferItems($products, $request);
+            $transferItems = $this->prepareTransferItems($products);
 
             $transferData = $this->prepareTransferData($request);
 
@@ -100,7 +100,7 @@ class TransferService
             'reference_no'    => $request->reference_no,
             'quantity'        => $request->total_transfer_quantity,
             'date'            => $request->order_date,
-            'note'            => $request->note,
+            'note'            => trim(strip_tags($request->input('note'))),
         ];
     }
 
