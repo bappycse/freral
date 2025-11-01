@@ -8,9 +8,6 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Transfers</a></li>
-                <li class="right_log hidden-xs">
-                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span>
-                </li>
             </ul>
         </div>
     </div>
@@ -52,10 +49,7 @@
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
                     @include('admin.alert_message')
-
-
                     <form id="filter-form" action="{{ route('admin.transfer.index') }}" method="GET">
-
                         <table class="table">
                             <tr>
                                 <th style="width: 255px">
@@ -185,10 +179,12 @@
                                             {{ $transfer->reference_no }}</td>
                                         <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                           </td>
+                                            {{ $transfer->fromWarehouse->name }}
+                                        </td>
                                         <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            </td>
+                                           {{ $transfer->toWarehouse?->name }}
+                                        </td>
                                         <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{-- <div class="text-right"> {{ $transfer->quantity }}</div> --}}
@@ -196,15 +192,11 @@
                                         </td>
                                         <td>
                                             <div class="text-center">
-                                                @if ($transfer->transfer_status == 1)
-                                                    <span
-                                                        class="row_status label label-info">{{ 'Pending' }}</span>
-                                                @elseif($transfer->transfer_status == 2)
+                                                @if ($transfer->action == 'pending')
+                                                    <span class="row_status label label-info">{{ 'Pending' }}</span>
+                                                @elseif($transfer->action == 'complete')
                                                     <span
                                                         class="row_status label label-success">{{ 'Complete' }}</span>
-                                                @elseif($transfer->transfer_status == 0)
-                                                    <span
-                                                        class="row_status label label-danger">{{ 'Cancel' }}</span>
                                                 @endif
                                             </div>
                                         </td>
@@ -221,21 +213,22 @@
                                                                     class="fa fa-file-text-o"></i> Transfer Details</a>
                                                         </li>
 
-                                                        @if ($transfer->transfer_status == 1)
-                                                            <li><a
+                                                        @if ($transfer->action == 'pending')
+                                                            <li>
+                                                                <a
                                                                     href="{{ route('admin.transfer.edit', $transfer->id) }}"><i
                                                                         class="fa fa-edit"></i> Edit Transfer</a>
                                                             </li>
                                                         @endif
 
-                                                        @if ($transfer->transfer_status == 1)
+                                                        @if ($transfer->action == 'pending')
                                                             <li><a
-                                                                    href="{{ route('admin.transfer.change.status', $transfer->id) }}"><i
+                                                                    href="{{ route('admin.transfer.complete', $transfer->id) }}"><i
                                                                         class="fa fa-check"></i>Complete</a></li>
                                                         @endif
                                                         @if ($transfer->transfer_status == 2)
                                                             <li><a
-                                                                    href="{{ route('admin.transfer.change.status', $transfer->id) }}"><i
+                                                                    href="{{ route('admin.transfer.complete', $transfer->id) }}"><i
                                                                         class="fa fa-circle-o-notch"></i>Pending</a>
                                                             </li>
                                                         @endif
@@ -249,7 +242,7 @@
                                                                 Email Transfer</a></li>
                                                         <li><a href="#"><i class="fa fa-print"></i> Print
                                                                 Barcodes</a></li>
-                                                        @if ($transfer->transfer_status == 1)
+                                                        @if ($transfer->action == 'pending')
                                                             <li>
                                                                 <a href="#" class="tip" title=""
                                                                    data-original-title="Delete Transfer"
@@ -366,16 +359,15 @@
                 },
 
             })
+            .done(function(data) {
 
-                .done(function(data) {
+                $("#details_content").html(data.html);
+                // console.log(data);
 
-                    $("#details_content").html(data.html);
-                    // console.log(data);
-
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert("server not responding....");
+            })
         }
 
         $(document).ready(function() {

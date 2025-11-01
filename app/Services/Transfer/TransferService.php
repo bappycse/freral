@@ -28,10 +28,9 @@ class TransferService
             $transferData = $this->prepareTransferData($request);
 
             $transfer = Transfer::create($transferData);
-            $transferData['id'] = $transfer->id;
 
             if ($request->transfer_status == 'complete') {
-                $this->processCompletedTransfer($transferData, $transferItems);
+                $this->processCompletedTransfer($transfer, $transferItems);
             }
             $transfer->transfer_items()->createMany($transferItems);
 
@@ -60,6 +59,16 @@ class TransferService
         $this->clearTransferSession();
     }
 
+    public function completeTransfer($id)
+    {
+        return DB::transaction(function () use ($id) {
+            $transfer = Transfer::with('transfer_items')->findOrFail($id);
+            $this->processCompletedTransfer($transfer, $transfer->transfer_items);
+
+            return $transfer;
+        });
+    }
+
     private function prepareTransferItems($products): array
     {
         $items = [];
@@ -80,16 +89,18 @@ class TransferService
             'to_warehouse_id' => $request->to_warehouse_id,
             'reference_no'    => $request->reference_no,
             'quantity'        => $request->total_transfer_quantity,
-            'action'          => $request->transfer_status,
             'date'            => $request->order_date,
             'note'            => $request->note,
         ];
     }
 
-    private function processCompletedTransfer($transferData, $items)
+    private function processCompletedTransfer($transfer, $items)
     {
-        $fromWarehouseId = $transferData['warehouse_id'];
-        $toWarehouseId = $transferData['to_warehouse_id'];
+        if ($transfer->action == 'complete') {
+            throw new \Exception("Already Completed");
+        }
+        $fromWarehouseId = $transfer['warehouse_id'];
+        $toWarehouseId = $transfer['to_warehouse_id'];
         $productIds = collect($items)->pluck('product_id')->unique();
 
         $productPrices = ProductPrice::whereIn('product_id', $productIds)
@@ -134,7 +145,7 @@ class TransferService
 
             //Prepare common log data
             $baseLogData = [
-                'reference_id'    => $transferData['id'],
+                'reference_id'    => $transfer['id'],
                 'reference_type'  => 'transfer',
                 'product_id'      => $productId,
                 'user_id'         => Auth::id(),
@@ -179,6 +190,7 @@ class TransferService
             }
         }
 
+        $transfer->update(['action' => 'complete']);
     }
 
     private function updateTransferRecord($transfer, $request, array $transferItems): void
@@ -215,7 +227,6 @@ class TransferService
 
     public function loadTransferForEdit($id)
     {
-        // Remove old session values
         Session::forget('update_session_transfer_list');
         Session::forget('update_transfer_from_warehouse_id');
         Session::forget('update_transfer_to_warehouse_id');
@@ -240,7 +251,6 @@ class TransferService
             ]);
         }
 
-        // Prepare transfer items for session
         $transferItems = [];
         foreach ($transfer->transfer_items as $item) {
 
@@ -258,12 +268,10 @@ class TransferService
             ];
         }
 
-        // Save items to session only once
         Session::put('update_session_transfer_list', $transferItems);
 
         return $transfer;
     }
-
 
     private function resellerNotificationSend($product, $productPrice, $type, $quantity)
     {

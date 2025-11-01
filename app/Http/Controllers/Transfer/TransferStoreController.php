@@ -15,7 +15,7 @@ class TransferStoreController extends Controller
 
             return redirect()
                 ->route('admin.transfer.index')
-                ->with('success', 'Transfer Added Successfully!!!');
+                ->with('success', 'Transfer Added Successfully');
         } catch (\Throwable $e) {
             return back()
                 ->withInput()

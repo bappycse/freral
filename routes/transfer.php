@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\Transfer\TransferComplete;
 use App\Http\Controllers\Transfer\TransferCreateController;
 use App\Http\Controllers\Transfer\TransferEditController;
 use App\Http\Controllers\Transfer\TransferStoreController;
@@ -50,4 +51,5 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::post('/transfer', TransferStoreController::class)->name('transfer.store');
     Route::get('/transfer/{transfer}/edit', TransferEditController::class)->name('transfer.edit');
     Route::put('/transfer/{transfer}', TransferUpdateController::class)->name('transfer.update');
+    Route::get('/transfer/complete/{id}', TransferComplete::class)->name('transfer.complete');
 });

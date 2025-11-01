@@ -28,7 +28,11 @@ class TransferController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 100;
 
-        $transfers_query = Transfer::with('transfer_items');
+        $transfers_query = Transfer::with([
+            'transfer_items',
+            'fromWarehouse:id,name',
+            'toWarehouse:id,name',
+        ]);
 
         if ($request->keyword) {
             $transfers_query->where('id', 'LIKE', "%" . $request->keyword . '%');
@@ -49,10 +53,11 @@ class TransferController extends Controller
         $transfers = $transfers_query->orderBy('id', 'DESC')
             ->paginate($per_page)
             ->withQueryString();
+
         $report_total_query = Transfer::query()
             ->join('transfer_items', 'transfers.id', '=', 'transfer_items.transfer_id')
             ->selectRaw('SUM(transfer_items.unit_quantity) as total_quantity')
-            ->with('transfer_items'); // Optional, if you need to use the relation elsewhere
+            ->with('transfer_items');
 
         if ($request->keyword) {
             $report_total_query->where('transfers.id', 'LIKE', "%" . $request->keyword . '%');
@@ -778,6 +783,7 @@ class TransferController extends Controller
         $result = Transfer::with(['transfer_items' => function ($query) {
             $query->with('product');
         }, 'warehouse', 'toWarehouse'])->findOrFail($request->id);
+
         $view = view('admin.pages.transfers.transfer_modal', compact('result'))->render();
         return response()->json(['html' => $view]);
     }

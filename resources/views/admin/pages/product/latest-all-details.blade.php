@@ -365,7 +365,7 @@
                                                             <td>{{ ucfirst($history->reference_type) }}</td>
                                                             <td>{{ $history->action == 'store' ? 'Create' :  ucfirst($history->action)}}</td>
                                                             <td>
-                                                            @if($history->reference_type != 'purchase' && !$history->purchase)
+                                                            @if($history->reference_type != 'purchase' && $history->reference_type != 'transfer' && !$history->purchase)
                                                                 {{ optional($history->sale->customer)->name }}
                                                             @endif
                                                             </td>
@@ -1653,7 +1653,7 @@
                                                                     onClick="purchaseDetails({{ $item->purchase->id }})"
                                                                     data-toggle="modal"
                                                                     data-target="#purchaseModalDetails">
-                                                                    {{ $item->purchase_date }}</td>
+                                                                    {{ $data['purchase']->purchase_date }}</td>
                                                                 <td class="text-center">
                                                                     @php
                                                                         $extrastr = $item->purchase->id;
