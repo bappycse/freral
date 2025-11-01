@@ -7,10 +7,6 @@
                 <li><a href="#">Home</a>
                 </li>
                 <li class="active">Edit Transfer</li>
-                <li class="right_log hidden-xs">Your IP Address ::1 <span class="hidden-sm">( Last login at:
-                        04/11/2021
-                        15:11 )</span>
-                </li>
             </ul>
         </div>
     </div>
@@ -91,7 +87,6 @@
                                                         <option value="{{ $transferDetails->to_warehouse_id }}">
                                                             {{ ucfirst($transferDetails->toWarehouse->name) }}</option>
                                                     </select>
-
                                                 </div>
                                             </div>
                                         </div>
@@ -536,5 +531,50 @@
         function set_null() {
             document.getElementById("add_item").value = "";
         }
+
+        function getWarehouse() {
+            var warehouse_id = $('#warehouse_id').val();
+            // alert(warehouse_id);
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.transfer.towarehouse') }}',
+                data: {
+                    warehouse_id: warehouse_id,
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response);
+                    var ht = `<select class="form-control" id="to_warehouse_id" name="to_warehouse_id">
+                        <option value="">Selecet Warehouse</option>`;
+                    $.each(response.warehouse, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        // console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#to_warehouse_1').hide();
+                    $('#to_warehouse_2').html(ht);
+                    $('#to_warehouse_2  option').css('text-transform', 'capitalize');
+
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const fromSelect = document.getElementById('warehouse_id');
+            const toSelect = document.getElementById('to_warehouse_id');
+
+            function checkSameWarehouse() {
+                const from = fromSelect.value;
+                const to = toSelect.value;
+
+                if (from && to && from === to) {
+                    alert('From Warehouse and To Warehouse cannot be the same!');
+                    toSelect.value = ''; // reset the selection
+                }
+            }
+
+            fromSelect.addEventListener('change', checkSameWarehouse);
+            toSelect.addEventListener('change', checkSameWarehouse);
+        });
     </script>
 @endpush

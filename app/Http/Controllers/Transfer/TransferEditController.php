@@ -3,23 +3,32 @@
 namespace App\Http\Controllers\Transfer;
 
 use App\Http\Controllers\Controller;
-use App\Models\ProductPrice;
 use App\Models\Transfer;
+use App\Models\Warehouse;
 use App\Services\Transfer\TransferService;
-use Illuminate\Http\Request;
+
 
 
 class TransferEditController extends Controller
 {
-    /**
-     * Handle the incoming request.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     */
     public function __invoke($id, TransferService $transferService)
     {
-        $transferDetails = $transferService->loadTransferForEdit($id);
+        try {
+            $transfer = Transfer::with([
+                'fromWarehouse:id,name',
+                'toWarehouse:id,name',
+            ])->find($id);
 
-        return view('admin.pages.transfers.latest-edit', compact('transferDetails'));
+            if ($transfer->action == 'complete') {
+                throw new \Exception("Transfer already completed");
+            }
+
+            $transferDetails = $transferService->loadTransferForEdit($id);
+            $warehouses = Warehouse::where('status', 1)->orderBy('id', 'ASC')->get();
+
+            return view('admin.pages.transfers.latest-edit', compact('transfer', 'transferDetails', 'warehouses'));
+        } catch (\Throwable $e) {
+            return redirect('admin/transfer')->withErrors([$e->getMessage()]);
+        }
     }
 }

@@ -1,3 +1,4 @@
+@php use Illuminate\Support\Facades\Session; @endphp
 @extends('admin.layouts.master') @section('title')
     Add Transfer
     @endsection @section('content')
