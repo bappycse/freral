@@ -14,7 +14,7 @@ class TransferComplete extends Controller
 
             return redirect()
                 ->route('admin.transfer.index')
-                ->with('success', 'Transfer Status changed successfully!');
+                ->with('success', 'Transfer Completed successfully!');
         } catch (\Throwable $e) {
             return back()
                 ->withInput()

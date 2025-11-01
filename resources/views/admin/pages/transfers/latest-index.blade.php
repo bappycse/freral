@@ -226,9 +226,9 @@
                                                                     href="{{ route('admin.transfer.complete', $transfer->id) }}"><i
                                                                         class="fa fa-check"></i>Complete</a></li>
                                                         @endif
-                                                        @if ($transfer->transfer_status == 2)
+                                                        @if ($transfer->action == 'complete')
                                                             <li><a
-                                                                    href="{{ route('admin.transfer.complete', $transfer->id) }}"><i
+                                                                    href="{{ route('admin.transfer.pending', $transfer->id) }}"><i
                                                                         class="fa fa-circle-o-notch"></i>Pending</a>
                                                             </li>
                                                         @endif

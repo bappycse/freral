@@ -69,6 +69,16 @@ class TransferService
         });
     }
 
+    public function pendingTransfer($id)
+    {
+        return DB::transaction(function () use ($id) {
+            $transfer = Transfer::with('transfer_items')->findOrFail($id);
+            $this->processPendingTransfer($transfer, $transfer->transfer_items);
+
+            return $transfer;
+        });
+    }
+
     private function prepareTransferItems($products): array
     {
         $items = [];
@@ -191,6 +201,106 @@ class TransferService
         }
 
         $transfer->update(['action' => 'complete']);
+    }
+
+    private function processPendingTransfer($transfer, $items)
+    {
+        if ($transfer->action == 'pending') {
+            throw new \Exception("Already Pending");
+        }
+
+        $fromWarehouseId = $transfer['warehouse_id'];
+        $toWarehouseId = $transfer['to_warehouse_id'];
+        $productIds = collect($items)->pluck('product_id')->unique();
+
+        $productPrices = ProductPrice::whereIn('product_id', $productIds)
+            ->whereIn('warehouse_id', [$fromWarehouseId, $toWarehouseId])
+            ->get()
+            ->groupBy(function ($p) {
+                return "{$p->product_id}-{$p->warehouse_id}";
+            });
+
+        $products = Product::whereIn('id', $productIds)->get()->keyBy('id');
+
+        foreach ($items as $item) {
+            $productId = $item['product_id'];
+            $quantity = (float) $item['unit_quantity'];
+
+            //Stock check before transfer
+            if (!$this->currentStockCheck($productId, $toWarehouseId, $quantity)) {
+                throw new \Exception("Quantity exceeds available stock for product ID: {$productId}");
+            }
+
+            $product = $products[$productId];
+
+            // Get product price entries for both warehouses
+            $fromPrice = $productPrices["{$productId}-{$fromWarehouseId}"]->first() ?? null;
+
+            $toPrice = $productPrices["{$productId}-{$toWarehouseId}"]->first() ?? null;
+
+            if (!$fromPrice || !$toPrice) {
+                throw new \Exception("Product price record missing for product ID: {$productId}");
+            }
+
+            $fromOldQty = $fromPrice->quantity;
+            $toOldQty = $toPrice->quantity;
+
+            //Update quantities
+            $fromPrice->increment('quantity', $quantity);
+            $toPrice->decrement('quantity', $quantity);
+
+
+            $fromPrice->refresh();
+            $toPrice->refresh();
+
+            //Prepare common log data
+            $baseLogData = [
+                'reference_id'    => $transfer['id'],
+                'reference_type'  => 'transfer',
+                'product_id'      => $productId,
+                'user_id'         => Auth::id(),
+                'sku'             => $product->sku,
+                'old_cost_price'  => $product->cost_price,
+                'cost_price'      => convertToInt($product->cost_price),
+                'change_quantity' => $quantity,
+            ];
+
+            //Log departure (from warehouse)
+            StockHistoryService::log(array_merge($baseLogData, [
+                'action'           => 'received',
+                'warehouse_id'     => $fromWarehouseId,
+                'old_quantity'     => $fromOldQty,
+                'current_quantity' => $fromPrice->quantity,
+            ]));
+
+            //Log received (to warehouse)
+            StockHistoryService::log(array_merge($baseLogData, [
+                'action'           => 'departure',
+                'warehouse_id'     => $toWarehouseId,
+                'old_quantity'     => $toOldQty,
+                'current_quantity' => $toPrice->quantity,
+            ]));
+
+            if ($fromPrice->quantity <= 5 && $fromWarehouseId == 1) {
+                $this->resellerNotificationSend(
+                    $product,
+                    $fromPrice,
+                    'transfer_receive',
+                    $fromPrice->quantity
+                );
+            }
+
+            if ($toOldQty <= 5 && $toWarehouseId == 1) {
+                $this->resellerNotificationSend(
+                    $product,
+                    $toPrice,
+                    'transfer_departure',
+                    $toPrice->quantity
+                );
+            }
+        }
+
+        $transfer->update(['action' => 'pending']);
     }
 
     private function updateTransferRecord($transfer, $request, array $transferItems): void
