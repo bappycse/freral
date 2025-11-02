@@ -28,7 +28,11 @@ class TransferController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 100;
 
-        $transfers_query = Transfer::with('transfer_items');
+        $transfers_query = Transfer::with([
+            'transfer_items',
+            'fromWarehouse:id,name',
+            'toWarehouse:id,name',
+        ]);
 
         if ($request->keyword) {
             $transfers_query->where('id', 'LIKE', "%" . $request->keyword . '%');
@@ -49,10 +53,11 @@ class TransferController extends Controller
         $transfers = $transfers_query->orderBy('id', 'DESC')
             ->paginate($per_page)
             ->withQueryString();
+
         $report_total_query = Transfer::query()
             ->join('transfer_items', 'transfers.id', '=', 'transfer_items.transfer_id')
             ->selectRaw('SUM(transfer_items.unit_quantity) as total_quantity')
-            ->with('transfer_items'); // Optional, if you need to use the relation elsewhere
+            ->with('transfer_items');
 
         if ($request->keyword) {
             $report_total_query->where('transfers.id', 'LIKE', "%" . $request->keyword . '%');
@@ -74,7 +79,8 @@ class TransferController extends Controller
 
         $warehouses = Warehouse::where('status', 1)->orderBy('id', 'ASC')->get();
 
-        return view('admin.pages.transfers.index', compact('transfers', 'per_page', 'report_total_quantity', 'warehouses'));
+
+        return view('admin.pages.transfers.latest-index', compact('transfers', 'per_page', 'report_total_quantity', 'warehouses'));
     }
 
     public function create(Request $request)
@@ -365,7 +371,7 @@ class TransferController extends Controller
         return redirect()->route('admin.transfer.index')->with('error', 'Transfer Deleted successfully!');
     }
 
-	
+
 	public function changeStatus($id)
 	{
 		try {
@@ -744,7 +750,7 @@ class TransferController extends Controller
 			return 0;
 		} else {
 			$update_session_transfer_list_pp = Session::get('update_session_transfer_list');
-			
+
 			// ✅ Initialize the array before using it
 			$update_session_transfer_list = [];
 
@@ -777,6 +783,7 @@ class TransferController extends Controller
         $result = Transfer::with(['transfer_items' => function ($query) {
             $query->with('product');
         }, 'warehouse', 'toWarehouse'])->findOrFail($request->id);
+
         $view = view('admin.pages.transfers.transfer_modal', compact('result'))->render();
         return response()->json(['html' => $view]);
     }

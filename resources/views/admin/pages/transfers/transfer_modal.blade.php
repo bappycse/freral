@@ -7,7 +7,7 @@
         <div class="row bold">
 				@php
                     $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
-                
+
                     $extrastr = $result->id;
                     if (strlen($result->id) < 6) {
                         $extrastr = substr('000000', 0, floor(6 - strlen($result->id)));
@@ -17,7 +17,7 @@
             <div class="col-xs-4">Date: {{ $result->date }} <br>Reference: {{ $result->reference_no }}<br/>Transfer Id: {{ $tId }} </div>
             <div class="col-xs-8 pull-right text-right order_barcodes">
 
-                
+
                 <div class="row" style="display: flex; align-items: center;">
 
                     <div class="col-xs-5">{!! $generator->getBarcode($tId, $generator::TYPE_CODE_128, 1, 50) !!}</div>
@@ -33,14 +33,14 @@
     </div>
     <div class="row">
         <div class="col-xs-6">
-            To:<br>
+            <b>From:</b><br>
             <h3 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h3>
             <p>Email: {{ $result->warehouse->email }}</p>
             <p>Tel: {{ $result->warehouse->phone }}</p>
             <p>Address: {{ $result->warehouse->address }}&nbsp;</p>
         </div>
         <div class="col-xs-6">
-            From:
+            <b>To:</b>
             <h3 style="margin-top:10px;">{{ ucfirst($result->toWarehouse->name) }}</h3>
             <p>Email: {{ $result->toWarehouse->email }}</p>
             <p>Tel: {{ $result->toWarehouse->phone }}</p>
@@ -98,9 +98,9 @@
                 <tr>
 					<td></td>
 					<td></td>
-                    <td class="text-left"> <strong>Transfer Id: {{ $tId }}</strong>
+                    <td class="text-right"> <strong>{{ $tId }}</strong>
                     </td>
-                    <td class="text-right"><strong>Date: {{ $result->date }}</strong></td>
+                    <td class="text-right"><strong>{{ $result->created_at->format('d-m-Y h:i A') }}</strong></td>
                 </tr>
             </tfoot>
         </table>
@@ -143,7 +143,7 @@
                     <span class="hidden-sm hidden-xs">PDF</span>
                 </a>
             </div>
-            @if ($result->transfer_status == 1)
+            @if ($result->action == 'pending')
                 <div class="btn-group">
                     <a href="{{ route('admin.transfer.edit', $result->id) }}" class="tip btn btn-warning sledit"
                         title="" data-original-title="Edit">
@@ -152,7 +152,7 @@
                     </a>
                 </div>
             @endif
-            @if ($result->transfer_status == 1)
+            @if ($result->action == 'pending')
                 <div class="btn-group">
                     <a href="#" class="tip btn btn-danger bpo" title=""
                         data-original-title="Delete Transfer"

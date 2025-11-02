@@ -211,11 +211,11 @@ class PurchaseReturnService
     public function calculateAverageCost($productId, $quantity, $purchaseCost): array
     {
         $totals = PurchaseItem::where('product_id', $productId)
-            ->whereNull('deleted_at') // optional, if you use soft deletes
-            ->selectRaw('
-        SUM(quantity) as total_qty,
-        SUM(purchase_cost * quantity) as total_cost
-    ')->first();
+                ->whereNull('deleted_at') // optional, if you use soft deletes
+                ->selectRaw('
+            SUM(quantity) as total_qty,
+            SUM(purchase_cost * quantity) as total_cost
+        ')->first();
 
         $previousQty  = convertToInt($totals->total_qty) ?? 0;
         $previousCost = convertToInt($totals->total_cost) ?? 0;

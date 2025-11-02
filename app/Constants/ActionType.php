@@ -8,9 +8,11 @@ class ActionType
     public const UPDATE = 'update';
     public const RETURN    = 'return';
     public const CANCEL    = 'cancel';
-    public const ADJUSTMENT    = 'adjustment';
+    public const ADJUSTMENT   = 'adjustment';
 
-    public const DELETE    = 'delete';
+    public const DELETE  = 'delete';
+    public const DEPARTURE    = 'departure';
+    public const RECEIVED    = 'received';
 
     public static function values(): array
     {
@@ -21,6 +23,8 @@ class ActionType
             self::RETURN,
             self::ADJUSTMENT,
             self::DELETE,
+            self::DEPARTURE,
+            self::RECEIVED,
         ];
     }
 }
