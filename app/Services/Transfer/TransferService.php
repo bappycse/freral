@@ -200,7 +200,10 @@ class TransferService
             }
         }
 
-        $transfer->update(['action' => 'complete']);
+        $transfer->update([
+            'action' => 'complete',
+            'updated_by' => Auth::id(),
+        ]);
     }
 
     private function processPendingTransfer($transfer, $items)
@@ -300,7 +303,10 @@ class TransferService
             }
         }
 
-        $transfer->update(['action' => 'pending']);
+        $transfer->update([
+            'action' => 'pending',
+            'updated_by' => Auth::id(),
+        ]);
     }
 
     private function updateTransferRecord($transfer, $request, array $transferItems): void
