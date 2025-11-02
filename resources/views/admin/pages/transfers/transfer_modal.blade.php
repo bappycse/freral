@@ -109,6 +109,10 @@
         <div class="col-xs-12">
         </div>
         <div class="col-xs-4 pull-left">
+            @php
+                $note = $result->note ? trim(strip_tags($result->note)) : null;
+            @endphp
+            <p style="margin-bottom: 20px"><b>Note:</b> {{ $note }}</p>
             <p>Created by: {{ $result->biller?->name }} </p>
             @if ($result->biller2)
                 <p>Updated by: {{ $result->biller2?->name }} </p>

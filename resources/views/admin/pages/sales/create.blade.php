@@ -772,7 +772,7 @@
                             </div>
 
                             <div class="mb-4 md-form">
-                                <label for="state">Area *</label>
+                                <label for="state">Area</label>
                                 <span id="ar">
                                     <select class="form-control" name="area_id">
                                         <option value="">Select Area</option>
