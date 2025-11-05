@@ -230,8 +230,8 @@
 
                                                             if ($productOrder->reseller_id != null) {
                                                                 $wholesalePrice = Product::find($value['product_id'])->wholesale_price;
-                                                                $sale_price = round($wholesalePrice);
-                                                                $sub_total = round($sale_price * $quantity);
+                                                                //$sale_price = round($wholesalePrice);
+                                                                //$sub_total = round($sale_price * $quantity);
                                                             }
 
                                                             $s_total += round($sub_total);

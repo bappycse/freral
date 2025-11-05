@@ -63,8 +63,9 @@ class OrderUpdateService
                     $totalPriceValue += ($product['sale_price'] * $product['quantity']);
                 }
 
-                $subTotal = $request->sub_total_amount + $taxValue;
+                $subTotal = $request->sub_total_amount + $taxValue + $shipping;
                 $dueTotal = $request->due;
+
                 $couponDiscount = $this->calculateCouponDiscount($oldOrder, $totalPriceValue);
 
                 if ($couponDiscount > 0) {
@@ -87,7 +88,7 @@ class OrderUpdateService
                     'sub_total' => $subTotal + $shipping,
                     'order_discount' => $orderDiscount,
                     'total_qty' => $request->quantity1,
-                    'grand_total' => $subTotal + $shipping - $orderDiscount,
+                    'grand_total' => $subTotal - $orderDiscount,
                     'paid' => $request->paid,
                     'due' => $dueTotal,
                     'reseller_package_type' => $request->reseller_package_type,
