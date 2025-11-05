@@ -748,9 +748,6 @@
             </div>
             {{-- End Show Modal --}}
         </div>
-        @php
-            echo $productOrder->reseller_id;
-        @endphp
     </div>
     @include('admin.pages.product.product_details_modal')
 
