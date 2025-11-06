@@ -1434,22 +1434,38 @@ class ProductController extends Controller
     public function product_sales_pdf(Request $request)
     {
         $data = $request->session()->get('sales');
+		//return $data;
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.product.product-sales-pdf', $data);
         return $pdf->download('Product-Sale-Report.pdf');
     }
     public function product_sales_excel(Request $request)
     {
-        $data = $request->session()->get('sales');
+       $product = $request->session()->get('sales');
+	   //return $data->id;
+	   $data = ProductOrderItem::orderBy('id', 'DESC')
+            ->with(['order' => function ($query) {
+                $query->with(['warehouse', 'customer', 'user']);
+            }])
+            ->where('product_id', $product->id)
+            ->where('deleted_at', NULL)->get();
+		return $data;
         $exl = Excel::download(new ProductSalesReportExport($data), 'Product-Sales-Report.xlsx');
         ob_end_clean();
         return $exl;
     }
     public function product_return_pdf(Request $request)
     {
-        $data = $request->session()->get('return');
-        view()->share('data', $data);
-        $pdf = PDF::loadView('admin.pages.product.product-return-pdf', $data);
+        //$data = $request->session()->get('return');
+		$sales = ProductOrderItem::orderBy('id', 'DESC')
+            ->with(['order' => function ($query) {
+                $query->with(['warehouse', 'customer', 'user']);
+            }])
+            ->where('product_id', $id)
+            ->where('deleted_at', NULL)->get();
+		return $sales;
+        view()->share('data', $sales);
+        $pdf = PDF::loadView('admin.pages.product.product-return-pdf', $sales);
         return $pdf->download('Product-Return-Report.pdf');
     }
     public function product_return_excel(Request $request)

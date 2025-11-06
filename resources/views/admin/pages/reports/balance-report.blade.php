@@ -31,16 +31,17 @@
                                     <i class="fa fa-plus"></i> Add/Update Expense Report by CSV </a>
                             </li>
                             <li>
-
-                                <a href="{{ route('admin.report.balanceExcel') }}"><i class="fa fa-file-excel-o"></i>Export
-                                    to
-                                    Excel file</a>
+								<a href="{{ route('admin.report.balanceExcel') }}" class="" title="" data-original-title="Export to
+                                    Excel file ">
+									<i class="fa fa-file-excel-o"> Export to Excel file</i>
+								</a>
+                               
                             </li>
                             <li>
-
-
-                                <a href="{{ route('admin.report.balancePdf') }}"><i class="fa fa-file-pdf-o"></i> Export to
-                                    PDF file </a>
+								<a href="{{ route('admin.report.balancePdf') }}" class="" title="" data-original-title="Export to
+                                    PDF file">
+									<i class="fa fa-file-pdf-o"> Export to PDF file</i>
+								</a>
                             </li>
                             <li class="divider"></li>
                             <li>
@@ -118,6 +119,8 @@
                                         <th>Head</th>
                                         <th>Income</th>
                                         <th>Expense</th>
+                                        <th>Total Sales</th>
+										<th>Product Cost</th>
                                         <th>Sale Profit</th>
 
                                     </tr>
@@ -126,7 +129,10 @@
                                     @php
                                         $total_expense = 0;
                                         $totalIncome = 0;
+                                        $totalproductcost = 0;
+                                        $totalProductIncome = 0;
                                         $totalProfit = 0;
+                                        $totalquantity = 0;
                                     @endphp
 									@if(count($data['report_data'])>0)
 										@forelse ($data['report_data'] as $item)
@@ -137,12 +143,17 @@
 												<td>{{ $item['head'] ? $item['head'] : $item->sourceName->item_name }}</td>
 												<td>{{ $item->income_amount ?? '' }}</td>
 												<td>{{ $item->expense_amount ?? '' }}</td>
+												<td>{{ $item['grand_total'] ?? '' }}</td>
+												<td>{{ $item['total_cost'] ?? '' }}</td>
 												<td>{{ $item['profit'] ?? '' }}</td>
 											</tr>
 											@php
 												$total_expense = $total_expense + ($item->expense_amount ?? 0);
 												$totalIncome = $totalIncome + ($item->income_amount ?? 0);
+												$totalproductcost = $totalproductcost + ($item['total_cost'] ?? 0);
+												$totalProductIncome = $totalProductIncome + ($item['grand_total'] ?? 0);
 												$totalProfit = $totalProfit + ($item['profit'] ?? 0);
+												$totalquantity = $totalquantity + ($item['total_quantity'] ?? 0);
 											@endphp
 										@empty
 											<tr>
@@ -167,6 +178,12 @@
                                         <th class="text-left">
                                             <span class="text-danger"><strong><b>{{ $total_expense }}</b></strong></span>
                                         </th>
+										<th class="text-left">
+                                            <span class="text-danger"><strong><b>{{ $totalProductIncome }}</b></strong></span>
+                                        </th>
+										<th class="text-left">
+                                            <span class="text-danger"><strong><b>{{ $totalproductcost }}</b></strong></span>
+                                        </th>
                                         <th class="text-left">
                                             <span class="text-danger"><strong><b>{{ $totalProfit }}</b></strong></span>
                                         </th>
@@ -182,6 +199,7 @@
                             <table class="table table-bordered table-hover table-striped reports-table">
                                 <thead>
                                     <tr>
+                                        <th>Total Quantity</th>
                                         <th>Total Income</th>
                                         <th>Total Expense</th>
                                         <th>Balance</th>
@@ -189,6 +207,7 @@
                                 </thead>
                                 <tbody>
                                     <tr class="text-center">
+                                        <td>{{ $totalquantity }}</td>
                                         <td>{{ $totalIncome + $totalProfit }}</td>
                                         <td>{{ $total_expense }}</td>
                                         <td>{{ $totalIncome + $totalProfit - $total_expense }}</td>

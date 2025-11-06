@@ -1,44 +1,3 @@
-{{-- <table>
-
-    <thead>
-        <tr>
-            <th>Sl</th>
-            <th>Date</th>
-            <th>Category</th>
-            <th>Party Name</th>
-            <th>Account Head</th>
-            <th>Transaction Type</th>
-            <th>Description</th>
-            <th>Amount (BDT)</th>
-        </tr>
-    </thead>
-    <tbody>
-        @forelse ($data as $item)
-            <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $item->expense_date }}</td>
-                <td>{{ $item->expense_source }}</td>
-                <td>{{ $item->expense_source_name }}</td>
-                <td>{{ $item->sourceName ? $item->sourceName->item_name : '' }}</td>
-                <td>{{ $item->transection_type }}</td>
-                <td>{{ $item->expense_des }}</td>
-                <td>{{ $item->expense_amount }}</td>
-            </tr>
-        @empty
-            <tr>
-                <th colspan="8">
-                    <span><strong>Data Not Match!</strong></span>
-                </th>
-
-            </tr>
-        @endforelse
-
-    </tbody>
-    <tfoot>
-
-    </tfoot>
-</table> --}}
-
 <div class="col-md-12" id="report_table">
     <h2 class="text-center">Balance Report</h2>
     <div class="text-center">
@@ -57,7 +16,9 @@
                 <th>Head</th>
                 <th>Income</th>
                 <th>Expense</th>
-                <th>Sale Profit</th>
+                <th>Total Sales</th>
+				<th>Product Cost</th>
+				<th>Sale Profit</th>
 
             </tr>
         </thead>
@@ -65,7 +26,10 @@
             @php
                 $total_expense = 0;
                 $totalIncome = 0;
-                $totalProfit = 0;
+                $totalproductcost = 0;
+				$totalProductIncome = 0;
+				$totalProfit = 0;
+				$totalquantity = 0;
             @endphp
             @forelse ($data['report_data'] as $item)
                 <tr>
@@ -75,12 +39,17 @@
                     <td>{{ $item['head'] ? $item['head'] : $item->sourceName->item_name }}</td>
                     <td>{{ $item->income_amount ?? '' }}</td>
                     <td>{{ $item->expense_amount ?? '' }}</td>
-                    <td>{{ $item['profit'] ?? '' }}</td>
+                    <td>{{ $item['grand_total'] ?? '' }}</td>
+					<td>{{ $item['total_cost'] ?? '' }}</td>
+					<td>{{ $item['profit'] ?? '' }}</td>
                 </tr>
                 @php
                     $total_expense = $total_expense + ($item->expense_amount ?? 0);
                     $totalIncome = $totalIncome + ($item->income_amount ?? 0);
-                    $totalProfit = $totalProfit + ($item['profit'] ?? 0);
+                    $totalproductcost = $totalproductcost + ($item['total_cost'] ?? 0);
+					$totalProductIncome = $totalProductIncome + ($item['grand_total'] ?? 0);
+					$totalProfit = $totalProfit + ($item['profit'] ?? 0);
+					$totalquantity = $totalquantity + ($item['total_quantity'] ?? 0);
                 @endphp
             @empty
                 {{-- <tr>
@@ -100,9 +69,16 @@
                 <td class="text-left">
                     <span class="text-danger"><strong><b>{{ $total_expense }}</b></strong></span>
                 </td>
+				<td class="text-left">
+					<span class="text-danger"><strong><b>{{ $totalProductIncome }}</b></strong></span>
+				</td>
                 <td class="text-left">
-                    <span class="text-danger"><strong><b>{{ $totalProfit }}</b></strong></span>
-                </td>
+					<span class="text-danger"><strong><b>{{ $totalproductcost }}</b></strong></span>
+				</td>
+				
+				<td class="text-left">
+					<span class="text-danger"><strong><b>{{ $totalProfit }}</b></strong></span>
+				</td>
 
             </tr>
         </tbody>
@@ -113,19 +89,21 @@
 
 
     <table class="table table-bordered table-hover table-striped reports-table">
-        <thead>
-            <tr>
-                <th>Total Income</th>
-                <th>Total Expense</th>
-                <th>Balance</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr class="text-center">
-                <td>{{ $totalIncome + $totalProfit }}</td>
-                <td>{{ $total_expense }}</td>
-                <td>{{ $totalIncome + $totalProfit - $total_expense }}</td>
-            </tr>
-        </tbody>
-    </table>
+		<thead>
+			<tr>
+				<th>Total Quantity</th>
+				<th>Total Income</th>
+				<th>Total Expense</th>
+				<th>Balance</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr class="text-center">
+				<td>{{ $totalquantity }}</td>
+				<td>{{ $totalIncome + $totalProfit }}</td>
+				<td>{{ $total_expense }}</td>
+				<td>{{ $totalIncome + $totalProfit - $total_expense }}</td>
+			</tr>
+		</tbody>
+	</table>
 </div>

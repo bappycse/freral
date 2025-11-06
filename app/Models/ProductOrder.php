@@ -119,7 +119,9 @@ class ProductOrder extends Model
         */
         if ($order_status == 0 && $order_status != null) {
             $order_status = -1;
-        }
+        }else{
+			//$order_status=5;
+		}
 
         return $query->when($start_date, function ($query) use ($start_date) {
 
