@@ -180,7 +180,9 @@ class TransfersReportController extends Controller
         if ($search_data['start_date']) {
             $report_total_query->where('date', '<=', $search_data['end_date']);
         }
-        $data = $report_total_query->get();
+        $transfers = $report_total_query->get();
+		
+		$data = $transfers->toArray();
         // $report_total_quantity=0;
         // return view('admin.pages.reports.transfers.transfersPdf', compact('data',  'report_total_quantity'));
 

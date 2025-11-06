@@ -1,125 +1,140 @@
-<h2 class="text-center">Sales Report</h2>
-<table>
-    <thead>
-        <tr>
-            <th>SL</th>
-            <th>Order Id</th>
-            <th>Date</th>
-            <th>Warehouse</th>
-            <th>Sold By</th>
-            <th>Sold To</th>
-            <th>Order Status</th>
-            <th>Payment Status</th>
-            <th>Quantity</th>
-            <th>Subtotal</th>
-            <th>Discount</th>
-            <th>Shipping Charge</th>
-            <th>Tax</th>
-            <th>Total</th>
-        </tr>
-    </thead>
-    <tbody>
-        @php
-            $sub_total = null;
-            $quantity = null;
-            $discounts = null;
-            $shipping_charge = null;
-            $tax = null;
-            $grand_total = null;
-        @endphp
-        @forelse ($data as $item)
+<link href="{{ public_path('admin/styles/pdf/table.css') }}" rel="stylesheet">
+
+<div class="mr">
+    <h2 class="text-center">Sales Report</h2><br>
+    <table class="table">
+        <thead>
             <tr>
-                <td class="text-center">{{ $loop->iteration }}</td>
-                <td>
-                    @php
-                        $extrastr = $item->id;
-                        if (strlen($item->id) < 6) {
-                            $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-                    } @endphp
-                    ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
-                </td>
-                <td class="text-center">{{ $item->order_date }}</td>
-                <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                <td>{{ $item->user ? ucfirst($item->user->name) : '' }}</td>
-                <td>{{ $item->customer ? ucfirst($item->customer->name) : '' }}</td>
-                <td class="text-center">
-                    @if ($item->order_status == 0)
-                        <span>{{ 'Canceled' }}</span>
-                    @elseif ($item->order_status == 1)
-                        <span>{{ 'Pending' }}</span>
-                    @elseif ($item->order_status == 2)
-                        <span>{{ 'Confirm' }}</span>
-                    @elseif ($item->order_status == 3)
-                        <span>{{ 'Hold' }}</span>
-                    @elseif ($item->order_status == 4)
-                        <span>{{ 'Shipped' }}</span>
-                    @elseif ($item->order_status == 5)
-                        <span>{{ 'Delivered' }}</span>
-                    @elseif ($item->order_status == 6)
-                        <span>{{ 'Partial-Delivered' }}</span>
-                    @endif
-                </td>
-                <td class="text-center">
-                    @if ($item->payment_status == 2)
-                        <span>{{ 'Partial' }}</span>
-                    @elseif($item->payment_status == 0)
-                        <span>{{ 'Due' }}</span>
-                    @elseif($item->payment_status == 1)
-                        <span>{{ 'Paid' }}</span>
-                    @endif
-                </td>
-                <td class="text-right">
-                    {{ $item->total_qty }}
-                    @php
-                        $quantity += $item->total_qty;
-                    @endphp
-                </td>
-                <td class="text-right">
-                    {{ number_format($item->sub_total, 2) }}
-                    @php
-                        $sub_total += $item->sub_total;
-                    @endphp
-                </td>
-                <td class="text-right">
-                    {{ $item->order_discount }}
-                    @php
-                        $discounts += $item->order_discount;
-                    @endphp
-                </td>
-                <td class="text-right">
-                    {{ $item->shipping_charge }}
-                    @php
-                        $shipping_charge += $item->shipping_charge;
-                    @endphp
-                </td>
-                <td class="text-right">
-                    {{ $item->taxes_value }}
-                    @php
-                        $tax += $item->taxes_value;
-                    @endphp
-                </td>
-                <td class="text-right">
-                    {{ number_format($item->grand_total, 2) }}
-                    @php
-                        $grand_total += $item->grand_total;
-                    @endphp
-                </td>
+                <th>SL</th>
+                <th>Order Id</th>
+                <th>Date</th>
+                <th>Warehouse</th>
+                <th>Sold By</th>
+                <th>Sold To</th>
+                <th>Order Status</th>
+                <th>Quantity</th>
+				<th>Shipping</th>
+                <th>Total Cost</th>
+                <th>Total Sale</th>
+                <th>Profit</th>
             </tr>
-        @empty
+        </thead>
+        <tbody>
+            @php
+                $sub_total = null;
+                $quantity = null;
+                $discounts = null;
+                $shipping_charge = null;
+                $tax = null;
+                $grand_total = null;
+				$total_sale_cost=0;
+				$total_profit=0;
+				$total_shipping_charge=0;
+            @endphp
+            @forelse ($data as $item)
+                <tr>
+                    <td class="text-center">{{ $loop->iteration }}</td>
+                    <td>
+                        @php
+                            $extrastr = $item->id;
+                            if (strlen($item->id) < 6) {
+                                $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                        } @endphp
+                        ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                    </td>
+                    <td class="text-center">{{ $item->order_date }}</td>
+                    <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                    <td>{{ $item->user ? ucfirst($item->user->name) : '' }}</td>
+                    <td>{{ $item->customer ? ucfirst($item->customer->name) : '' }}</td>
+                    <td class="text-center">
+                        @if ($item->order_status == 0)
+                            <span>{{ 'Canceled' }}</span>
+                        @elseif ($item->order_status == 1)
+                            <span>{{ 'Pending' }}</span>
+                        @elseif ($item->order_status == 2)
+                            <span>{{ 'Confirm' }}</span>
+                        @elseif ($item->order_status == 3)
+                            <span>{{ 'Hold' }}</span>
+                        @elseif ($item->order_status == 4)
+                            <span>{{ 'Shipped' }}</span>
+                        @elseif ($item->order_status == 5)
+                            <span>{{ 'Delivered' }}</span>
+                        @elseif ($item->order_status == 6)
+                            <span>{{ 'Partial-Delivered' }}</span>
+                        @endif
+                    </td>
+                    <td class="text-right">
+                        {{ $item->total_qty }}
+                        @php
+                            $quantity += $item->total_qty;
+                        @endphp
+                    </td>
+					<td class="text-right">
+                        {{ $item->shipping_charge }}
+                        @php
+                            $total_shipping_charge += $item->shipping_charge;
+                        @endphp
+                    </td>
+					<td class="text-right">
+						@php
+							$total_cost = 0;
+						@endphp
+						
+						@foreach ($item->order_items as $sales_item)
+							@php
+								if ($sales_item->product_type != 3) {
+									if ($item->total_qty == 0) {
+										$total_cost = 0;
+									} else {
+										$total_cost +=
+											$sales_item->quantity * $sales_item->product->cost_price;
+									}
+								} else {
+									foreach ($sales_item?->product?->comboProducts as $item2) {
+										$price = $item2->product->cost_price;
+										$total_cost += $price;
+									}
+								}
+
+							@endphp
+						@endforeach
+						@php
+							$total_sale_cost += $total_cost;
+						@endphp
+
+						{{ $total_cost }}
+					</td>
+                   
+                    <td class="text-right">
+                        {{ number_format(($item->grand_total-$item->shipping_charge), 2) }}
+                        @php
+                            $grand_total += $item->grand_total-$item->shipping_charge;
+                        @endphp
+                    </td>
+					<td class="text-right">
+						@php
+							$profit = ($item->grand_total - $item->shipping_charge) - $total_cost;
+							$total_profit += $profit;
+						@endphp
+						{{ $profit }}
+					</td>
+                </tr>
+            @empty
+                <tr>
+                    <th class="text-center" colspan="12">Data Not Found</th>
+                </tr>
+            @endforelse
+        </tbody>
+        <tfoot>
             <tr>
-                <th class="text-center" colspan="13">Data Not Found</th>
+                <tr>
+					<th colspan="7">TOTAL Per Page</th>
+					<th class="text-right">{{ $quantity }}</th>
+					<th class="text-right">{{ $total_shipping_charge }}</th>
+					<th class="text-right">{{ $total_sale_cost }}</th>
+					<th class="text-right">{{ number_format($grand_total, 2) }}</th>
+					<th class="text-right">{{ number_format($total_profit, 2) }}</th>
             </tr>
-        @endforelse
-    </tbody>
-    <tfoot>
-        <tr>
-            <th colspan="8">TOTAL</th>
-            <th class="text-right">{{ $quantity }}</th>
-            <th class="text-right">{{ number_format($sub_total,2) }}</th>
-            <th class="text-right">{{ $discounts }}</th>
-            <th class="text-right">{{ $shipping_charge }}</th>
-            <th class="text-right">{{ $tax }}</th>
-            <th class="text-right">{{ number_format($grand_total,2) }}</th>
-        </tr>
-    </tfoot>
-</table>
+        </tfoot>
+    </table>
+</div>

@@ -31,14 +31,16 @@
                                     <i class="fa fa-plus"></i> Add/Update Income Report by CSV </a>
                             </li>
                             <li>
-                                <a href="{{ route('admin.report.income.excel') }}" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to
-                                    Excel file </a>
+                                <a href="{{ route('admin.report.income.excel') }}" class="" title="" data-original-title="Export to
+                                    Excel file ">
+									<i class="fa fa-file-excel-o"> Export to Excel file</i>
+								</a>
                             </li>
                             <li>
-                                <a href="{{ route('admin.report.income.pdf') }}" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-pdf-o"></i> Export to
-                                    PDF file </a>
+								<a href="{{ route('admin.report.income.pdf') }}" class="" title="" data-original-title="Export to
+                                    PDF file">
+									<i class="fa fa-file-pdf-o"> Export to PDF file</i>
+								</a>
                             </li>
                             <li class="divider"></li>
                             <li>

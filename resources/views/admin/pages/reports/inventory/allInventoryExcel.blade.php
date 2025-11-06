@@ -50,6 +50,9 @@
             <th colspan="4" class="text-right">Total:</th>
             <th></th>
             <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
             <th class="text-right">{{ $total_quantity }}</th>
             <th class="text-right">{{ number_format($total_price, 2) }}</th>
         </tr>

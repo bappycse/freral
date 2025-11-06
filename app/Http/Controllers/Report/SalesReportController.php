@@ -34,7 +34,7 @@ class SalesReportController extends Controller
         //
     }
 
-    public function saleProfit(Request $request)
+    /*public function saleProfit(Request $request)
     {
         if ($request->start_date == '') {
             $start_date = date('Y-m-d');
@@ -55,7 +55,7 @@ class SalesReportController extends Controller
                     $end_date,
                     $request->warehouse_id,
                     $request->order_status
-                )->whereNotIn('order_status', [0, 1, 3])
+                )->whereNotIn('order_status', [0, 1, 2, 3, 4])
                 ->orderBy('id', 'DESC')
                 ->paginate($per_page)
                 ->withQueryString();
@@ -67,7 +67,7 @@ class SalesReportController extends Controller
                 $end_date,
                 $request->warehouse_id,
                 $request->order_status
-            )->whereNotIn('order_status', [0, 1, 3])
+            )->whereNotIn('order_status', [0, 1, 3, 4])
                 ->orderBy('id', 'DESC')
                 ->get();
         } else {
@@ -99,7 +99,63 @@ class SalesReportController extends Controller
         //return $data;
         $request->session()->put('sale_data',  $data);
         return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data', 'total_data'));
-    }
+    }*/
+	public function saleProfit(Request $request)
+	{
+		$start_date = $request->start_date ?: date('Y-m-d');
+		$end_date = $request->end_date ?: date('Y-m-d');
+		$per_page = $request->get('per_page', 100);
+		$warehouses = Warehouse::orderBy('name', 'ASC')->get();
+
+		// Get sale data (paginated)
+		$query = ProductOrder::with(['order_items' => function ($query) {
+			$query->with(['product:id,cost_price','product.comboProducts']);
+		}, 'warehouse', 'customer', 'user'])
+			->withFilters($start_date, $end_date, $request->warehouse_id, $request->order_status)
+			//->whereNotIn('order_status', [0, 1, 2, 3, 4])
+			->orderBy('id', 'DESC');
+
+		$data = $query->paginate($per_page)->withQueryString();
+
+		// Get total profit data (same logic as balanceReport)
+		$total_data = $this->getSaleProfitData(
+			$start_date,
+			$end_date,
+			$request->warehouse_id,
+			$request->order_status
+		);
+		
+		//return $total_data;
+
+		$request->session()->put('sale_data', $data);
+		
+		$search_data = [
+            'start_date' => $request->start_date ?? '',
+            'end_date' => $request->end_date ?? '',
+            'warehouse_id' => $request->warehouse_id ?? '',
+            'order_status' => $request->order_status ?? '',
+        ];
+        $request->session()->put('sale_search_data',  $search_data);
+
+		return view('admin.pages.reports.sales.sales-profit', compact('warehouses', 'data', 'total_data'));
+	}
+
+	private function getSaleProfitData($start_date, $end_date, $warehouse_id = null, $order_status = null)
+	{
+		$query = ProductOrder::with(['order_items' => function ($query) {
+			$query->with(['product:id,cost_price','product.comboProducts']);
+		}])
+			->withFilters($start_date, $end_date, $warehouse_id, $order_status)
+			//->whereNotIn('order_status', [0, 1, 2, 3, 4]) // only completed orders
+			->orderBy('id', 'DESC');
+
+		$orders = $query->get();
+
+		
+
+		return collect($orders);
+	}
+
 
 
     public function saleReport(Request $request)
@@ -152,6 +208,10 @@ class SalesReportController extends Controller
     public function salesPdf(Request $request)
     {
         $search_data = $request->session()->get('sale_search_data');
+		if (empty($search_data)) {
+			return back()->with('error', 'No sale data found in session.');
+		}
+		//return $search_data;
         $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
             ->withFilters(
                 $search_data['start_date'],
@@ -159,7 +219,7 @@ class SalesReportController extends Controller
                 $search_data['warehouse_id'],
                 $search_data['order_status'],
             )->get();
-
+		//return $data;
         view()->share('data', $data);
         $data = $data->toArray();
         //   return  mb_strlen(json_encode($data), '8bit') / 1024 / 1024;
@@ -170,6 +230,9 @@ class SalesReportController extends Controller
     public function salesExcel(Request $request)
     {
         $search_data = $request->session()->get('sale_search_data');
+		if (empty($search_data)) {
+			return back()->with('error', 'No sale data found in session.');
+		}
         $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
             ->withFilters(
                 $search_data['start_date'],

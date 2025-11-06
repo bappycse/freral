@@ -69,7 +69,7 @@
                                         <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse </label>
                                         <select name="warehouse_id" id="warehouse_id" class="form-control">
                                             <option value="">All</option>
-                                            @foreach ($warehouse as $item)
+                                            @foreach ($warehouses as $item)
                                                 <option value="{{ $item->id }}"
                                                     {{ $item->id == request()->warehouse_id ? 'selected' : '' }}>
                                                     {{ ucfirst($item->name) }}</option>
@@ -138,7 +138,6 @@
                                     <th>Order</th>
                                     <th>Quantity</th>
                                     <th>Shipping</th>
-
                                     <th>Total Cost</th>
                                     <th>Total Sale</th>
                                     <th>Profit</th>
@@ -227,22 +226,7 @@
                                             @php
                                                 $total_cost = 0;
                                             @endphp
-                                            {{-- @foreach ($item->order_items as $sales_item)
-                                                @php
-                                                    if ($item->total_qty == 0) {
-                                                        $total_cost = 0;
-                                                    } else {
-                                                        $total_cost =
-                                                            $total_cost +
-                                                            $sales_item['sale_quantity'] *
-                                                                $sales_item->product->cost_price;
-                                                    }
-
-                                                @endphp
-                                            @endforeach
-                                            @php
-                                                $total_sale_cost = $total_sale_cost + $total_cost;
-                                            @endphp --}}
+                                            
                                             @foreach ($item->order_items as $sales_item)
                                                 @php
                                                     if ($sales_item->product_type != 3) {
@@ -250,8 +234,7 @@
                                                             $total_cost = 0;
                                                         } else {
                                                             $total_cost +=
-                                                                $sales_item->quantity *
-                                                                $sales_item->product->cost_price;
+                                                                $sales_item->quantity * $sales_item->product->cost_price;
                                                         }
                                                     } else {
                                                         foreach ($sales_item?->product?->comboProducts as $item2) {
@@ -270,15 +253,15 @@
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            {{ number_format($item->grand_total, 2) }}
+                                            {{ number_format(($item->grand_total-$item->shipping_charge), 2) }}
                                             @php
-                                                $grand_total += $item->grand_total;
+                                                $grand_total += $item->grand_total - $item->shipping_charge;
                                             @endphp
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             @php
-                                                $profit = $item->grand_total - $item->shipping_charge - $total_cost;
+                                                $profit = ($item->grand_total - $item->shipping_charge) - $total_cost;
                                                 $total_profit += $profit;
                                             @endphp
                                             {{ $profit }}
@@ -354,10 +337,9 @@
                                 $report_quantity += $report_data->total_qty;
                                 $report_shipping_charge += $report_data->shipping_charge;
                                 $report_total_sale_cost += $report_total_cost;
-                                $report_grand_total += $report_data->grand_total;
+                                $report_grand_total += $report_data->grand_total-$report_data->shipping_charge;
 
-                                $report_profit =
-                                    $report_data->grand_total - $report_data->shipping_charge - $report_total_cost;
+                                $report_profit = $report_data->grand_total - $report_data->shipping_charge - $report_total_cost;
                                 $report_total_profit += $report_profit;
                             @endphp
                         @endforeach
