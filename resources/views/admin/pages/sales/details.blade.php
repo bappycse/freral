@@ -22,8 +22,10 @@
                     @php
                         $extrastr = $order_detail->id;
                         if (strlen($order_detail->id) < 6) {
-                            $extrastr = substr('000000', 0, floor(6 - strlen($order_detail->id)));
-                        }
+							$extrastr = substr('000000', 0, floor(6 - strlen($order_detail->id)));
+						}else{
+							$extrastr = substr('0000000', 0, floor(7 - strlen($order_detail->id)));
+						}
                     @endphp
                     ORD-{{ date('Ymd', strtotime($order_detail->order_date)) . '-' . $extrastr . $order_detail->id }}
                 @endif

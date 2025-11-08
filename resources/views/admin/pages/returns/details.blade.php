@@ -32,9 +32,11 @@
                         @php
                             if ($return_details->order_id) {
                                 $extrastr = $return_details->order_id;
-                                if (strlen($return_details->order_id) < 6) {
-                                    $extrastr = substr('000000', 0, floor(6 - strlen($return_details->order_id)));
-                                }
+                               if (strlen($return_details->order_id) < 6) {
+									$extrastr = substr('000000', 0, floor(6 - strlen($return_details->order_id)));
+								}else{
+									$extrastr = substr('0000000', 0, floor(7 - strlen($return_details->order_id)));
+								}
                                 $order_id =
                                     'ORD-' .
                                     date('Ymd', strtotime($return_details ? $return_details->return_date : '')) .

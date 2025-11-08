@@ -160,9 +160,11 @@
                                                 <td colspan="2" class="borderLt borderRb padding15x10"><b>Order ID:
                                                         @php
                                                             $extrastr = $data->id;
-                                                            if (strlen($data->id) < 6) {
-                                                                $extrastr = substr('000000', 0, floor(6 - strlen($data->id)));
-                                                            }
+                                                           if (strlen($data->id) < 6) {
+																$extrastr = substr('000000', 0, floor(6 - strlen($data->id)));
+															}else{
+																$extrastr = substr('0000000', 0, floor(7 - strlen($data->id)));
+															}
                                                         @endphp
                                                         {{ 'ORD-' . date('Ymd', strtotime($data->order_date)) . '-' . $extrastr . $data->id }}
                                                     </b></td>

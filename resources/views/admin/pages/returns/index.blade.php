@@ -184,12 +184,11 @@
                                                             @php
                                                                 $extrastr = $return->order_id;
                                                                 if (strlen($return->order_id) < 6) {
-                                                                    $extrastr = substr(
-                                                                        '000000',
-                                                                        0,
-                                                                        floor(6 - strlen($return->order_id)),
-                                                                    );
-                                                            } @endphp
+																	$extrastr = substr('000000', 0, floor(6 - strlen($return->order_id)));
+																}else{
+																	$extrastr = substr('0000000', 0, floor(7 - strlen($return->order_id)));
+																}
+															@endphp
                                                             ORD-{{ date('Ymd', strtotime($return->order->order_date)) . '-' . $extrastr . $return->order_id }}
                                                         @endif
                                                     </td>

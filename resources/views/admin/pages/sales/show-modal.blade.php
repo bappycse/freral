@@ -10,8 +10,10 @@
             @php
                 $extrastr = $result->id;
                 if (strlen($result->id) < 6) {
-                    $extrastr = substr('000000', 0, floor(6 - strlen($result->id)));
-                }
+					$extrastr = substr('000000', 0, floor(6 - strlen($result->id)));
+				}else{
+					$extrastr = substr('0000000', 0, floor(7 - strlen($result->id)));
+				}
             @endphp
             ORD-{{ date('Ymd', strtotime($result->order_date)) . '-' . $extrastr . $result->id }}
         @endif
