@@ -59,8 +59,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('product.product_excel_by_combo');
 
 
-    Route::get('/product/all-details/{id}', [ProductController::class, 'all_details'])
-        ->name('product.all_details');
+    //Route::get('/product/all-details/{id}', [ProductController::class, 'all_details'])
+     //   ->name('product.all_details');
     Route::get('/product-details-pdf/{id}', [ProductController::class, 'product_details_pdf'])
         ->name('product.details_pdf');
 
@@ -178,6 +178,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/result-search-products', [ProductSearchController::class, 'getDataBySearch'])
         ->name('result.search.products');
 
-    Route::get('/product/all-details-2/{id}', ProductAllDetailsController::class)
-        ->name('product.all_details_2');
+    Route::get('/product/all-details/{id}', ProductAllDetailsController::class)
+        ->name('product.all_details');
 });
