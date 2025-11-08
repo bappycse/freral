@@ -150,6 +150,14 @@ class RokomariApiService
                 'hasVariation' => false,
                 'status'       => 'STOCK_OUT',
             ],
+            'transfer_departure' => [
+                'hasVariation' => true,
+                'status'       => 'STOCK_OUT',
+            ],
+            'transfer_receive' => [
+                'hasVariation' => false,
+                'status'       => 'AVAILABLE',
+            ],
             'return_transfer' => [
                 'hasVariation' => true,
                 'status'       => 'AVAILABLE',

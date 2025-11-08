@@ -69,7 +69,6 @@ class CartUpdateService
 
                 if ($match) {
                     $newQty = convertToInt($match['quantity']);
-
                     $historyData['product_id'] = $match['product_id'];
                     $totalCost = convertToInt($match['quantity']) * convertToInt($match['price']);
 
@@ -88,6 +87,11 @@ class CartUpdateService
                         $stockAdd = false;
                         $diff = $purchaseOldQty - $newQty;
                     } else {
+                        [$productAvgCost] = $this->calculateAverageCost($match['product_id']);
+                        $product->update([
+                            'cost_price' => convertToInt($productAvgCost),
+                            'last_cost_price' => $match['price']
+                        ]);
                         // Quantities are the same
                         Log::info('Qty unchanged, skipping stock adjustment');
                         continue; // skip rest of iteration (optional)
@@ -154,12 +158,13 @@ class CartUpdateService
 
                     StockHistoryService::log($historyData);
 
-                    $purchaseItem->delete();
-                     ProductPrice::where('product_id', $purchaseItem->product_id)
+                    ProductPrice::where('product_id', $purchaseItem->product_id)
                         ->where('warehouse_id', $this->purchase->warehouse_id)
                         ->decrement('quantity', $qtyToRemove);
 
                     [$productAvgCost] = $this->calculateAverageCost($purchaseItem->product_id);
+
+                    $purchaseItem->delete();
 
                     $lastCostPrice = 0;
                     if ($previousItem) {
@@ -184,17 +189,19 @@ class CartUpdateService
 
                 if (!$exists) {
                     $new = $this->purchase->purchase_items()->create([
-                        'product_id'       => $cartItem['product_id'],
-                        'brand_id'         => $cartItem['brand_id'] ?? null,
-                        'warehouse_id'     => $this->purchase->warehouse_id,
-                        'supplier_id'      => $this->purchase->supplier_id,
-                        'purchase_cost'    => $cartItem['price'],
-                        'quantity'         => $cartItem['quantity'],
-                        'quantity_received'=> $cartItem['quantity'],
-                        'total_cost'       => convertToInt($cartItem['quantity']) * convertToInt($cartItem['price']),
-                        'expire_date'      => $cartItem['product_exp_date'] ?? null,
-                        'status'           => 1,
-                        'created_by'       => auth()->id(),
+                        'product_id'            => $cartItem['product_id'],
+                        'brand_id'              => $cartItem['brand_id'] ?? null,
+                        'warehouse_id'          => $this->purchase->warehouse_id,
+                        'supplier_id'           => $this->purchase->supplier_id,
+                        'previous_average_cost' => $product->cost_price,
+                        'purchase_cost'         => $cartItem['price'],
+                        'quantity'              => $cartItem['quantity'],
+                        'quantity_received'     => $cartItem['quantity'],
+                        'total_cost'            => convertToInt($cartItem['quantity']) * convertToInt($cartItem['price']),
+                        'expire_date'           => $cartItem['product_exp_date'] ?? null,
+                        'status'                => 1,
+                        'purchase_date'         => date('Y-m-d'),
+                        'created_by'            => auth()->id(),
                     ]);
 
                     $pOldQty = convertToInt($product->productPrice->quantity);

@@ -1,6 +1,12 @@
 
 <?php
 
+use App\Http\Controllers\Transfer\TransferComplete;
+use App\Http\Controllers\Transfer\TransferCreateController;
+use App\Http\Controllers\Transfer\TransferEditController;
+use App\Http\Controllers\Transfer\TransferPending;
+use App\Http\Controllers\Transfer\TransferStoreController;
+use App\Http\Controllers\Transfer\TransferUpdateController;
 use App\Http\Controllers\TransferController;
 use Illuminate\Support\Facades\Route;
 
@@ -42,4 +48,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/transfer-generate-pdf/{id}', [TransferController::class, 'generatePDF'])
         ->name('transfer.generatePDF');
+    Route::get('/transfer/create', TransferCreateController::class)->name('transfer.create');
+    Route::post('/transfer', TransferStoreController::class)->name('transfer.store');
+    Route::get('/transfer/{transfer}/edit', TransferEditController::class)->name('transfer.edit');
+    Route::put('/transfer/{transfer}', TransferUpdateController::class)->name('transfer.update');
+    Route::get('/transfer/complete/{id}', TransferComplete::class)->name('transfer.complete');
+    Route::get('/transfer/pending/{id}', TransferPending::class)->name('transfer.pending');
 });

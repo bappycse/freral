@@ -22,6 +22,12 @@ class Transfer extends Model
     {
         return $this->belongsTo(Warehouse::class, 'warehouse_id');
     }
+
+    public function fromWarehouse()
+    {
+        return $this->belongsTo(Warehouse::class, 'warehouse_id');
+    }
+
     public function toWarehouse(): BelongsTo
     {
         return $this->belongsTo(Warehouse::class, 'to_warehouse_id');
@@ -35,7 +41,7 @@ class Transfer extends Model
     {
         return $this->belongsTo(User::class, 'updated_by');
     }
-	
+
 	public function biller2(): BelongsTo
     {
 		return $this->belongsTo(User::class, 'updated_by');

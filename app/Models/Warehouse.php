@@ -23,9 +23,19 @@ class Warehouse extends Model
     {
         return $this->hasMany(ProductQuantity::class);
     }
-    
+
     public function product_order(): HasMany
     {
         return $this->hasMany(ProductOrder::class);
+    }
+
+    public function outgoingTransfers()
+    {
+        return $this->hasMany(Transfer::class, 'warehouse_id');
+    }
+
+    public function incomingTransfers()
+    {
+        return $this->hasMany(Transfer::class, 'to_warehouse_id');
     }
 }

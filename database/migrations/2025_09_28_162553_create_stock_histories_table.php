@@ -2,6 +2,7 @@
 
 use App\Constants\ActionType;
 use App\Constants\HistoryLogReference;
+use App\Constants\TransferStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -19,7 +20,7 @@ class CreateStockHistoriesTable extends Migration
             $table->id();
             $table->unsignedBigInteger('reference_id');
             $table->enum('reference_type', HistoryLogReference::values());
-            $table->enum('action', ActionType::values());
+            $table->enum('action', TransferStatus::values());
             $table->string('sku');
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('warehouse_id');

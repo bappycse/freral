@@ -27,6 +27,7 @@ use App\Models\ResellerStore;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use App\Traits\ImageUpload;
 use Maatwebsite\Excel\Facades\Excel;
@@ -1665,6 +1666,7 @@ class SaleController extends Controller
 
     public function update_search_product_details(Request $request)
     {
+        $isReseller = $request->isReseller;
         $product_id = $request->id;
         $warehouse_id = $request->warehouse_id;
         $web_id = $request->web_id ?? 'nai';
@@ -1778,6 +1780,8 @@ class SaleController extends Controller
                                     $sale_price = $product_details->price_2;
                                 }
                             }
+
+
 
                             $update_cart_product_list_ar = array(
                                 "product_id" => $product_details->product_id,
@@ -2050,6 +2054,11 @@ class SaleController extends Controller
                             } else {
                                 $sale_price = $product_details->price;
                             }
+                        }
+
+                        if ($isReseller) {
+                            $wholesalePrice = Product::find($product_details->product_id)->wholesale_price;
+                            $sale_price = $wholesalePrice;
                         }
 
                         $update_cart_product_list = array(
