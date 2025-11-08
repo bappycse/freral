@@ -98,7 +98,10 @@
                                                 $extrastr = $item->id;
                                                 if (strlen($item->id) < 6) {
                                                     $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-                                            } @endphp
+                                                }else{
+                                                    $extrastr = substr('0000000', 0, floor(7 - strlen($item->id)));
+                                                }
+                                            @endphp
                                             ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
                                         </td>
                                         <td class="text-center" onClick="saleDetails({{ $item->id }})"

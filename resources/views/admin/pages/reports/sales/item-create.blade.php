@@ -88,7 +88,7 @@
 											 @foreach ($brands as $brands_data)
                                                 <option value="{{ $brands_data->id }}" {{ $brands_data->id == request()->brand_id ? 'selected' : '' }}>{{ ucfirst($brands_data->brand_name) }}</option>
                                             @endforeach
-                                            
+
                                         </select>
                                     </div>
                                 </div>
@@ -119,7 +119,7 @@
                                             value="{{request()->end_date ?? date('Y-m-d') }}">
                                     </div>
                                 </div>
-                                
+
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="sub">&nbsp;</label>
@@ -165,7 +165,10 @@
                                                 $extrastr = $item->order->id;
                                                 if (strlen($item->order->id) < 6) {
                                                     $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
-                                            } @endphp
+                                                }else{
+                                                    $extrastr = substr('0000000', 0, floor(7 - strlen($item->order->id)));
+                                                }
+                                            @endphp
                                             ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
                                         </td>
                                         <td>{{ $item->product_name }}</td>

@@ -34,7 +34,10 @@
                             $extrastr = $item->order->id;
                             if (strlen($item->order->id) < 6) {
                                 $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
-                        } @endphp
+                            }else{
+                                $extrastr = substr('0000000', 0, floor(7 - strlen($item->order->id)));
+                            }
+                        @endphp
                         ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
                     </td>
                     <td>{{ $item->product_name }}</td>
