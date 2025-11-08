@@ -281,12 +281,11 @@
                                                             @php
                                                                 $extrastr = $item->id;
                                                                 if (strlen($item->id) < 6) {
-                                                                    $extrastr = substr(
-                                                                        '000000',
-                                                                        0,
-                                                                        floor(6 - strlen($item->id)),
-                                                                    );
-                                                            } @endphp
+                                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                                }else{
+                                                                    $extrastr = substr('0000000', 0, floor(7 - strlen($item->id)));
+                                                                }
+                                                                @endphp
                                                             ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
                                                         </td>
                                                         <td class="text-center" class="text-center"
@@ -594,19 +593,16 @@
                                                             $ordId = '';
                                                             if ($item->order) {
                                                                 $extrastr = $item->order->id;
-                                                                if (strlen($item->order->id) < 6) {
-                                                                    $extrastr = substr(
-                                                                        '000000',
-                                                                        0,
-                                                                        floor(6 - strlen($item->order->id)),
-                                                                    );
+                                                                if (strlen(string: $item->order->id) < 6) {
+                                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
+                                                                }else{
+                                                                    $extrastr = substr('0000000', 0, floor(7 - strlen($item->order->id)));
                                                                 }
                                                                 $ordId =
                                                                     'ORD-' .
                                                                     date('Ymd', strtotime($item->order->order_date)) .
                                                                     '-' .
-                                                                    $extrastr .
-                                                                    $item->order->id;
+                                                                    $extrastr .$item->order->id;
                                                             }
                                                         @endphp
                                                         {{ $ordId }}
@@ -779,19 +775,16 @@
                                                                 $ordId = '';
                                                                 if ($item->id) {
                                                                     $extrastr = $item->id;
-                                                                    if (strlen($item->id) < 6) {
-                                                                        $extrastr = substr(
-                                                                            '000000',
-                                                                            0,
-                                                                            floor(6 - strlen($item->id)),
-                                                                        );
+                                                                    if (strlen(string: $item->id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                                    }else{
+                                                                        $extrastr = substr('0000000', 0, floor(7 - strlen($item->id)));
                                                                     }
                                                                     $ordId =
                                                                         'ORD-' .
                                                                         date('Ymd', strtotime($item->order_date)) .
                                                                         '-' .
-                                                                        $extrastr .
-                                                                        $item->id;
+                                                                        $extrastr . $item->id;
                                                                 }
                                                             @endphp
                                                             {{ $ordId }}

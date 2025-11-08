@@ -35,6 +35,8 @@
                                 $extrastr = $item->id;
                                 if (strlen($item->id) < 6) {
                                     $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                }else{
+                                    $extrastr = substr('0000000', 0, floor(7 - strlen($item->id)));
                                 }
                                 $prsId = 'PRS-' . date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id;
                             }
@@ -126,6 +128,8 @@
                                 $extrastr = $item->id;
                                 if (strlen($item->id) < 6) {
                                     $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                }else{
+                                    $extrastr = substr('0000000', 0, floor(7 - strlen($item->id)));
                                 }
                                 $prsId = 'PRSW-' . date('Ymd', strtotime($item->purchase_return_date)) . '-' . $extrastr . $item->id;
                             }
