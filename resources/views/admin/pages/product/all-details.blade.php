@@ -1176,12 +1176,11 @@
 																	@php
 																		$extrastr = $item->order->id;
 																		if (strlen($item->order->id) < 6) {
-																			$extrastr = substr(
-																				'000000',
-																				0,
-																				floor(6 - strlen($item->order->id)),
-																			);
-																	} @endphp
+                                                                            $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
+                                                                        }else{
+                                                                            $extrastr = substr('0000000', 0, floor(7 - strlen($item->order->id)));
+                                                                        }
+                                                                    @endphp
 																	<a
 																		href="{{ route('admin.sales.view', $item->order->id) }}">
 																		ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}

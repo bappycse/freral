@@ -247,6 +247,8 @@
                                                                         $extrastr = $item->id;
                                                                         if (strlen($item->id) < 6) {
                                                                             $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                                        }else{
+                                                                            $extrastr = substr('0000000', 0, floor(7 - strlen($item->id)));
                                                                         }
                                                                         $prsId = 'PRS-' . date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id;
                                                                     }
@@ -547,15 +549,19 @@
 																$prsReturnId = '';
 																if ($item->purchase_id) {
 																	$extrastr = $item->purchase_id;
-																	if (strlen($item->purchase_id) < 6){
-																		$extrastr = substr('000000', 0, floor(6 - strlen($item->purchase_id)));
-																	}
+																	if (strlen($item->purchase_id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase_id)));
+                                                                    }else{
+                                                                        $extrastr = substr('0000000', 0, floor(7 - strlen($item->purchase_id)));
+                                                                    }
 																	$prsReturnId = 'PRS-' . date('Ymd', strtotime($item->purchase->purchase_date)) . '-' . $extrastr . $item->purchase_id;
 																}else{
 																	$extrastr = $item->id;
-																	if (strlen($item->id) < 6){
-																		$extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-																	}
+																	if (strlen($item->id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                                    }else{
+                                                                        $extrastr = substr('0000000', 0, floor(7 - strlen($item->id)));
+                                                                    }
 																	$prsReturnId = 'PRSWO-' . date('Ymd', strtotime($item->purchase_return_date)) . '-' . $extrastr . $item->id;
 																}
 															@endphp
@@ -735,6 +741,8 @@
                                                                     $extrastr = $item->id;
                                                                     if (strlen($item->id) < 6) {
                                                                         $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                                    }else{
+                                                                        $extrastr = substr('0000000', 0, floor(7 - strlen($item->id)));
                                                                     }
                                                                     $prsId = 'PRS-' . date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id;
                                                                 }
@@ -825,8 +833,10 @@
 																if ($item->id) {
 																	$extrastr = $item->id;
 																	if (strlen($item->id) < 6) {
-																		$extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-																	}
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                                    }else{
+                                                                        $extrastr = substr('0000000', 0, floor(7 - strlen($item->id)));
+                                                                    }
 																	$prsId = 'PRSW-' . date('Ymd', strtotime($item->purchase_return_date)) . '-' . $extrastr . $item->id;
 																}
 															@endphp
