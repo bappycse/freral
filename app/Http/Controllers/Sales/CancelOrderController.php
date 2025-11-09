@@ -35,7 +35,6 @@ class CancelOrderController extends Controller
                         'reference_id'      => $request->order_id,
                         'reference_type'    => 'sale',
                         'action'            => 'cancel',
-                        'product_id'        => $item->product_id,
                         'warehouse_id'      => $item->warehouse_id,
                         'user_id'           => Auth::id(),
                         'old_quantity'      => $productPrice->quantity,
