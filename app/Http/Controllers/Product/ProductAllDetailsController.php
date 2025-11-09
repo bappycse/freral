@@ -14,6 +14,7 @@ use App\Models\QuantityAdjustmentItem;
 use App\Models\QuotationItem;
 use App\Models\TransferItem;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ProductAllDetailsController extends Controller
 {
@@ -108,10 +109,26 @@ class ProductAllDetailsController extends Controller
             ->paginate(50, ['*'], 'transfer');
 			
 			
-		$data['transfer_summary'] = TransferItem::where('product_id', $id)
-        ->whereNull('deleted_at')
-        ->selectRaw('SUM(unit_quantity) as total_qty')
-        ->first();
+		// $data['transfer_summary'] = TransferItem::where('product_id', $id)
+        // ->whereNull('deleted_at')
+        // ->selectRaw('SUM(unit_quantity) as total_qty')
+        // ->first();
+		
+		
+		$data['transfer_summary'] = DB::table('transfer_items as ti')
+			->leftJoin('warehouses as w1', 'ti.warehouse_id', '=', 'w1.id')
+			->leftJoin('warehouses as w2', 'ti.to_warehouse_id', '=', 'w2.id')
+			->where('ti.product_id', $id)
+			->whereNull('ti.deleted_at')
+			->selectRaw('
+				ti.warehouse_id,
+				w1.name as from_warehouse_name,
+				ti.to_warehouse_id,
+				w2.name as to_warehouse_name,
+				SUM(ti.unit_quantity) as total_qty
+			')
+			->groupBy('ti.warehouse_id', 'w1.name', 'ti.to_warehouse_id', 'w2.name')
+			->get();
 		
 		
 

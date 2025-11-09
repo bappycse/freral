@@ -2003,12 +2003,29 @@
 											<table class="table table-bordered table-hover table-striped table-condensed">
 												<thead>
 													<tr role="row">
+														<th>Transfer from Warehouse</th>
+														<th>Transfer To Warehouse</th>
 														<th>Total Transfer Quantity</th>
 													</tr>
 												</thead>
+												@php
+													$total_transfer_data=0;
+												@endphp
 												<tbody>
+												@foreach($data['transfer_summary'] as $trasnfer_data)
 													<tr>
-														<td  class="text-center">{{ $data['transfer_summary']->total_amount}}</td>
+														<td  class="text-center">{{ $trasnfer_data->from_warehouse_name}}</td>
+														<td  class="text-center">{{ $trasnfer_data->to_warehouse_name}}</td>
+														<td  class="text-center">{{ $trasnfer_data->total_qty}}
+															@php
+																$total_transfer_data=$total_transfer_data+$trasnfer_data->total_qty;
+															@endphp
+														</td>
+													</tr>
+												@endforeach
+													<tr>
+														<td  colspan="2" class="text-right"><b>Total Quantity Transfer</b></td>
+														<td  class="text-center"><b>{{ $total_transfer_data }}</b></td>
 													</tr>
 												</tbody>
 											</table>
