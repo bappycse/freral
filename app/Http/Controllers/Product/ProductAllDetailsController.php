@@ -55,24 +55,49 @@ class ProductAllDetailsController extends Controller
             ->where('product_id', $id)
             ->where('deleted_at', NULL)
             ->paginate(50, ['*'], 'sales');
+			
+		$data['sales_summary'] = ProductOrderItem::where('product_id', $id)
+        ->whereNull('deleted_at')
+        ->selectRaw('SUM(quantity) as total_qty, SUM(total_amount) as total_amount')
+        ->first();
+		
+		$data['purchase_summary'] = PurchaseItem::where('product_id', $id)
+        ->whereNull('deleted_at')
+        ->selectRaw('SUM(quantity) as total_qty, SUM(total_cost) as total_amount, (SUM(total_cost) / NULLIF(SUM(quantity), 0)) AS avg_cost')
+        ->first();
 
         $data['purchase'] = PurchaseItem::orderBy('purchase_id', 'DESC')
             ->with('purchase', 'warehouse')
             ->where('product_id', $id)
             ->where('deleted_at', NULL)
             ->paginate(50, ['*'], 'purchase');
+			
+			
+		$data['purchase_return_summary'] = PurchaseReturnItem::where('product_id', $id)
+        ->whereNull('deleted_at')
+        ->selectRaw('SUM(quantity) as total_qty, SUM(total_cost) as total_amount')
+        ->first();
+		
 
         $data['purchase_return'] = PurchaseReturnItem::orderBy('id', 'DESC')
             ->with('purchase_return', 'warehouse')
             ->where('product_id', $id)
             ->where('deleted_at', NULL)
             ->paginate(50, ['*'], 'purchase_return');
+			
 
         $data['return'] = ProductReturnItem::orderBy('id', 'DESC')
             ->with('product_return', 'customer', 'biller')
             ->where('product_id', $id)
             ->where('deleted_at', NULL)
             ->paginate(50, ['*'], 'return');
+			
+			
+		$data['return_summary'] = ProductReturnItem::where('product_id', $id)
+        ->whereNull('deleted_at')
+        ->selectRaw('SUM(quantity) as total_qty, SUM(price) as total_amount')
+        ->first();
+		
 
         $data['transfer'] = TransferItem::orderBy('id', 'DESC')
             ->with(['transfer' => function ($q) {
@@ -81,6 +106,14 @@ class ProductAllDetailsController extends Controller
             ->where('product_id', $id)
             ->where('deleted_at', NULL)
             ->paginate(50, ['*'], 'transfer');
+			
+			
+		$data['transfer_summary'] = TransferItem::where('product_id', $id)
+        ->whereNull('deleted_at')
+        ->selectRaw('SUM(unit_quantity) as total_qty')
+        ->first();
+		
+		
 
         $data['quotations'] = QuotationItem::orderBy('id', 'DESC')
             ->with(['quotation' => function ($query) {
@@ -89,6 +122,13 @@ class ProductAllDetailsController extends Controller
             ->where('product_id', $id)
             ->where('deleted_at', NULL)
             ->paginate(50, ['*'], 'quotations');
+			
+			
+		$data['quotation_summary'] = QuotationItem::where('product_id', $id)
+        ->whereNull('deleted_at')
+        ->selectRaw('SUM(quantity) as total_qty, SUM(price) as total_amount')
+        ->first();
+		
 
         $data['quantity_adjustment'] = QuantityAdjustmentItem::orderBy('id', 'DESC')
             ->with(['product', 'quantity_adjustment' => function ($query) {
@@ -97,6 +137,11 @@ class ProductAllDetailsController extends Controller
             ->where('product_id', $id)
             ->where('deleted_at', NULL)
             ->paginate(50, ['*'], 'quantity_adjustment');
+			
+		$data['adjustment_summary'] = QuantityAdjustmentItem::where('product_id', $id)
+        ->whereNull('deleted_at')
+        ->selectRaw('SUM(quantity) as total_qty')
+        ->first();
 
         $comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('combo_product_id');
 
@@ -106,6 +151,8 @@ class ProductAllDetailsController extends Controller
             }])
             ->whereIn('product_id', $comboProductId)
             ->paginate(50, ['*'], 'combosales');
+		
+		//return $data;
 
         return view('admin.pages.product.latest-all-details', compact('data'));
     }
