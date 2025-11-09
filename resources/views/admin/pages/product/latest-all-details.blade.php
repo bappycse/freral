@@ -337,24 +337,22 @@
 
                                     <div class="table-responsive">
                                         <div id="SlRData_wrapper" class="dataTables_wrapper form-inline" role="grid">
-                                            <table id=""
-                                                   class="table table-bordered table-hover table-striped table-condensed dataTable"
-                                                   aria-describedby="SlRData_info">
+                                            <table id="" class="table table-bordered table-hover table-striped table-condensed dataTable" aria-describedby="SlRData_info">
                                                 <thead>
-                                                <tr role="row">
-                                                    <th>SL</th>
-                                                    <th>Date </th>
-                                                    <th>Reference Id </th>
-                                                    <th>Reference Type </th>
-                                                    <th>Action </th>
-                                                    <th>Customer Name</th>
-                                                    <th>Biller </th>
-                                                    <th>SKU </th>
-                                                    <th>Old Quantity </th>
-                                                    <th>Change Quantity</th>
-                                                    <th>Current Quantity </th>
-                                                    <th>Warehouse</th>
-                                                </tr>
+													<tr role="row">
+														<th>SL</th>
+														<th>Date </th>
+														<th>Reference Id </th>
+														<th>Reference Type </th>
+														<th>Action </th>
+														<th>Customer Name</th>
+														<th>Biller </th>
+														<th>SKU </th>
+														<th>Old Quantity </th>
+														<th>Change Quantity</th>
+														<th>Current Quantity </th>
+														<th>Warehouse</th>
+													</tr>
                                                 </thead>
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
 												
@@ -381,6 +379,7 @@
 												
                                                 </tbody>
                                             </table>
+											
                                         </div>
                                     </div>
                                 </div>
@@ -1305,13 +1304,30 @@
                                                 @endforelse
                                                 </tbody>
                                             </table>
+											<div>
+                                                {{ $data['sales']->withQueryString()->fragment('sales')->links() }}
+                                            </div>
+											<br>
+											<hr/>
+											<table class="table table-bordered table-hover table-striped table-condensed">
+												<thead>
+													<tr role="row">
+														<th>Total Sales Quantity</th>
+														<th>Total Sales Amount</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td  class="text-center">{{ $data['sales_summary']->total_qty}}</td>
+														<td  class="text-center">{{ $data['sales_summary']->total_amount}}</td>
+													</tr>
+												</tbody>
+											</table>
                                             <!-- Pagination Links -->
                                             <!--div>
 												{{ $data['sales']->links() }}
                                             </div-->
-                                            <div>
-                                                {{ $data['sales']->withQueryString()->fragment('sales')->links() }}
-                                            </div>
+                                            
                                         </div>
                                     </div>
                                 </div>
@@ -1576,9 +1592,26 @@
                                                 @endforelse
                                                 </tbody>
                                             </table>
-                                            <div>
+											<div>
                                                 {{ $data['return']->withQueryString()->fragment('return')->links() }}
                                             </div>
+											<br>
+											<hr/>
+											<table class="table table-bordered table-hover table-striped table-condensed">
+												<thead>
+													<tr role="row">
+														<th>Total Return Quantity</th>
+														<th>Total Return Amount</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td  class="text-center">{{ $data['return_summary']->total_qty}}</td>
+														<td  class="text-center">{{ $data['return_summary']->total_amount}}</td>
+													</tr>
+												</tbody>
+											</table>
+                                            
                                         </div>
                                     </div>
                                 </div>
@@ -1632,6 +1665,7 @@
                                                     <th>Date</th>
                                                     <th>Purchase Id</th>
                                                     <th>Quantity</th>
+                                                    <th>Previous Cost</th>
                                                     <th>Price</th>
                                                     <th>Grand Total</th>
                                                 </tr>
@@ -1673,6 +1707,11 @@
                                                                 onClick="purchaseDetails({{ $item->purchase->id }})"
                                                                 data-toggle="modal"
                                                                 data-target="#purchaseModalDetails">
+                                                                {{ $item->previous_average_cost }}</td>
+															<td class="text-center"
+                                                                onClick="purchaseDetails({{ $item->purchase->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#purchaseModalDetails">
                                                                 {{ $item->purchase_cost }}</td>
                                                             <td>
                                                                 <div class="text-right"
@@ -1691,9 +1730,28 @@
                                                 @endforelse
                                                 </tbody>
                                             </table>
-                                            <div>
+											<div>
                                                 {{ $data['purchase']->withQueryString()->fragment('purchases')->links() }}
                                             </div>
+											<br>
+											<hr/>
+											<table class="table table-bordered table-hover table-striped table-condensed">
+												<thead>
+													<tr role="row">
+														<th>Total Purchase Quantity</th>
+														<th>Total Purchase Amount</th>
+														<th>Total Purchase AVG Cost</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td  class="text-center">{{ $data['purchase_summary']->total_qty}}</td>
+														<td  class="text-center">{{ $data['purchase_summary']->total_amount}}</td>
+														<td  class="text-center">{{ number_format(ceil($data['purchase_summary']->avg_cost), 2) }}</td>
+													</tr>
+												</tbody>
+											</table>
+                                           
                                         </div>
                                     </div>
                                 </div>
@@ -1816,9 +1874,26 @@
                                                 @endforelse
                                                 </tbody>
                                             </table>
-                                            <div>
+											<div>
                                                 {{ $data['purchase_return']->withQueryString()->fragment('purchaseReturn')->links() }}
                                             </div>
+											<br>
+											<hr/>
+											<table class="table table-bordered table-hover table-striped table-condensed">
+												<thead>
+													<tr role="row">
+														<th>Total Purchase Return Quantity</th>
+														<th>Total Purchase Amount</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td  class="text-center">{{ $data['purchase_return_summary']->total_qty}}</td>
+														<td  class="text-center">{{ $data['purchase_return_summary']->total_amount}}</td>
+													</tr>
+												</tbody>
+											</table>
+                                            
                                         </div>
                                     </div>
                                 </div>
@@ -1920,9 +1995,24 @@
 
                                             </tbody>
                                         </table>
-                                        <div>
+										<div>
                                             {{ $data['transfer']->withQueryString()->fragment('transfers')->links() }}
                                         </div>
+										<br>
+											<hr/>
+											<table class="table table-bordered table-hover table-striped table-condensed">
+												<thead>
+													<tr role="row">
+														<th>Total Transfer Quantity</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td  class="text-center">{{ $data['transfer_summary']->total_amount}}</td>
+													</tr>
+												</tbody>
+											</table>
+                                        
                                     </div>
                                 </div>
                             </div>
