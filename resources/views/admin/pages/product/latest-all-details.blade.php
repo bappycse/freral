@@ -357,6 +357,7 @@
                                                 </tr>
                                                 </thead>
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
+												
                                                     @foreach($data['histories'] as $key => $history)
                                                         <tr>
                                                             <td>{{$key + 1 }}</td>
@@ -365,8 +366,8 @@
                                                             <td>{{ ucfirst($history->reference_type) }}</td>
                                                             <td>{{ $history->action == 'store' ? 'Create' :  ucfirst($history->action)}}</td>
                                                             <td>
-                                                            @if($history->reference_type != 'purchase' && $history->reference_type != 'transfer' && !$history->purchase)
-                                                                {{ optional($history->sale->customer)->name }}
+															@if($history->reference_type != 'purchase' && $history->reference_type != 'transfer' && !$history->purchase)
+                                                                {{ optional(optional($history->sale)->customer)->name }}
                                                             @endif
                                                             </td>
                                                             <td>{{ $history->biller->name ?? '-' }}</td>
@@ -377,6 +378,7 @@
                                                             <td>{{ $history->warehouse->name ?? '-' }}</td>
                                                         </tr>
                                                     @endforeach
+												
                                                 </tbody>
                                             </table>
                                         </div>
