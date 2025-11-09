@@ -64,7 +64,7 @@ class CancelOrderController extends Controller
                                 "stock" => $productQuantity ?? '',
                             ];
 
-                            if ($item->warehouse_id == 1 && $productPrice->quantity == 0) {
+                            if ($item->warehouse_id == 1 && $productQuantity <= 5) {
                                 SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
                                 UpdateRokomariStock::dispatch('cancel', $payload, 'Savers API')->onQueue('su_api');
                             }
@@ -88,7 +88,7 @@ class CancelOrderController extends Controller
                             ->where('warehouse_id', $item->warehouse_id)
                             ->value('quantity');
 
-                        $product = Product::find($historyData['product_id'] = $comboProduct->product_id;);
+                        $product = Product::find($historyData['product_id'] = $comboProduct->product_id);
 
                         $payload = [
                             "sku" => $product->sku ?? '',
@@ -100,7 +100,7 @@ class CancelOrderController extends Controller
                         ];
 
                         $historyData['sku'] = $product->sku;
-                        $historyData['product_id'] = $comboProduct->product_id;;
+                        $historyData['product_id'] = $item->product_id;
                         $historyData['cost_price'] = $product->cost_price;
                         $historyData['old_cost_price'] = $product->last_cost_price;
                         $historyData['user_id'] = Auth::id();
@@ -109,10 +109,9 @@ class CancelOrderController extends Controller
 
                         StockHistory::create($historyData);
 
-                        if ($item->warehouse_id == 1 && $productPrice->quantity == 0) {
+                        if ($item->warehouse_id == 1 && $productQuantity <= 5) {
                             SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
                             UpdateRokomariStock::dispatch('cancel', $payload, 'Savers API')->onQueue('su_api');
-
                         }
                     }
                 }
