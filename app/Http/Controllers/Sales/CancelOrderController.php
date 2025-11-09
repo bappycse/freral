@@ -50,60 +50,68 @@ class CancelOrderController extends Controller
                                 ->where('warehouse_id', $item->warehouse_id)
                                 ->increment('quantity', $item->quantity);
 
-                            $product_quantity = ProductPrice::where('product_id', $item->product_id)
+                            $productQuantity = ProductPrice::where('product_id', $comboProduct->product_id)
                                 ->where('warehouse_id', $item->warehouse_id)
                                 ->value('quantity');
 
-                            $product = Product::find($item->product_id);
+                            $product = Product::find($comboProduct->product_id);
+                            $payload = [
+                                "sku" => $product->sku ?? '',
+                                "supplier" => 'AzanWholeSale',
+                                "name" => $product->name ?? '',
+                                "price" => $productPrice->price_2 ?? '',
+                                "wholesale_price" => $product->wholesale_price ?? '',
+                                "stock" => $productQuantity ?? '',
+                            ];
+
+                            if ($item->warehouse_id == 1 && $productPrice->quantity == 0) {
+                                SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
+                                UpdateRokomariStock::dispatch('cancel', $payload, 'Savers API')->onQueue('su_api');
+                            }
 
                             $historyData['sku'] = $product->sku;
+                            $historyData['product_id'] = $comboProduct->product_id;
                             $historyData['cost_price'] = $product->cost_price;
                             $historyData['old_cost_price'] = $product->last_cost_price;
                             $historyData['user_id'] = Auth::id();
                             $historyData['old_quantity'] = $productPrice->quantity;
-                            $historyData['current_quantity'] = $product_quantity;
+                            $historyData['current_quantity'] = $productQuantity;
 
                             StockHistory::create($historyData);
-
-                            if ($item->warehouse_id == 1 && $productPrice->quantity == 0) {
-                                SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
-                                UpdateRokomariStock::dispatch('cancel', $data, 'Savers API')->onQueue('su_api');
-
-                            }
                         }
                     } else {
                         ProductPrice::where('product_id', $item->product_id)
                             ->where('warehouse_id', $item->warehouse_id)
                             ->increment('quantity', $item->quantity);
 
-                        $product_quantity = ProductPrice::where('product_id', $item->product_id)
+                        $productQuantity = ProductPrice::where('product_id', $item->product_id)
                             ->where('warehouse_id', $item->warehouse_id)
                             ->value('quantity');
 
+                        $product = Product::find($historyData['product_id'] = $comboProduct->product_id;);
 
-                        $product = Product::find($item->product_id);
-
-                        $data = [
+                        $payload = [
                             "sku" => $product->sku ?? '',
                             "supplier" => 'AzanWholeSale',
                             "name" => $product->name ?? '',
                             "price" => $productPrice->price_2 ?? '',
                             "wholesale_price" => $product->wholesale_price ?? '',
-                            "stock" => $product_quantity ?? '',
+                            "stock" => $productQuantity ?? '',
                         ];
 
                         $historyData['sku'] = $product->sku;
+                        $historyData['product_id'] = $comboProduct->product_id;;
                         $historyData['cost_price'] = $product->cost_price;
                         $historyData['old_cost_price'] = $product->last_cost_price;
                         $historyData['user_id'] = Auth::id();
                         $historyData['old_quantity'] = $productPrice->quantity;
-                        $historyData['current_quantity'] = $product_quantity;
+                        $historyData['current_quantity'] = $productQuantity;
 
                         StockHistory::create($historyData);
 
                         if ($item->warehouse_id == 1 && $productPrice->quantity == 0) {
-                            SendResellerApiRequest::dispatch('update-stock', $data, 'Savers API')->onQueue('su_api');
-                            UpdateRokomariStock::dispatch('cancel', $data, 'Savers API')->onQueue('su_api');
+                            SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
+                            UpdateRokomariStock::dispatch('cancel', $payload, 'Savers API')->onQueue('su_api');
 
                         }
                     }
