@@ -114,21 +114,36 @@ class ProductAllDetailsController extends Controller
         // ->selectRaw('SUM(unit_quantity) as total_qty')
         // ->first();
 		
-		
 		$data['transfer_summary'] = DB::table('transfer_items as ti')
-			->leftJoin('warehouses as w1', 'ti.warehouse_id', '=', 'w1.id')
-			->leftJoin('warehouses as w2', 'ti.to_warehouse_id', '=', 'w2.id')
-			->where('ti.product_id', $id)
-			->whereNull('ti.deleted_at')
-			->selectRaw('
-				ti.warehouse_id,
-				w1.name as from_warehouse_name,
-				ti.to_warehouse_id,
-				w2.name as to_warehouse_name,
-				SUM(ti.unit_quantity) as total_qty
-			')
-			->groupBy('ti.warehouse_id', 'w1.name', 'ti.to_warehouse_id', 'w2.name')
-			->get();
+		->join('transfers as t', 'ti.transfer_id', '=', 't.id')
+		->leftJoin('warehouses as w1', 't.warehouse_id', '=', 'w1.id')
+		->leftJoin('warehouses as w2', 't.to_warehouse_id', '=', 'w2.id')
+		->where('ti.product_id', $id)
+		->whereNull('ti.deleted_at')
+		->selectRaw('
+			t.warehouse_id,
+			w1.name as from_warehouse_name,
+			t.to_warehouse_id,
+			w2.name as to_warehouse_name,
+			SUM(ti.unit_quantity) as total_qty
+		')
+		->groupBy('t.warehouse_id', 'w1.name', 't.to_warehouse_id', 'w2.name')
+		->get();
+		
+		// $data['transfer_summary'] = DB::table('transfer_items as ti')
+			// ->leftJoin('warehouses as w1', 'ti.warehouse_id', '=', 'w1.id')
+			// ->leftJoin('warehouses as w2', 'ti.to_warehouse_id', '=', 'w2.id')
+			// ->where('ti.product_id', $id)
+			// ->whereNull('ti.deleted_at')
+			// ->selectRaw('
+				// ti.warehouse_id,
+				// w1.name as from_warehouse_name,
+				// ti.to_warehouse_id,
+				// w2.name as to_warehouse_name,
+				// SUM(ti.unit_quantity) as total_qty
+			// ')
+			// ->groupBy('ti.warehouse_id', 'w1.name', 'ti.to_warehouse_id', 'w2.name')
+			// ->get();
 		
 		
 
