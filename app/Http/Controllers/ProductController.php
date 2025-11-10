@@ -8,12 +8,8 @@ use App\Exports\ProductQuantityAdjustmentReportExport;
 use App\Exports\ProductQuatationReportExport;
 use App\Exports\ProductReturnReportExport;
 use App\Exports\ProductSalesReportExport;
-use App\Exports\ProductTransferReportExport;
-use App\Jobs\KireibdProductUpdate;
 use App\Jobs\RokomariProductUpdate;
-use App\Jobs\UpdateKireibdStock;
-use App\Jobs\UpdateWpStock;
-use App\Jobs\WpProductUpdate;
+use App\Jobs\SendResellerApiRequest;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Brand;
@@ -27,11 +23,9 @@ use App\Models\ProductUnit;
 use App\Models\Warehouse;
 use App\Models\ComboProduct;
 use App\Traits\ImageUpload;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
 use App\Helper\File;
 use App\Imports\ImportProduct;
@@ -679,11 +673,13 @@ class ProductController extends Controller
             $newPriceWarehouse1 = collect($data['prices'])
                 ->firstWhere('warehouse_id', 1)['price_2'] ?? null;
 
+
+
             $product_model->productPrices()->forcedelete();
             $product_model->productPrices()->createMany($data['prices']);
 
             if ($oldPriceWarehouse1 != $newPriceWarehouse1 || $oldWholesalePrice != $newWholesalePrice ) {
-                $update_product = [
+                $updateProduct = [
                     'id' => $product_model->id,
                     'product_id' => $product_model->id,
                     "supplier" => "AzanWholeSale",
@@ -693,11 +689,13 @@ class ProductController extends Controller
                     'wholesale_price' => $newWholesalePrice,
                 ];
 
-                WpProductUpdate::dispatch($update_product);
-                KireibdProductUpdate::dispatch($update_product);
-                RokomariProductUpdate::dispatch('update', $update_product);
+                //dd($newPriceWarehouse1, $product_model->productPrices, $data['prices']);
+                SendResellerApiRequest::dispatch('update-product', $data, 'Savers API')->onQueue('su_api');
+                RokomariProductUpdate::dispatch('update', $data)->onQueue('su_api');
+                //WpProductUpdate::dispatch($updateProduct);
+                //KireibdProductUpdate::dispatch($updateProduct);
+                //RokomariProductUpdate::dispatch('update', $updateProduct);
             }
-
         }
 
         if (isset($data['images'])) {
