@@ -1268,14 +1268,14 @@
                                                                 </a>
                                                             </td>
                                                             <td class="text-center"
-                                                                onClick="saleDetails({{ $item->id }})"
+                                                                onClick="saleDetails({{ $item->order->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ (float) $item->quantity, 5, '.', '' }}</td>
                                                             <td class="text-center"
-                                                                onClick="saleDetails({{ $item->id }})"
+                                                                onClick="saleDetails({{ $item->order->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->price }}</td>
-                                                            <td class="" onClick="saleDetails({{ $item->id }})"
+                                                            <td class="" onClick="saleDetails({{ $item->order->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 <div class="text-right">
                                                                     {{ $item->order->grand_total }}</div>
