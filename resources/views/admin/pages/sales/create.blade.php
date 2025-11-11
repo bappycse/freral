@@ -1545,11 +1545,19 @@
         }
 
         function shippingNull() {
-            document.getElementById("shipping_charge").value = "";
+            var shipping_charge = $("#shipping_charge").val();
+            if(shipping_charge=='' || shipping_charge==0){
+                document.getElementById("shipping_charge").value = "";
+            }
+
         }
 
         function orderDiscountNull() {
-            document.getElementById("order_discount").value = "";
+            var order_discount = $("#order_discount").val();
+            if(order_discount=='' || order_discount==0){
+                document.getElementById("order_discount").value = "";
+            }
+
         }
 
         function set_null() {
@@ -1664,7 +1672,11 @@
         // });
 
         function paid_null() {
-            document.getElementById("paid").value = "";
+            var paid_amount = $("#paid").val();
+            if(paid_amount=='' || paid_amount==0){
+                document.getElementById("paid").value = "";
+            }
+            
         }
 
         $("#email").keyup(function() {

@@ -171,7 +171,7 @@ class ProductOrder extends Model
         // }
         else {
 
-            if (ctype_digit($keyword) && strlen($keyword) >= 3 && strlen($keyword) <= 6) {
+            if (ctype_digit($keyword) && strlen($keyword) >= 3 && strlen($keyword) <= 7) {
                 // Filter by numeric ID
                 return $query->where("id", $keyword);
             } else {

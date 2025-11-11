@@ -282,7 +282,7 @@
                                                     <tr>
                                                         <th>SL</th>
                                                         <th style="width: 40%">Product (Code - Name)</th>
-                                                     
+
                                                         <th style="width: 100px">L.&nbsp;P.Price</th>
                                                         <th >Unit&nbsp;Price</th>
                                                         <th style="width: 120px">Sale Price</th>
@@ -325,7 +325,7 @@
                                                                 $warehouse_id = $value['warehouse_id'];
                                                                 $quantity = $value['quantity'];
                                                                 $sale_quantity = $value['sale_quantity'];
-                                                            if($value['warehouse_id'] != 2 || $value['warehouse_id'] != 3){ 
+                                                            if($value['warehouse_id'] != 2 || $value['warehouse_id'] != 3){
                                                                 if($value['adminsaleing_price'] > 0) {
                                                                     $total_sale = $value['adminsaleing_price'] * $value['sale_quantity'];
                                                                     $sub_total = $total_sale;
@@ -856,7 +856,7 @@
 
 @push('scripts')
     <script>
-        
+
 
 
         $("#add_item").autocomplete({
@@ -1545,11 +1545,19 @@
         }
 
         function shippingNull() {
-            document.getElementById("shipping_charge").value = "";
+            var shipping_charge = $("#shipping_charge").val();
+            if(shipping_charge=='' || shipping_charge==0){
+                document.getElementById("shipping_charge").value = "";
+            }
+
         }
 
         function orderDiscountNull() {
-            document.getElementById("order_discount").value = "";
+            var order_discount = $("#order_discount").val();
+            if(order_discount=='' || order_discount==0){
+                document.getElementById("order_discount").value = "";
+            }
+
         }
 
         function set_null() {
@@ -1604,7 +1612,7 @@
             }
         }
 
-       
+
 
         function getArea() {
             var district_id = $('#district_id').val();
