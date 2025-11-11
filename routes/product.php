@@ -145,7 +145,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('/update-adjustment-details-session-forget', [QuantityAdjustmentController::class, 'update_adjustment_details_session_forget'])
             ->name('update_adjustment_details_session_forget');
 
-        Route::get('/quantity-adjustments/create', AdjustmentCreateController::class);
+        Route::get('/quantity-adjustments/create', AdjustmentCreateController::class)->name('quantity-adjustments.create');
         Route::post('/quantity-adjustments', AdjustmentStoreController::class)->name('quantity-adjustments.store');
     });
 

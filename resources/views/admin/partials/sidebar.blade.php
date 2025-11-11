@@ -15,11 +15,11 @@
 
             @hasanyrole('SuperAdmin')
                 <li
-                    class="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/quantity_adjustments/create') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') || request()->is('admin/product/stock-notify') ? 'active' : '' }}">
+                    class="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/quantity-adjustments/create') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') || request()->is('admin/product/stock-notify') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-barcode"></i> <span class="text">Products
                         </span> <span class="chevron closed"></span> </a>
                     <ul
-                        style="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/quantity_adjustments/create') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') || request()->is('admin/product/stock-notify') ? 'display: block' : 'display: none' }}">
+                        style="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity-adjustments') || request()->is('admin/product/quantity-adjustments/create') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') || request()->is('admin/product/stock-notify') ? 'display: block' : 'display: none' }}">
                         <li id="" class="{{ request()->is('admin/products') ? 'active' : '' }}">
                             <a class="submenu " href="{{ route('admin.products.index') }}"> <i class="fa fa-list"></i> <span
                                     class="text">List Products</span> </a>
@@ -56,8 +56,8 @@
                             </a>
                         </li>
                         <li id=""
-                            class="{{ request()->is('admin/product/quantity_adjustments/create') ? 'active' : '' }}">
-                            <a class="submenu" href="{{ route('admin.quantity_adjustments.create') }}"> <i
+                            class="{{ request()->is('admin/product/quantity-adjustments/create') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.quantity-adjustments.create') }}"> <i
                                     class="fa fa-plus-circle"></i> <span class="text">Add Adjustment</span>
                             </a>
                         </li>
@@ -95,11 +95,11 @@
                 </li>
             @else
                 <li
-                    class="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/quantity_adjustments/create') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') || request()->is('admin/product/stock-notify') ? 'active' : '' }}">
+                    class="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/quantity-adjustments/create') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') || request()->is('admin/product/stock-notify') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-barcode"></i> <span class="text">Products
                         </span> <span class="chevron closed"></span> </a>
                     <ul
-                        style="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/quantity_adjustments/create') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') || request()->is('admin/product/stock-notify') ? 'display: block' : 'display: none' }}">
+                        style="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/quantity-adjustments/create') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') || request()->is('admin/product/stock-notify') ? 'display: block' : 'display: none' }}">
                         @can('products-list')
                             <li id="" class="{{ request()->is('admin/products') ? 'active' : '' }}">
                                 <a class="submenu " href="{{ route('admin.products.index') }}"> <i class="fa fa-list"></i>
@@ -157,8 +157,8 @@
                         @endcan
                         @can('quantity_adjustments-create')
                             <li id=""
-                                class="{{ request()->is('admin/product/quantity_adjustments/create') ? 'active' : '' }}">
-                                <a class="submenu" href="{{ route('admin.quantity_adjustments.create') }}"> <i
+                                class="{{ request()->is('admin/product/quantity-adjustments/create') ? 'active' : '' }}">
+                                <a class="submenu" href="{{ route('admin.quantity-adjustments.create') }}"> <i
                                         class="fa fa-plus-circle"></i> <span class="text">Add Adjustment</span>
                                 </a>
                             </li>

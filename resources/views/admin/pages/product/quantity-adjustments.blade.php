@@ -30,7 +30,7 @@
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             @can('quantity_adjustments-create')
                             <li>
-                                <a href="{{ route('admin.quantity_adjustments.create') }}">
+                                <a href="{{ route('admin.quantity-adjustments.create') }}">
                                     <i class="fa fa-plus-circle"></i> Add Adjustment</a>
                             </li>
                             @endcan
@@ -179,7 +179,7 @@
                     alert("server not responding....");
                 })
         }
-        
+
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true
