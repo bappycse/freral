@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Adjustment\AdjustmentCreateController;
+use App\Http\Controllers\Adjustment\AdjustmentStoreController;
 use App\Http\Controllers\GroupProductController;
 use App\Http\Controllers\ComboProductController;
 use App\Http\Controllers\Product\ProductAllDetailsController;
@@ -142,6 +144,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
             ->name('update_quantity_adjustment_product_delete');
         Route::get('/update-adjustment-details-session-forget', [QuantityAdjustmentController::class, 'update_adjustment_details_session_forget'])
             ->name('update_adjustment_details_session_forget');
+
+        Route::get('/quantity-adjustments/create', AdjustmentCreateController::class);
+        Route::post('/quantity-adjustments', AdjustmentStoreController::class)->name('quantity-adjustments.store');
     });
 
     Route::get('/product/stock_counts', [StockCountController::class, 'index'])
