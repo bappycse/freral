@@ -2010,6 +2010,7 @@
 												</thead>
 												@php
 													$total_transfer_data=0;
+													$ti=0;
 												@endphp
 												<tbody>
 												@foreach($data['transfer_summary'] as $trasnfer_data)
@@ -2022,7 +2023,14 @@
 															@endphp
 														</td>
 													</tr>
+													{{ $ti++ }}
 												@endforeach
+												@if($ti==0)
+													<tr>
+														<td  class="text-center" colspan="3">No transfer Found</td>
+														
+													</tr>
+												@endif
 													<tr>
 														<td  colspan="2" class="text-right"><b>Total Quantity Transfer</b></td>
 														<td  class="text-center"><b>{{ $total_transfer_data }}</b></td>
@@ -2202,6 +2210,7 @@
                                                     <th> Warehouse </th>
                                                     <th> Created By </th>
                                                     <th> Note </th>
+                                                    <th> Type </th>
                                                     <th> Products </th>
                                                 </tr>
                                                 </thead>
@@ -2233,6 +2242,10 @@
                                                             data-toggle="modal" data-target="#quantityModalDetails"
                                                             class="tip">{{ $item->quantity_adjustment->note }}
                                                         </td>
+														<td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                            data-toggle="modal" data-target="#quantityModalDetails"
+                                                            class="tip">{{ $item->type }}
+                                                        </td>
                                                         <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
                                                             data-toggle="modal" data-target="#quantityModalDetails"
                                                             class="tip">
@@ -2249,6 +2262,25 @@
                                             <div>
                                                 {{ $data['quantity_adjustment']->withQueryString()->fragment('damages')->links() }}
                                             </div>
+											<br>
+											<hr/>
+											<table class="table table-bordered table-hover table-striped table-condensed">
+												<thead>
+													<tr role="row">
+														
+														<th>Total Addition Quantity</th>
+														<th>Total Substraction Quantity</th>
+														<th>Total Adjustments Quantity</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td  class="text-center">{{ $data['adjustment_addition'] }}</td>
+														<td  class="text-center">{{ $data['adjustment_subtraction'] }}</td>
+														<td  class="text-center">{{ $data['adjustment_summary'] }}</td>
+													</tr>
+												</tbody>
+											</table>
                                         </div>
                                     </div>
                                 </div>

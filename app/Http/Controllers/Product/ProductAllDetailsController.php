@@ -152,10 +152,14 @@ class ProductAllDetailsController extends Controller
             ->where('deleted_at', NULL)
             ->paginate(50, ['*'], 'quantity_adjustment');
 			
-		$data['adjustment_summary'] = QuantityAdjustmentItem::where('product_id', $id)
+		$adjustment_summary = QuantityAdjustmentItem::where('product_id', $id)
         ->whereNull('deleted_at')
-        ->selectRaw('SUM(quantity) as total_qty')
-        ->first();
+        ->select('type', DB::raw('SUM(quantity) as total_quantity'))
+		->groupBy('type')
+		->get();
+		$data['adjustment_addition'] = $adjustment_summary->where('type', 'addition')->whereNull('deleted_at')->first()->total_quantity ?? 0;
+        $data['adjustment_subtraction'] = $adjustment_summary->where('type', 'subtraction')->whereNull('deleted_at')->first()->total_quantity ?? 0;
+        $data['adjustment_summary'] = $data['adjustment_addition']-$data['adjustment_subtraction'];
 
         $comboProductId = ComboProduct::where('product_id', $id)->get()->pluck('combo_product_id');
 
