@@ -689,8 +689,8 @@ class ProductController extends Controller
                     'wholesale_price' => $newWholesalePrice,
                 ];
 
-                SendResellerApiRequest::dispatch('update-product', $data, 'Savers API')->onQueue('su_api');
-                RokomariProductUpdate::dispatch('update', $data, 'Savers API')->onQueue('su_api');
+                SendResellerApiRequest::dispatch('update-product', $updateProduct, 'Savers API')->onQueue('su_api');
+                RokomariProductUpdate::dispatch('update', $updateProduct, 'Savers API')->onQueue('su_api');
             }
         }
 
