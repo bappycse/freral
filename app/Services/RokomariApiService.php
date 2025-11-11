@@ -237,6 +237,7 @@ class RokomariApiService
 
             $body = $response->json();
             $message = $body['message'] ?? 'No message returned';
+
             // Handle invalid token
             if (isset($body['message']) && $body['message'] === 'Invalid authorization token') {
                 Cache::forget('rokomari_access_token');
@@ -258,9 +259,7 @@ class RokomariApiService
                 Log::info("Rokomari API Response for SKU {$data['sku']}: {$message}");
             }
 
-            if (isset($body['message']) && $body['message'] === 'updated product price.') {
-                Log::info("Rokomari API Response for SKU {$data['sku']}: {$message}");
-            }
+            Log::info("Rokomari API Response for SKU {$data['sku']}: {$message}");
         }
     }
 }

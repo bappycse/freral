@@ -19,14 +19,18 @@ class RokomariProductUpdate implements ShouldQueue
 
     protected $productData;
     protected $type;
+    protected $domain;
 
     /**
      * Create a new job instance.
      */
-    public function __construct($type, array $productData)
+    public function __construct($type, array $productData, $domain)
     {
+
         $this->type = $type;
         $this->productData = $productData;
+        $this->domain = $domain;
+        $this->queue = 'domain_' . $domain;
     }
     /**
      * Execute the job.
