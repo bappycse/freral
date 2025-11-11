@@ -160,35 +160,9 @@ class ProductReportController extends Controller
                 ->withQueryString();
 
 
-            // $total_data = Product::with([
-            //     'productPrice' => function ($query) {
-            //         $query->groupBy('product_id')
-            //             ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
-            //     }, 'prs_item' => function ($query) use ($request,$start_date,$end_date) {
-            //         $query->groupBy('product_id')
-            //             ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase')
-            //             ->withReportFilters(
-            //                 $start_date,
-            //                 $end_date,
-            //                 $request->warehouse_id
-            //             );
-            //     }, 'ord_item' => function ($query) use ($request,$start_date,$end_date) {
-            //         $query->groupBy('product_id')
-            //             ->selectRaw('total_amount,product_id,quantity,cost_price, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold, sum(cost_price) as total_cost_price')
-            //             ->withReportFilters(
-            //                 $start_date,
-            //                 $end_date,
-            //                 $request->warehouse_id
-            //             );
-            //     },
-            // ])
-            //     ->withProductFilters(
-            //         $request->product_id,
-            //         $request->brand_id
-            //     )->get();
         }
 
-        // return $data;
+         //return $data;
 
         $search_data = [
             'start_date' => $request->start_date ?? '',
@@ -202,7 +176,7 @@ class ProductReportController extends Controller
         $request->session()->put('product_report_search',  $search_data);
         return view('admin.pages.reports.product.product-report', compact('data', 'categories', 'warehouse', 'brand'));
     }
-	
+
 	public function getProductSalesReturnReport(Request $request)
     {
         $categories = Category::orderby('name', 'ASC')->get();
@@ -227,7 +201,7 @@ class ProductReportController extends Controller
                             $request->end_date,
                             $request->warehouse_id
                         );
-					
+
 				}, 'ord_item' => function ($query) use ($request) {
                     $query->groupBy('product_id')
                         ->selectRaw('total_amount,product_id,quantity,cost_price, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold, sum(cost_price) as total_cost_price')
@@ -245,8 +219,8 @@ class ProductReportController extends Controller
                 ->withQueryString();
 
 
-           
-        
+
+
 
 		//return $data;
         $search_data = [

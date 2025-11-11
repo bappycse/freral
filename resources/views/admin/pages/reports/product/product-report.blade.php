@@ -161,7 +161,9 @@
                                     <th>Avg.Cost</th>
                                     <th>Purchased</th>
                                     <th>Sold</th>
-                                    <th>Adj.Quantity</th>
+                                    <th>Adj.Quantity Add</th>
+                                    <th>Adj.Quantity SUBS</th>
+                                    <th>Adj.Quantity Net</th>
                                     <th>Profit and/or loss</th>
                                     <th>Stock(QTY) Amt</th>
                                 </tr>
@@ -235,25 +237,27 @@
                                             <td class="text-right">
                                                 @php
                                                     // use App\Models\QuantityAdjustmentItem;
-                                                    $qunatity_adjustment_query = App\Models\QuantityAdjustmentItem::query();
-                                                    
+                                                    $quantityAdjustmentQuery = App\Models\QuantityAdjustmentItem::query();
+
                                                     if (request()->warehouse_id) {
-                                                        $qunatity_adjustment_query->where('warehouse_id', request()->warehouse_id);
+                                                        $quantityAdjustmentQuery->where('warehouse_id', request()->warehouse_id);
                                                     }
 
-                                                    $qunatity_adjustment = $qunatity_adjustment_query->where('product_id',$item->id)->sum('quantity');
-                                                    $total_adjustment += $qunatity_adjustment;
+                                                    $adjustments = (clone $quantityAdjustmentQuery)
+                                                        ->where('product_id', $item->id)
+                                                        ->select('type', DB::raw('SUM(quantity) as total_quantity'))
+                                                        ->groupBy('type')
+                                                        ->get();
 
-                                                    // ->pluck('quantity_adjustment_id')
-                                                    // ->toArray();
-                                                    // $adjustments = App\Models\QuantityAdjustment::whereIn(
-                                                    //     'id',
-                                                    //     $qunatity_adjustment_ids,
-                                                    // )->get();
+                                                    $addition = $adjustments->where('type', 'addition')->first()->total_quantity ?? 0;
+                                                    $subtraction = $adjustments->where('type', 'subtraction')->first()->total_quantity ?? 0;
 
+                                                    $net_quantity = $addition - $subtraction;
                                                 @endphp
-                                                {{ $qunatity_adjustment }}
+                                                {{ $addition }}
                                             </td>
+                                            <td class="text-right"> {{ $subtraction }}</td>
+                                            <td class="text-right"> {{ $net_quantity }}</td>
 
                                             <td class="text-right">
                                                 <strong>
@@ -436,7 +440,7 @@
                                     <th class="text-center">{{ number_format($report_p_or_l, 2) }}</th>
                                     <th class="text-center">({{ $report_total_stk_quantity }}) {{ number_format($report_totoal_stk_amount, 2) }}
                                     </th>
-                                   
+
                                 </tr>
                             </tbody>
                         </table> --}}
