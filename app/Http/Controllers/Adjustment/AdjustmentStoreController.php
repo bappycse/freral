@@ -86,7 +86,7 @@ class AdjustmentStoreController extends Controller
                 ]);
 
                 if ($item['type'] === 'subtraction') {
-                    if (!($oldQuantity <= $item['quantity'])) {
+                    if (!($oldQuantity >= $item['quantity'])) {
                         throw new Exception('Stock Quantity not available!');
                     }
 
