@@ -89,11 +89,6 @@
                                         <th style="width: 198px;">Created by</th>
                                         <th style="width: 198px;">Used OTP</th>
                                         <th style="width: 273px;">Note</th>
-                                        <th style="min-width: 30px; width: 18px; text-align: center;"><i
-                                                class="fa fa-chain"></i></th>
-                                                 @can('quantity_adjustments-delete')
-                                        <th style="min-width: 75px; text-align: center; width: 63px;">Actions</th>
-                                        @endcan
                                     </tr>
                                 </thead>
                                 <tfoot>
@@ -114,27 +109,6 @@
                                                 data-target="#modalDetails" class="tip">{{ $item->user->name }}</td>
                                             <td>{{ $item->otp }}</td>
                                             <td>{!! $item->note !!}</td>
-                                            <td></td>
-                                            @can('quantity_adjustments-delete')
-                                            <td>
-                                                <div class="text-center">
-                                                   <!-- <a href="{{ route('admin.quantity_adjustments.edit', [$item->id]) }}"><i class="fa fa-edit"></i></a> -->
-                                                    <a href="#" href="#"
-                                                        onclick="
-                                                var result = confirm('Are you sure you want to delete this record?');
-                                                if(result){
-                                                event.preventDefault();
-                                                document.getElementById('delete-form-{{ $item->id }}').submit();
-                                                }"><i
-                                                            class="fa fa-trash-o"></i></a>
-                                                    <form method="POST" id="delete-form-{{ $item->id }}"
-                                                        action="{{ route('admin.quantity_adjustments.destroy', [$item->id]) }}">
-                                                        {{ csrf_field() }}
-                                                        <input type="hidden" name="_method" value="DELETE">
-                                                    </form>
-                                                </div>
-                                            </td>
-                                            @endcan
                                         </tr>
                                     @endforeach
                                 </tbody>
