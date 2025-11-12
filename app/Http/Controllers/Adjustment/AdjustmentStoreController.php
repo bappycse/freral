@@ -105,14 +105,14 @@ class AdjustmentStoreController extends Controller
                 ];
 
                 if ($item['type'] === 'subtraction') {
-                    if ($item->warehouse_id == 1 && $currentQty <= 5) {
+                    if ($request->warehouse_id == 1 && $currentQty <= 5) {
                         SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')
                             ->onQueue('su_api');
                         UpdateRokomariStock::dispatch('subtraction', $payload, 'Savers API')
                             ->onQueue('su_api');
                     }
                 } else {
-                    if ($item->warehouse_id == 1 && $oldQuantity <= 5) {
+                    if ($request->warehouse_id == 1 && $oldQuantity <= 5) {
                         SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')
                             ->onQueue('su_api');
                         UpdateRokomariStock::dispatch('addition', $payload, 'Savers API')
