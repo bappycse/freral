@@ -166,6 +166,14 @@ class RokomariApiService
                 'hasVariation' => true,
                 'status'       => 'AVAILABLE',
             ],
+            'addition' => [
+                'hasVariation' => true,
+                'status'       => 'AVAILABLE',
+            ],
+            'subtraction' => [
+                'hasVariation' => true,
+                'status'       => 'STOCK_OUT',
+            ],
         ];
 
         $payload = $payloadMap[$type] ?? [

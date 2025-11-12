@@ -48,9 +48,7 @@ class QuantityAdjustmentController extends Controller
     public function store(Request $request)
     {
         if (Session::has('cart_adjustment_list')) {
-
             $adjustments = Session::get('cart_adjustment_list');
-            // return $products;
             $adjustment_items = [];
             foreach ($adjustments as $item) {
                 $adjustment_item = [
@@ -64,26 +62,6 @@ class QuantityAdjustmentController extends Controller
                 array_push($adjustment_items, $adjustment_item);
             }
 
-            //for more quantity
-            // foreach ($adjustment_items as $item) {
-            //     // return  $item['product_id'];
-            //     if ($item['type'] == 'subtraction') {
-            //         $productPrice=ProductPrice::where('product_id', $item['product_id'])
-            //             ->where('warehouse_id', $item['warehouse_id'])
-            //             ->first();
-            //          if ($productPrice->quantity < $item['quantity']) {
-            //             return redirect()->back()->withErrors('New quantity more then old quantity');
-            //          }   
-
-            //     }
-            // }
-
-            // if ($request->hasfile('attachment')) {
-            //     $attachment = $request->file('attachment');
-            //     $folder = 'files';
-            //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
-            // }
-
             $adjustment = [
                 'warehouse_id' => $request->warehouse_id,
                 'reference_no' => $request->reference_no,
@@ -93,14 +71,11 @@ class QuantityAdjustmentController extends Controller
                 'date' => $request->date,
                 'otp' => $request->otp,
                 'created_by' => Auth::user()->id,
-                // 'adjustment_items' =>$adjustment_items 
-
             ];
             $created_adjustment = QuantityAdjustment::create($adjustment);
             $created_adjustment->adjustment_items()->createMany($adjustment_items);
 
             foreach ($adjustment_items as $item) {
-                // return  $item['product_id'];
                 if ($item['type'] == 'subtraction') {
                     ProductPrice::where('product_id', $item['product_id'])
                         ->where('warehouse_id', $item['warehouse_id'])
@@ -210,7 +185,7 @@ class QuantityAdjustmentController extends Controller
             'status' => 1,
             'date' => $request->date,
             'created_by' => Auth::user()->id,
-            // 'adjustment_items' =>$adjustment_items 
+            // 'adjustment_items' =>$adjustment_items
 
         ];
         $adjustmentModel = QuantityAdjustment::with('adjustment_items')->findOrFail($id);
