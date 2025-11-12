@@ -83,6 +83,9 @@ class TransferService
     {
         $items = [];
         foreach ($products as $product) {
+            if ($product['unit_quantity'] > 0) {
+                throw new \Exception("Quantity must be greater than 0");
+            }
             $items[] = [
                 'product_id'       => $product['product_id'],
                 'unit_quantity'    => $product['unit_quantity'],
