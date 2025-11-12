@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Adjustment;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\SendResellerApiRequest;
+use App\Jobs\UpdateRokomariStock;
 use App\Models\Common\StockHistory;
 use App\Models\Product;
 use App\Models\ProductPrice;
@@ -24,6 +26,8 @@ class AdjustmentStoreController extends Controller
         }
 
         DB::beginTransaction();
+
+        $historyRecords = [];
 
         try {
             $adjustments = Session::get('cart_adjustment_list');
@@ -66,6 +70,7 @@ class AdjustmentStoreController extends Controller
                 $product = Product::find($item['product_id']);
 
                 $oldQuantity = $query->value('quantity');
+                $currentQty = $oldQuantity + ($item['type'] === 'subtraction' ? -1 : 1) * $item['quantity'];
 
                 $historyRecords[] = array_merge($historyData, [
                     'action'            =>  $item['type'],
@@ -75,7 +80,7 @@ class AdjustmentStoreController extends Controller
                     'old_cost_price'    =>  $product->last_cost_price,
                     'change_quantity'   =>  $item['quantity'],
                     'old_quantity'      =>  $oldQuantity,
-                    'current_quantity' =>   $oldQuantity + ($item['type'] === 'subtraction' ? -1 : 1) * $item['quantity'],
+                    'current_quantity' =>   $currentQty,
                     'created_at'        => now(),
                     'updated_at'        => now(),
                 ]);
@@ -88,6 +93,31 @@ class AdjustmentStoreController extends Controller
                     $query->decrement('quantity', $item['quantity']);
                 } else {
                     $query->increment('quantity', $item['quantity']);
+                }
+
+                $payload = [
+                    "sku" => $product->sku ?? '',
+                    "supplier" => 'AzanWholeSale',
+                    "name" => $product->name ?? '',
+                    "price" => $productPrice->price_2 ?? '',
+                    "wholesale_price" => $product->wholesale_price ?? '',
+                    "stock" => $currentQty ?? 0,
+                ];
+
+                if ($item['type'] === 'subtraction') {
+                    if ($item->warehouse_id == 1 && $currentQty <= 5) {
+                        SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')
+                            ->onQueue('su_api');
+                        UpdateRokomariStock::dispatch('subtraction', $payload, 'Savers API')
+                            ->onQueue('su_api');
+                    }
+                } else {
+                    if ($item->warehouse_id == 1 && $oldQuantity <= 5) {
+                        SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')
+                            ->onQueue('su_api');
+                        UpdateRokomariStock::dispatch('addition', $payload, 'Savers API')
+                            ->onQueue('su_api');
+                    }
                 }
             }
 

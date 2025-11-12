@@ -355,7 +355,7 @@
 													</tr>
                                                 </thead>
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
-												
+
                                                     @foreach($data['histories'] as $key => $history)
                                                         <tr>
                                                             <td>{{$key + 1 }}</td>
@@ -364,7 +364,7 @@
                                                             <td>{{ ucfirst($history->reference_type) }}</td>
                                                             <td>{{ $history->action == 'store' ? 'Create' :  ucfirst($history->action)}}</td>
                                                             <td>
-															@if($history->reference_type != 'purchase' && $history->reference_type != 'transfer' && !$history->purchase)
+															@if($history->reference_type != 'purchase' && $history->reference_type != 'transfer' && !$history->purchase && $history->reference_type != 'adjustment')
                                                                 {{ optional(optional($history->sale)->customer)->name }}
                                                             @endif
                                                             </td>
@@ -376,10 +376,10 @@
                                                             <td>{{ $history->warehouse->name ?? '-' }}</td>
                                                         </tr>
                                                     @endforeach
-												
+
                                                 </tbody>
                                             </table>
-											
+
                                         </div>
                                     </div>
                                 </div>
@@ -1327,7 +1327,7 @@
                                             <!--div>
 												{{ $data['sales']->links() }}
                                             </div-->
-                                            
+
                                         </div>
                                     </div>
                                 </div>
@@ -1611,7 +1611,7 @@
 													</tr>
 												</tbody>
 											</table>
-                                            
+
                                         </div>
                                     </div>
                                 </div>
@@ -1751,7 +1751,7 @@
 													</tr>
 												</tbody>
 											</table>
-                                           
+
                                         </div>
                                     </div>
                                 </div>
@@ -1893,7 +1893,7 @@
 													</tr>
 												</tbody>
 											</table>
-                                            
+
                                         </div>
                                     </div>
                                 </div>
@@ -2028,7 +2028,7 @@
 												@if($ti==0)
 													<tr>
 														<td  class="text-center" colspan="3">No transfer Found</td>
-														
+
 													</tr>
 												@endif
 													<tr>
@@ -2037,7 +2037,7 @@
 													</tr>
 												</tbody>
 											</table>
-                                        
+
                                     </div>
                                 </div>
                             </div>
@@ -2267,7 +2267,7 @@
 											<table class="table table-bordered table-hover table-striped table-condensed">
 												<thead>
 													<tr role="row">
-														
+
 														<th>Total Addition Quantity</th>
 														<th>Total Substraction Quantity</th>
 														<th>Total Adjustments Quantity</th>
@@ -2589,28 +2589,6 @@
                     alert("server not responding....");
                 })
         }
-
-        // function productDetails(productId) {
-        //     // console.log(productId);
-        //     $.ajax({
-        //             url: '{{ URL::route('admin.products.show', 'productId') }}',
-        //             type: 'GET',
-        //             data: {
-        //                 id: productId
-        //             },
-
-        //         })
-
-        //         .done(function(data) {
-
-        //             $("#details_content").html(data.html);
-        //             // console.log(data);
-
-        //         })
-        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
-        //             alert("server not responding....");
-        //         })
-        // }
 
         function saleDetails(saletId) {
             // console.log(saletId);
