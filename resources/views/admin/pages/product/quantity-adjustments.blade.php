@@ -99,7 +99,7 @@
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
-                                                data-target="#modalDetails" class="tip">{{ $item->date }}</td>
+                                                data-target="#modalDetails" class="tip">{{ \Carbon\Carbon::parse($item->date)->format('d-m-Y') }}</td>
                                             <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
                                                 data-target="#modalDetails" class="tip">{{ $item->reference_no }}</td>
                                             <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
