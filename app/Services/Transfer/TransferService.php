@@ -83,9 +83,9 @@ class TransferService
     {
         $items = [];
         foreach ($products as $product) {
-            $product = Product::find($product['product_id']);
+            $productSku = Product::find($product['product_id'])->sku;
             if (!($product['unit_quantity'] > 0)) {
-                throw new \Exception("Quantity must be greater than 0 product SKU : " . $product->sku);
+                throw new \Exception("Quantity must be greater than 0 product SKU : " . $productSku);
             }
             $items[] = [
                 'product_id'       => $product['product_id'],
