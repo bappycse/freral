@@ -83,8 +83,9 @@ class TransferService
     {
         $items = [];
         foreach ($products as $product) {
-            if ($product['unit_quantity'] > 0) {
-                throw new \Exception("Quantity must be greater than 0");
+            $product = Product::find($product['product_id']);
+            if (!($product['unit_quantity'] > 0)) {
+                throw new \Exception("Quantity must be greater than 0 product SKU : " . $product->sku);
             }
             $items[] = [
                 'product_id'       => $product['product_id'],
@@ -417,6 +418,10 @@ class TransferService
         }
 
         return collect($sessionData)->map(function ($item) use ($warehouseId, $toWarehouseId) {
+            $product = Product::find($item['product_id']);
+            if (!($item['unit_quantity'] > 0)) {
+                throw new \Exception("Quantity must be greater than 0 product SKU : " . $product->sku);
+            }
             return [
                 'product_id' => $item['product_id'],
                 'warehouse_id' => $warehouseId,
