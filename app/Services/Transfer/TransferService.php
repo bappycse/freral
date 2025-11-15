@@ -81,6 +81,10 @@ class TransferService
 
     private function prepareTransferItems($products): array
     {
+        if (!count($products) > 0) {
+            throw new \Exception("At least one item data is required");
+        }
+
         $items = [];
         foreach ($products as $product) {
             $productSku = Product::find($product['product_id'])->sku;
@@ -412,6 +416,10 @@ class TransferService
     public function buildTransferItems($warehouseId, $toWarehouseId): array
     {
         $sessionData = Session::get('update_session_transfer_list', []);
+
+        if (!count($sessionData) > 0) {
+            throw new \Exception("At least one item data is required");
+        }
 
         if (!is_iterable($sessionData)) {
             throw new \RuntimeException('Invalid transfer session data.');
