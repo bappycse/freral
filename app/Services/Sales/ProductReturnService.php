@@ -33,6 +33,10 @@ class ProductReturnService
         $order = ProductOrder::findOrFail($orderId);
         $shippingCharge = $order->shipping_charge ?? 0;
 
+        if ($order->order_status == 0) {
+            throw new Exception('The invoice is already cancelled.');
+        }
+
         [$returnItems, $totalQty, $totalAmount] = $this->prepareReturnItems($request, $sessionData);
 
         if (empty($returnItems)) {

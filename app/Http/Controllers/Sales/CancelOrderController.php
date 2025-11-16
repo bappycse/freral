@@ -82,7 +82,8 @@ class CancelOrderController extends Controller
                                 "stock" => $newQuantity ?? 0,
                             ];
 
-                            if ($item->warehouse_id == 1 && $newQuantity <= 5) {
+
+                            if ($item->warehouse_id == 1 && $newQuantity <= 5 || $oldQuantity != $newQuantity) {
                                 SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')
                                     ->onQueue('su_api');
                                 UpdateRokomariStock::dispatch('cancel', $payload, 'Savers API')
@@ -102,7 +103,7 @@ class CancelOrderController extends Controller
                             ]);
                         }
 
-                        if (!empty($historyRecords)) {
+                        if (!empty($historyRecords) || $oldQuantity != $newQuantity) {
                             StockHistory::insert($historyRecords);
                         }
                     } else {
@@ -134,9 +135,11 @@ class CancelOrderController extends Controller
                             'current_quantity' => $productQuantity,
                         ]);
 
-                        StockHistory::create($historyRecords);
+                        if ($productPrice->quantity != $productQuantity) {
+                            StockHistory::create($historyRecords);
+                        }
 
-                        if ($item->warehouse_id == 1 && $productQuantity <= 5) {
+                        if ($item->warehouse_id == 1 && $productQuantity <= 5 || $productPrice->quantity != $productQuantity) {
                             SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
                             UpdateRokomariStock::dispatch('cancel', $payload, 'Savers API')->onQueue('su_api');
                         }
@@ -144,7 +147,6 @@ class CancelOrderController extends Controller
                 }
             }
 
-            // Update order status
             $productOrder->update([
                 'order_status' => $request->order_status
             ]);
