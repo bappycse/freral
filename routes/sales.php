@@ -10,6 +10,7 @@ use App\Http\Controllers\Sales\SalesEditController;
 use App\Http\Controllers\Sales\SalesStoreController;
 use App\Http\Controllers\Sales\SalesUpdateController;
 use App\Http\Controllers\Sales\StoreInvoiceReturnController;
+use App\Http\Controllers\Sales\UpdateSearchProductDetails;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['auth']], function () {
@@ -125,4 +126,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
     Route::post('/return/invoice', StoreInvoiceReturnController::class)->name('sales.return.invoice.store');
     Route::delete('/{sales}', SaleDeleteController::class)
         ->name('sales.destroy');
+
+    Route::get('/update-search-product-details', UpdateSearchProductDetails::class)
+        ->name('update-search-product-details');
 });

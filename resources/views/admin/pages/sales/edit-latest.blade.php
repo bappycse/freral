@@ -290,8 +290,8 @@
                                                                     <input type="number" name="sale_quantity[]"
                                                                            value="{{ $quantity }}" min="0"
                                                                            max="{{ $maxValue }}"
-                                                                           onKeyup="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
-                                                                           onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
+                                                                           onKeyup="maxiMumQuantityCheck({{ $product_id }},{{ $warehouse_id }})"
+                                                                           onChange="maxiMumQuantityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                            id="quantity_{{ $product_id }}"
                                                                            class="form-control">
                                                                     @if ($productOrder->reseller_id == null || $productOrder->reseller_id == 0)
@@ -756,7 +756,7 @@
     <script>
 
         const removeProductUrl = "{{ route('admin.update_sales_cart_product_delete') }}";
-        const updateSearchProductUrl = "{{ route('admin.update_search_product_details') }}";
+        const updateSearchProductUrl = "{{ route('admin.update-search-product-details') }}";
         const searchProductUrl = "{{ route('admin.product.search_product') }}";
 
         function renderProductRow(product, reseller_id = null) {
@@ -789,8 +789,8 @@
                 <input type="number" name="sale_quantity" class="form-control"
                 id="quantity_${product.id}" value="${product.quantity}" min="1"
                 max="${product.max_quantity}"
-                onKeyup="maxMumQuentityCheck(${product.id},${product.warehouse_id})"
-                onchange="maxMumQuentityCheck(${product.id},${product.warehouse_id})">
+                onKeyup="maxiMumQuantityCheck(${product.id},${product.warehouse_id})"
+                onchange="maxiMumQuantityCheck(${product.id},${product.warehouse_id})">
             </th>
             <th class="text-right" id="subTotal_${product.id}">${subTotal}</th>
             <th style="width: 30px; text-align: center;">
@@ -820,7 +820,7 @@
                     if (!response || response.length === 0) {
                         clearCartTable();
                         alert("No products left in the cart.");
-                        update_sales_get_total_amount_quantity();
+                        updateSalesGetTotalAmountQuantity();
                         calculateTaxShippingDiscount();
                         return;
                     }
@@ -862,7 +862,7 @@
 
             $("#total_sales_qty").html(total_qty);
             $("#total_sales_price").html(total_sales_price);
-            update_sales_get_total_amount_quantity();
+            updateSalesGetTotalAmountQuantity();
             calculateTaxShippingDiscount();
         }
 
@@ -928,7 +928,7 @@
                         console.log(product);
 
                         addProductRow(product);
-                        update_sales_get_total_amount_quantity();
+                        updateSalesGetTotalAmountQuantity();
                         calculateTaxShippingDiscount();
                     }
                 });
@@ -948,7 +948,7 @@
             }
         });
 
-        function maxMumQuentityCheck(id, warehouse_id) {
+        function maxiMumQuantityCheck(id, warehouse_id) {
             const max = parseInt($("#quantity_" + id).attr('max'));
             const min = parseInt($("#quantity_" + id).attr('min'));
             let val = parseInt($("#quantity_" + id).val());
@@ -982,7 +982,7 @@
                         $("#net_price_" + id).val(price);
                         $("#subTotal_" + id).html(sub_total);
 
-                        update_sales_get_total_amount_quantity();
+                        updateSalesGetTotalAmountQuantity();
                         calculateTaxShippingDiscount();
                     }
                 });
@@ -1003,14 +1003,14 @@
                         const total = sale_price * quantity;
                         const tax_value = Math.ceil((total / 100) * result.tax_rate);
                         $("#subTotal_" + id).html(total + tax_value);
-                        update_sales_get_total_amount_quantity();
+                        updateSalesGetTotalAmountQuantity();
                         calculateTaxShippingDiscount();
                     }
                 });
             }, 2000);
         }
 
-        function update_sales_get_total_amount_quantity() {
+        function updateSalesGetTotalAmountQuantity() {
             $.ajax({
                 type: "GET",
                 url: "{{ route('admin.update_sales_get_total_amount_quantity') }}",
