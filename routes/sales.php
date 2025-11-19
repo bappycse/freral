@@ -7,6 +7,7 @@ use App\Http\Controllers\Sales\InvoiceReturnController;
 use App\Http\Controllers\Sales\SaleDeleteController;
 use App\Http\Controllers\Sales\SalesCreateController;
 use App\Http\Controllers\Sales\SalesEditController;
+use App\Http\Controllers\Sales\SalesNewEditController;
 use App\Http\Controllers\Sales\SalesStoreController;
 use App\Http\Controllers\Sales\SalesUpdateController;
 use App\Http\Controllers\Sales\StoreInvoiceReturnController;
@@ -129,4 +130,6 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 
     Route::get('/update-search-product-details', UpdateSearchProductDetails::class)
         ->name('update-search-product-details');
+
+    Route::get('/{sales}/edit-new', SalesNewEditController::class)->name('sales.edit-new');
 });

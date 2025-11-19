@@ -3,15 +3,9 @@
 namespace App\Http\Controllers\Sales;
 
 use App\Http\Controllers\Controller;
-use App\Models\Area;
-use App\Models\District;
-use App\Models\PacketSize;
 use App\Models\Product;
-use App\Models\ProductOrder;
-use App\Models\TaxRate;
-use App\Models\Warehouse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+
 use Illuminate\Support\Facades\Session;
 
 class UpdateSearchProductDetails extends Controller
@@ -28,7 +22,6 @@ class UpdateSearchProductDetails extends Controller
         $type = $request->type;
         $index = $request->index ?? null;
         $customer_price = $request->customer_price ?? null;
-
         // Handle customer price update separately
         if ($type == 4) {
             $products = Session::get('update_cart_product_list');
