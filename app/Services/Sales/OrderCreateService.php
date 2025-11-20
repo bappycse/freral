@@ -2,6 +2,7 @@
 
 namespace App\Services\Sales;
 
+use App\Constants\WareHouseType;
 use App\Models\{Common\StockHistory,
     ProductOrder,
     Product,
@@ -18,7 +19,7 @@ class OrderCreateService
 {
     public function create($request)
     {
-        $this->validateCart();
+        $this->validateCart($request);
 
         $customer = Customer::findOrFail($request->customer_id);
         $customerAddress = CustomerAddress::where('customer_id', $customer->id)->first();
@@ -37,11 +38,18 @@ class OrderCreateService
         Session::forget(['cart_product_list', 'order_warehouse_customer']);
     }
 
-    private function validateCart()
+    private function validateCart($request)
     {
         if (!Session::has('cart_product_list') || empty(Session::get('cart_product_list'))) {
             throw new \Exception('Please add at least one item!');
         }
+
+        if ($request->warehouse_id == WareHouseType::EURASIA_SUPPLIES_WHOLESALE) {
+            if (empty($request->reference_no)) {
+                throw new \Exception('Please add Reference No!');
+            }
+        }
+
     }
 
     private function prepareProducts($request)
