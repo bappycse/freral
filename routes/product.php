@@ -187,6 +187,4 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/product/all-details/{id}', ProductAllDetailsController::class)
         ->name('product.all_details');
 
-    Route::get('/product/search-product-details', SearchProductDetailsController::class)
-        ->name('product.search-product-details');
 });

@@ -73,6 +73,14 @@ class ProductOrder extends Model
     {
         return $this->belongsTo(Warehouse::class, 'warehouse_id');
     }
+
+    public function orderWarehouse()
+    {
+        return $this->belongsTo(Warehouse::class)->whereColumn(
+            'warehouses.id',
+            'product_orders.warehouse_id'
+        );
+    }
     public function area(): BelongsTo
     {
         return $this->belongsTo(Area::class, 'area_id');

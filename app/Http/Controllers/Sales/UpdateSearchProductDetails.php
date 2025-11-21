@@ -6,12 +6,27 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
+use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Session;
 
 class UpdateSearchProductDetails extends Controller
 {
     public function __invoke(Request $request)
     {
+        $userId = auth()->id();
+
+        $key = $this->productsKey($userId, $request->orderId ?? null);
+
+        $raw = Redis::hgetall($key);
+        $products = collect($raw)
+            ->map(function ($json) {
+                return json_decode($json, true);
+            })
+            ->values()
+            ->all();
+
+        dd($products, $request->all());
+
         $isReseller = $request->isReseller;
         $product_id = $request->id;
         $warehouse_id = $request->warehouse_id;
@@ -441,5 +456,15 @@ class UpdateSearchProductDetails extends Controller
             $msg = ['msg' => "Quantity not found!", 'data' => 0];
             return response()->json($msg);
         }
+    }
+
+    protected function productsKey(int $userId, $orderId = null): string
+    {
+        return "invoice:{$userId}" . ($orderId ? ":{$orderId}" : "");
+    }
+
+    protected function productField($productId): string
+    {
+        return "product_" . $productId;
     }
 }

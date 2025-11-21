@@ -66,6 +66,12 @@ class Product extends Model
     return $this->hasOne(ProductPrice::class);
   }
 
+    public function price()
+    {
+        return $this->hasOne(ProductPrice::class, 'product_id')
+            ->whereColumn('product_prices.warehouse_id', 'product_orders.warehouse_id');
+    }
+
   public function productColor(): BelongsTo
   {
     return $this->belongsTo(ProductColor::class, 'product_color_id');

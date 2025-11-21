@@ -7,6 +7,7 @@ use App\Jobs\UpdateRokomariStock;
 use App\Models\{Common\StockHistory, Product, ProductOrder, ProductPrice, ComboProduct, Coupon, CustomerPayment};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Session;
 
 class OrderUpdateService
@@ -15,6 +16,13 @@ class OrderUpdateService
     {
         $oldOrder = ProductOrder::findOrFail($id);
         $cProducts = Session::get('update_cart_product_list');
+        $userId = Auth::id();
+
+        Redis::hset("invoice:$userId", $oldOrder->id, json_encode($cProducts));
+        $products = Redis::hgetall("invoice:$userId");
+
+        $products = collect($products)->map(function ($p) { return json_decode($p, true); })->values()->toArray();
+        dd($products);
 
         if (empty($cProducts)) {
             Session::forget('update_cart_product_list');

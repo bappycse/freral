@@ -1,4 +1,3 @@
-@php use App\Models\Product; @endphp
 @extends('admin.layouts.master')
 @section('title')
     Edit Sale
@@ -8,7 +7,7 @@
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li class="active"> <a href="">Sales</a></li>
+                <li class="active"><a href="">Sales</a></li>
                 <li>Edit Sale</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span>
@@ -26,7 +25,7 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
-                    <form action="{{ route('admin.sales.update', $productOrder->id) }}" method="POST"
+                    <form action="{{ route('admin.sales.update', $order->id) }}" method="POST"
                           onSubmit="return checkValue()">
                         @csrf
                         @method('PUT')
@@ -36,7 +35,7 @@
                                     <div class="form-group">
                                         <label for="order_date">Date</label>
                                         <input type="date" name="order_date" readonly
-                                               value="{{ $productOrder->order_date }}" class="form-control input-tip"
+                                               value="{{ $order->order_date }}" class="form-control input-tip"
                                                id="order_date" data-bv-field="order_date"> @error('order_date')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -46,7 +45,7 @@
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
                                         <input type="text" name="reference_no" readonly
-                                               value="{{ $productOrder->reference_no }}" class="form-control input-tip"
+                                               value="{{ $order->reference_no }}" class="form-control input-tip"
                                                id="reference_no"> @error('reference_no')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -73,9 +72,10 @@
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
                                                         <input name="customer_id" id="customer_id" type="hidden"
-                                                               class="form-control" value="{{ $productOrder->customer_id }}">
+                                                               class="form-control"
+                                                               value="{{ $order->customer_id }}">
                                                         <input type="text" name="customer_name" class="form-control"
-                                                               value="{{ $productOrder->customer ? $productOrder->customer->name : $productOrder->name }}"
+                                                               value="{{ $order->customer ? $order->customer->name : $order->name }}"
                                                                readonly>
                                                         {{-- <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
@@ -89,7 +89,7 @@
                                                         <div class="input-group-addon no-print"
                                                              style="padding: 2px 7px; border-left: 0;">
                                                             <a href="#"
-                                                               onClick="customerView({{ $productOrder->customer_id }})"
+                                                               onClick="customerView({{ $order->customer_id }})"
                                                                class="external" data-toggle="modal"
                                                                data-target="#customerModalView" tabindex="-1"> <i
                                                                     class="fa fa-eye" id="addIcon"
@@ -107,9 +107,11 @@
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
                                                     <input name="warehouse_id" id="warehouse_id" type="hidden"
-                                                           class="form-control" value="{{ $productOrder->warehouse_id }}">
+                                                           class="form-control"
+                                                           value="{{ $order->warehouse_id }}">
                                                     <input type="text" class="form-control"
-                                                           value="{{ ucfirst($productOrder->warehouse->name) }}" readonly>
+                                                           value="{{ ucfirst($order->warehouse->name) }}"
+                                                           readonly>
 
                                                 </div>
                                             </div>
@@ -120,10 +122,12 @@
                                                 <select disabled name="web_id" id="web_id" required="required"
                                                         class="form-control pos-input-tip">
                                                     <option value="">Select Warehouse</option>
-                                                    <option {{ $productOrder->web_id == 1 ? 'selected' : '' }}
-                                                            value="1">Savers Hall</option>
-                                                    <option {{ $productOrder->web_id == 2 ? 'selected' : '' }}
-                                                            value="2">Eurasia Supplies</option>
+                                                    <option {{ $order->web_id == 1 ? 'selected' : '' }}
+                                                            value="1">Savers Hall
+                                                    </option>
+                                                    <option {{ $order->web_id == 2 ? 'selected' : '' }}
+                                                            value="2">Eurasia Supplies
+                                                    </option>
                                                 </select>
                                             </div>
 
@@ -135,12 +139,13 @@
                                         <div class="form-group" style="margin-bottom:0;">
                                             <div class="input-group wide-tip">
                                                 <div class="input-group-addon"
-                                                     style="padding-left: 10px; padding-right: 10px;"> <i
-                                                        class="fa fa-barcode addIcon fa-2x"></i> </div>
+                                                     style="padding-left: 10px; padding-right: 10px;"><i
+                                                        class="fa fa-barcode addIcon fa-2x"></i></div>
                                                 <input type="text" name="add_item" value=""
                                                        onclick="set_null();" id="add_item"
                                                        class="form-control ui-autocomplete-input input-lg"
-                                                       placeholder="Please add products to order list" autocomplete="on">
+                                                       placeholder="Please add products to order list"
+                                                       autocomplete="on">
                                                 <div class="input-group-addon"
                                                      style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
@@ -173,11 +178,11 @@
                                                     <th style="width: 100px">L.&nbsp;P.Price</th>
                                                     <th style="width: 100px">Unit&nbsp;Price</th>
                                                     <th>Sale Price</th>
-                                                    @if ($productOrder->reseller_id != null)
+                                                    @if ($order->reseller_id != null)
                                                         <th>Customer Price</th>
                                                     @endif
                                                     <th>Quantity</th>
-                                                    <th>Subtotal (<span class="currency">BDT</span>) </th>
+                                                    <th>Subtotal (<span class="currency">BDT</span>)</th>
                                                     <th style="width: 20px">Action</th>
                                                 </tr>
                                                 </thead>
@@ -192,173 +197,84 @@
                                                     $total_tax = 0;
 
                                                 @endphp
-                                                @if (Session::has('update_cart_product_list'))
                                                     @php
-                                                        $cart_quantity = 1;
-                                                        $totalItem = 0;
+                                                            $cart_quantity = 1;
+                                                            $totalItem = 0;
                                                     @endphp
 
-                                                    @foreach (Session::get('update_cart_product_list') as $key => $value)
-                                                        @php
-                                                            $totalItem += 1;
-                                                            $product_id = $value['product_id'];
-                                                            $warehouse_id = $value['warehouse_id'];
-                                                            $product_name = $value['name'];
-                                                            $product_sku = $value['sku'];
-
-                                                            $product_price = $value['price'];
-                                                            $product_customer_price =
-                                                                round($value['customer_price'] != 0
-                                                                    ? $value['customer_price']
-                                                                    : $value['sale_price']);
-                                                            $customer_totla_price =
-                                                                round($value['customer_total_amount'] ?? 0);
-                                                            $last_cost_price = $value['last_cost_price'] ?? 0;
-                                                            $sale_price = round($value['sale_price']);
-
-
-
-                                                            $cost_price = $value['cost_price'];
-                                                            $product_tax_rate = $value['tax_rate'];
-                                                            $quantity = $value['quantity'];
-                                                            $available_quantity = $value['available_quantity'];
-                                                            $sale_quantity = $value['sale_quantity'];
-
-                                                            // $discount = $value['unit_discount'] * $sale_quantity;
-                                                            // $tax_value = ceil(($value['price'] / 100) * $value['tax_rate'] * $value['sale_quantity']);
-                                                            $sub_total = round($sale_price * $quantity);
-
-                                                            if ($productOrder->reseller_id != null) {
-                                                                $wholesalePrice = Product::find($value['product_id'])->wholesale_price;
-                                                                //$sale_price = round($wholesalePrice);
-                                                                //$sub_total = round($sale_price * $quantity);
-                                                            }
-
-                                                            $s_total += round($sub_total);
-
-                                                            $pr += $value['sale_price'];
-                                                            $qty += $value['quantity'];
-                                                            // $disc += $discount;
-                                                            // $total_tax += $tax_value;
-                                                        @endphp
-                                                        {{-- <p>cost_price:{{ $cost_price }}</p> --}}
-                                                        @if ($quantity > 0)
+                                                    @foreach ($order->order_items as $key => $item)
+                                                        @if (true)
                                                             <tr>
-                                                                <th onClick="productDetails({{ $product_id }})"
+                                                                <th onClick="productDetails({{ $item->product_id }})"
                                                                     data-toggle="modal" data-target="#modalDetails">
-                                                                    {{ $product_sku }} - {{ $product_name }}
+                                                                   {{$item->product->sku}} - {{ $item->product->name }}
                                                                     <input type="hidden"
-                                                                           id="checkDuplicate_{{ $product_id }}"
-                                                                           value="{{ $product_id }}"
+                                                                           id="checkDuplicate_{{ $item->product_id }}"
+                                                                           value="{{ $item->product_id }}"
                                                                            name="product_id[]">
                                                                 </th>
 
                                                                 <th class="text-center">
-                                                                    {{ $last_cost_price }}
+                                                                    {{ $item->product->last_cost_price }}
                                                                 </th>
                                                                 <th class="text-center">
-                                                                    {{ $product_price }}
+                                                                    {{ $item->unit_price }}
                                                                     <input type="hidden" name="unit_price[]"
-                                                                           value="{{ $product_price }}">
+                                                                           value="{{ $item->unit_price }}">
                                                                 </th>
 
                                                                 <th>
                                                                     <input type="number"
-                                                                           id="net_price_{{ $product_id }}"
+                                                                           id="net_price_{{ $item->product_id }}"
                                                                            name="net_price[]"
-                                                                           value="{{ $sale_price }}"
-                                                                           onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
-                                                                           onchange="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
-                                                                           onblur="checkPrice({{ $product_id }},{{ $cost_price }}, {{ $sale_price }}, this.value,{{ $warehouse_id }})"
+                                                                           value="{{ $item->price }}"
+                                                                           onKeyup="salePriceCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
+                                                                           onchange="salePriceCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
+                                                                           onblur="checkPrice({{ $item->product_id }},{{ $item->cost_price }}, {{ $item->price }}, this.value,{{ $order->warehouse_id }})"
                                                                            class="form-control" style="width: 80px;">
                                                                 </th>
-                                                                @if ($productOrder->reseller_id != null)
+                                                                @if ($order->reseller_id != null)
                                                                     <th class="text-center">
                                                                         <input type="number"
                                                                                name="customer_price[{{ $key }}]"
-                                                                               id="customer_price_{{ $product_id }}"
-                                                                               value="{{ $product_customer_price }}"
+                                                                               id="customer_price_{{ $item->product_id }}"
+                                                                               value="{{ $item->customer_price }}"
                                                                                class="form-control" style="width:80px;"
-                                                                               onchange="updateCustomerPrice({{ $product_id }}, {{ $warehouse_id }}, this.value, {{ $key }})">
+                                                                               onchange="updateCustomerPrice({{ $item->product_id }}, {{ $order->warehouse_id }}, this.value, {{ $key }})">
                                                                     </th>
                                                                 @endif
-                                                                @php
-                                                                    $maxValue =
-                                                                        $sale_quantity + $available_quantity;
-                                                                @endphp
+
                                                                 <th>
                                                                     <input type="number" name="sale_quantity[]"
-                                                                           value="{{ $quantity }}" min="0"
-                                                                           max="{{ $maxValue }}"
-                                                                           onKeyup="maxiMumQuantityCheck({{ $product_id }},{{ $warehouse_id }})"
-                                                                           onChange="maxiMumQuantityCheck({{ $product_id }},{{ $warehouse_id }})"
-                                                                           id="quantity_{{ $product_id }}"
+                                                                           onKeyup="maxiMumQuantityCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
+                                                                           onChange="maxiMumQuantityCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
+                                                                           id="quantity_{{ $item->product_id }}"
                                                                            class="form-control">
-                                                                    @if ($productOrder->reseller_id == null || $productOrder->reseller_id == 0)
+                                                                    @if ($order->reseller_id == null || $order->reseller_id == 0)
                                                                         <input type="hidden" name="customer_price[]"
                                                                                value="0">
                                                                     @endif
                                                                 </th>
                                                                 <th class="text-right"
-                                                                    id="subTotal_{{ $product_id }}">
-                                                                    {{ $sub_total }}
+                                                                    id="subTotal_{{ $item->product_id }}">
+
                                                                     <input type="hidden" name="sub_total"
-                                                                           value="{{ $sub_total }}">
-                                                                    <input type="hidden"
-                                                                           name="customer_total_amount[]"
-                                                                           value="{{ $customer_totla_price }}">
+                                                                           >
+
                                                                 </th>
                                                                 <th style="text-align: center;">
                                                                     <i class="fa fa-trash-o"
                                                                        style="opacity:0.5; filter:alpha(opacity=50);"
-                                                                       onclick="removeRow({{ $product_id}})"></i>
+                                                                       onclick="removeRow({{ $item->product_id}})"></i>
                                                                 </th>
                                                             </tr>
                                                         @endif
                                                     @endforeach
-                                                @else
-                                                    @php
 
-                                                        $pr = 0;
-                                                        $offer_pr = 0;
-                                                        $qty = 0;
-                                                        $disc = 0;
-                                                        $s_total = 0;
-                                                        $total_tax = 0;
-                                                        $cart_quantity = 0;
-                                                    @endphp
-                                                @endif
 
                                                 </tbody>
 
-                                                <tfoot>
-                                                <tr id="tfoot" class="tfoot active">
-                                                    <th class="text-right">Total</th>
-                                                    <th class="text-center"></th>
-                                                    <th class="text-right"></th>
-                                                    <th class="text-right"></th>
-                                                    @if ($productOrder->reseller_id != null)
-                                                        <th class="text-right"></th>
-                                                    @endif
-                                                    <th class="">&nbsp;&nbsp;&nbsp;
-                                                        <strong id="total_sales_qty">{{ $qty }}</strong>
-                                                        <input type="hidden" name="quantity1" id="sales_total_qty"
-                                                               value="{{ $qty }}">
-                                                    </th>
-                                                    <th class="text-right">
-                                                        <strong id="total_sales_price"> {{ round($s_total) }}</strong>
-                                                        <input type="hidden" name="sub_total_amount"
-                                                               id="sub_total_amount" value="{{ $s_total }}">
-                                                    </th>
-                                                    <th class="text-center">
-                                                        <i class="fa fa-trash-o"
-                                                           style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                                                        <input type="hidden" id="cart_quantity"
-                                                               value="{{ $cart_quantity }}" name="cart_quantity">
-                                                    </th>
-                                                </tr>
 
-                                                </tfoot>
                                             </table>
                                         </div>
                                     </div>
@@ -371,12 +287,12 @@
                                             <option value="">No Tax</option>
                                             @foreach ($taxes as $tax)
                                                 <option value="{{ $tax->id }}"
-                                                    {{ $tax->id == $productOrder->tax_rate_id ? 'selected' : '' }}>
+                                                    {{ $tax->id == $order->tax_rate_id ? 'selected' : '' }}>
                                                     {{ $tax->rate }}</option>
                                             @endforeach
                                         </select>
                                         <input type="hidden" name="taxes_value" id="tax_value"
-                                               value="{{ $productOrder->taxes_value }}">
+                                               value="{{ $order->taxes_value }}">
 
                                         @error('taxes_id')
                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -388,7 +304,7 @@
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
                                         <input type="text" name="shipping_charge"
-                                               value="{{ $productOrder->shipping_charge }}"
+                                               value="{{ $order->shipping_charge }}"
                                                class="form-control input-tip set_null" id="shipping_charge"
                                                onKeyUp="calculateTaxShippingDiscount()">
 
@@ -398,7 +314,7 @@
                                     <div class="form-group">
                                         <label for="payment_term">Order Discount</label>
                                         <input type="text" name="order_discount" id="order_discount"
-                                               value="{{ $productOrder->order_discount }}" min="0"
+                                               value="{{ $order->order_discount }}" min="0"
                                                class="form-control set_null" onKeyUp="calculateTaxShippingDiscount()">
 
                                     </div>
@@ -406,17 +322,17 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="text" name="paid" value="{{ $productOrder->paid }}"
+                                        <input type="text" name="paid" value="{{ $order->paid }}"
                                                class="form-control" id="paid" onKeyup="paidAmount()" readonly>
                                     </div>
                                 </div>
                                 @php
                                     $dueAmount =
                                         $s_total +
-                                        $productOrder->taxes_value +
-                                        $productOrder->shipping_charge -
-                                        $productOrder->order_discount -
-                                        $productOrder->paid;
+                                        $order->taxes_value +
+                                        $order->shipping_charge -
+                                        $order->order_discount -
+                                        $order->paid;
                                 @endphp
                                 <div class="col-md-4">
                                     <div class="form-group">
@@ -431,9 +347,9 @@
                                         <label for="payment_status">Payment Status</label>
                                         <select name="payment_status" id="payment_status" class="form-control input-tip"
                                                 required>
-                                            @if ($productOrder->payment_status == 0)
+                                            @if ($order->payment_status == 0)
                                                 <option value="0">Due</option>
-                                            @elseif($productOrder->payment_status == 1)
+                                            @elseif($order->payment_status == 1)
                                                 <option value="1">Paid</option>
                                             @else
                                                 <option value="2">Partial</option>
@@ -447,16 +363,18 @@
                                         <label for="payment_term">Payment Term</label>
                                         <select name="payment_term" class="form-control input-tip select">
                                             <option value="Cash on Delivery"
-                                                {{ $productOrder->payment_term == 'Cash on Delivery' ? 'selected' : '' }}>
+                                                {{ $order->payment_term == 'Cash on Delivery' ? 'selected' : '' }}>
                                                 Cash on
-                                                Delivery</option>
+                                                Delivery
+                                            </option>
                                             <option value="Cash"
-                                                {{ $productOrder->payment_term == 'Cash' ? 'selected' : '' }}>Cash
+                                                {{ $order->payment_term == 'Cash' ? 'selected' : '' }}>Cash
                                             </option>
                                             <option value="Online Payment"
-                                                {{ $productOrder->payment_term == 'Online Payment' ? 'selected' : '' }}>
+                                                {{ $order->payment_term == 'Online Payment' ? 'selected' : '' }}>
                                                 Online
-                                                Payment</option>
+                                                Payment
+                                            </option>
                                         </select>
 
                                     </div>
@@ -465,37 +383,37 @@
                                     <div class="form-group">
                                         <label for="order_status">Sale Status</label>
 
-                                        <select name="order_status" id="order_status_{{ $productOrder->id }}"
-                                                onchange="changeOrderStatus({{ $productOrder->id }})"
+                                        <select name="order_status" id="order_status_{{ $order->id }}"
+                                                onchange="changeOrderStatus({{ $order->id }})"
                                                 class="form-control select">
-                                            @if ($productOrder->order_status == 0)
+                                            @if ($order->order_status == 0)
                                                 <option value="0">Cancel</option>
-                                            @elseif($productOrder->order_status == 6)
+                                            @elseif($order->order_status == 6)
                                                 <option value="6">Partial-Delivered</option>
-                                            @elseif($productOrder->order_status == 5)
+                                            @elseif($order->order_status == 5)
                                                 <option value="5">Delivered</option>
-                                            @elseif($productOrder->order_status == 4)
+                                            @elseif($order->order_status == 4)
                                                 <option value="4" selected>Shipped</option>
                                                 <option value="5">Delivered</option>
                                                 <option value="6">Partial-Delivered</option>
-                                            @elseif($productOrder->order_status == 3)
+                                            @elseif($order->order_status == 3)
                                                 <option value="2">Confirm</option>
                                                 <option value="3" selected>Hold</option>
                                                 <option value="4">Shipped</option>
                                                 <option value="5">Delivered</option>
                                                 <option value="6">Partial-Delivered</option>
                                                 <option value="0">Cancel</option>
-                                            @elseif($productOrder->order_status == 2)
+                                            @elseif($order->order_status == 2)
                                                 <option value="2" selected>Confirm</option>
                                                 <option value="3">Hold</option>
                                                 <option value="4">Shipped</option>
                                                 <option value="5">Delivered</option>
                                                 <option value="6">Partial-Delivered</option>
-                                            @elseif($productOrder->order_status == 1)
+                                            @elseif($order->order_status == 1)
                                                 <option value="1" selected>Pending</option>
                                                 <option value="2">Confirm</option>
                                                 <option value="3">Hold</option>
-                                                <option value="4">Shipped </option>
+                                                <option value="4">Shipped</option>
                                                 <option value="5">Delivered</option>
                                                 <option value="6">Partial-Delivered</option>
                                                 <option value="0">Cancel</option>
@@ -520,11 +438,12 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="reseller_package_price">Select Packet</label>
-                                        <select name="reseller_package_type" class="form-control input-tip" id="reseller_package_type_select">
+                                        <select name="reseller_package_type" class="form-control input-tip"
+                                                id="reseller_package_type_select">
                                             <option value="">==== Select One ====</option>
                                             @foreach ($packetSizes as $item)
                                                 <option value="{{ $item->id }}" data-price="{{ $item->price }}"
-                                                    {{ old('reseller_package_type', $productOrder->reseller_package_type) == $item->id ? 'selected' : '' }}>
+                                                    {{ old('reseller_package_type', $order->reseller_package_type) == $item->id ? 'selected' : '' }}>
                                                     {{ $item->name }}
                                                 </option>
                                             @endforeach
@@ -536,7 +455,9 @@
                                 <div class="col-sm-4" id="packet_price_wrapper" style="display: none ;">
                                     <div class="form-group">
                                         <label for="reseller_package_price">Packet Price</label>
-                                        <input type="text" id="reseller_package_price" name="reseller_package_price" class="form-control" placeholder="Selected Packet Price" value="{{old('reseller_package_price',$productOrder->reseller_package_price)}}" />
+                                        <input type="text" id="reseller_package_price" name="reseller_package_price"
+                                               class="form-control" placeholder="Selected Packet Price"
+                                               value="{{old('reseller_package_price',$order->reseller_package_price)}}"/>
                                     </div>
                                 </div>
 
@@ -570,8 +491,9 @@
                                             <div class="form-group">
                                                 <label for="sale_note">Sale Note</label>
                                                 <div>
-                                                    <textarea name="sale_note" cols="40" rows="10" class="form-control" id="sale_note" dir="ltr">
-                                                        {{ $productOrder->sale_note }}
+                                                    <textarea name="sale_note" cols="40" rows="10" class="form-control"
+                                                              id="sale_note" dir="ltr">
+                                                        {{ $order->sale_note }}
                                                     </textarea>
                                                 </div>
                                             </div>
@@ -580,7 +502,9 @@
                                             <div class="form-group">
                                                 <label for="staff_note">Staff Note</label>
                                                 <div>
-                                                    <textarea name="staff_note" cols="40" rows="10" class="form-control" id="staff_note" dir="ltr">{{ $productOrder->staff_note }}</textarea>
+                                                    <textarea name="staff_note" cols="40" rows="10" class="form-control"
+                                                              id="staff_note"
+                                                              dir="ltr">{{ $order->staff_note }}</textarea>
                                                 </div>
 
                                             </div>
@@ -619,19 +543,19 @@
                             </td>
                             <td>Order Discount
                                 <span class="totals_val pull-right"
-                                      id="tds">{{ $productOrder->order_discount }}</span>
+                                      id="tds">{{ $order->order_discount }}</span>
                             </td>
                             <td>Order Tax
                                 <span class="totals_val pull-right"
-                                      id="ttax2">{{ $productOrder->taxes_value }}</span>
+                                      id="ttax2">{{ $order->taxes_value }}</span>
                             </td>
                             <td>Shipping
                                 <span class="totals_val pull-right"
-                                      id="tship">{{ $productOrder->shipping_charge }}</span>
+                                      id="tship">{{ $order->shipping_charge }}</span>
                             </td>
                             <td>Grand Total
                                 <span class="totals_val pull-right"
-                                      id="gtotal">{{ $productOrder->grand_total }}</span>
+                                      id="gtotal">{{ $order->grand_total }}</span>
                             </td>
                         </tr>
                         </tbody>
@@ -653,7 +577,7 @@
                             <p>Please update the information below. The field labels marked with * are required input
                                 fields.</p>
                         </div>
-                        <form action="{{ route('admin.customers.update', $productOrder->customer_id) }}" method="POST"
+                        <form action="{{ route('admin.customers.update', $order->customer_id) }}" method="POST"
                               enctype="multipart/form-data">
                             @csrf
                             @method('PUT')
@@ -662,23 +586,23 @@
 
                                 <div class="md-form mb-4">
                                     <label for="company">Company</label>
-                                    <input type="text" id="company" value="{{ $productOrder->company }}"
+                                    <input type="text" id="company" value="{{ $order->company }}"
                                            name="company" class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="name">Name</label>
                                     <input type="text" name="name" id="name"
-                                           value="{{ $productOrder->name }}" class="form-control validate" required>
+                                           value="{{ $order->name }}" class="form-control validate" required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="email">Email Address</label>
                                     <input type="email" name="email" id="email"
-                                           value="{{ $productOrder->email }}" class="form-control validate">
+                                           value="{{ $order->email }}" class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="phone">Phone</label>
                                     <input type="text" name="phone" id="phone"
-                                           value="{{ $productOrder->phone }}" class="form-control validate" required>
+                                           value="{{ $order->phone }}" class="form-control validate" required>
                                 </div>
 
                             </div>
@@ -687,14 +611,14 @@
                                 <div class="md-form mb-4">
                                     <label for="address">Address</label>
                                     <input type="text" name="address" id="address"
-                                           value="{{ $productOrder->address }}" Class="form-control validate" required>
+                                           value="{{ $order->address }}" Class="form-control validate" required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="district_id">District</label>
                                     <select name="district_id" id="district_id" class="form-control tip"
                                             onChange="getCustomerArea()">
                                         @foreach ($districts as $item)
-                                            @if ($item->id == $productOrder->district_id)
+                                            @if ($item->id == $order->district_id)
                                                 <option selected value="{{ $item->id }}">{{ $item->district_name }}
                                                 </option>
                                             @else
@@ -708,7 +632,7 @@
                                     <span id="ar">
                                         <select class="form-control">
                                             @foreach ($orderDistrictAreas as $areas)
-                                                @if ($areas->id == $productOrder->area_id)
+                                                @if ($areas->id == $order->area_id)
                                                     <option selected value="{{ $areas->id }}">{{ $areas->name }}
                                                     </option>
                                                 @else
@@ -739,7 +663,7 @@
                     <div class="modal-content">
                         <span id="customer_details_content"></span>
                         <script type="text/javascript">
-                            $(document).ready(function() {
+                            $(document).ready(function () {
                                 $('.tip').tooltip();
                             });
                         </script>
@@ -760,11 +684,11 @@
         const searchProductUrl = "{{ route('admin.product.search_product') }}";
 
         function renderProductRow(product, reseller_id = null) {
-            const isResellerId = "{{ $productOrder->reseller_id ?? '' }}";
+            const isResellerId = "{{ $order->reseller_id ?? '' }}";
             const salePrice = isResellerId ? product.wholesale_price : product.sale_price;
-            const subTotal = isResellerId ? product.wholesale_price  : product.sub_total;
+            const subTotal = isResellerId ? product.wholesale_price : product.sub_total;
 
-            const customerPriceColumn =  isResellerId
+            const customerPriceColumn = isResellerId
                 ? `<th class="text-center">
             <input type="number" class="form-control" name="customer_price[]"
             id="customer_price_${product.id}" value="${product.customer_price}">
@@ -813,8 +737,8 @@
             $.ajax({
                 type: "GET",
                 url: removeProductUrl,
-                data: { product_id: id },
-                success: function(response) {
+                data: {product_id: id},
+                success: function (response) {
                     $(`#rowId_${id}`).remove();
 
                     if (!response || response.length === 0) {
@@ -827,7 +751,7 @@
 
                     rebuildCart(response);
                 },
-                error: function(xhr, status, error) {
+                error: function (xhr, status, error) {
                     console.error("Error removing product:", error);
                     alert("An error occurred while removing the product.");
                 }
@@ -839,7 +763,7 @@
             let total_qty = 0;
             let total_sales_price = 0;
 
-            $.each(cartItems, function(_, item) {
+            $.each(cartItems, function (_, item) {
                 if (!item.quantity) return;
 
                 const product = {
@@ -869,16 +793,16 @@
         $("#add_item").autocomplete({
             minLength: 2,
             autoFocus: true,
-            source: function(request, response) {
+            source: function (request, response) {
                 $.ajax({
                     type: "GET",
                     url: searchProductUrl, // your search route
-                    data: { term: request.term },
+                    data: {term: request.term},
                     dataType: "json",
                     success: response
                 });
             },
-            select: function(event, ui) {
+            select: function (event, ui) {
                 const product_id = ui.item.data;
 
                 // Clear the search bar immediately after selection
@@ -895,15 +819,25 @@
                 const warehouse_id = $('#warehouse_id').val();
                 const web_id = parseInt($('#web_id').val());
                 const customer_id = $('#customer_id').val();
-                const isReseller =  "{{ $productOrder->reseller_id }}";
+                const isReseller = "{{ $order->reseller_id }}";
+                const orderId = "{{ $order->id }}";
 
                 $.ajax({
                     type: "GET",
                     url: updateSearchProductUrl, // product details route
-                    data: { id: product_id, warehouse_id, web_id, sale_quantity: 1, customer_id, type: 1, isReseller: isReseller },
+                    data: {
+                        orderId: orderId,
+                        id: product_id,
+                        warehouse_id,
+                        web_id,
+                        sale_quantity: 1,
+                        customer_id,
+                        type: 1,
+                        isReseller: isReseller
+                    },
                     dataType: "json",
-                    success: function(response) {
-                        if (response.quantity <= 0){
+                    success: function (response) {
+                        if (response.quantity <= 0) {
                             alert("Product out of stock");
                             return;
                         }
@@ -936,12 +870,12 @@
 
                 return false;
             },
-            focus: function(event, ui) {
+            focus: function (event, ui) {
                 event.preventDefault();
             }
         });
 
-        $("#add_item").keypress(function(event) {
+        $("#add_item").keypress(function (event) {
             if (event.which === 13) {
                 event.preventDefault();
                 $(this).val('');
@@ -953,8 +887,12 @@
             const min = parseInt($("#quantity_" + id).attr('min'));
             let val = parseInt($("#quantity_" + id).val());
 
-            if (val > max) { val = max; alert('Maximum value is ' + max); }
-            else if (val < min) { val = min; }
+            if (val > max) {
+                val = max;
+                alert('Maximum value is ' + max);
+            } else if (val < min) {
+                val = min;
+            }
 
             $("#quantity_" + id).val(val);
 
@@ -964,9 +902,9 @@
                 $.ajax({
                     type: "get",
                     url: updateSearchProductUrl,
-                    data: { id, warehouse_id, sale_price, sale_quantity: val, type: 2 },
+                    data: {id, warehouse_id, sale_price, sale_quantity: val, type: 2},
                     dataType: 'json',
-                    success: function(result) {
+                    success: function (result) {
                         let price = sale_price;
                         const tiers = [result.tier_quantity_one, result.tier_quantity_two, result.tier_quantity_three];
                         const tier_prices = [result.tier_price_one, result.tier_price_two, result.tier_price_three];
@@ -997,9 +935,9 @@
                 $.ajax({
                     type: "get",
                     url: updateSearchProductUrl,
-                    data: { id, warehouse_id, sale_price, sale_quantity: quantity, type: 3 },
+                    data: {id, warehouse_id, sale_price, sale_quantity: quantity, type: 3},
                     dataType: 'json',
-                    success: function(result) {
+                    success: function (result) {
                         const total = sale_price * quantity;
                         const tax_value = Math.ceil((total / 100) * result.tax_rate);
                         $("#subTotal_" + id).html(total + tax_value);
@@ -1014,7 +952,7 @@
             $.ajax({
                 type: "GET",
                 url: "{{ route('admin.update_sales_get_total_amount_quantity') }}",
-                success: function(result) {
+                success: function (result) {
                     $("#total_sales_qty").html(result.sale_quantity);
                     $("#sales_total_qty").val(result.sale_quantity);
                     $("#discounts_amount").val(result.total_discount);
@@ -1059,7 +997,10 @@
             const total_amount = parseFloat($('#gtotal').html()) || 0;
             let total_due = total_amount - paid;
 
-            if (paid > total_amount) { alert('Paid Amount More Than Total Amount'); total_due = 0; }
+            if (paid > total_amount) {
+                alert('Paid Amount More Than Total Amount');
+                total_due = 0;
+            }
             $("#due").val(total_due);
 
             if (paid == 0) $("#payment_status").html('<option value="0">Due</option>');
