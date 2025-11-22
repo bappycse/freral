@@ -17,12 +17,12 @@ class OrderUpdateService
         $oldOrder = ProductOrder::findOrFail($id);
         $cProducts = Session::get('update_cart_product_list');
         $userId = Auth::id();
+        $key = $this->ordersKey($userId, $id ?? null);
 
-        Redis::hset("invoice:$userId", $oldOrder->id, json_encode($cProducts));
-        $products = Redis::hgetall("invoice:$userId");
+        //$products = Redis::hgetall("invoice:$userId");
 
-        $products = collect($products)->map(function ($p) { return json_decode($p, true); })->values()->toArray();
-        dd($products);
+        $items = Redis::hgetall($key);
+        dd($items);
 
         if (empty($cProducts)) {
             Session::forget('update_cart_product_list');
@@ -126,6 +126,11 @@ class OrderUpdateService
             Session::forget('update_cart_product_list');
             return ['status' => false, 'message' => $e->getMessage()];
         }
+    }
+
+    protected function ordersKey(int $userId, $orderId = null): string
+    {
+        return "invoice:{$userId}" . ($orderId ? ":{$orderId}" : "");
     }
 
     private function calculateCouponDiscount($order, $totalPrice)
