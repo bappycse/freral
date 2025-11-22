@@ -74,7 +74,7 @@ class SalesEditNewController extends Controller
 
 
 
-        return view('admin.pages.sales.edit-latest', compact(
+        return view('admin.pages.sales.edit-new', compact(
             'order', 'taxes', 'districts', 'orderDistrictAreas', 'packetSizes'
         ));
     }
