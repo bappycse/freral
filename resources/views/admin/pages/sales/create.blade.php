@@ -8,8 +8,6 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li class="active">Add Sales</li>
-                <li class="right_log hidden-xs"> Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021
-                        15:11 )</span> </li>
             </ul>
         </div>
     </div>
@@ -206,35 +204,6 @@
 
                                                 </div>
                                             </div>
-
-                                            {{-- <div class="col-md-4 form-group" id="show_web_option">
-
-                                                @if (Session::has('order_warehouse_customer'))
-                                                    @php
-                                                        $warehouse = Session::get('order_warehouse_customer');
-                                                        $warehouse_id = $warehouse['warehouse_id'];
-                                                        $web_id = $warehouse['web_id'];
-                                                    @endphp
-                                                    @if ($warehouse_id == 1)
-                                                        <label for="warehouse_id">Shop </label>
-
-                                                        <select name="web_id" id="web_id" required="required"
-                                                            class="form-control pos-input-tip">
-                                                            @if ($web_id == 1)
-                                                                <option value="1">
-                                                                    Savers Hall</option>
-                                                            @endif
-                                                            @if ($web_id == 2)
-                                                                <option value="2">
-                                                                    Eurasia Supplies</option>
-                                                            @endif
-
-
-                                                        </select>
-                                                    @endif
-                                                @else
-                                                @endif
-                                            </div> --}}
 
                                             <div class="col-md-4 form-group" id="show_web_option">
 
@@ -1724,6 +1693,13 @@
 
         function show_online_option() {
             var warehouse_id = $('#warehouse_id').val();
+            let referenceNo = $('#reference_no').val();
+            if (warehouse_id == 3) {
+                if(!(referenceNo)) {
+                    alert("Please enter a reference no");
+                    return false;
+                }
+            }
             var we_option_html = `<label for="warehouse_id">Warehouse *</label> <select name="web_id" id="web_id" required
                                                 class="form-control pos-input-tip">
                                                     <option value="">Select Warehouse</option>
