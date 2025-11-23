@@ -967,7 +967,6 @@
 
                     const paid = parseFloat($("#paid").val()) || 0;
                     $("#due").val(result.sale_amount - paid);
-
                     $("#total").html(result.sale_amount);
                     $("#gtotal").html(result.sale_amount);
                     calculateTaxShippingDiscount();
@@ -1019,7 +1018,6 @@
                 if (!confirmChange) {
                     document.getElementById('net_price_' + product_id).value = sale_price;
                     salePriceCheck(product_id, warehouse_id);
-
                 }
             }
         }
