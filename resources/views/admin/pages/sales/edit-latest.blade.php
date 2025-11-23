@@ -759,7 +759,7 @@
         const updateSearchProductUrl = "{{ route('admin.update_search_product_details') }}";
         const searchProductUrl = "{{ route('admin.product.search_product') }}";
 
-        function renderProductRow(product, reseller_id = null) {
+        function renderProductRow(product) {
             const isResellerId = "{{ $productOrder->reseller_id ?? '' }}";
             const salePrice = isResellerId ? product.wholesale_price : product.sale_price;
             const subTotal = isResellerId ? product.wholesale_price  : product.sub_total;

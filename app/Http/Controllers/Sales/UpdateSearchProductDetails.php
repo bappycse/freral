@@ -12,38 +12,48 @@ class UpdateSearchProductDetails extends Controller
 {
     public function __invoke(Request $request)
     {
-        $product = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-            ->where('products.id', $request->id)
-            ->where('product_prices.warehouse_id', $request->warehouse_id)
-            ->first();
+        $orderId = $request->input('orderId');
+        $productId = $request->input('id');
+        $warehouseId = $request->input('warehouse_id');
+        $webId = $request->input('web_id');
+        $isReseller = $request->input('isReseller');
 
-        if (!$product) {
-            return response()->json(['msg' => "Quantity not found!", 'data' => 0]);
+        $product = Product::with(['brand', 'productSize', 'productColor', 'productPrice' => function ($query) use ($warehouseId) {
+                                $query->where('warehouse_id', $warehouseId);
+                            }, ])->findOrFail($productId);
+
+        if ($product->productPrice->quantity <= 0) {
+            return response()->json([
+                'msg' => "Quantity not found!",
+                'quantity' => 0,
+            ]);
         }
 
-        $qty = $request->sale_quantity;
-        $webId = $request->web_id ?? 1;
-        $type = $request->type;
+       $unitPrice = $webId == 1 ?
+           $product->productPrice->price :
+           $product->productPrice->price_2;
+
+
 
         // 1. Calculate price
         $salePrice = UpdateProductService::calculateSalePrice(
             $product,
-            $qty,
-            $type,
+            $isReseller,
             $webId
         );
+
+        $unitDiscount = $unitPrice - $salePrice;
 
         // 2. Build item
         $item = UpdateProductService::buildCartItem(
             $product,
-            $qty,
+            $unitPrice,
             $salePrice,
-            $request->customer_id,
-            $webId
+            $unitDiscount
         );
 
         // 3. Save to cart session
-        UpdateProductService::saveToCart($item);
+        //UpdateProductService::saveToCart($item);
 
         return response()->json($item);
     }

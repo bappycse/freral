@@ -160,10 +160,10 @@
                                                    class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
-                                                        <th style="width: 50%">Product (Code - Name)</th>
+                                                        <th style="width: 45%">Product (Code - Name)</th>
                                                         <th style="width: 100px">L.&nbsp;P.Price</th>
                                                         <th style="width: 100px">Unit&nbsp;Price</th>
-                                                        <th>Sale Price</th>
+                                                        <th style="width: 150px">Sale Price</th>
                                                         @if ($order->reseller_id != null)
                                                             <th>Customer Price</th>
                                                         @endif
@@ -216,7 +216,7 @@
                                                                            onKeyup="salePriceCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
                                                                            onchange="salePriceCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
                                                                            onblur="checkPrice({{ $item->product_id }},{{ $item->cost_price }}, {{ $item->price }}, this.value,{{ $order->warehouse_id }})"
-                                                                           class="form-control" style="width: 80px;">
+                                                                           class="form-control" style="width: 100px;">
                                                                 </th>
                                                                 @if ($order->reseller_id != null)
                                                                     <th class="text-center">
@@ -224,7 +224,7 @@
                                                                                name="customer_price[{{ $key }}]"
                                                                                id="customer_price_{{ $item->product_id }}"
                                                                                value="{{ $item->customer_price }}"
-                                                                               class="form-control" style="width:80px;"
+                                                                               class="form-control" style="width:100px;"
                                                                                onchange="updateCustomerPrice({{ $item->product_id }}, {{ $order->warehouse_id }}, this.value, {{ $key }})">
                                                                     </th>
                                                                 @endif
@@ -235,7 +235,7 @@
                                                                            onKeyup="maxiMumQuantityCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
                                                                            onChange="maxiMumQuantityCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
                                                                            id="quantity_{{ $item->product_id }}"
-                                                                           class="form-control">
+                                                                           class="form-control" style="width:80px;">
                                                                     @if ($order->reseller_id == null || $order->reseller_id == 0)
                                                                         <input type="hidden" name="customer_price[]"
                                                                                value="0">
@@ -824,7 +824,6 @@
 
                 const warehouse_id = $('#warehouse_id').val();
                 const web_id = parseInt($('#web_id').val());
-                const customer_id = $('#customer_id').val();
                 const isReseller = "{{ $order->reseller_id }}";
                 const orderId = "{{ $order->id }}";
 
@@ -837,32 +836,27 @@
                         warehouse_id,
                         web_id,
                         sale_quantity: 1,
-                        customer_id,
-                        type: 1,
                         isReseller: isReseller
                     },
                     dataType: "json",
                     success: function (response) {
                         if (response.quantity <= 0) {
-                            alert("Product out of stock");
+                            alert("Product out of stock!");
                             return;
                         }
-
-                        const sale_price = response[`offer_price${web_id === 1 ? '' : '_2'}`];
-                        const unit_price = response[`price${web_id === 1 ? '' : '_2'}`];
 
                         const product = {
                             id: response.product_id,
                             sku: response.sku,
                             name: response.name,
                             last_cost_price: response.last_cost_price,
-                            unit_price: unit_price,
-                            sale_price: sale_price,
+                            unit_price: response.unit_price,
+                            sale_price: response.sale_price,
                             quantity: 1,
                             max_quantity: response.quantity,
                             warehouse_id: response.warehouse_id,
-                            sub_total: sale_price,
-                            wholesale_price: response.wholesale_price
+                            sub_total: response.sale_price,
+                            wholesale_price: response.sale_price
                         };
 
                         console.log(product);
