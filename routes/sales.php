@@ -130,7 +130,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
         ->name('sales.destroy');
 
     Route::get('/update-search-product-details-new', UpdateSearchProductDetails::class)
-        ->name('update-search-product-details');
+        ->name('update-search-product-details-new');
 
     Route::get('/{sales}/edit-new', SalesEditNewController::class)->name('sales.edit-new');
 });

@@ -60,7 +60,7 @@
                                 <div class="clearfix"></div>
                                 <div class="col-md-12">
                                     <div class="panel panel-warning">
-                                        <div class="panel-heading">Note: Warehouse & Customer not changeble</div>
+                                        <div class="panel-heading">Note: Warehouse & Customer not changeable</div>
                                         <div class="panel-body" style="padding: 5px;">
                                             <div class="col-md-4">
                                                 <div class="form-group">
@@ -690,49 +690,48 @@
 @endsection
 @push('scripts')
     <script>
-
         const removeProductUrl = "{{ route('admin.update_sales_cart_product_delete') }}";
-        const updateSearchProductUrl = "{{ route('admin.update-search-product-details') }}";
+        const updateSearchProductUrl = "{{ route('admin.update-search-product-details-new') }}";
         const searchProductUrl = "{{ route('admin.product.search_product') }}";
 
-        function renderProductRow(product, reseller_id = null) {
+        function renderProductRow(product) {
             const isResellerId = "{{ $order->reseller_id ?? '' }}";
             const salePrice = isResellerId ? product.wholesale_price : product.sale_price;
             const subTotal = isResellerId ? product.wholesale_price : product.sub_total;
 
             const customerPriceColumn = isResellerId
                 ? `<th class="text-center">
-            <input type="number" class="form-control" name="customer_price[]"
-            id="customer_price_${product.id}" value="${product.customer_price}">
-          </th>` : "";
+                <input type="number" class="form-control" name="customer_price[]"
+                id="customer_price_${product.id}" value="${product.customer_price}">
+              </th>` : "";
 
             return `
-        <tr id="rowId_${product.id}">
-            <th onClick="productDetails(${product.id})" data-toggle="modal" data-target="#modalDetails">
-                ${product.sku} - ${product.name}
-                <input type="hidden" name="checkDuplicate" id="checkDuplicate_${product.id}" value="${product.id}">
-            </th>
-            <td class="text-center">${product.last_cost_price}</td>
-            <th class="text-center">${product.unit_price}</th>
-            <th class="text-right">
-                <input type="number" id="net_price_${product.id}" name="net_price" class="form-control"
-                value="${salePrice}"
-                onKeyup="salePriceCheck(${product.id},${product.warehouse_id})"
-                onchange="salePriceCheck(${product.id},${product.warehouse_id})">
-            </th>
-            ${customerPriceColumn}
-            <th class="text-right">
-                <input type="number" name="sale_quantity" class="form-control"
-                id="quantity_${product.id}" value="${product.quantity}" min="1"
-                max="${product.max_quantity}"
-                onKeyup="maxiMumQuantityCheck(${product.id},${product.warehouse_id})"
-                onchange="maxiMumQuantityCheck(${product.id},${product.warehouse_id})">
-            </th>
-            <th class="text-right" id="subTotal_${product.id}">${subTotal}</th>
-            <th style="width: 30px; text-align: center;">
-                <i class="fa fa-trash-o text-danger" style="cursor:pointer;" onclick="removeRow(${product.id})"></i>
-            </th>
-        </tr>`;
+            <tr id="rowId_${product.id}">
+                <th onClick="productDetails(${product.id})" data-toggle="modal" data-target="#modalDetails">
+                    ${product.sku} - ${product.name}
+                    <input type="hidden" name="checkDuplicate" id="checkDuplicate_${product.id}" value="${product.id}">
+                </th>
+                <td class="text-center">${product.last_cost_price}</td>
+                <th class="text-center">${product.unit_price}</th>
+                <th class="text-right">
+                    <input type="number" id="net_price_${product.id}" name="net_price" class="form-control"
+                    value="${salePrice}"
+                    onKeyup="salePriceCheck(${product.id},${product.warehouse_id})"
+                    onchange="salePriceCheck(${product.id},${product.warehouse_id})">
+                </th>
+                ${customerPriceColumn}
+                <th class="text-right">
+                    <input type="number" name="sale_quantity" class="form-control"
+                    id="quantity_${product.id}" value="${product.quantity}" min="1"
+                    max="${product.max_quantity}"
+                    onKeyup="maxiMumQuantityCheck(${product.id},${product.warehouse_id})"
+                    onchange="maxiMumQuantityCheck(${product.id},${product.warehouse_id})">
+                </th>
+                <th class="text-right" id="subTotal_${product.id}">${subTotal}</th>
+                <th style="width: 30px; text-align: center;">
+                    <i class="fa fa-trash-o text-danger" style="cursor:pointer;" onclick="removeRow(${product.id})"></i>
+                </th>
+            </tr>`;
         }
 
         function addProductRow(product, reseller_id = null) {
@@ -760,7 +759,6 @@
                         calculateTaxShippingDiscount();
                         return;
                     }
-
                     rebuildCart(response);
                 },
                 error: function (xhr, status, error) {
@@ -816,18 +814,14 @@
             },
             select: function (event, ui) {
                 const product_id = ui.item.data;
-
-                // Clear the search bar immediately after selection
                 $("#add_item").val('');
 
-                // Prevent duplicates
                 if ($(`#quantity_${product_id}`).length) {
                     alert("This product is already in the cart");
                     $(this).val('');
                     return;
                 }
 
-                // Fetch product details and add to cart
                 const warehouse_id = $('#warehouse_id').val();
                 const web_id = parseInt($('#web_id').val());
                 const customer_id = $('#customer_id').val();
@@ -878,7 +872,6 @@
                         calculateTaxShippingDiscount();
                     }
                 });
-
 
                 return false;
             },
@@ -1029,7 +1022,6 @@
 
                 }
             }
-
         }
 
         function set_null() {
