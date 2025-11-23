@@ -62,8 +62,6 @@
                                     <div class="panel panel-warning">
                                         <div class="panel-heading">Note: Warehouse & Customer not changeble</div>
                                         <div class="panel-body" style="padding: 5px;">
-
-
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="">Customer </label>
@@ -88,7 +86,6 @@
                                                     @error('customer_id')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
-
                                                 </div>
                                             </div>
 
@@ -162,107 +159,132 @@
                                             <table id="slTable"
                                                    class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
-                                                <tr>
-                                                    <th style="width: 50%">Product (Code - Name)</th>
-                                                    <th style="width: 100px">L.&nbsp;P.Price</th>
-                                                    <th style="width: 100px">Unit&nbsp;Price</th>
-                                                    <th>Sale Price</th>
-                                                    @if ($order->reseller_id != null)
-                                                        <th>Customer Price</th>
-                                                    @endif
-                                                    <th>Quantity</th>
-                                                    <th>Subtotal (<span class="currency">BDT</span>)</th>
-                                                    <th style="width: 20px">Action</th>
-                                                </tr>
+                                                    <tr>
+                                                        <th style="width: 50%">Product (Code - Name)</th>
+                                                        <th style="width: 100px">L.&nbsp;P.Price</th>
+                                                        <th style="width: 100px">Unit&nbsp;Price</th>
+                                                        <th>Sale Price</th>
+                                                        @if ($order->reseller_id != null)
+                                                            <th>Customer Price</th>
+                                                        @endif
+                                                        <th>Quantity</th>
+                                                        <th>Subtotal (<span class="currency">BDT</span>)</th>
+                                                        <th style="width: 20px">Action</th>
+                                                    </tr>
                                                 </thead>
-
                                                 <tbody class="ui-sortable">
-                                                @php
+                                                    @php
 
-                                                    $pr = 0;
-                                                    $qty = 0;
-                                                    $disc = 0;
-                                                    $s_total = 0;
-                                                    $total_tax = 0;
+                                                        $pr = 0;
+                                                        $qty = 0;
+                                                        $disc = 0;
+                                                        $s_total = 0;
+                                                        $total_tax = 0;
 
-                                                @endphp
-                                                @php
-                                                    $cart_quantity = 1;
-                                                    $totalItem = 0;
-                                                @endphp
+                                                    @endphp
+                                                    @php
+                                                        $cart_quantity = 1;
+                                                        $totalItem = 0;
+                                                    @endphp
 
-                                                @foreach ($order->order_items as $key => $item)
-                                                    @if (true)
-                                                        <tr>
-                                                            <th onClick="productDetails({{ $item->product_id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{$item->product->sku}} - {{ $item->product->name }}
-                                                                <input type="hidden"
-                                                                       id="checkDuplicate_{{ $item->product_id }}"
-                                                                       value="{{ $item->product_id }}"
-                                                                       name="product_id[]">
-                                                            </th>
-
-                                                            <th class="text-center">
-                                                                {{ $item->product->last_cost_price }}
-                                                            </th>
-                                                            <th class="text-center">
-                                                                {{ $item->unit_price }}
-                                                                <input type="hidden" name="unit_price[]"
-                                                                       value="{{ $item->unit_price }}">
-                                                            </th>
-
-                                                            <th>
-                                                                <input type="number"
-                                                                       id="net_price_{{ $item->product_id }}"
-                                                                       name="net_price[]"
-                                                                       value="{{ $item->price }}"
-                                                                       onKeyup="salePriceCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
-                                                                       onchange="salePriceCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
-                                                                       onblur="checkPrice({{ $item->product_id }},{{ $item->cost_price }}, {{ $item->price }}, this.value,{{ $order->warehouse_id }})"
-                                                                       class="form-control" style="width: 80px;">
-                                                            </th>
-                                                            @if ($order->reseller_id != null)
-                                                                <th class="text-center">
-                                                                    <input type="number"
-                                                                           name="customer_price[{{ $key }}]"
-                                                                           id="customer_price_{{ $item->product_id }}"
-                                                                           value="{{ $item->customer_price }}"
-                                                                           class="form-control" style="width:80px;"
-                                                                           onchange="updateCustomerPrice({{ $item->product_id }}, {{ $order->warehouse_id }}, this.value, {{ $key }})">
+                                                    @foreach ($order->order_items as $key => $item)
+                                                        @if (true)
+                                                            <tr>
+                                                                <th onClick="productDetails({{ $item->product_id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{$item->product->sku}} - {{ $item->product->name }}
+                                                                    <input type="hidden"
+                                                                           id="checkDuplicate_{{ $item->product_id }}"
+                                                                           value="{{ $item->product_id }}"
+                                                                           name="product_id[]">
                                                                 </th>
-                                                            @endif
 
-                                                            <th>
-                                                                <input type="number" name="sale_quantity[]"
-                                                                       value="{{ $item->quantity }}" min="0"
-                                                                       onKeyup="maxiMumQuantityCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
-                                                                       onChange="maxiMumQuantityCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
-                                                                       id="quantity_{{ $item->product_id }}"
-                                                                       class="form-control">
-                                                                @if ($order->reseller_id == null || $order->reseller_id == 0)
-                                                                    <input type="hidden" name="customer_price[]"
-                                                                           value="0">
+                                                                <th class="text-center">
+                                                                    {{ $item->product->last_cost_price }}
+                                                                </th>
+                                                                <th class="text-center">
+                                                                    {{ $item->unit_price }}
+                                                                    <input type="hidden" name="unit_price[]"
+                                                                           value="{{ $item->unit_price }}">
+                                                                </th>
+
+                                                                <th>
+                                                                    <input type="number"
+                                                                           id="net_price_{{ $item->product_id }}"
+                                                                           name="net_price[]"
+                                                                           value="{{ $item->price }}"
+                                                                           onKeyup="salePriceCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
+                                                                           onchange="salePriceCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
+                                                                           onblur="checkPrice({{ $item->product_id }},{{ $item->cost_price }}, {{ $item->price }}, this.value,{{ $order->warehouse_id }})"
+                                                                           class="form-control" style="width: 80px;">
+                                                                </th>
+                                                                @if ($order->reseller_id != null)
+                                                                    <th class="text-center">
+                                                                        <input type="number"
+                                                                               name="customer_price[{{ $key }}]"
+                                                                               id="customer_price_{{ $item->product_id }}"
+                                                                               value="{{ $item->customer_price }}"
+                                                                               class="form-control" style="width:80px;"
+                                                                               onchange="updateCustomerPrice({{ $item->product_id }}, {{ $order->warehouse_id }}, this.value, {{ $key }})">
+                                                                    </th>
                                                                 @endif
-                                                            </th>
-                                                            <th class="text-right"
-                                                                id="subTotal_{{ $item->product_id }}">
-                                                                {{ $item->total_amount }}
-                                                                <input type="hidden" name="sub_total"
-                                                                       value="{{ $item->total_amount }}">
 
-                                                            </th>
-                                                            <th style="text-align: center;">
-                                                                <i class="fa fa-trash-o"
-                                                                   style="opacity:0.5; filter:alpha(opacity=50);"
-                                                                   onclick="removeRow({{ $item->product_id}})"></i>
-                                                            </th>
-                                                        </tr>
-                                                    @endif
-                                                @endforeach
+                                                                <th>
+                                                                    <input type="number" name="sale_quantity[]"
+                                                                           value="{{ $item->quantity }}" min="0"
+                                                                           onKeyup="maxiMumQuantityCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
+                                                                           onChange="maxiMumQuantityCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
+                                                                           id="quantity_{{ $item->product_id }}"
+                                                                           class="form-control">
+                                                                    @if ($order->reseller_id == null || $order->reseller_id == 0)
+                                                                        <input type="hidden" name="customer_price[]"
+                                                                               value="0">
+                                                                    @endif
+                                                                </th>
+                                                                <th class="text-right"
+                                                                    id="subTotal_{{ $item->product_id }}">
+                                                                    {{ $item->total_amount }}
+                                                                    <input type="hidden" name="sub_total"
+                                                                           value="{{ $item->total_amount }}">
 
+                                                                </th>
+                                                                <th style="text-align: center;">
+                                                                    <i class="fa fa-trash-o"
+                                                                       style="opacity:0.5; filter:alpha(opacity=50);"
+                                                                       onclick="removeRow({{ $item->product_id}})"></i>
+                                                                </th>
+                                                            </tr>
+                                                        @endif
+                                                    @endforeach
 
                                                 </tbody>
+                                                <tfoot>
+                                                    <tr id="tfoot" class="tfoot active">
+                                                        <th class="text-right">Total</th>
+                                                        <th class="text-center"></th>
+                                                        <th class="text-right"></th>
+                                                        <th class="text-right"></th>
+                                                        @if ($order->reseller_id != null)
+                                                            <th class="text-right"></th>
+                                                        @endif
+                                                        <th class="">&nbsp;&nbsp;&nbsp;
+                                                            <strong id="total_sales_qty">{{ $order->total_qty }}</strong>
+                                                            <input type="hidden" name="quantity1" id="sales_total_qty"
+                                                                   value="{{ $order->total_qty }}">
+                                                        </th>
+                                                        <th class="text-right">
+                                                            <strong id="total_sales_price"> {{ round($order->total_amount) }}</strong>
+                                                            <input type="hidden" name="sub_total_amount"
+                                                                   id="sub_total_amount" value="{{ $order->total_amount }}">
+                                                        </th>
+                                                        <th class="text-center">
+                                                            <i class="fa fa-trash-o"
+                                                               style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                                            <input type="hidden" id="cart_quantity"
+                                                                   value="{{ $cart_quantity }}" name="cart_quantity">
+                                                        </th>
+                                                    </tr>
+                                                </tfoot>
 
 
                                             </table>

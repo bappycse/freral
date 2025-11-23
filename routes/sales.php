@@ -129,7 +129,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
     Route::delete('/{sales}', SaleDeleteController::class)
         ->name('sales.destroy');
 
-    Route::get('/update-search-product-details', UpdateSearchProductDetails::class)
+    Route::get('/update-search-product-details-new', UpdateSearchProductDetails::class)
         ->name('update-search-product-details');
 
     Route::get('/{sales}/edit-new', SalesEditNewController::class)->name('sales.edit-new');

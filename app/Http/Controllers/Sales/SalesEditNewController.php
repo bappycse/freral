@@ -44,7 +44,7 @@ class SalesEditNewController extends Controller
 
         foreach ($order->order_items as $item) {
             $salesPrice = $item->product->productPrice->offer_price;
-            $subTotal = $salesPrice * $item->quantity;
+            $subTotal = round($salesPrice * $item->quantity);
             $customerPrice = round($item->customer_price) != 0
                     ? $item->customer_price
                     : $item->price;
@@ -69,6 +69,16 @@ class SalesEditNewController extends Controller
 
             Redis::hset($key, $item->product_id, json_encode($data));
         }
+
+        $totalQuantity = $order->order_items->sum('quantity');
+        $itemsWithSubtotal = $order->order_items->map(function ($item) {
+            $item->subtotal = $item->price * $item->quantity;
+            return $item;
+        });
+
+        $grandTotal = $itemsWithSubtotal->sum('subtotal');
+
+        //dd($totalQuantity, $grandTotal);
 
         $items = Redis::hgetall($key);
 

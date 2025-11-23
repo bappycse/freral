@@ -856,9 +856,6 @@
 
 @push('scripts')
     <script>
-
-
-
         $("#add_item").autocomplete({
 
             minLength: 5,
@@ -886,11 +883,6 @@
                     });
                 }
             },
-
-            // response: function(event, ui){
-            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
-            // },
-            //minLength: 2,
             autoFocus: true,
             open: function(event) {},
             close: function() {},
@@ -1082,7 +1074,6 @@
                         type: 1
                     },
                     success: function(response) {
-                        //console.log('response',response.last_sl);
                         $("#add_item").val('');
                         if (response.data == 0) {
                             alert(response.msg);
@@ -1093,25 +1084,17 @@
                                 var unit_price = response.price_2;
                                 var last_cost_price = response.last_cost_price;
                                 var offer_price = response.offer_price_2;
-                                var quantity = response.quantity;
-                                // var tax_rate = response.tax_rate;
-
                                 var offer_start_date = Date.parse(response.offer_start_date_2);
                                 var offer_end_date = Date.parse(response.offer_end_date_2);
 
                                 if (offer_price > 0 && offer_start_date <= Date.now() &&
                                     offer_end_date >= Date.now()) {
-                                    var discount = unit_price - offer_price;
                                     var sale_price = offer_price;
-                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                                     var sub_total = sale_price;
                                 } else {
                                     var sale_price = unit_price;
-                                    var discount = 0;
-                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                                     var sub_total = sale_price;
                                 }
-                                // console.log(response.id);
                                 var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
                                 if (ckdup) {
                                     var oldQty = $('#quantity_' + response.product_id + '').val();
@@ -1213,10 +1196,7 @@
 
                                     sales_get_total_amount_quantity();
                                 }
-
                             }
-
-
                         }
                         sales_get_total_amount_quantity();
                     },
@@ -1228,9 +1208,7 @@
             }
         });
 
-
         function removeRow(id) {
-            // console.log(id);
             var titems = parseInt(0);
             $.ajax({
                 type: "get",
@@ -1243,38 +1221,25 @@
                     var total_qty = 0;
                     var total_sales_price = 0;
                     if (response == 0) {
-                        // alert('ok');
                     } else {
-
-                        // console.log(response);
                         $.each(response, function(key, value) {
                             $('#cart_quantity').val(1);
                             var unit_price = value.unit_price;
                             var last_cost_price = value.last_cost_price;
                             var adminsaleing_price = value.adminsaleing_price;
                             var offer_price = value.offer_price;
-                            var quantity = value.quantity;
-                            var tax_rate = value.tax_rate;
-
                             var offer_start_date = Date.parse(value.offer_start_date);
                             var offer_end_date = Date.parse(value.offer_end_date);
                             if(adminsaleing_price	>0){
                                 var sale_price = adminsaleing_price;
-                                var discount = 0;
-                                var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                                 var sub_total = sale_price;
-                            }else if (offer_price > 0 && offer_start_date <= Date.now() && offer_end_date >= Date.now()) {
-                                var discount = unit_price - offer_price;
+                            } else if (offer_price > 0 && offer_start_date <= Date.now() && offer_end_date >= Date.now()) {
                                 var sale_price = offer_price;
-                                var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                                 var sub_total = sale_price;
                             } else {
                                 var sale_price = unit_price;
-                                var discount = 0;
-                                var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                                 var sub_total = sale_price;
                             }
-                            // console.log(value.id);
                             $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
                                 <td class="text-center">${key+1}</td>
                                 <td onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
@@ -1296,7 +1261,6 @@
                             var ntitems = titems + 1;
                             $('#titems').html(ntitems);
                             $('#titem').val(ntitems);
-                            // alert(value.sale_price);
                             total_qty = parseInt(total_qty) + parseInt(value.sale_quantity);
                             total_sales_price = parseInt(total_sales_price) + parseInt(value.price);
                         });
@@ -1312,7 +1276,6 @@
         }
 
         function maxMumQuentityCheck(id, warehouse_id) {
-
             var max = parseInt($("#quantity_" + id + "").attr('max'));
             var min = parseInt($("#quantity_" + id + "").attr('min'));
 
@@ -1325,9 +1288,7 @@
             }
             var quantity = $("#quantity_" + id + "").val();
             var sale_price = $("#net_price_" + id + "").val();
-            // alert(sale_price);
             setTimeout(() => {
-
                 $.ajax({
                     type: "get",
                     url: '{{ URL::route('admin.product.search_product_details') }}',
@@ -1339,15 +1300,9 @@
                         type: 2
                     },
                     success: function(result) {
-                        //alert('here');
                         var tier_quantity_three = result.tier_quantity_three;
                         var tier_quantity_two = result.tier_quantity_two;
                         var tier_quantity_one = result.tier_quantity_one;
-                        var tax_rate = result.tax_rate;
-
-                        var offer_start_date = Date.parse(result.offer_start_date);
-                        var offer_end_date = Date.parse(result.offer_end_date);
-
                         if (quantity >= tier_quantity_three && tier_quantity_three > 0) {
                             var sale_price = result.tier_price_three;
 
@@ -1358,23 +1313,13 @@
                             var sale_price = result.tier_price_one;
 
                         } else {
-                            // if (result.offer_price > 0 && offer_start_date <= Date.now() &&
-                            //     offer_end_date >= Date.now()) {
-                            //     var sale_price = result.offer_price;
-                            // } else {
-                            //     var sale_price = result.price;
-                            // }
                             var sale_price = $("#net_price_" + id + "").val();
 
                         }
-                        // alert(sale_price);
-
                         var unit_price = result.unit_price;
                         var discount_price = (quantity * unit_price) - (sale_price * quantity);
                         var total_product_price = sale_price * quantity;
-                        // var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
                         var sub_total = total_product_price;
-                        // alert(discount_price);
                         $("#net_price_" + id + "").val(sale_price);
                         $("#discount_" + id + "").html(discount_price);
                         $("#subTotal_" + id + "").html(sub_total);
@@ -1403,20 +1348,13 @@
                         type: 3
                     },
                     success: function(result) {
-                        var tax_rate = result.tax_rate;
-                        var cost_price = result.cost_price;
                         var unit_price = result.unit_price;
                         var discount_price = (quantity * unit_price) - (sale_price * quantity);
                         var total_product_price = sale_price * quantity;
-                        var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
                         var sub_total = total_product_price;
-                        // alert(discount_price);
-                        // $("#net_price_" + id + "").val(sale_price);
                         $("#discount_" + id + "").html(discount_price);
                         $("#subTotal_" + id + "").html(sub_total);
-                        // $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
                         sales_get_total_amount_quantity();
-                        // checkPrice(id, cost_price, sale_price, warehouse_id)
                     },
                     dataType: 'json',
                     maxResults: 10,
@@ -1437,20 +1375,8 @@
                     // alert(result.sale_quantity);
                     $("#total_sales_qty").html(result.sale_quantity);
                     $("#sales_total_qty").val(result.sale_quantity);
-                    // alert(result.sale_amount);
                     $("#total_sales_price").html(result.sale_amount);
                     $("#sub_total_amount").val(result.sale_amount);
-
-                    // $("#total_price").val(result.unit_price);
-                    // $("#total_price").html(result.unit_price);
-
-                    // $("#offer_pr").val(result.offer_price);
-                    // $("#offer_pr").html(result.offer_price);
-
-                    // $("#discounts_amount").val(result.discount);
-                    // $("#discounts").html(result.discount);
-
-                    // $("#paid").val(result.sale_amount);
                     $("#total").html(result.sale_amount);
                     $("#gtotal").html(result.sale_amount);
 
@@ -1494,7 +1420,6 @@
             }
         }
 
-
         function checkValue() {
             var cart_quantity = $('#cart_quantity').val();
             if (cart_quantity == 0) {
@@ -1511,10 +1436,6 @@
             var grand_total = (parseInt(sub_total_amount) + parseInt(shipping_charge) + parseInt(tax_value)) - parseInt(
                 order_discount);
             $("#gtotal").html(grand_total);
-            // $("#gtotal").html(sub_total_amount);
-            // console.log('shipping_charge ' + shipping_charge);
-            // console.log('order_discount ' + order_discount);
-
         }
 
         function calculateTaxShippingDiscount() {
@@ -1538,7 +1459,6 @@
             var order_discount = $("#order_discount").val();
             // console.log(order_discount);
             $("#tds").html(order_discount);
-
             grandTotal();
             paidAmount();
 
@@ -1567,7 +1487,6 @@
         function getCustomer() {
             var customerId = $("#customer_id").children("option:selected").val();
             $("#getCustomerId").val(customerId);
-            // alert(customerId);
             if (customerId == '' || customerId == null) {
                 alert('Select Any Customer');
             } else {
@@ -1579,17 +1498,15 @@
                     },
 
                 })
+                .done(function(data) {
 
-                    .done(function(data) {
+                    $("#UpdateCustomerFormModal").html(data.html);
+                    // console.log(data);
 
-                        $("#UpdateCustomerFormModal").html(data.html);
-                        // console.log(data);
-
-                    })
-                    .fail(function(jqXHR, ajaxOptions, thrownError) {
-                        alert("server not responding....");
-                    })
-
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
                 $.ajax({
                     url: '{{ URL::route('admin.customers.show', 'customerId') }}',
                     type: 'GET',
@@ -1599,16 +1516,15 @@
                     },
 
                 })
+                .done(function(data) {
 
-                    .done(function(data) {
+                    $("#customer_details_content").html(data.html);
+                    // console.log(data);
 
-                        $("#customer_details_content").html(data.html);
-                        // console.log(data);
-
-                    })
-                    .fail(function(jqXHR, ajaxOptions, thrownError) {
-                        alert("server not responding....");
-                    })
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
             }
         }
 
@@ -1641,7 +1557,6 @@
 
         function getAreaEdit() {
             var district_id = $('#edit_district_id').val();
-            // console.log(district_id_modal);
             $.ajax({
                 type: "get",
                 url: "{{ route('admin.people.getArea') }}",
@@ -1664,19 +1579,13 @@
                 }
             });
         }
-        // barcode scanner double enter preventDefault
-        // $(":input").keypress(function(event) {
-        //     if (event.which == '13') {
-        //         event.preventDefault();
-        //     }
-        // });
 
         function paid_null() {
             var paid_amount = $("#paid").val();
             if(paid_amount=='' || paid_amount==0){
                 document.getElementById("paid").value = "";
             }
-            
+
         }
 
         $("#email").keyup(function() {
@@ -1735,7 +1644,6 @@
         });
 
         function saveCustomer() {
-            // $('#saleCuatomerForm').submit();
             var name = $('#name').val();
             var email = $('#email').val();
             var phone = $('#phone').val();
@@ -1760,9 +1668,6 @@
                 },
                 dataType: "json",
                 success: function(response) {
-                    // console.log(response);
-                    // window.location.reload();
-                    // $("#cform")[0].reset();
                     $('#modalCustomerADD').modal('hide');
                     $('#customer_section').html('');
                     $('#replace_customer_section').html(response.html);
@@ -1780,7 +1685,6 @@
         }
 
         function updateCustomer() {
-            // $('#saleCuatomerForm').submit();
             var name = $('#edit_name').val();
             var email = $('#edit_email').val();
             var phone = $('#edit_phone').val();
@@ -1818,7 +1722,6 @@
             });
         }
 
-
         function show_online_option() {
             var warehouse_id = $('#warehouse_id').val();
             var we_option_html = `<label for="warehouse_id">Warehouse *</label> <select name="web_id" id="web_id" required
@@ -1833,20 +1736,6 @@
                 $('#show_web_option').html('');
             }
         }
-
-        // //checkPrice
-        // function checkPrice(product_id, cost_price, sale_price, warehouse_id) {
-        //     console.log('cost', cost_price);
-        //     if (cost_price > document.getElementById('net_price_' + product_id).value) {
-        //         let confirmChange = confirm('Sale price is less than the cost price. Do you want to proceed?');
-        //         if (!confirmChange) {
-        //             document.getElementById('net_price_' + product_id).value = sale_price;
-        //             salePriceCheck(product_id,warehouse_id);
-
-        //         }
-        //     }
-
-        // }
     </script>
     <script>
         //checkPrice
@@ -1857,13 +1746,9 @@
                 if (!confirmChange) {
                     document.getElementById('net_price_' + product_id).value = sale_price;
                     salePriceCheck(product_id,warehouse_id);
-
                 }
             }
-
         }
-
-
         $("#add_customer").autocomplete({
 
             minLength: 2,
@@ -1881,11 +1766,6 @@
                 });
 
             },
-
-            // response: function(event, ui){
-            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
-            // },
-            //minLength: 2,
             autoFocus: true,
             open: function(event) {},
             close: function() {},
@@ -1899,23 +1779,6 @@
                 var product_id = ui.item.data;
                 // console.log(product_id);
                 $("#customer_id").val(product_id);
-                // $.ajax({
-                //     type: "get",
-                //     url: '{{ URL::route('admin.report.report_by_product') }}',
-                //     data: {
-                //         product_id: product_id,
-                //     },
-                //     success: function(response) {
-                //         console.log(response.term);
-                //         // $("#add_item").val('');
-                //         $("#reportResult").html(response.html);
-
-                //     },
-                //     dataType: 'json',
-                //     maxResults: 10,
-                //     delay: 100
-                // });
-
             }
         });
     </script>
