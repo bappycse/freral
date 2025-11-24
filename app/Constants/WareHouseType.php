@@ -10,6 +10,8 @@ class WareHouseType
     public const DNCC_EURASIA = 4;
     public const EURASIA_SUPPLIES = 5;
     public const SH_DISTRIBUTION = 6;
+    public const SA_WEB = 1;
+    public const EU_WEB = 2;
 
 
     public static function values(): array
@@ -20,7 +22,9 @@ class WareHouseType
             self::EURASIA_SUPPLIES_WHOLESALE,
             self::DNCC_EURASIA,
             self::EURASIA_SUPPLIES,
-            self::SH_DISTRIBUTION
+            self::SH_DISTRIBUTION,
+            self::SA_WEB,
+            self::EU_WEB
         ];
     }
 }

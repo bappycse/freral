@@ -160,14 +160,15 @@
                                                    class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
+                                                        <th style="width: 25px">Sl</th>
                                                         <th style="width: 45%">Product (Code - Name)</th>
                                                         <th style="width: 100px">L.&nbsp;P.Price</th>
                                                         <th style="width: 100px">Unit&nbsp;Price</th>
-                                                        <th style="width: 150px">Sale Price</th>
+                                                        <th style="width: 120px">Sale Price</th>
                                                         @if ($order->reseller_id != null)
-                                                            <th>Customer Price</th>
+                                                            <th  style="width: 120px">Customer Price</th>
                                                         @endif
-                                                        <th>Quantity</th>
+                                                        <th style="width: 80px">Quantity</th>
                                                         <th>Subtotal (<span class="currency">BDT</span>)</th>
                                                         <th style="width: 20px">Action</th>
                                                     </tr>
@@ -185,11 +186,16 @@
                                                     @php
                                                         $cart_quantity = 1;
                                                         $totalItem = 0;
+                                                        $sl = 0;
                                                     @endphp
 
                                                     @foreach ($items as $key => $item)
+                                                        @php
+                                                            $sl++;
+                                                        @endphp
                                                         @if (true)
                                                             <tr>
+                                                                <th class="text-center"> {{ $sl }} </th>
                                                                 <th onClick="productDetails({{ $item['product_id'] }})"
                                                                     data-toggle="modal" data-target="#modalDetails">
                                                                     {{$item['sku']}} - {{ $item['name'] }}
@@ -216,7 +222,7 @@
                                                                            onKeyup="salePriceCheck({{ $item['product_id'] }},{{ $order->warehouse_id }})"
                                                                            onchange="salePriceCheck({{ $item['product_id'] }},{{ $order->warehouse_id }})"
                                                                            onblur="checkPrice({{ $item['product_id'] }},{{ $item['cost_price'] }}, {{ $item['sale_price'] }}, this.value,{{ $order->warehouse_id }})"
-                                                                           class="form-control" style="width: 100px;">
+                                                                           class="form-control" style="width: 120px;">
                                                                 </th>
                                                                 @if ($order->reseller_id != null)
                                                                     <th class="text-center">
@@ -224,7 +230,7 @@
                                                                                name="customer_price[{{ $key }}]"
                                                                                id="customer_price_{{ $item['product_id'] }}"
                                                                                value=""
-                                                                               class="form-control" style="width:100px;"
+                                                                               class="form-control" style="width:120px;"
                                                                                onchange="updateCustomerPrice({{ $item['product_id'] }}, {{ $order->warehouse_id }}, this.value, {{ $key }})">
                                                                     </th>
                                                                 @endif
@@ -261,6 +267,7 @@
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
                                                         <th class="text-right">Total</th>
+                                                        <th class="text-center"></th>
                                                         <th class="text-center"></th>
                                                         <th class="text-right"></th>
                                                         <th class="text-right"></th>
@@ -702,26 +709,27 @@
             const customerPriceColumn = isResellerId
                 ? `<th class="text-center">
                 <input type="number" class="form-control" name="customer_price[]"
-                id="customer_price_${product.id}" value="${product.customer_price}">
+                id="customer_price_${product.id}" value="${product.customer_price}" width="120px">
               </th>` : "";
 
             return `
             <tr id="rowId_${product.id}">
+                <th>New</th>
                 <th onClick="productDetails(${product.id})" data-toggle="modal" data-target="#modalDetails">
                     ${product.sku} - ${product.name}
                     <input type="hidden" name="checkDuplicate" id="checkDuplicate_${product.id}" value="${product.id}">
                 </th>
-                <td class="text-center">${product.last_cost_price}</td>
+                <th class="text-center">${product.last_cost_price}</th>
                 <th class="text-center">${product.unit_price}</th>
                 <th class="text-right">
-                    <input type="number" id="net_price_${product.id}" name="net_price" class="form-control"
+                    <input type="number" id="net_price_${product.id}" name="net_price" class="form-control" style="width: 120px"
                     value="${salePrice}"
                     onKeyup="salePriceCheck(${product.id},${product.warehouse_id})"
                     onchange="salePriceCheck(${product.id},${product.warehouse_id})">
                 </th>
                 ${customerPriceColumn}
                 <th class="text-right">
-                    <input type="number" name="sale_quantity" class="form-control"
+                    <input type="number" name="sale_quantity" class="form-control" style="width: 80px"
                     id="quantity_${product.id}" value="${product.quantity}" min="1"
                     max="${product.max_quantity}"
                     onKeyup="maxiMumQuantityCheck(${product.id},${product.warehouse_id})"
@@ -842,6 +850,11 @@
                     success: function (response) {
                         if (response.quantity <= 0) {
                             alert("Product out of stock!");
+                            return;
+                        }
+
+                        if (response.wholesale_price == 0 && isReseller != null) {
+                            alert("Please Wholesale price add this product");
                             return;
                         }
 

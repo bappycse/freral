@@ -2,9 +2,10 @@
 
 namespace App\Services\Sales;
 
+use App\Constants\WareHouseType;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redis;
-use Illuminate\Support\Facades\Session;
 
 class UpdateProductService
 {
@@ -16,8 +17,8 @@ class UpdateProductService
            return $product->wholesale_price;
         }
 
-        if ($product->productPrice->warehouse_id == 1 && $webId != null) {
-            if ($webId == 2) {
+        if ($product->productPrice->warehouse_id == WareHouseType::ONLINE_SALES && $webId != null) {
+            if ($webId == WareHouseType::EU_WEB) {
                 if ($product->productPrice->offer_price_2 > 0 &&
                     $today->between($product->productPrice->offer_start_date_2, $product->productPrice->offer_end_date_2)
                 ) {
@@ -34,7 +35,7 @@ class UpdateProductService
             }
         }
 
-        return $product->price;
+        return $product->productPrice->price;
     }
 
     public static function buildCartItem($product, $unitPrice, $salePrice, $unitDiscount)
@@ -48,6 +49,7 @@ class UpdateProductService
             "name"              => $product->name,
             "sku"               => $product->sku,
             "product_type"      => $product->product_type,
+            "wholesale_price"   => $product->wholesale_price,
             "cost_price"        => $product->cost_price,
             "last_cost_price"   => $product->last_cost_price ?? 0,
             "unit_price"        => $unitPrice,
@@ -63,6 +65,7 @@ class UpdateProductService
     {
         $userId = auth()->id();
         $key = $this->ordersKey($userId, $orderId ?? null);
+        Log::info('cart', [$item]);
         Redis::hset($key, $item['product_id'], json_encode($item));
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Sales;
 
+use App\Constants\WareHouseType;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Services\Sales\UpdateProductService;
@@ -23,7 +24,8 @@ class UpdateSearchProductDetails extends Controller
         $warehouseId = $request->input('warehouse_id');
         $webId = $request->input('web_id');
         $isReseller = $request->input('isReseller');
-        $warehouses = [2, 3, 4];
+
+        $warehouses = [WareHouseType::AZAN_WHOLESALE, WareHouseType::EURASIA_SUPPLIES_WHOLESALE, WareHouseType::EURASIA_SUPPLIES];
 
         $product = Product::with(['brand', 'productSize', 'productColor', 'productPrice' => function ($query) use ($warehouseId) {
                                 $query->where('warehouse_id', $warehouseId);
@@ -36,9 +38,16 @@ class UpdateSearchProductDetails extends Controller
             ]);
         }
 
+        if ($product->wholesale_price <= 0) {
+            return response()->json([
+                'msg' => "Please add wholesale price!",
+                'wholesale_price' => $product->wholesale_price,
+            ]);
+        }
+
        $unitPrice = $product->productPrice->price_2;
 
-       if (in_array($warehouseId, $warehouses) || $webId == 1 ) {
+       if (in_array($warehouseId, $warehouses) || $webId == WareHouseType::SA_WEB) {
            $unitPrice = $product->productPrice->price;
        }
 
@@ -58,7 +67,7 @@ class UpdateSearchProductDetails extends Controller
             $unitDiscount
         );
 
-        // 3. Save to cart session
+
         $this->updateProductService->saveToCart($orderId, $item);
 
         return response()->json($item);
