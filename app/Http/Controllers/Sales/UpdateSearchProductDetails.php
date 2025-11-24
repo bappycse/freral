@@ -10,13 +10,20 @@ use Illuminate\Http\Request;
 
 class UpdateSearchProductDetails extends Controller
 {
-    public function __invoke(Request $request)
+    /**
+     * @var UpdateProductService
+     */
+    private $updateProductService;
+
+    public function __invoke(Request $request, UpdateProductService $updateProductService)
     {
+        $this->updateProductService = $updateProductService;
         $orderId = $request->input('orderId');
         $productId = $request->input('id');
         $warehouseId = $request->input('warehouse_id');
         $webId = $request->input('web_id');
         $isReseller = $request->input('isReseller');
+        $warehouses = [2, 3, 4];
 
         $product = Product::with(['brand', 'productSize', 'productColor', 'productPrice' => function ($query) use ($warehouseId) {
                                 $query->where('warehouse_id', $warehouseId);
@@ -29,11 +36,11 @@ class UpdateSearchProductDetails extends Controller
             ]);
         }
 
-       $unitPrice = $webId == 1 ?
-           $product->productPrice->price :
-           $product->productPrice->price_2;
+       $unitPrice = $product->productPrice->price_2;
 
-
+       if (in_array($warehouseId, $warehouses) || $webId == 1 ) {
+           $unitPrice = $product->productPrice->price;
+       }
 
         // 1. Calculate price
         $salePrice = UpdateProductService::calculateSalePrice(
@@ -43,7 +50,6 @@ class UpdateSearchProductDetails extends Controller
         );
 
         $unitDiscount = $unitPrice - $salePrice;
-
         // 2. Build item
         $item = UpdateProductService::buildCartItem(
             $product,
@@ -53,7 +59,7 @@ class UpdateSearchProductDetails extends Controller
         );
 
         // 3. Save to cart session
-        //UpdateProductService::saveToCart($item);
+        $this->updateProductService->saveToCart($orderId, $item);
 
         return response()->json($item);
     }

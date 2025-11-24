@@ -59,7 +59,7 @@ class SalesEditNewController extends Controller
                 "sku" => $item->product_sku,
                 "product_type" => $item->product_type,
                 "cost_price" => $item->cost_price,
-                "price" => $item->price,
+                "unit_price" => $item->price,
                 "sale_price" => $salesPrice,
                 "customer_price" => $customerPrice,
                 "available_quantity" => $item->product->productPrice->quantity,
@@ -82,10 +82,13 @@ class SalesEditNewController extends Controller
 
         $items = Redis::hgetall($key);
 
+        foreach ($items as $k => $v) {
+            $items[$k] = json_decode($v, true);
+        }
 
 
         return view('admin.pages.sales.edit-new', compact(
-            'order', 'taxes', 'districts', 'orderDistrictAreas', 'packetSizes'
+            'order', 'items', 'taxes', 'districts', 'orderDistrictAreas', 'packetSizes'
         ));
     }
 

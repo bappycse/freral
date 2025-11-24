@@ -187,54 +187,54 @@
                                                         $totalItem = 0;
                                                     @endphp
 
-                                                    @foreach ($order->order_items as $key => $item)
+                                                    @foreach ($items as $key => $item)
                                                         @if (true)
                                                             <tr>
-                                                                <th onClick="productDetails({{ $item->product_id }})"
+                                                                <th onClick="productDetails({{ $item['product_id'] }})"
                                                                     data-toggle="modal" data-target="#modalDetails">
-                                                                    {{$item->product->sku}} - {{ $item->product->name }}
+                                                                    {{$item['sku']}} - {{ $item['name'] }}
                                                                     <input type="hidden"
-                                                                           id="checkDuplicate_{{ $item->product_id }}"
-                                                                           value="{{ $item->product_id }}"
+                                                                           id="checkDuplicate_{{ $item['product_id'] }}"
+                                                                           value="{{ $item['product_id'] }}"
                                                                            name="product_id[]">
                                                                 </th>
 
                                                                 <th class="text-center">
-                                                                    {{ $item->product->last_cost_price }}
+                                                                    {{ $item['unit_price'] }}
                                                                 </th>
                                                                 <th class="text-center">
-                                                                    {{ $item->unit_price }}
+                                                                    {{ $item['unit_price'] }}
                                                                     <input type="hidden" name="unit_price[]"
-                                                                           value="{{ $item->unit_price }}">
+                                                                           value="{{ $item['unit_price'] }}">
                                                                 </th>
 
                                                                 <th>
                                                                     <input type="number"
-                                                                           id="net_price_{{ $item->product_id }}"
+                                                                           id="net_price_{{ $item['product_id'] }}"
                                                                            name="net_price[]"
-                                                                           value="{{ $item->price }}"
-                                                                           onKeyup="salePriceCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
-                                                                           onchange="salePriceCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
-                                                                           onblur="checkPrice({{ $item->product_id }},{{ $item->cost_price }}, {{ $item->price }}, this.value,{{ $order->warehouse_id }})"
+                                                                           value="{{ $item['sale_price'] }}"
+                                                                           onKeyup="salePriceCheck({{ $item['product_id'] }},{{ $order->warehouse_id }})"
+                                                                           onchange="salePriceCheck({{ $item['product_id'] }},{{ $order->warehouse_id }})"
+                                                                           onblur="checkPrice({{ $item['product_id'] }},{{ $item['cost_price'] }}, {{ $item['sale_price'] }}, this.value,{{ $order->warehouse_id }})"
                                                                            class="form-control" style="width: 100px;">
                                                                 </th>
                                                                 @if ($order->reseller_id != null)
                                                                     <th class="text-center">
                                                                         <input type="number"
                                                                                name="customer_price[{{ $key }}]"
-                                                                               id="customer_price_{{ $item->product_id }}"
-                                                                               value="{{ $item->customer_price }}"
+                                                                               id="customer_price_{{ $item['product_id'] }}"
+                                                                               value=""
                                                                                class="form-control" style="width:100px;"
-                                                                               onchange="updateCustomerPrice({{ $item->product_id }}, {{ $order->warehouse_id }}, this.value, {{ $key }})">
+                                                                               onchange="updateCustomerPrice({{ $item['product_id'] }}, {{ $order->warehouse_id }}, this.value, {{ $key }})">
                                                                     </th>
                                                                 @endif
 
                                                                 <th>
                                                                     <input type="number" name="sale_quantity[]"
-                                                                           value="{{ $item->quantity }}" min="0"
-                                                                           onKeyup="maxiMumQuantityCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
-                                                                           onChange="maxiMumQuantityCheck({{ $item->product_id }},{{ $order->warehouse_id }})"
-                                                                           id="quantity_{{ $item->product_id }}"
+                                                                           value="{{ $item['quantity'] }}" min="0"
+                                                                           onKeyup="maxiMumQuantityCheck({{ $item['product_id'] }},{{ $order->warehouse_id }})"
+                                                                           onChange="maxiMumQuantityCheck({{ $item['product_id'] }},{{ $order->warehouse_id }})"
+                                                                           id="quantity_{{ $item['product_id'] }}"
                                                                            class="form-control" style="width:80px;">
                                                                     @if ($order->reseller_id == null || $order->reseller_id == 0)
                                                                         <input type="hidden" name="customer_price[]"
@@ -242,16 +242,16 @@
                                                                     @endif
                                                                 </th>
                                                                 <th class="text-right"
-                                                                    id="subTotal_{{ $item->product_id }}">
-                                                                    {{ $item->total_amount }}
+                                                                    id="subTotal_{{ $item['product_id'] }}">
+                                                                    {{ $item['sub_total'] }}
                                                                     <input type="hidden" name="sub_total"
-                                                                           value="{{ $item->total_amount }}">
+                                                                           value="{{ $item['sub_total'] }}">
 
                                                                 </th>
                                                                 <th style="text-align: center;">
                                                                     <i class="fa fa-trash-o"
                                                                        style="opacity:0.5; filter:alpha(opacity=50);"
-                                                                       onclick="removeRow({{ $item->product_id}})"></i>
+                                                                       onclick="removeRow({{ $item['product_id']}})"></i>
                                                                 </th>
                                                             </tr>
                                                         @endif
@@ -456,7 +456,7 @@
                                             @foreach ($packetSizes as $item)
                                                 <option value="{{ $item->id }}" data-price="{{ $item->price }}"
                                                     {{ old('reseller_package_type', $order->reseller_package_type) == $item->id ? 'selected' : '' }}>
-                                                    {{ $item->name }}
+                                                    {{ $item['name'] }}
                                                 </option>
                                             @endforeach
                                         </select>

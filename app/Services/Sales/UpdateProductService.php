@@ -3,6 +3,7 @@
 namespace App\Services\Sales;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Session;
 
 class UpdateProductService
@@ -54,30 +55,19 @@ class UpdateProductService
             "unit_discount"     => $unitDiscount,
             "available_quantity" => $product->productPrice->quantity,
             "quantity"          => 1,
+            'sub_total'         => $salePrice,
         ];
     }
 
-    public static function saveToCart($item)
+    public function saveToCart($orderId, $item)
     {
-        $cart = Session::get('update_cart_product_list', []);
+        $userId = auth()->id();
+        $key = $this->ordersKey($userId, $orderId ?? null);
+        Redis::hset($key, $item['product_id'], json_encode($item));
+    }
 
-        // If same product+warehouse exists → update quantity only
-        foreach ($cart as &$c) {
-            if ($c['product_id'] == $item['product_id'] &&
-                $c['warehouse_id'] == $item['warehouse_id']
-            ) {
-                $c['quantity'] = $item['quantity'];
-                $c['sale_price'] = $item['sale_price'];
-                $c['customer_price'] = $item['customer_price'];
-                $c['customer_total_amount'] = $item['customer_price'] * $item['quantity'];
-
-                //Session::put('update_cart_product_list', $cart);
-                return;
-            }
-        }
-
-        // New item
-        $cart[] = $item;
-        //Session::put('update_cart_product_list', $cart);
+    public function ordersKey(int $userId, $orderId = null): string
+    {
+        return "invoice:{$userId}" . ($orderId ? ":{$orderId}" : "");
     }
 }
