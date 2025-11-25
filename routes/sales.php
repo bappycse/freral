@@ -12,6 +12,8 @@ use App\Http\Controllers\Sales\SalesNewEditController;
 use App\Http\Controllers\Sales\SalesStoreController;
 use App\Http\Controllers\Sales\SalesUpdateController;
 use App\Http\Controllers\Sales\StoreInvoiceReturnController;
+use App\Http\Controllers\Sales\UpdatedSalesTotalCalculation;
+use App\Http\Controllers\Sales\UpdateSalePrice;
 use App\Http\Controllers\Sales\UpdateSearchProductDetails;
 use Illuminate\Support\Facades\Route;
 
@@ -85,6 +87,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
         ->name('sales_get_total_amount_quantity');
     Route::get('/update-sales-get-total-amount-quantity', [SaleController::class, 'update_sales_get_total_amount_quantity'])
         ->name('update_sales_get_total_amount_quantity');
+
     Route::get('/sales-cart-product-delete', [SaleController::class, 'sales_cart_product_delete'])
         ->name('sales_cart_product_delete');
     Route::get('/update-sales-cart-product-delete', [SaleController::class, 'update_sales_cart_product_delete'])
@@ -132,5 +135,11 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
     Route::get('/update-search-product-details-new', UpdateSearchProductDetails::class)
         ->name('update-search-product-details-new');
 
+    Route::get('/update-sale-price', UpdateSalePrice::class)
+        ->name('update-sale-price');
+
     Route::get('/{sales}/edit-new', SalesEditNewController::class)->name('sales.edit-new');
+
+    Route::get('/update-sales-total-amount-quantity', UpdatedSalesTotalCalculation::class)
+        ->name('update-sales-total-amount-quantity');
 });

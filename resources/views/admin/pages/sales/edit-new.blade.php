@@ -175,7 +175,6 @@
                                                 </thead>
                                                 <tbody class="ui-sortable">
                                                     @php
-
                                                         $pr = 0;
                                                         $qty = 0;
                                                         $disc = 0;
@@ -699,6 +698,7 @@
     <script>
         const removeProductUrl = "{{ route('admin.update_sales_cart_product_delete') }}";
         const updateSearchProductUrl = "{{ route('admin.update-search-product-details-new') }}";
+        const updateSalePrice = "{{ route('admin.update-sale-price') }}";
         const searchProductUrl = "{{ route('admin.product.search_product') }}";
 
         function renderProductRow(product) {
@@ -804,7 +804,7 @@
 
             $("#total_sales_qty").html(total_qty);
             $("#total_sales_price").html(total_sales_price);
-            updateSalesGetTotalAmountQuantity();
+            updateSalesTotalAmountQuantity();
             calculateTaxShippingDiscount();
         }
 
@@ -872,11 +872,9 @@
                             wholesale_price: response.sale_price
                         };
 
-                        console.log(product);
-
                         addProductRow(product);
-                        updateSalesGetTotalAmountQuantity();
-                        calculateTaxShippingDiscount();
+                        updateSalesTotalAmountQuantity(response.invoice_amounts);
+                        //calculateTaxShippingDiscount();
                     }
                 });
 
@@ -932,38 +930,53 @@
                         $("#net_price_" + id).val(price);
                         $("#subTotal_" + id).html(sub_total);
 
-                        updateSalesGetTotalAmountQuantity();
+                        updateSalesTotalAmountQuantity();
                         calculateTaxShippingDiscount();
                     }
                 });
             }, 1000);
         }
 
-        function salePriceCheck(id, warehouse_id) {
-            const quantity = $("#quantity_" + id).val();
-            const sale_price = $("#net_price_" + id).val();
-
+        function salePriceCheck(orderId, productId) {
             setTimeout(() => {
                 $.ajax({
                     type: "get",
-                    url: updateSearchProductUrl,
-                    data: {id, warehouse_id, sale_price, sale_quantity: quantity, type: 3},
+                    url: updateSalePrice,
+                    data: { orderId, productId},
                     dataType: 'json',
                     success: function (result) {
                         const total = sale_price * quantity;
                         const tax_value = Math.ceil((total / 100) * result.tax_rate);
                         $("#subTotal_" + id).html(total + tax_value);
-                        updateSalesGetTotalAmountQuantity();
+                        updateSalesTotalAmountQuantity();
                         calculateTaxShippingDiscount();
                     }
                 });
             }, 2000);
         }
 
-        function updateSalesGetTotalAmountQuantity() {
-            $.ajax({
+        function updateSalesTotalAmountQuantity(invoiceAmounts) {
+            console.log('amounts', invoiceAmounts);
+            alert(invoiceAmounts.quantity);
+            alert(invoiceAmounts.grandTotal);
+
+            $("#total_sales_qty").html(invoiceAmounts.quantity);
+            $("#sub_total_amount").val(invoiceAmounts.subTotal);
+            $("#total_sales_price").html(invoiceAmounts.subTotal);
+            /*$("#sales_total_qty").val(result.sale_quantity);
+            $("#discounts_amount").val(result.total_discount);
+            $("#discounts").html(result.total_discount);
+            $("#total_sales_price").html(result.sale_amount);*/
+
+            /*const paid = parseFloat($("#paid").val()) || 0;
+            $("#due").val(result.sale_amount - paid);
+            $("#total").html(result.sale_amount);
+            $("#gtotal").html(result.sale_amount);*/
+
+
+            /*$.ajax({
                 type: "GET",
-                url: "{{ route('admin.update_sales_get_total_amount_quantity') }}",
+                url: "{{ route('admin.update-sales-total-amount-quantity') }}",
                 success: function (result) {
                     $("#total_sales_qty").html(result.sale_quantity);
                     $("#sales_total_qty").val(result.sale_quantity);
@@ -978,7 +991,7 @@
                     $("#gtotal").html(result.sale_amount);
                     calculateTaxShippingDiscount();
                 }
-            });
+            });*/
         }
 
         function calculateTaxShippingDiscount() {

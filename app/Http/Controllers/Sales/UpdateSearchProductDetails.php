@@ -61,12 +61,12 @@ class UpdateSearchProductDetails extends Controller
         $unitDiscount = $unitPrice - $salePrice;
         // 2. Build item
         $item = UpdateProductService::buildCartItem(
+            $orderId,
             $product,
             $unitPrice,
             $salePrice,
             $unitDiscount
         );
-
 
         $this->updateProductService->saveToCart($orderId, $item);
 

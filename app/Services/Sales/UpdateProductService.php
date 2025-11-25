@@ -3,6 +3,7 @@
 namespace App\Services\Sales;
 
 use App\Constants\WareHouseType;
+use App\Models\ProductOrder;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redis;
@@ -38,8 +39,16 @@ class UpdateProductService
         return $product->productPrice->price;
     }
 
-    public static function buildCartItem($product, $unitPrice, $salePrice, $unitDiscount)
+    public static function buildCartItem($orderId, $product, $unitPrice, $salePrice, $unitDiscount)
     {
+        $order = ProductOrder::findOrFail($orderId);
+
+        $invoiceAmounts = [
+            'subTotal' => $order->total_amount + $salePrice,
+            'quantity' => $order->total_qty + 1,
+            'grandTotal' => $order->grand_total + $salePrice,
+        ];
+
         return [
             "product_id"        => $product->id,
             "warehouse_id"      => $product->productPrice->warehouse_id,
@@ -58,6 +67,7 @@ class UpdateProductService
             "available_quantity" => $product->productPrice->quantity,
             "quantity"          => 1,
             'sub_total'         => $salePrice,
+            'invoice_amounts'   => $invoiceAmounts,
         ];
     }
 
@@ -65,11 +75,17 @@ class UpdateProductService
     {
         $userId = auth()->id();
         $key = $this->ordersKey($userId, $orderId ?? null);
-        Log::info('cart', [$item]);
+
+        //$old = Redis::hgetall($key);
+
         Redis::hset($key, $item['product_id'], json_encode($item));
+
+        //$new = Redis::hgetall($key);
+
+        //dd($old, $new);
     }
 
-    public function ordersKey(int $userId, $orderId = null): string
+    protected function ordersKey(int $userId, $orderId = null): string
     {
         return "invoice:{$userId}" . ($orderId ? ":{$orderId}" : "");
     }

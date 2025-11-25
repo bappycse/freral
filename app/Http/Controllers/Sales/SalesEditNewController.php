@@ -45,8 +45,9 @@ class SalesEditNewController extends Controller
         $key = $this->ordersKey($userId, $orderId ?? null);
         //Cache::forget($key);
         //dd(Redis::hgetall($key));
+
         if (count(Redis::hgetall($key)) > 0) {
-            $c = Redis::hgetall($key);
+            $items = Redis::hgetall($key);
         } else {
             foreach ($order->order_items as $item) {
                 $salesPrice = $item->price;
@@ -73,26 +74,29 @@ class SalesEditNewController extends Controller
                     "sub_total" => $subTotal,
                 ];
 
-                Log::info('Edit', [$data]);
-
                 Redis::hset($key, $item->product_id, json_encode($data));
             }
-
-            $totalQuantity = $order->order_items->sum('quantity');
-            $itemsWithSubtotal = $order->order_items->map(function ($item) {
-                $item->subtotal = $item->price * $item->quantity;
-                return $item;
-            });
         }
+
+        $invoiceAmounts = [
+            'subTotal' => 0,
+            'quantity' => 0,
+            'grandTotal' => 0,
+        ];
 
         $items = Redis::hgetall($key);
 
         foreach ($items as $k => $v) {
             $items[$k] = json_decode($v, true);
+            $invoiceAmounts['quantity'] += $items[$k]['quantity'];
+            $invoiceAmounts['subTotal'] += $items[$k]['sub_total'];
+            $invoiceAmounts['grandTotal'] = $invoiceAmounts['subTotal'];
         }
 
+        $invoiceAmounts = $this->calculateInvoiceAmount($order, $invoiceAmounts);
+
         return view('admin.pages.sales.edit-new', compact(
-            'order', 'items', 'taxes', 'districts', 'orderDistrictAreas', 'packetSizes'
+            'order', 'items', 'taxes', 'districts', 'orderDistrictAreas', 'packetSizes', 'invoiceAmounts'
         ));
     }
 
@@ -104,5 +108,17 @@ class SalesEditNewController extends Controller
     protected function productField($productId): string
     {
         return "product_" . $productId;
+    }
+
+    protected function calculateInvoiceAmount($order, $invoiceAmounts): array
+    {
+        $invoiceAmounts['due'] = $order->due;
+
+        if (($order->shipping_charge > 0 && $order->shipping_charge != null) || ( $order->order_discount > 0 || $order->order_discount != null) ){
+            $invoiceAmounts['grandTotal'] += $order->shipping_charge;
+            $invoiceAmounts['grandTotal'] -= $order->order_discount;
+            $invoiceAmounts['due'] = $invoiceAmounts['grandTotal'] - $order->paid;
+        }
+        return $invoiceAmounts;
     }
 }
