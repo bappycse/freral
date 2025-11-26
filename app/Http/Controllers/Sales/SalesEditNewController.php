@@ -46,6 +46,7 @@ class SalesEditNewController extends Controller
         $items = $this->loadOrBuildInvoiceItems($key, $order);
 
 
+
         $invoiceAmounts = $this->calculateBasicTotals($items);
         $invoiceAmounts = $this->calculateInvoiceAmount($order, $invoiceAmounts);
 
@@ -136,9 +137,7 @@ class SalesEditNewController extends Controller
 
         $invoiceAmounts = Redis::hgetall($key);;
 
-
-        dd($invoiceAmounts);
-        if (!$cached) {
+        if (!$invoiceAmounts) {
             $amounts['due'] = $order->due;
 
             $hasShipping = $order->shipping_charge > 0 && $order->shipping_charge !== null;
@@ -163,7 +162,7 @@ class SalesEditNewController extends Controller
         //dd(json_decode($cached, true));
 
         // decode the string
-        return json_decode($cached, true);
+        return json_decode($invoiceAmounts, true);
     }
 
     protected function ordersKey(int $userId, $orderId = null): string
