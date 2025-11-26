@@ -945,7 +945,7 @@
                 data: {
                     orderId: orderId,
                     productId: productId,
-                    sale_price: salePrice
+                    salePrice: salePrice
                 },
                 dataType: 'json',
                 success: function (result) {

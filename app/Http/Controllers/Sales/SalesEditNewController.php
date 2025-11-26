@@ -157,11 +157,6 @@ class SalesEditNewController extends Controller
         return "invoice:{$userId}" . ($orderId ? ":{$orderId}" : "");
     }
 
-    protected function productField($productId): string
-    {
-        return "product_{$productId}";
-    }
-
     protected function totalsKey($userId, $orderId): string
     {
         return "invoice:{$userId}:{$orderId}:totals";

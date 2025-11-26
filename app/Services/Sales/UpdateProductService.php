@@ -136,7 +136,6 @@ class UpdateProductService
 
         $item = json_decode($items[$productId], true);
 
-
         $item['sale_price'] = $salePrice;
 
 
@@ -144,6 +143,8 @@ class UpdateProductService
 
 
         Redis::hset($invoiceKey, $productId, json_encode($item));
+
+        dd($item);
 
         return response()->json([
             'success' => true,
