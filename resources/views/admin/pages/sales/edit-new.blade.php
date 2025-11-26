@@ -274,14 +274,14 @@
                                                             <th class="text-right"></th>
                                                         @endif
                                                         <th class="">&nbsp;&nbsp;&nbsp;
-                                                            <strong id="total_sales_qty">{{ $order->total_qty }}</strong>
+                                                            <strong id="total_sales_qty">{{ $invoiceAmounts['quantity'] }}</strong>
                                                             <input type="hidden" name="quantity1" id="sales_total_qty"
-                                                                   value="{{ $order->total_qty }}">
+                                                                   value="{{ $invoiceAmounts['quantity'] }}">
                                                         </th>
                                                         <th class="text-right">
-                                                            <strong id="total_sales_price"> {{ round($order->total_amount) }}</strong>
+                                                            <strong id="total_sales_price"> {{ round($invoiceAmounts['grandTotal']) }}</strong>
                                                             <input type="hidden" name="sub_total_amount"
-                                                                   id="sub_total_amount" value="{{ $order->total_amount }}">
+                                                                   id="sub_total_amount" value="{{ $invoiceAmounts['grandTotal'] }}">
                                                         </th>
                                                         <th class="text-center">
                                                             <i class="fa fa-trash-o"
@@ -957,8 +957,6 @@
 
         function updateSalesTotalAmountQuantity(invoiceAmounts) {
             console.log('amounts', invoiceAmounts);
-            alert(invoiceAmounts.quantity);
-            alert(invoiceAmounts.grandTotal);
 
             $("#total_sales_qty").html(invoiceAmounts.quantity);
             $("#sub_total_amount").val(invoiceAmounts.subTotal);

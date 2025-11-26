@@ -41,13 +41,19 @@ class UpdateProductService
 
     public static function buildCartItem($orderId, $product, $unitPrice, $salePrice, $unitDiscount)
     {
-        $order = ProductOrder::findOrFail($orderId);
+        $userId = auth()->id();
+        $key = "invoice:{$userId}:{$orderId}:totals";
 
+        $order = ProductOrder::findOrFail($orderId);
         $invoiceAmounts = [
-            'subTotal' => $order->total_amount + $salePrice,
-            'quantity' => $order->total_qty + 1,
+            'subTotal'   => $order->total_amount + $salePrice,
+            'quantity'   => $order->total_qty + 1,
             'grandTotal' => $order->grand_total + $salePrice,
         ];
+
+        Redis::hmset($key, $invoiceAmounts);
+
+        Redis::expire($key, 1800);  // 30 minutes
 
         return [
             "product_id"        => $product->id,
