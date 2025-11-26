@@ -60,7 +60,7 @@ class UpdateSearchProductDetails extends Controller
 
         $unitDiscount = $unitPrice - $salePrice;
         // 2. Build item
-        $item = UpdateProductService::buildCartItem(
+        $item = $this->updateProductService->buildCartItem(
             $orderId,
             $product,
             $unitPrice,
@@ -68,7 +68,8 @@ class UpdateSearchProductDetails extends Controller
             $unitDiscount
         );
 
-        $this->updateProductService->saveToCart($orderId, $item);
+        $invoiceAmounts = $this->updateProductService->saveToCart($item);
+        $item['invoice_amount'] = $invoiceAmounts;
 
         return response()->json($item);
     }

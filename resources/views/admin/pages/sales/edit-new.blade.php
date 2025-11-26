@@ -218,9 +218,8 @@
                                                                            id="net_price_{{ $item['product_id'] }}"
                                                                            name="net_price[]"
                                                                            value="{{ $item['sale_price'] }}"
-                                                                           onKeyup="salePriceCheck({{ $item['product_id'] }},{{ $order->warehouse_id }})"
-                                                                           onchange="salePriceCheck({{ $item['product_id'] }},{{ $order->warehouse_id }})"
-                                                                           onblur="checkPrice({{ $item['product_id'] }},{{ $item['cost_price'] }}, {{ $item['sale_price'] }}, this.value,{{ $order->warehouse_id }})"
+                                                                           onKeyup="salePriceCheck({{ $order->id }},{{ $item['product_id'] }})"
+                                                                           onchange="salePriceCheck({{ $order->id }},{{ $item['product_id']}})"
                                                                            class="form-control" style="width: 120px;">
                                                                 </th>
                                                                 @if ($order->reseller_id != null)
@@ -355,7 +354,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="text" name="due" id="due" value="{{ $dueAmount }}"
+                                        <input type="text" name="due" id="due" value="{{ $invoiceAmounts['due'] }}"
                                                class="form-control" readonly>
 
                                     </div>
@@ -873,7 +872,7 @@
                         };
 
                         addProductRow(product);
-                        updateSalesTotalAmountQuantity(response.invoice_amounts);
+                        updateSalesTotalAmountQuantity(response.invoice_amount);
                         //calculateTaxShippingDiscount();
                     }
                 });
@@ -938,29 +937,31 @@
         }
 
         function salePriceCheck(orderId, productId) {
-            setTimeout(() => {
-                $.ajax({
-                    type: "get",
-                    url: updateSalePrice,
-                    data: { orderId, productId},
-                    dataType: 'json',
-                    success: function (result) {
-                        const total = sale_price * quantity;
-                        const tax_value = Math.ceil((total / 100) * result.tax_rate);
-                        $("#subTotal_" + id).html(total + tax_value);
-                        updateSalesTotalAmountQuantity();
-                        calculateTaxShippingDiscount();
-                    }
-                });
-            }, 2000);
+            let salePrice = $("#net_price_" + productId).val();
+
+            $.ajax({
+                type: "GET",
+                url: updateSalePrice,
+                data: {
+                    orderId: orderId,
+                    productId: productId,
+                    sale_price: salePrice
+                },
+                dataType: 'json',
+                success: function (result) {
+
+                }
+            });
         }
+
 
         function updateSalesTotalAmountQuantity(invoiceAmounts) {
             console.log('amounts', invoiceAmounts);
 
-            $("#total_sales_qty").html(invoiceAmounts.quantity);
-            $("#sub_total_amount").val(invoiceAmounts.subTotal);
-            $("#total_sales_price").html(invoiceAmounts.subTotal);
+            $("#total_sales_qty").html(invoiceAmounts.total_quantity);
+            $("#sub_total_amount").val(invoiceAmounts.total_subtotal);
+            $("#total_sales_price").html(invoiceAmounts.total_subtotal);
+            $("#due").val(invoiceAmounts.due);
             /*$("#sales_total_qty").val(result.sale_quantity);
             $("#discounts_amount").val(result.total_discount);
             $("#discounts").html(result.total_discount);

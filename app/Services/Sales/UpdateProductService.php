@@ -3,9 +3,9 @@
 namespace App\Services\Sales;
 
 use App\Constants\WareHouseType;
+use App\Http\Controllers\Sales\UpdateSalePrice;
 use App\Models\ProductOrder;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redis;
 
 class UpdateProductService
@@ -39,23 +39,10 @@ class UpdateProductService
         return $product->productPrice->price;
     }
 
-    public static function buildCartItem($orderId, $product, $unitPrice, $salePrice, $unitDiscount)
+    public function buildCartItem($orderId, $product, $unitPrice, $salePrice, $unitDiscount)
     {
-        $userId = auth()->id();
-        $key = "invoice:{$userId}:{$orderId}:totals";
-
-        $order = ProductOrder::findOrFail($orderId);
-        $invoiceAmounts = [
-            'subTotal'   => $order->total_amount + $salePrice,
-            'quantity'   => $order->total_qty + 1,
-            'grandTotal' => $order->grand_total + $salePrice,
-        ];
-
-        Redis::hmset($key, $invoiceAmounts);
-
-        Redis::expire($key, 1800);  // 30 minutes
-
         return [
+            "order_id"  => $orderId,
             "product_id"        => $product->id,
             "warehouse_id"      => $product->productPrice->warehouse_id,
             "brand_id"          => $product->brand->id ?? null,
@@ -73,26 +60,96 @@ class UpdateProductService
             "available_quantity" => $product->productPrice->quantity,
             "quantity"          => 1,
             'sub_total'         => $salePrice,
-            'invoice_amounts'   => $invoiceAmounts,
         ];
     }
 
-    public function saveToCart($orderId, $item)
+    public function saveToCart($item): array
     {
-        $userId = auth()->id();
-        $key = $this->ordersKey($userId, $orderId ?? null);
-
-        //$old = Redis::hgetall($key);
+        $key = $this->ordersKey($item['order_id'] ?? null);
 
         Redis::hset($key, $item['product_id'], json_encode($item));
+        $invoiceKey = $this->ordersKey($item['order_id']);
 
-        //$new = Redis::hgetall($key);
+        Redis::expire($key, 1800);  // 30 minutes
+        $items = Redis::hgetall($invoiceKey);
 
-        //dd($old, $new);
+        return $this->sumInvoiceItems($item['order_id'], $items);
     }
 
-    protected function ordersKey(int $userId, $orderId = null): string
+    public function ordersKey($orderId = null): string
     {
+        $userId = auth()->id();
         return "invoice:{$userId}" . ($orderId ? ":{$orderId}" : "");
     }
+
+    function sumInvoiceItems($orderId, array $items): array
+    {
+        $totalQty = 0;
+        $totalSubTotal = 0;
+
+        $order = ProductOrder::find($orderId);
+
+        foreach ($items as $itemJson) {
+            $item = json_decode($itemJson, true);
+
+            if (!$item) {
+                continue;
+            }
+
+            // Quantity sum
+            $totalQty += isset($item['quantity']) ? (int)$item['quantity'] : 0;
+
+            // Subtotal sum
+            $totalSubTotal += isset($item['sub_total']) ? (int)$item['sub_total'] : 0;
+        }
+
+        $hasShipping = $order->shipping_charge > 0 && $order->shipping_charge !== null;
+        $hasDiscount = $order->order_discount > 0 || $order->order_discount !== null;
+
+        $grandTotal = 0;
+        if ($hasShipping || $hasDiscount) {
+            $grandTotal = $totalSubTotal;
+            $grandTotal += $hasShipping ? $order->shipping_charge : 0;
+            $grandTotal -= $hasDiscount ? $order->order_discount : 0;
+        }
+
+        $due = $order->paid ? $grandTotal - $order->paid : $grandTotal;
+
+        return [
+            'total_quantity' => $totalQty,
+            'total_subtotal' => $totalSubTotal,
+            'due' => $due,
+        ];
+    }
+
+    public function updateSalePrice($orderId, $productId, $salePrice)
+    {
+        $invoiceKey = $this->ordersKey($orderId);
+
+
+        $items = Redis::hgetall($invoiceKey);
+
+        if (!isset($items[$productId])) {
+            return response()->json(['error' => 'Product not found'], 404);
+        }
+
+
+        $item = json_decode($items[$productId], true);
+
+
+        $item['sale_price'] = $salePrice;
+
+
+        $item['sub_total'] = $salePrice * $item['quantity'];
+
+
+        Redis::hset($invoiceKey, $productId, json_encode($item));
+
+        return response()->json([
+            'success' => true,
+            'updated_item' => $item
+        ]);
+    }
+
+
 }

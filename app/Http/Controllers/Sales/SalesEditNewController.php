@@ -35,18 +35,13 @@ class SalesEditNewController extends Controller
             'warehouse',
         ]);
 
-
         $taxes              = TaxRate::orderBy('name')->get();
         $districts          = District::orderBy('id')->get();
         $packetSizes        = PacketSize::orderBy('id')->get();
         $orderDistrictAreas = Area::where('district_id', $order->district_id)
             ->orderBy('name')->get();
 
-
         $items = $this->loadOrBuildInvoiceItems($key, $order);
-
-
-
         $invoiceAmounts = $this->calculateBasicTotals($items);
         $invoiceAmounts = $this->calculateInvoiceAmount($order, $invoiceAmounts);
 
@@ -71,6 +66,7 @@ class SalesEditNewController extends Controller
             $data = $this->prepareItemData($item);
             Redis::hset($key, $item->product_id, json_encode($data));
         }
+
         Redis::expire($key, 1800);
 
         // Return newly cached
@@ -107,8 +103,6 @@ class SalesEditNewController extends Controller
         ];
     }
 
-
-
     protected function calculateBasicTotals(array $items): array
     {
         $totals = [
@@ -132,9 +126,6 @@ class SalesEditNewController extends Controller
         $userId = auth()->id();
         $key = "invoice:{$userId}:{$order->id}:totals";
 
-        // get simple string value
-        //$cached = Redis::get($key);
-
         $invoiceAmounts = Redis::hgetall($key);;
 
         if (!$invoiceAmounts) {
@@ -142,15 +133,14 @@ class SalesEditNewController extends Controller
 
             $hasShipping = $order->shipping_charge > 0 && $order->shipping_charge !== null;
             $hasDiscount = $order->order_discount > 0 || $order->order_discount !== null;
-
+            $grandTotal = 0;
             if ($hasShipping || $hasDiscount) {
-                $amounts['grandTotal'] += $order->shipping_charge;
-                $amounts['grandTotal'] -= $order->order_discount;
-                $amounts['due'] = $amounts['grandTotal'] - $order->paid;
-            } else {
-                $amounts['grandTotal'] = $order->shipping_charge;
-                $amounts['due'] = $amounts['grandTotal'] - $order->paid;
+                $grandTotal = $amounts['grandTotal'];
+                $grandTotal += $hasShipping ? $order->shipping_charge : 0;
+                $grandTotal -= $hasDiscount ? $order->order_discount : 0;
             }
+
+            $amounts['due'] = $order->paid ? $grandTotal - $order->paid : $grandTotal;
 
             // store JSON string
             Redis::set($key, json_encode($amounts));
@@ -159,9 +149,6 @@ class SalesEditNewController extends Controller
             return $amounts;
         }
 
-        //dd(json_decode($cached, true));
-
-        // decode the string
         return json_decode($invoiceAmounts, true);
     }
 
