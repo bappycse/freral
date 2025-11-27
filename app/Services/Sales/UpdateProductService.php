@@ -142,13 +142,11 @@ class UpdateProductService
         }
         $item = json_decode($items[$productId], true);
 
+        $errorLog = [];
         $availableQuantity = $product->productPrice->quantity;
-        dd($availableQuantity);
-
         if ($quantity > $item['quantity']) {
             if ($availableQuantity < $item['quantity']) {
-                dd('ddd');
-                return ['error' => 'Product out of stock'];
+                return $errorLog['quantity'] = 'Product stock is not available';
             }
         }
 
