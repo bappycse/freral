@@ -63,6 +63,7 @@ class SalesEditNewController extends Controller
 
         // Cache missed → build from DB
         foreach ($order->order_items as $item) {
+            //dd($item);
             $data = $this->prepareItemData($item);
             Redis::hset($key, $item->product_id, json_encode($data));
         }
@@ -94,7 +95,7 @@ class SalesEditNewController extends Controller
             "sku"                 => $item->product_sku,
             "product_type"        => $item->product_type,
             "cost_price"          => $item->cost_price,
-            "unit_price"          => $item->price,
+            "unit_price"          => $item->unit_price,
             "sale_price"          => $salesPrice,
             "customer_price"      => $customerPrice,
             "available_quantity"  => $item->product->productPrice->quantity,

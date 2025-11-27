@@ -69,9 +69,9 @@ class UpdateSearchProductDetails extends Controller
         );
 
         $invoiceAmounts = $this->updateProductService->saveToCart($item);
-        $item['invoice_amount'] = $invoiceAmounts;
+        $data['invoice_amount'] = $invoiceAmounts;
 
-        return response()->json($item);
+        return response()->json($this->updateProductService->saveToCart($item));
     }
 
     protected function productsKey(int $userId, $orderId = null): string

@@ -16,7 +16,9 @@ class UpdateSalePrice extends Controller
        $orderId = $request->get('orderId');
        $productId = $request->get('productId');
        $salePrice = $request->get('salePrice');
-       $this->updateSalePrice->updateSalePrice($orderId, $productId, $salePrice);
+       $quantity = $request->get('quantity');
+       $data['invoice_amount'] =$this->updateSalePrice->updateSalePrice($orderId, $productId, $salePrice,$quantity);
+       return response()->json($data);
     }
 
 }

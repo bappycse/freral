@@ -205,7 +205,7 @@
                                                                 </th>
 
                                                                 <th class="text-center">
-                                                                    {{ $item['unit_price'] }}
+                                                                    {{ $item['cost_price'] }}
                                                                 </th>
                                                                 <th class="text-center">
                                                                     {{ $item['unit_price'] }}
@@ -218,8 +218,8 @@
                                                                            id="net_price_{{ $item['product_id'] }}"
                                                                            name="net_price[]"
                                                                            value="{{ $item['sale_price'] }}"
-                                                                           onKeyup="salePriceCheck({{ $order->id }},{{ $item['product_id'] }})"
-                                                                           onchange="salePriceCheck({{ $order->id }},{{ $item['product_id']}})"
+                                                                           onKeyup="changeValue({{ $order->id }},{{ $item['product_id'] }})"
+                                                                           onchange="changeValue({{ $order->id }},{{ $item['product_id']}})"
                                                                            class="form-control" style="width: 120px;">
                                                                 </th>
                                                                 @if ($order->reseller_id != null)
@@ -236,8 +236,8 @@
                                                                 <th>
                                                                     <input type="number" name="sale_quantity[]"
                                                                            value="{{ $item['quantity'] }}" min="0"
-                                                                           onKeyup="maxiMumQuantityCheck({{ $item['product_id'] }},{{ $order->warehouse_id }})"
-                                                                           onChange="maxiMumQuantityCheck({{ $item['product_id'] }},{{ $order->warehouse_id }})"
+                                                                           onKeyup="changeValue({{ $order->id }},{{ $item['product_id'] }})"
+                                                                           onchange="changeValue({{ $order->id }},{{ $item['product_id']}})"
                                                                            id="quantity_{{ $item['product_id'] }}"
                                                                            class="form-control" style="width:80px;">
                                                                     @if ($order->reseller_id == null || $order->reseller_id == 0)
@@ -723,16 +723,16 @@
                 <th class="text-right">
                     <input type="number" id="net_price_${product.id}" name="net_price" class="form-control" style="width: 120px"
                     value="${salePrice}"
-                    onKeyup="salePriceCheck(${product.id},${product.warehouse_id})"
-                    onchange="salePriceCheck(${product.id},${product.warehouse_id})">
+                    onKeyup="changeValue(${product.order_id},${product.product_id})"
+                    onchange="changeValue(${product.order_id},${product.product_id})">
                 </th>
                 ${customerPriceColumn}
                 <th class="text-right">
                     <input type="number" name="sale_quantity" class="form-control" style="width: 80px"
                     id="quantity_${product.id}" value="${product.quantity}" min="1"
-                    max="${product.max_quantity}"
-                    onKeyup="maxiMumQuantityCheck(${product.id},${product.warehouse_id})"
-                    onchange="maxiMumQuantityCheck(${product.id},${product.warehouse_id})">
+                    max="${product.available_quantity}"
+                    onKeyup="changeValue(${product.order_id},${product.product_id})"
+                    onchange="changeValue(${product.order_id},${product.product_id})">
                 </th>
                 <th class="text-right" id="subTotal_${product.id}">${subTotal}</th>
                 <th style="width: 30px; text-align: center;">
@@ -847,33 +847,42 @@
                     },
                     dataType: "json",
                     success: function (response) {
-                        if (response.quantity <= 0) {
+                        if (response.product.quantity <= 0) {
                             alert("Product out of stock!");
                             return;
                         }
 
-                        if (response.wholesale_price == 0 && isReseller != null) {
+                        if (response.product.wholesale_price == 0 && isReseller != null) {
                             alert("Please Wholesale price add this product");
                             return;
                         }
 
-                        const product = {
-                            id: response.product_id,
-                            sku: response.sku,
-                            name: response.name,
-                            last_cost_price: response.last_cost_price,
-                            unit_price: response.unit_price,
-                            sale_price: response.sale_price,
-                            quantity: 1,
-                            max_quantity: response.quantity,
-                            warehouse_id: response.warehouse_id,
-                            sub_total: response.sale_price,
-                            wholesale_price: response.sale_price
-                        };
+                        const {
+                            product_id: id,
+                            sku,
+                            name,
+                            last_cost_price,
+                            unit_price,
+                            sale_price,
+                            quantity: max_quantity,
+                            warehouse_id
+                        } = response.product;
 
+                        const product = {
+                            id,
+                            sku,
+                            name,
+                            last_cost_price,
+                            unit_price,
+                            sale_price,
+                            quantity: 1,
+                            max_quantity,
+                            warehouse_id,
+                            sub_total: sale_price,
+                            wholesale_price: sale_price,
+                        };
                         addProductRow(product);
                         updateSalesTotalAmountQuantity(response.invoice_amount);
-                        //calculateTaxShippingDiscount();
                     }
                 });
 
@@ -936,8 +945,9 @@
             }, 1000);
         }
 
-        function salePriceCheck(orderId, productId) {
+        function changeValue(orderId, productId) {
             let salePrice = $("#net_price_" + productId).val();
+            let saleQuantity = $("#quantity_" + productId).val();
 
             $.ajax({
                 type: "GET",
@@ -945,11 +955,14 @@
                 data: {
                     orderId: orderId,
                     productId: productId,
-                    salePrice: salePrice
+                    salePrice: salePrice,
+                    quantity: saleQuantity
                 },
                 dataType: 'json',
-                success: function (result) {
-
+                success: function (response) {
+                    updateSalesTotalAmountQuantity(response.invoice_amount);
+                    $("#subTotal_" + response.invoice_amount.product_id).html(response.invoice_amount.sub_total);
+                    $("#quantity_" + response.invoice_amount.product_id).html(response.invoice_amount.quantity);
                 }
             });
         }
@@ -962,35 +975,6 @@
             $("#sub_total_amount").val(invoiceAmounts.total_subtotal);
             $("#total_sales_price").html(invoiceAmounts.total_subtotal);
             $("#due").val(invoiceAmounts.due);
-            /*$("#sales_total_qty").val(result.sale_quantity);
-            $("#discounts_amount").val(result.total_discount);
-            $("#discounts").html(result.total_discount);
-            $("#total_sales_price").html(result.sale_amount);*/
-
-            /*const paid = parseFloat($("#paid").val()) || 0;
-            $("#due").val(result.sale_amount - paid);
-            $("#total").html(result.sale_amount);
-            $("#gtotal").html(result.sale_amount);*/
-
-
-            /*$.ajax({
-                type: "GET",
-                url: "{{ route('admin.update-sales-total-amount-quantity') }}",
-                success: function (result) {
-                    $("#total_sales_qty").html(result.sale_quantity);
-                    $("#sales_total_qty").val(result.sale_quantity);
-                    $("#discounts_amount").val(result.total_discount);
-                    $("#discounts").html(result.total_discount);
-                    $("#total_sales_price").html(result.sale_amount);
-                    $("#sub_total_amount").val(result.sale_amount);
-
-                    const paid = parseFloat($("#paid").val()) || 0;
-                    $("#due").val(result.sale_amount - paid);
-                    $("#total").html(result.sale_amount);
-                    $("#gtotal").html(result.sale_amount);
-                    calculateTaxShippingDiscount();
-                }
-            });*/
         }
 
         function calculateTaxShippingDiscount() {
