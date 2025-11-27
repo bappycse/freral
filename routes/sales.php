@@ -4,6 +4,7 @@ use App\Http\Controllers\SaleController;
 use App\Http\Controllers\RedxController;
 use App\Http\Controllers\Sales\CancelOrderController;
 use App\Http\Controllers\Sales\InvoiceReturnController;
+use App\Http\Controllers\Sales\RemoveProductFromCart;
 use App\Http\Controllers\Sales\SaleDeleteController;
 use App\Http\Controllers\Sales\SalesCreateController;
 use App\Http\Controllers\Sales\SalesEditController;
@@ -142,4 +143,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 
     Route::get('/update-sales-total-amount-quantity', UpdatedSalesTotalCalculation::class)
         ->name('update-sales-total-amount-quantity');
+
+    Route::get('/remove-product-from-cart', RemoveProductFromCart::class)
+        ->name('remove-product-from-cart');
 });

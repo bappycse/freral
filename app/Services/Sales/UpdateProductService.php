@@ -124,47 +124,67 @@ class UpdateProductService
 
     public function updateSalePrice($orderId, $productId, $salePrice, $quantity)
     {
-        $order      = ProductOrder::findOrFail($orderId);
+        $order = ProductOrder::findOrFail($orderId);
         $warehouseId = $order->warehouse_id;
+
         $product = Product::with([
-                'productPrice' => function ($q) use ($warehouseId) {
-                    $q->where('warehouse_id', $warehouseId);
-                }
-            ])
-            ->where('id', $productId)
-            ->first();
+            'productPrice' => function ($q) use ($warehouseId) {
+                $q->where('warehouse_id', $warehouseId);
+            }
+        ])->findOrFail($productId);
 
         $invoiceKey = $this->ordersKey($orderId);
         $items = Redis::hgetall($invoiceKey);
 
         if (!isset($items[$productId])) {
-            return response()->json(['error' => 'Product not found'], 404);
+            return response()->json(['error' => ['Product not found']], 404);
         }
+
         $item = json_decode($items[$productId], true);
 
-        $errorLog = [];
         $availableQuantity = $product->productPrice->quantity;
-        if ($quantity > $item['quantity']) {
-            if ($availableQuantity < $item['quantity']) {
-                return $errorLog['quantity'] = 'Product stock is not available';
-            }
+
+        if ($quantity > $availableQuantity) {
+            return response()->json([
+                'error' => ['quantity' => ['Product stock is not available']]
+            ], 422);
         }
 
-        $item['sale_price'] = $salePrice != null ? $salePrice : $item['sale_price'];
-        $item['quantity'] = $quantity != null ? $quantity : $item['quantity'];
-        $item['sub_total'] = $salePrice * $item['quantity'];
+        // Sale price validation
+        if ($salePrice < $product->last_cost_price) {
+            return response()->json([
+                'error' => ['sale_price' => ['Sale price is less than cost price']]
+            ], 422);
+        }
+
+        $item['sale_price'] = $salePrice;
+        $item['quantity']   = $quantity;
+        $item['sub_total']  = $salePrice * $quantity;
 
         Redis::hset($invoiceKey, $productId, json_encode($item));
 
         $items = Redis::hgetall($invoiceKey);
-
         $invoice = $this->sumInvoiceItems($orderId, $items);
-        $invoice['sub_total'] = $salePrice * $item['quantity'];
-        $invoice['quantity'] = $quantity;
-        $invoice['product_id'] = ($productId);
 
-        return $invoice;
+
+        $invoice['product_id'] = $productId;
+        $invoice['sub_total']  = $item['sub_total'];
+        $invoice['quantity']   = $quantity;
+
+        return response()->json([
+            'success' => true,
+            'invoice_amount' => $invoice
+        ]);
     }
 
+    public function productRemoveFromCart($orderId, $productId)
+    {
+        $invoiceKey = $this->ordersKey($orderId);
+        Redis::hdel($invoiceKey, $productId);
+        $items = Redis::hgetall($invoiceKey);
+        return [
+            'invoice_amount'=> $this->sumInvoiceItems($orderId, $items)
+        ];
+    }
 
 }

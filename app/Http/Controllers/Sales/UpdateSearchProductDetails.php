@@ -51,7 +51,7 @@ class UpdateSearchProductDetails extends Controller
            $unitPrice = $product->productPrice->price;
        }
 
-        // 1. Calculate price
+        // Calculate price
         $salePrice = UpdateProductService::calculateSalePrice(
             $product,
             $isReseller,
@@ -59,7 +59,7 @@ class UpdateSearchProductDetails extends Controller
         );
 
         $unitDiscount = $unitPrice - $salePrice;
-        // 2. Build item
+
         $item = $this->updateProductService->buildCartItem(
             $orderId,
             $product,
@@ -68,19 +68,6 @@ class UpdateSearchProductDetails extends Controller
             $unitDiscount
         );
 
-        $invoiceAmounts = $this->updateProductService->saveToCart($item);
-        $data['invoice_amount'] = $invoiceAmounts;
-
         return response()->json($this->updateProductService->saveToCart($item));
-    }
-
-    protected function productsKey(int $userId, $orderId = null): string
-    {
-        return "invoice:{$userId}" . ($orderId ? ":{$orderId}" : "");
-    }
-
-    protected function productField($productId): string
-    {
-        return "product_" . $productId;
     }
 }

@@ -193,7 +193,7 @@
                                                             $sl++;
                                                         @endphp
                                                         @if (true)
-                                                            <tr>
+                                                            <tr id="rowId_{{ $item['product_id'] }}">
                                                                 <th class="text-center"> {{ $sl }} </th>
                                                                 <th onClick="productDetails({{ $item['product_id'] }})"
                                                                     data-toggle="modal" data-target="#modalDetails">
@@ -255,7 +255,7 @@
                                                                 <th style="text-align: center;">
                                                                     <i class="fa fa-trash-o"
                                                                        style="opacity:0.5; filter:alpha(opacity=50);"
-                                                                       onclick="removeRow({{ $item['product_id']}})"></i>
+                                                                       onclick="removeRow({{ $order->id }},{{ $item['product_id'] }})"></i>
                                                                 </th>
                                                             </tr>
                                                         @endif
@@ -323,7 +323,7 @@
                                         <input type="text" name="shipping_charge"
                                                value="{{ $order->shipping_charge }}"
                                                class="form-control input-tip set_null" id="shipping_charge"
-                                               onKeyUp="calculateTaxShippingDiscount()">
+                                               >
 
                                     </div>
                                 </div>
@@ -695,7 +695,7 @@
 @endsection
 @push('scripts')
     <script>
-        const removeProductUrl = "{{ route('admin.update_sales_cart_product_delete') }}";
+        const removeProductUrl = "{{ route('admin.remove-product-from-cart') }}";
         const updateSearchProductUrl = "{{ route('admin.update-search-product-details-new') }}";
         const updateSalePrice = "{{ route('admin.update-sale-price') }}";
         const searchProductUrl = "{{ route('admin.product.search_product') }}";
@@ -736,7 +736,7 @@
                 </th>
                 <th class="text-right" id="subTotal_${product.id}">${subTotal}</th>
                 <th style="width: 30px; text-align: center;">
-                    <i class="fa fa-trash-o text-danger" style="cursor:pointer;" onclick="removeRow(${product.id})"></i>
+                    <i class="fa fa-trash-o text-danger" style="cursor:pointer;" onclick="removeRow(${product.id}, ${product.product_id})"></i>
                 </th>
             </tr>`;
         }
@@ -749,24 +749,23 @@
             $('.ui-sortable').empty();
         }
 
-        function removeRow(id) {
+        function removeRow(orderId, productId) {
             if (!confirm("Are you sure you want to remove this product?")) return;
 
             $.ajax({
                 type: "GET",
                 url: removeProductUrl,
-                data: {product_id: id},
+                data: {
+                    orderId: orderId,
+                    productId: productId
+                },
                 success: function (response) {
-                    $(`#rowId_${id}`).remove();
+                    $(`#rowId_${productId}`).remove();
 
-                    if (!response || response.length === 0) {
-                        clearCartTable();
-                        alert("No products left in the cart.");
-                        updateSalesGetTotalAmountQuantity();
-                        calculateTaxShippingDiscount();
-                        return;
-                    }
-                    rebuildCart(response);
+                    $("#total_sales_qty").html(response.invoice_amount.total_quantity);
+                    $("#sub_total_amount").val(response.invoice_amount.total_subtotal);
+                    $("#total_sales_price").html(response.invoice_amount.total_subtotal);
+                    $("#due").val(response.invoice_amount.due);
                 },
                 error: function (xhr, status, error) {
                     console.error("Error removing product:", error);
@@ -963,6 +962,7 @@
                     updateSalesTotalAmountQuantity(response.invoice_amount);
                     $("#subTotal_" + response.invoice_amount.product_id).html(response.invoice_amount.sub_total);
                     $("#quantity_" + response.invoice_amount.product_id).html(response.invoice_amount.quantity);
+                    $("#due").val(invoiceAmounts.due);
                 }
             });
         }

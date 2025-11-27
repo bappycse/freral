@@ -10,15 +10,15 @@ class UpdateSalePrice extends Controller
 {
     private $updateSalePrice;
 
-    public function __invoke(Request $request, UpdateProductService $updateSalePrice)
+    public function __invoke(Request $request, UpdateProductService $updateCart)
     {
-       $this->updateSalePrice = $updateSalePrice;
+       $this->updateCart = $updateCart;
        $orderId = $request->get('orderId');
        $productId = $request->get('productId');
        $salePrice = $request->get('salePrice');
        $quantity = $request->get('quantity');
-       $data['invoice_amount'] =$this->updateSalePrice->updateSalePrice($orderId, $productId, $salePrice,$quantity);
-       return response()->json($data);
+
+       return $this->updateCart->updateSalePrice($orderId, $productId, $salePrice,$quantity);
     }
 
 }
