@@ -146,14 +146,14 @@ class UpdateProductService
 
         if ($quantity > $availableQuantity) {
             return response()->json([
-                'error' => ['quantity' => ['Product stock is not available']]
+                'errors' => ['quantity' => ['Product stock is not available']]
             ], 422);
         }
 
         // Sale price validation
         if ($salePrice < $product->last_cost_price) {
             return response()->json([
-                'error' => ['sale_price' => ['Sale price is less than cost price']]
+                'errors' => ['sale_price' => ['Sale price is less than cost price']]
             ], 422);
         }
 
