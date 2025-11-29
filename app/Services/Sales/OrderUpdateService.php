@@ -15,18 +15,15 @@ class OrderUpdateService
     public function updateOrder($id, $request)
     {
         $oldOrder = ProductOrder::findOrFail($id);
-        $userId = Auth::id();
-        $key = $this->ordersKey($userId, $id ?? null);
-        $cartProducts = Redis::hgetall($key);
-        //dd($cProducts);
+        $cProducts = Session::get('update_cart_product_list');
 
-        if (empty($cartProducts)) {
+        if (empty($cProducts)) {
             Session::forget('update_cart_product_list');
             return ['status' => false, 'message' => 'Please add at least one item!'];
         }
 
         try {
-            DB::transaction(function () use ($id, $oldOrder, $cartProducts, $request) {
+            DB::transaction(function () use ($id, $oldOrder, $cProducts, $request) {
 
                 $taxValue = $request->taxes_value ?? 0;
                 $shipping = $request->shipping_charge ?? 0;
@@ -35,7 +32,7 @@ class OrderUpdateService
                 $cProductItems = [];
                 $totalPriceValue = 0;
 
-                foreach ($cartProducts as $index => $product) {
+                foreach ($cProducts as $index => $product) {
                     $customerPrice = $request->input("customer_price.$index") ?? $product['customer_price'] ?? $product['sale_price'];
                     $customerTotalAmount = $customerPrice * $product['quantity'];
 
