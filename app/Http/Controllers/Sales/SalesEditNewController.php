@@ -18,7 +18,6 @@ class SalesEditNewController extends Controller
         $userId     = auth()->id();
         $warehouseId = $order->warehouse_id;
         $key        = $this->ordersKey($userId, $orderId);
-
         $order->load([
             'order_items' => function ($q) {
                 return $q->orderBy('created_at', 'DESC');
@@ -52,25 +51,19 @@ class SalesEditNewController extends Controller
 
     protected function loadOrBuildInvoiceItems(string $key, ProductOrder $order): array
     {
-
         $redisItems = Redis::hgetall($key);
 
-        if (!empty($redisItems)) {
+        if (count($redisItems) > 0) {
             return array_map(function ($i) {
                 return json_decode($i, true);
             }, $redisItems);
         }
 
-        // Cache missed → build from DB
         foreach ($order->order_items as $item) {
-            //dd($item);
             $data = $this->prepareItemData($item);
             Redis::hset($key, $item->product_id, json_encode($data));
         }
 
-        Redis::expire($key, 1800);
-
-        // Return newly cached
         return array_map(function ($i) {
             return json_decode($i, true);
         }, Redis::hgetall($key));
@@ -86,6 +79,7 @@ class SalesEditNewController extends Controller
             : $item->price;
 
         return [
+            "order_id"            => $item->product_order_id,
             "product_id"          => $item->product_id,
             "warehouse_id"        => $item->warehouse_id,
             "brand_id"            => $item->brand_id,
@@ -143,9 +137,8 @@ class SalesEditNewController extends Controller
 
             $amounts['due'] = $order->paid ? $grandTotal - $order->paid : $grandTotal;
 
-            // store JSON string
             Redis::set($key, json_encode($amounts));
-            Redis::expire($key, 1800);
+            Redis::expire($key, 3600);
 
             return $amounts;
         }
@@ -157,14 +150,4 @@ class SalesEditNewController extends Controller
     {
         return "invoice:{$userId}" . ($orderId ? ":{$orderId}" : "");
     }
-
-    protected function totalsKey($userId, $orderId): string
-    {
-        return "invoice:{$userId}:{$orderId}:totals";
-    }
-
-
-
-
-
 }

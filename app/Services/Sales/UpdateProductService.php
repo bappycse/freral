@@ -68,7 +68,7 @@ class UpdateProductService
         $key = $this->ordersKey($item['order_id'] ?? null);
         Redis::hset($key, $item['product_id'], json_encode($item));
         $invoiceKey = $this->ordersKey($item['order_id']);
-        Redis::expire($key, 1800);  // 30 minutes
+        Redis::expire($key, 3600);  // 60 minutes
         $items = Redis::hgetall($invoiceKey);
         return [
             'product' => $item,
@@ -119,6 +119,7 @@ class UpdateProductService
             'total_quantity' => $totalQty,
             'total_subtotal' => $totalSubTotal,
             'due' => $due,
+            'grand_total' => $grandTotal,
         ];
     }
 

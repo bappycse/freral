@@ -22,6 +22,8 @@ class OrderUpdateService
             return ['status' => false, 'message' => 'Please add at least one item!'];
         }
 
+        dd($cProducts);
+
         try {
             DB::transaction(function () use ($id, $oldOrder, $cProducts, $request) {
 

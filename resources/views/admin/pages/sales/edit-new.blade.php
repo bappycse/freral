@@ -22,7 +22,7 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
-                    <form action="{{ route('admin.sales.update', $order->id) }}" method="POST"
+                    <form action="{{ route('admin.sales.update.new', $order->id) }}" method="POST"
                           onSubmit="return checkValue()">
                         @csrf
                         @method('PUT')
@@ -195,6 +195,9 @@
                                                         @if (true)
                                                             <tr id="rowId_{{ $item['product_id'] }}">
                                                                 <th class="text-center"> {{ $sl }} </th>
+                                                                <input type="hidden"
+                                                                       id="exist_order_{{ $item['product_id'] }}"
+                                                                       value="{{ $item['order_id'] ?? 0 }}">
                                                                 <th onClick="productDetails({{ $item['product_id'] }})"
                                                                     data-toggle="modal" data-target="#modalDetails">
                                                                     {{$item['sku']}} - {{ $item['name'] }}
@@ -229,8 +232,7 @@
                                                                                name="customer_price[{{ $key }}]"
                                                                                readonly
                                                                                value=""
-                                                                               class="form-control" style="width:120px;"
-                                                                              >
+                                                                               class="form-control" style="width:120px;">
                                                                     </th>
                                                                 @endif
 
@@ -534,9 +536,9 @@
                                 </div>
                                 <div class="col-md-12">
                                     <div class="fprom-group">
-                                        <input type="submit" name="add_sale" value="Update" id=""
+                                        <input type="submit" name="add_sale" value="Update" id="update-sale"
                                                class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.update_sale_session_destroy') }}"
+                                        <a href="{{ route('admin.update-sale-cash-remove', $order->id) }}"
                                            class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
@@ -875,29 +877,41 @@
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(function () {
                 validateAndUpdate(orderId, productId);
-            }, 1500);
+            }, 1000);
         }
         let lastInvalid = false;
         let lastQuantityInvalid = false;
         function validateAndUpdate(orderId, productId) {
             let salePriceField = $("#net_price_" + productId);
             let quantityPriceField = $("#quantity_" + productId);
+            let unitQuantity = parseInt(quantityPriceField.val());
             let salePrice = parseInt(salePriceField.val());
             const costPrice = parseInt($("#cost_price_" + productId).val());
-
-            if (salePrice < costPrice) {
+            const errorLog = [];
+            if (Number.isNaN(salePrice) || salePrice < costPrice) {
                 if (!lastInvalid) {
                     salePriceField.css("border", "2px solid red");
                     alert("Sale price cannot be less than cost price");
+                    errorLog.push("Sale price cannot be less than cost price");
                 }
                 lastInvalid = true;
+            }
+
+            if (Number.isNaN(unitQuantity) || unitQuantity === 0) {
+                quantityPriceField.css("border", "2px solid red");
+                errorLog.push("Quantity cannot be less than 1");
+            }
+
+            if(errorLog.length > 0) {
+                console.log(errorLog);
+                quantityPriceField.css("border", "2px solid red");
+                $("#update-sale").prop("disabled", true);
                 return;
             }
 
             salePriceField.css("border", "");
             lastInvalid = false;
             lastQuantityInvalid = false;
-
             $.ajax({
                 type: "GET",
                 url: updateSalePrice,
@@ -914,6 +928,7 @@
                     $("#subTotal_" + response.invoice_amount.product_id).html(response.invoice_amount.sub_total);
                     $("#quantity_" + response.invoice_amount.product_id).html(response.invoice_amount.quantity);
                     $("#due").val(response.invoice_amount.due);
+                    $("#update-sale").prop("disabled", false);
                 },
 
                 error: function (xhr) {
@@ -938,6 +953,7 @@
             $("#sub_total_amount").val(invoiceAmounts.total_subtotal);
             $("#total_sales_price").html(invoiceAmounts.total_subtotal);
             $("#due").val(invoiceAmounts.due);
+            $("#gtotal").html(invoiceAmounts.grand_total);
         }
 
         function calculateTaxShippingDiscount() {

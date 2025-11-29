@@ -4,6 +4,7 @@ use App\Http\Controllers\SaleController;
 use App\Http\Controllers\RedxController;
 use App\Http\Controllers\Sales\CancelOrderController;
 use App\Http\Controllers\Sales\InvoiceReturnController;
+use App\Http\Controllers\Sales\NewSalesUpdateController;
 use App\Http\Controllers\Sales\RemoveProductFromCart;
 use App\Http\Controllers\Sales\SaleDeleteController;
 use App\Http\Controllers\Sales\SalesCreateController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Sales\SalesStoreController;
 use App\Http\Controllers\Sales\SalesUpdateController;
 use App\Http\Controllers\Sales\StoreInvoiceReturnController;
 use App\Http\Controllers\Sales\UpdatedSalesTotalCalculation;
+use App\Http\Controllers\Sales\UpdateSaleCacheRemove;
 use App\Http\Controllers\Sales\UpdateSalePrice;
 use App\Http\Controllers\Sales\UpdateSearchProductDetails;
 use Illuminate\Support\Facades\Route;
@@ -124,14 +126,17 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 
     Route::get('create', SalesCreateController::class)->name('sales.create');
     Route::post('/', SalesStoreController::class)->name('sales.store');
-    Route::get('/{sales}/edit', SalesEditController::class)->name('sales.edit');
-    Route::put('/{sales}', SalesUpdateController::class)
-        ->name('sales.update');
+
+
+
     Route::get('/cancel-order', CancelOrderController::class)->name('sales.cancel-order');
     Route::get('/return/invoice', InvoiceReturnController::class)->name('sales.return.invoice');
     Route::post('/return/invoice', StoreInvoiceReturnController::class)->name('sales.return.invoice.store');
     Route::delete('/{sales}', SaleDeleteController::class)
         ->name('sales.destroy');
+
+    Route::get('/update-cash-destroy/{id}', UpdateSaleCacheRemove::class)
+        ->name('update-sale-cash-remove');
 
     Route::get('/update-search-product-details-new', UpdateSearchProductDetails::class)
         ->name('update-search-product-details-new');
@@ -139,7 +144,10 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
     Route::get('/update-sale-price', UpdateSalePrice::class)
         ->name('update-sale-price');
 
-    Route::get('/{sales}/edit-new', SalesEditNewController::class)->name('sales.edit-new');
+    Route::put('/{sales}', SalesUpdateController::class)->name('sales.update');
+    Route::put('/{sales}/new', NewSalesUpdateController::class)->name('sales.update.new');
+    Route::get('/{sales}/edit-old', SalesEditController::class)->name('sales.edit-old');
+    Route::get('/{sales}/edit', SalesEditNewController::class)->name('sales.edit');
 
     Route::get('/update-sales-total-amount-quantity', UpdatedSalesTotalCalculation::class)
         ->name('update-sales-total-amount-quantity');
