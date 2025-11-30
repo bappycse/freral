@@ -1053,5 +1053,13 @@
         function set_null() {
             //document.getElementById("add_item").value = "";
         }
+
+        function checkValue() {
+            var cart_quantity = $('#cart_quantity').val();
+            if (cart_quantity == 0) {
+                alert('Select Mimimum One Product in the cart');
+                return false;
+            }
+        }
     </script>
 @endpush
