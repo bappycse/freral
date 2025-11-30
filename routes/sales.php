@@ -10,7 +10,6 @@ use App\Http\Controllers\Sales\SaleDeleteController;
 use App\Http\Controllers\Sales\SalesCreateController;
 use App\Http\Controllers\Sales\SalesEditController;
 use App\Http\Controllers\Sales\SalesEditNewController;
-use App\Http\Controllers\Sales\SalesNewEditController;
 use App\Http\Controllers\Sales\SalesStoreController;
 use App\Http\Controllers\Sales\SalesUpdateController;
 use App\Http\Controllers\Sales\StoreInvoiceReturnController;

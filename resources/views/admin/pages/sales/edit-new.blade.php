@@ -160,7 +160,7 @@
                                                    class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
-                                                        <th style="width: 25px">Sl</th>
+                                                        <th style="width: 30px">Sl</th>
                                                         <th style="width: 45%">Product (Code - Name)</th>
                                                         <th style="width: 100px">L.&nbsp;P.Price</th>
                                                         <th style="width: 100px">Unit&nbsp;Price</th>
@@ -194,10 +194,10 @@
                                                         @endphp
                                                         @if (true)
                                                             <tr id="rowId_{{ $item['product_id'] }}">
-                                                                <th class="text-center"> {{ $sl }} </th>
+                                                                <th class="text-center">{{isset($item['exist_order_id']) ? '' : 'New'}}  {{ $sl }} </th>
                                                                 <input type="hidden"
                                                                        id="exist_order_{{ $item['product_id'] }}"
-                                                                       value="{{ $item['order_id'] ?? 0 }}">
+                                                                       value="{{ ($item['exist_order_id'] ?? false) ? $item['quantity'] : 0 }}">
                                                                 <th onClick="productDetails({{ $item['product_id'] }})"
                                                                     data-toggle="modal" data-target="#modalDetails">
                                                                     {{$item['sku']}} - {{ $item['name'] }}
@@ -223,7 +223,7 @@
                                                                            id="net_price_{{ $item['product_id'] }}"
                                                                            name="net_price[]"
                                                                            value="{{ $item['sale_price'] }}"
-                                                                           onKeyup="changeValue({{ $order->id }},{{ $item['product_id'] }})"
+                                                                           onKeyup="changeValue({{ $order->id }},{{ $item['product_id'] }}, 'price')"
                                                                            class="form-control" style="width: 120px;">
                                                                 </th>
                                                                 @if ($order->reseller_id != null)
@@ -239,7 +239,7 @@
                                                                 <th>
                                                                     <input type="number" name="sale_quantity[]"
                                                                            value="{{ $item['quantity'] }}" min="0"
-                                                                           onKeyup="changeValue({{ $order->id }},{{ $item['product_id'] }})"
+                                                                           onKeyup="changeValue({{ $order->id }},{{ $item['product_id'] }}, 'quantity')"
                                                                            id="quantity_{{ $item['product_id'] }}"
                                                                            class="form-control" style="width:80px;">
                                                                     @if ($order->reseller_id == null || $order->reseller_id == 0)
@@ -575,7 +575,7 @@
                             </td>
                             <td>Grand Total
                                 <span class="totals_val pull-right"
-                                      id="gtotal">{{ $order->grand_total }}</span>
+                                      id="gtotal">{{ $invoiceAmounts['grandTotal'] }}</span>
                             </td>
                         </tr>
                         </tbody>
@@ -726,16 +726,14 @@
                 <th class="text-right">
                     <input type="number" id="net_price_${product.product_id}" name="net_price" class="form-control" style="width: 120px"
                     value="${salePrice}"
-                    onKeyup="changeValue(${product.order_id},${product.product_id})"
-                    onchange="changeValue(${product.order_id},${product.product_id})">
+                    onKeyup="changeValue(${product.order_id},${product.product_id},'price')"
                 </th>
                 ${customerPriceColumn}
                 <th class="text-right">
                     <input type="number" name="sale_quantity" class="form-control" style="width: 80px"
                     id="quantity_${product.product_id}" value="${product.quantity}" min="1"
                     max="${product.available_quantity}"
-                    onKeyup="changeValue(${product.order_id},${product.product_id})"
-                    onchange="changeValue(${product.order_id},${product.product_id})">
+                    onKeyup="changeValue(${product.order_id},${product.product_id},'quantity')"
                 </th>
                 <th class="text-right" id="subTotal_${product.product_id}">${subTotal}</th>
                 <th style="width: 30px; text-align: center;">
@@ -873,45 +871,56 @@
 
         let debounceTimer;
 
-        function changeValue(orderId, productId) {
+        function changeValue(orderId, productId, changedField) {
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(function () {
-                validateAndUpdate(orderId, productId);
+                validateAndUpdate(orderId, productId, changedField);
             }, 1000);
         }
         let lastInvalid = false;
         let lastQuantityInvalid = false;
-        function validateAndUpdate(orderId, productId) {
+
+        function validateAndUpdate(orderId, productId, changedField) {
+
             let salePriceField = $("#net_price_" + productId);
             let quantityPriceField = $("#quantity_" + productId);
+            let existProductField = $("#exist_order_" + productId);
+
+            let existProductQty = parseInt(existProductField.val()) ?? true;
             let unitQuantity = parseInt(quantityPriceField.val());
             let salePrice = parseInt(salePriceField.val());
             const costPrice = parseInt($("#cost_price_" + productId).val());
+
             const errorLog = [];
-            if (Number.isNaN(salePrice) || salePrice < costPrice) {
-                if (!lastInvalid) {
+
+            if (changedField === "price") {
+                if (Number.isNaN(salePrice)) {
                     salePriceField.css("border", "2px solid red");
-                    alert("Sale price cannot be less than cost price");
-                    errorLog.push("Sale price cannot be less than cost price");
+                    alert("Sale price cannot be 0");
+                    errorLog.push("Sale price cannot be 0");
                 }
-                lastInvalid = true;
+
+                if (salePrice < costPrice) {
+                    alert("Sale price cannot be less than cost price");
+                }
             }
 
-            if (Number.isNaN(unitQuantity) || unitQuantity === 0) {
-                quantityPriceField.css("border", "2px solid red");
-                errorLog.push("Quantity cannot be less than 1");
+            if (changedField === "quantity") {
+                if (Number.isNaN(unitQuantity) || unitQuantity === 0) {
+                    quantityPriceField.css("border", "2px solid red");
+                    errorLog.push("Quantity cannot be less than 1");
+                }
             }
 
-            if(errorLog.length > 0) {
-                console.log(errorLog);
-                quantityPriceField.css("border", "2px solid red");
+            if (errorLog.length > 0) {
                 $("#update-sale").prop("disabled", true);
+                console.log(errorLog);
                 return;
             }
 
-            salePriceField.css("border", "");
-            lastInvalid = false;
-            lastQuantityInvalid = false;
+            quantityPriceField.css("border", "");
+            $("#update-sale").prop("disabled", false);
+
             $.ajax({
                 type: "GET",
                 url: updateSalePrice,
@@ -919,15 +928,21 @@
                     orderId: orderId,
                     productId: productId,
                     salePrice: salePrice,
-                    quantity: $("#quantity_" + productId).val()
+                    quantity: unitQuantity,
+                    oldQty: existProductQty
                 },
                 dataType: 'json',
+
                 success: function (response) {
                     updateSalesTotalAmountQuantity(response.invoice_amount);
-                    quantityPriceField.css("border", "");
-                    $("#subTotal_" + response.invoice_amount.product_id).html(response.invoice_amount.sub_total);
-                    $("#quantity_" + response.invoice_amount.product_id).html(response.invoice_amount.quantity);
+
+                    $("#subTotal_" + productId).html(response.invoice_amount.sub_total);
+                    $("#quantity_" + productId).html(response.invoice_amount.quantity);
                     $("#due").val(response.invoice_amount.due);
+                    if(existProductField){
+                        existProductField.value(response.invoice_amount.quantity)
+                    }
+
                     $("#update-sale").prop("disabled", false);
                 },
 
@@ -935,18 +950,16 @@
                     if (xhr.status === 422) {
                         let errors = xhr.responseJSON.errors;
                         if (errors.quantity) {
-                            if(!lastQuantityInvalid) {
-                                quantityPriceField.css("border", "2px solid red");
-                                quantityPriceField.val(0);
-                                alert(errors.quantity[0]);
-                                return;
-                            }
+                            quantityPriceField.css("border", "2px solid red");
+                            quantityPriceField.val(existProductQty);
+                            alert(errors.quantity[0]);
+                            $("#update-sale").prop("disabled", true);
                         }
-                        lastQuantityInvalid = true;
                     }
                 }
             });
         }
+
 
         function updateSalesTotalAmountQuantity(invoiceAmounts) {
             $("#total_sales_qty").html(invoiceAmounts.total_quantity);
@@ -1005,7 +1018,7 @@
         }
 
         function set_null() {
-            document.getElementById("add_item").value = "";
+            //document.getElementById("add_item").value = "";
         }
     </script>
 @endpush

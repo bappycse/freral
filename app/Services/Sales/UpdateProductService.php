@@ -42,7 +42,7 @@ class UpdateProductService
     public function buildCartItem($orderId, $product, $unitPrice, $salePrice, $unitDiscount)
     {
         return [
-            "order_id"  => $orderId,
+            "order_id"          => $orderId,
             "product_id"        => $product->id,
             "warehouse_id"      => $product->productPrice->warehouse_id,
             "brand_id"          => $product->brand->id ?? null,
@@ -123,7 +123,7 @@ class UpdateProductService
         ];
     }
 
-    public function updateSalePrice($orderId, $productId, $salePrice, $quantity)
+    public function updateSalePrice($orderId, $productId, $salePrice, $quantity, $oldQty)
     {
         $order = ProductOrder::findOrFail($orderId);
         $warehouseId = $order->warehouse_id;
@@ -152,11 +152,11 @@ class UpdateProductService
         }
 
         // Sale price validation
-        if ($salePrice < $product->last_cost_price) {
+        /*if ($salePrice < $product->last_cost_price) {
             return response()->json([
                 'errors' => ['sale_price' => ['Sale price is less than cost price']]
             ], 422);
-        }
+        }*/
 
         $item['sale_price'] = $salePrice;
         $item['quantity']   = $quantity;

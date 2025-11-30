@@ -17,8 +17,11 @@ class UpdateSalePrice extends Controller
        $productId = $request->get('productId');
        $salePrice = $request->get('salePrice');
        $quantity = $request->get('quantity');
+       $oldQty = $request->get('oldQty');
+       //$quantity = $oldQty ? $oldQty + $quantity : $quantity;
+       //dd($quantity);
 
-       return $this->updateCart->updateSalePrice($orderId, $productId, $salePrice,$quantity);
+       return $this->updateCart->updateSalePrice($orderId, $productId, $salePrice, $quantity, $oldQty);
     }
 
 }
