@@ -24,8 +24,7 @@ class NewOrderUpdateService
         }
 
         $cartProducts = [];
-
-        foreach ($cartData as $productId => $productJson) {
+        foreach ($cartData as $productJson) {
             $cartProducts[] = json_decode($productJson, true);
         }
 
@@ -96,7 +95,7 @@ class NewOrderUpdateService
                     'taxes_value' => $taxValue,
                     'coupon_discount' => $couponDiscount,
                     'shipping_charge' => $shipping,
-                    'sub_total' => $subTotal + $shipping,
+                    'sub_total' => $request->sub_total_amount,
                     'order_discount' => $orderDiscount,
                     'total_qty' => $totalQty,
                     'grand_total' => $subTotal - $orderDiscount,

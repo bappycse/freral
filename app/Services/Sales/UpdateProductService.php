@@ -144,8 +144,9 @@ class UpdateProductService
         $item = json_decode($items[$productId], true);
 
         $availableQuantity = $product->productPrice->quantity;
+        $requestQty = ($oldQty ?? false) ? $quantity - $oldQty : $quantity;
 
-        if ($quantity > $availableQuantity) {
+        if ($requestQty > $availableQuantity) {
             return response()->json([
                 'errors' => ['quantity' => ['Product stock is not available']]
             ], 422);

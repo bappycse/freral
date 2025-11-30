@@ -280,13 +280,11 @@
                                                                    value="{{ $invoiceAmounts['quantity'] }}">
                                                         </th>
                                                         <th class="text-right">
-                                                            <strong id="total_sales_price"> {{ round($invoiceAmounts['grandTotal']) }}</strong>
+                                                            <strong id="total_sales_price"> {{ round($invoiceAmounts['subTotal']) }}</strong>
                                                             <input type="hidden" name="sub_total_amount"
-                                                                   id="sub_total_amount" value="{{ $invoiceAmounts['grandTotal'] }}">
+                                                                   id="sub_total_amount" value="{{ $invoiceAmounts['subTotal'] }}">
                                                         </th>
                                                         <th class="text-center">
-                                                            <i class="fa fa-trash-o"
-                                                               style="opacity:0.5; filter:alpha(opacity=50);"></i>
                                                             <input type="hidden" id="cart_quantity"
                                                                    value="{{ $cart_quantity }}" name="cart_quantity">
                                                         </th>
@@ -322,27 +320,32 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
+                                        @php
+                                            //dd($order->shipping_charge);
+                                        @endphp
                                         <input type="text" name="shipping_charge"
-                                               value="{{ $order->shipping_charge }}"
+                                               value="{{ (int) $order->shipping_charge ?? 0 }}"
                                                onkeyup="calculateTaxShippingDiscount()"
-                                               class="form-control input-tip set_null" id="shipping_charge"
-                                               >
-
+                                               onfocus="calculateTaxShippingDiscount()"
+                                               class="form-control input-tip" id="shipping_charge"
+                                        >
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Order Discount</label>
-                                        <input type="text" name="order_discount" id="order_discount"
-                                               value="{{ $order->order_discount }}" min="0"
-                                               class="form-control set_null" onKeyUp="calculateTaxShippingDiscount()">
+                                        <input type="text" name="order_discount"
+                                               value="{{ (int) $order->order_discount ?? 0 }}"
+                                               onkeyup="calculateTaxShippingDiscount()"
+                                               onfocus="calculateTaxShippingDiscount()"
+                                               class="form-control input-tip" id="order_discount">
 
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="text" name="paid" value="{{ $order->paid }}"
+                                        <input type="text" onfocus="this.value=''" name="paid" value="{{ (int) $order->paid ?? 0 }}"
                                                class="form-control" id="paid" onKeyup="paidAmount()" readonly>
                                     </div>
                                 </div>
@@ -881,16 +884,17 @@
         let lastQuantityInvalid = false;
 
         function validateAndUpdate(orderId, productId, changedField) {
-
             let salePriceField = $("#net_price_" + productId);
             let quantityPriceField = $("#quantity_" + productId);
-            let existProductField = $("#exist_order_" + productId);
-
-            let existProductQty = parseInt(existProductField.val()) ?? true;
+            let existProductQty = 0;
             let unitQuantity = parseInt(quantityPriceField.val());
+            const existProductField = document.getElementById("exist_order_" + productId);
+            if (existProductField) {
+                existProductQty = parseInt(existProductField.value) || unitQuantity;
+            }
+            console.log(existProductQty);
             let salePrice = parseInt(salePriceField.val());
             const costPrice = parseInt($("#cost_price_" + productId).val());
-
             const errorLog = [];
 
             if (changedField === "price") {
@@ -914,7 +918,6 @@
 
             if (errorLog.length > 0) {
                 $("#update-sale").prop("disabled", true);
-                console.log(errorLog);
                 return;
             }
 
@@ -940,7 +943,7 @@
                     $("#quantity_" + productId).html(response.invoice_amount.quantity);
                     $("#due").val(response.invoice_amount.due);
                     if(existProductField){
-                        existProductField.value(response.invoice_amount.quantity)
+                        existProductField.value = response.invoice_amount.quantity;
                     }
 
                     $("#update-sale").prop("disabled", false);
@@ -962,22 +965,49 @@
 
 
         function updateSalesTotalAmountQuantity(invoiceAmounts) {
+            const paidInput = document.getElementById('paid');
+            const due  = invoiceAmounts.grand_total - paidInput.val;
             $("#total_sales_qty").html(invoiceAmounts.total_quantity);
             $("#sub_total_amount").val(invoiceAmounts.total_subtotal);
             $("#total_sales_price").html(invoiceAmounts.total_subtotal);
-            $("#due").val(invoiceAmounts.due);
             $("#gtotal").html(invoiceAmounts.grand_total);
+            $("#due").val(due);
         }
 
+        const shippingInput = document.getElementById('shipping_charge');
+        const orderDiscountInput = document.getElementById('order_discount');
+        const paidInput = document.getElementById('paid');
+
+        function handleFocus(e) {
+            if (e.target.value === '0') {
+                e.target.value = '';
+            }
+        }
+
+        function handleBlur(e) {
+            if (e.target.value.trim() === '') {
+                e.target.value = '0';
+            }
+            calculateTaxShippingDiscount();
+        }
+
+        shippingInput.addEventListener('focus', handleFocus);
+        shippingInput.addEventListener('blur', handleBlur);
+        orderDiscountInput.addEventListener('focus', handleFocus);
+        orderDiscountInput.addEventListener('blur', handleBlur);
+
         function calculateTaxShippingDiscount() {
+
             const tax_rate = parseFloat($("#taxes_id option:selected").text()) || 0;
             const sale_amount = parseFloat($("#sub_total_amount").val()) || 0;
-            const total_tax = Math.ceil((sale_amount * tax_rate) / 100);
             const shipping_charge = parseFloat($("#shipping_charge").val()) || 0;
             const order_discount = parseFloat($("#order_discount").val()) || 0;
-            const grand_total = sale_amount + shipping_charge + total_tax - order_discount;
             const paid = parseFloat($("#paid").val()) || 0;
+
+            const total_tax = Math.ceil((sale_amount * tax_rate) / 100);
+            const grand_total = sale_amount + shipping_charge + total_tax - order_discount;
             const due = grand_total - paid;
+
 
             $("#ttax2").html(total_tax);
             $("#tax_value").val(total_tax);
@@ -986,9 +1016,14 @@
             $("#gtotal").html(grand_total);
             $("#due").val(due);
 
-            if (paid == 0) $("#payment_status").html('<option value="0">Due</option>');
-            else if (paid >= grand_total) $("#payment_status").html('<option value="1">Paid</option>');
-            else $("#payment_status").html('<option value="2">Partial</option>');
+
+            if (paid == 0) {
+                $("#payment_status").html('<option value="0">Due</option>');
+            } else if (paid >= grand_total) {
+                $("#payment_status").html('<option value="1">Paid</option>');
+            } else {
+                $("#payment_status").html('<option value="2">Partial</option>');
+            }
         }
 
         function paidAmount() {

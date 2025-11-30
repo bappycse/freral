@@ -120,7 +120,6 @@ class SalesEditNewController extends Controller
     {
         $userId = auth()->id();
         $key = "invoice:{$userId}:{$order->id}:totals";
-
         $invoiceAmounts = Redis::hgetall($key);;
 
         if (!$invoiceAmounts) {
@@ -134,12 +133,14 @@ class SalesEditNewController extends Controller
                 $grandTotal += $hasShipping ? $order->shipping_charge : 0;
                 $grandTotal -= $hasDiscount ? $order->order_discount : 0;
             }
+
             $amounts['grandTotal'] = $grandTotal;
 
             $amounts['due'] = $order->paid ? $grandTotal - $order->paid : $grandTotal;
 
             Redis::set($key, json_encode($amounts));
             Redis::expire($key, 3600);
+            //dd($amounts);
 
             return $amounts;
         }
