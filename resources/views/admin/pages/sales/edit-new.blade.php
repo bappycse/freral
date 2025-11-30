@@ -817,7 +817,7 @@
                     },
                     dataType: "json",
                     success: function (response) {
-                        if (response.product.quantity <= 0) {
+                        if (response.quantity <= 0) {
                             alert("Product out of stock!");
                             return;
                         }
@@ -971,7 +971,7 @@
             $("#sub_total_amount").val(invoiceAmounts.total_subtotal);
             $("#total_sales_price").html(invoiceAmounts.total_subtotal);
             $("#gtotal").html(invoiceAmounts.grand_total);
-            $("#due").val(due);
+            $("#due").val(invoiceAmounts.due);
         }
 
         const shippingInput = document.getElementById('shipping_charge');
@@ -1003,11 +1003,9 @@
             const shipping_charge = parseFloat($("#shipping_charge").val()) || 0;
             const order_discount = parseFloat($("#order_discount").val()) || 0;
             const paid = parseFloat($("#paid").val()) || 0;
-
             const total_tax = Math.ceil((sale_amount * tax_rate) / 100);
             const grand_total = sale_amount + shipping_charge + total_tax - order_discount;
             const due = grand_total - paid;
-
 
             $("#ttax2").html(total_tax);
             $("#tax_value").val(total_tax);
