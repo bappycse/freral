@@ -224,6 +224,8 @@
                                                                            name="net_price[]"
                                                                            value="{{ $item['sale_price'] }}"
                                                                            onKeyup="changeValue({{ $order->id }},{{ $item['product_id'] }}, 'price')"
+                                                                           oninput="changeValue({{ $order->id }}, {{ $item['product_id'] }}, 'price')"
+                                                                           onchange="changeValue({{ $order->id }}, {{ $item['product_id'] }}, 'quantity')"
                                                                            class="form-control" style="width: 120px;">
                                                                 </th>
                                                                 @if ($order->reseller_id != null)
@@ -240,8 +242,11 @@
                                                                     <input type="number" name="sale_quantity[]"
                                                                            value="{{ $item['quantity'] }}" min="0"
                                                                            onKeyup="changeValue({{ $order->id }},{{ $item['product_id'] }}, 'quantity')"
+                                                                           oninput="changeValue({{ $order->id }}, {{ $item['product_id'] }}, 'quantity')"
+                                                                           onchange="changeValue({{ $order->id }}, {{ $item['product_id'] }}, 'quantity')"
                                                                            id="quantity_{{ $item['product_id'] }}"
                                                                            class="form-control" style="width:80px;">
+
                                                                     @if ($order->reseller_id == null || $order->reseller_id == 0)
                                                                         <input type="hidden" name="customer_price[]"
                                                                                value="0">
@@ -732,6 +737,8 @@
                     <input type="number" id="net_price_${product.product_id}" name="net_price" class="form-control" style="width: 120px"
                     value="${salePrice}"
                     onKeyup="changeValue(${product.order_id},${product.product_id},'price')"
+                    oninput="changeValue(${product.order_id},${product.product_id},'price')"
+                    onchange="changeValue(${product.order_id},${product.product_id},'price')">
                 </th>
                 ${customerPriceColumn}
                 <th class="text-right">
@@ -739,6 +746,8 @@
                     id="quantity_${product.product_id}" value="${product.quantity}" min="1"
                     max="${product.available_quantity}"
                     onKeyup="changeValue(${product.order_id},${product.product_id},'quantity')"
+                    oninput="changeValue(${product.order_id},${product.product_id},'quantity')"
+                    onchange="changeValue(${product.order_id},${product.product_id},'quantity')">
                 </th>
                 <th class="text-right" id="subTotal_${product.product_id}">${subTotal}</th>
                 <th style="width: 30px; text-align: center;">
