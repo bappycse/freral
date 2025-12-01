@@ -232,8 +232,7 @@
                                                                     <th class="text-center">
                                                                         <input type="number"
                                                                                name="customer_price[{{ $key }}]"
-                                                                               readonly
-                                                                               value=""
+                                                                               value="{{$item['customer_price'] ?? 0}}"
                                                                                class="form-control" style="width:120px;">
                                                                     </th>
                                                                 @endif
@@ -718,8 +717,8 @@
 
             const customerPriceColumn = isResellerId
                 ? `<th class="text-center">
-                <input type="number" readonly class="form-control" name="customer_price[]"
-                id="customer_price_${product.id}" value="${product.customer_price}" width="120px">
+                <input type="number" class="form-control" name="customer_price[]"
+                id="customer_price_${product.id}" value="" width="120px">
               </th>` : "";
 
             return `
