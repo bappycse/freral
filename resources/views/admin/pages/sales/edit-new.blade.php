@@ -948,7 +948,7 @@
                     $("#quantity_" + productId).html(response.invoice_amount.quantity);
                     $("#due").val(response.invoice_amount.due);
                     if(existProductField){
-                        existProductField.value = response.invoice_amount.quantity;
+                        //existProductField.value = response.invoice_amount.quantity;
                     }
 
                     $("#update-sale").prop("disabled", false);
