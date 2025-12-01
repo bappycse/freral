@@ -208,7 +208,7 @@
                                                                 </th>
 
                                                                 <th class="text-center">
-                                                                    {{ $item['cost_price'] }}
+                                                                    {{ $item['last_cost_price'] }}
                                                                     <input type="hidden"  id="cost_price_{{ $item['product_id'] }}"
                                                                            value="{{ $item['cost_price'] }}">
                                                                 </th>
@@ -725,6 +725,8 @@
                     <input type="hidden" name="checkDuplicate" id="checkDuplicate_${product.product_id}" value="${product.product_id}">
                 </th>
                 <th class="text-center">${product.last_cost_price}</th>
+                     <input type="hidden" id="cost_price_${product.product_id}" value="${product.cost_price}">
+                </th>
                 <th class="text-center">${product.unit_price}</th>
                 <th class="text-right">
                     <input type="number" id="net_price_${product.product_id}" name="net_price" class="form-control" style="width: 120px"
@@ -833,6 +835,7 @@
                             product_id,
                             sku,
                             name,
+                            cost_price,
                             last_cost_price,
                             unit_price,
                             sale_price,
@@ -845,6 +848,7 @@
                             product_id,
                             sku,
                             name,
+                            cost_price,
                             last_cost_price,
                             unit_price,
                             sale_price,

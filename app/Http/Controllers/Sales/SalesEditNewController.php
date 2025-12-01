@@ -51,6 +51,7 @@ class SalesEditNewController extends Controller
 
     protected function loadOrBuildInvoiceItems(string $key, ProductOrder $order): array
     {
+        Redis::expire($key, 0);
         $redisItems = Redis::hgetall($key);
         Redis::expire($key, 3600);
         if (count($redisItems) > 0) {
@@ -78,6 +79,7 @@ class SalesEditNewController extends Controller
             ? $item->customer_price
             : $item->price;
 
+
         return [
             "exist_order_id"      => $item->product_order_id,
             "product_id"          => $item->product_id,
@@ -89,6 +91,7 @@ class SalesEditNewController extends Controller
             "sku"                 => $item->product_sku,
             "product_type"        => $item->product_type,
             "cost_price"          => $item->cost_price,
+            "last_cost_price"     => $item->product->last_cost_price,
             "unit_price"          => $item->unit_price,
             "sale_price"          => $salesPrice,
             "customer_price"      => $customerPrice,

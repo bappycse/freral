@@ -125,6 +125,7 @@ class UpdateProductService
 
     public function updateSalePrice($orderId, $productId, $salePrice, $quantity, $oldQty)
     {
+        //dd($orderId, $productId, $salePrice, $quantity, $oldQty);
         $order = ProductOrder::findOrFail($orderId);
         $warehouseId = $order->warehouse_id;
 
@@ -146,11 +147,15 @@ class UpdateProductService
         $availableQuantity = $product->productPrice->quantity;
         $requestQty = ($oldQty ?? false) ? $quantity - $oldQty : $quantity;
 
+        //dd($availableQuantity, $requestQty);
+
         if ($requestQty > $availableQuantity) {
             return response()->json([
                 'errors' => ['quantity' => ['Product stock is not available']]
             ], 422);
         }
+
+        //dd($availableQuantity, $requestQty);
 
         // Sale price validation
         /*if ($salePrice < $product->last_cost_price) {
