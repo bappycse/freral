@@ -780,6 +780,7 @@
                     $("#total_sales_price").html(response.invoice_amount.total_subtotal);
                     $("#due").val(response.invoice_amount.due);
                     $("#gtotal").html(response.invoice_amount.grand_total);
+                    validateUpdateBtn();
                 },
                 error: function (xhr, status, error) {
                     console.error("Error removing product:", error);
