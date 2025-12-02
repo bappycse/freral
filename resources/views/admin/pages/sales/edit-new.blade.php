@@ -224,9 +224,9 @@
                                                                            name="net_price[]"
                                                                            value="{{ $item['sale_price'] }}"
                                                                            onKeyup="changeValue({{ $order->id }},{{ $item['product_id'] }}, 'price')"
-                                                                           oninput="changeValue({{ $order->id }}, {{ $item['product_id'] }}, 'price')"
+                                                                           oninput="changeValue({{ $order->id }}, {{ $item['product_id'] }}, 'price'); validateUpdateBtn();"
                                                                            onchange="changeValue({{ $order->id }}, {{ $item['product_id'] }}, 'quantity')"
-                                                                           class="form-control" style="width: 120px;">
+                                                                           class="form-control net-price" style="width: 120px;">
                                                                 </th>
                                                                 @if ($order->reseller_id != null)
                                                                     <th class="text-center">
@@ -241,10 +241,10 @@
                                                                     <input type="number" name="sale_quantity[]"
                                                                            value="{{ $item['quantity'] }}" min="0"
                                                                            onKeyup="changeValue({{ $order->id }},{{ $item['product_id'] }}, 'quantity')"
-                                                                           oninput="changeValue({{ $order->id }}, {{ $item['product_id'] }}, 'quantity')"
+                                                                           oninput="changeValue({{ $order->id }}, {{ $item['product_id'] }}, 'quantity'); validateUpdateBtn();"
                                                                            onchange="changeValue({{ $order->id }}, {{ $item['product_id'] }}, 'quantity')"
                                                                            id="quantity_{{ $item['product_id'] }}"
-                                                                           class="form-control" style="width:80px;">
+                                                                           class="form-control sale-qty" style="width:80px;">
 
                                                                     @if ($order->reseller_id == null || $order->reseller_id == 0)
                                                                         <input type="hidden" name="customer_price[]"
@@ -930,12 +930,12 @@
             }
 
             if (errorLog.length > 0) {
-                $("#update-sale").prop("disabled", true);
+                //$("#update-sale").prop("disabled", true);
                 return;
             }
 
             quantityPriceField.css("border", "");
-            $("#update-sale").prop("disabled", false);
+            //$("#update-sale").prop("disabled", false);
 
             $.ajax({
                 type: "GET",
@@ -959,7 +959,7 @@
                         //existProductField.value = response.invoice_amount.quantity;
                     }
 
-                    $("#update-sale").prop("disabled", false);
+                    //$("#update-sale").prop("disabled", false);
                 },
 
                 error: function (xhr) {
@@ -969,7 +969,7 @@
                             quantityPriceField.css("border", "2px solid red");
                             quantityPriceField.val(existProductQty);
                             alert(errors.quantity[0]);
-                            $("#update-sale").prop("disabled", true);
+                            //$("#update-sale").prop("disabled", true);
                         }
                     }
                 }
@@ -1073,6 +1073,24 @@
                 alert('Select Mimimum One Product in the cart');
                 return false;
             }
+        }
+
+        function validateUpdateBtn() {
+            let hasZero = false;
+
+            document.querySelectorAll(".net-price").forEach(function(input) {
+                if (!input.value || parseFloat(input.value) === 0) {
+                    hasZero = true;
+                }
+            });
+
+            document.querySelectorAll(".sale-qty").forEach(function(input) {
+                if (!input.value || parseFloat(input.value) === 0) {
+                    hasZero = true;
+                }
+            });
+
+            document.getElementById("update-sale").disabled = hasZero;
         }
     </script>
 @endpush
