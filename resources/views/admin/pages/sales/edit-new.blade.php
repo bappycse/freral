@@ -708,7 +708,7 @@
         const removeProductUrl = "{{ route('admin.remove-product-from-cart') }}";
         const updateSearchProductUrl = "{{ route('admin.update-search-product-details-new') }}";
         const updateSalePrice = "{{ route('admin.update-sale-price') }}";
-        const searchProductUrl = "{{ route('admin.product.search_product') }}";
+        const searchProductUrl = "{{ route('admin.product.edit-search') }}";
 
         function renderProductRow(product) {
             const isResellerId = "{{ $order->reseller_id ?? '' }}";
@@ -793,10 +793,19 @@
             minLength: 2,
             autoFocus: true,
             source: function (request, response) {
+                const web_id = parseInt($('#web_id').val());
+                let webId = 0;
+                if(web_id) {
+                    webId = web_id;
+                }
+
                 $.ajax({
                     type: "GET",
                     url: searchProductUrl, // your search route
-                    data: {term: request.term},
+                    data: {
+                        term: request.term,
+                        webId
+                    },
                     dataType: "json",
                     success: response
                 });

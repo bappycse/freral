@@ -5,6 +5,7 @@ use App\Http\Controllers\Adjustment\AdjustmentStoreController;
 use App\Http\Controllers\GroupProductController;
 use App\Http\Controllers\ComboProductController;
 use App\Http\Controllers\Product\ProductAllDetailsController;
+use App\Http\Controllers\Product\SaleProductSearchController;
 use App\Http\Controllers\Product\SearchProductDetailsController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductSearchController;
@@ -186,5 +187,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/product/all-details/{id}', ProductAllDetailsController::class)
         ->name('product.all_details');
+
+    Route::get('/product/edit-search', SaleProductSearchController::class)
+        ->name('product.edit-search');
 
 });
