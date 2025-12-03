@@ -337,21 +337,24 @@ class NewOrderUpdateService
                 ->first()->quantity;
 
             if ($comboStock >= $quantity) {
+                $outOfStock = false;
                 foreach ($comboProducts as $combo) {
                     $productPriceStock = ProductPrice::where('product_id', $combo->product_id,)
                         ->where('warehouse_id', $warehouseId)
                         ->whereNull('deleted_at')
                         ->first()->quantity;
 
-                    if($productPriceStock >= $quantity) {
-                        return true;
+                    if (!($productPriceStock >= $quantity)) {
+                        $outOfStock = true;
                     }
 
-                    return false;
+                   if ($outOfStock) {
+                       return false;
+                   }
                 }
             }
 
-            return false;
+            return true;
         }
 
         $productPriceStock = ProductPrice::where('product_id', $productId)
