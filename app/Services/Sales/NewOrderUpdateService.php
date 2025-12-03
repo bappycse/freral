@@ -2,18 +2,18 @@
 
 namespace App\Services\Sales;
 
-use App\Jobs\SendResellerApiRequest;
-use App\Jobs\UpdateRokomariStock;
 use App\Services\Product\ProductService;
-use App\Services\StockHistoryService;
-use App\Models\{Common\StockHistory, Product, ProductOrder, ProductPrice, ComboProduct, Coupon, CustomerPayment};
+use App\Models\{ProductOrder, ProductPrice, ComboProduct, Coupon, CustomerPayment};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
-use Illuminate\Support\Facades\Session;
+
 
 class NewOrderUpdateService
 {
+    /**
+     * @throws \Throwable
+     */
     public function updateOrder($id, $request)
     {
         $oldOrder = ProductOrder::findOrFail($id);
@@ -30,8 +30,9 @@ class NewOrderUpdateService
             $cartProducts[] = json_decode($productJson, true);
         }
 
+        DB::beginTransaction();
+
         try {
-            DB::transaction(function () use ($id, $oldOrder, $cartProducts, $request) {
                 $taxValue = $request->taxes_value ?? 0;
                 $shipping = $request->shipping_charge ?? 0;
                 $orderDiscount = $request->order_discount ?? 0;
@@ -72,8 +73,6 @@ class NewOrderUpdateService
                     $totalPriceValue += ($product['sale_price'] * $product['quantity']);
                     $totalQty += $product['quantity'];
                 }
-
-
 
                 $subTotal = $request->sub_total_amount + $taxValue + $shipping;
                 $dueTotal = $request->due;
@@ -119,15 +118,15 @@ class NewOrderUpdateService
 
                 $this->handlePayment($id, $request);
                 $this->syncInventory($productOrder, $cProductItems, $request);
-            });
 
-            Session::forget('update_cart_product_list');
+            DB::commit();
+            Redis::expire($key, 0);
 
             return ['status' => true, 'message' => 'Product Sale Updated Successfully!'];
 
         } catch (\Exception $e) {
-            // Automatic rollback happens here due to exception
-            Session::forget('update_cart_product_list');
+            DB::rollBack();
+            Redis::expire($key, 0);
             return ['status' => false, 'message' => $e->getMessage()];
         }
     }
@@ -204,7 +203,6 @@ class NewOrderUpdateService
         }
 
         // Handle new or updated items
-
         foreach ($cProductItems as $item) {
             $existingItem = $existingItemMap->get($item['product_id']);
             if ($existingItem) {
@@ -213,7 +211,7 @@ class NewOrderUpdateService
                 if ($qtyDifference != 0) {
                     $operation = $qtyDifference > 0 ? 'decrement' : 'increment';
 
-                    if (!$this->stockQuantityCheck($item['product_id'], $item['warehouse_id'], $qtyDifference, $operation)) {
+                    if (!$this->stockQuantityCheck($item['product_id'], $item['warehouse_id'], $item['product_type'], $qtyDifference, $operation)) {
                         throw new \Exception("Product stock no available");
                     }
 
@@ -232,7 +230,7 @@ class NewOrderUpdateService
                 // Update existing item
                 $existingItem->update($item);
             } else {
-                if (!$this->stockQuantityCheck($item['product_id'], $item['warehouse_id'], $item['quantity'], 'decrement')) {
+                if (!$this->stockQuantityCheck($item['product_id'], $item['warehouse_id'], $item['product_type'], $item['quantity'], 'decrement')) {
                     throw new \Exception("Product stock no available");
                 }
                 $this->adjustProductStock(
@@ -324,17 +322,44 @@ class NewOrderUpdateService
         );
     }
 
-    public function stockQuantityCheck($productId, $warehouseId, $quantity, $operation): bool
+    public function stockQuantityCheck($productId, $warehouseId, $productType, $quantity, $operation): bool
     {
         if ($operation == 'increment') {
             return true;
         }
 
+        if ($productType == 3) {
+            $comboProducts = ComboProduct::where('combo_product_id', $productId)->get();
+
+            $comboStock = ProductPrice::where('product_id', $productId,)
+                ->where('warehouse_id', $warehouseId)
+                ->whereNull('deleted_at')
+                ->first()->quantity;
+
+            if ($comboStock >= $quantity) {
+                foreach ($comboProducts as $combo) {
+                    $productPriceStock = ProductPrice::where('product_id', $combo->product_id,)
+                        ->where('warehouse_id', $warehouseId)
+                        ->whereNull('deleted_at')
+                        ->first()->quantity;
+
+                    if($productPriceStock >= $quantity) {
+                        return true;
+                    }
+
+                    return false;
+                }
+            }
+
+            return false;
+        }
+
         $productPriceStock = ProductPrice::where('product_id', $productId)
             ->where('warehouse_id', $warehouseId)
+            ->whereNull('deleted_at')
             ->first()->quantity;
 
-        if($productPriceStock >= $quantity) {
+        if ($productPriceStock >= $quantity) {
             return true;
         }
 
