@@ -41,7 +41,7 @@ class SalesEditNewController extends Controller
             ->orderBy('name')->get();
 
         $items = $this->loadOrBuildInvoiceItems($key, $order);
-        $invoiceAmounts = $this->calculateBasicTotals($items);
+        $invoiceAmounts = $this->calculateBasicTotals($items, $order);
         $invoiceAmounts = $this->calculateInvoiceAmount($order, $invoiceAmounts);
 
         return view('admin.pages.sales.edit-new', compact(
@@ -100,20 +100,32 @@ class SalesEditNewController extends Controller
         ];
     }
 
-    protected function calculateBasicTotals(array $items): array
+    protected function calculateBasicTotals(array $items, ProductOrder $order): array
     {
+        $isReseller = $order->reseller_id ?? 0;
+
         $totals = [
             'subTotal'   => 0,
             'quantity'   => 0,
+            'customerSubTotal' => 0,
             'grandTotal' => 0,
+            'customerGrandTotal' => 0,
         ];
+
 
         foreach ($items as $item) {
             $totals['quantity']   += $item['quantity'];
             $totals['subTotal']   += $item['sub_total'];
+            if ($isReseller) {
+                $totals['customerSubTotal'] += $item['customer_price'];
+            }
         }
 
         $totals['grandTotal'] = $totals['subTotal'];
+
+        if ($isReseller) {
+            $totals['customerGrandTotal'] += $item['customer_price'];
+        }
 
         return $totals;
     }

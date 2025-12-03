@@ -190,5 +190,4 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/product/edit-search', SaleProductSearchController::class)
         ->name('product.edit-search');
-
 });
