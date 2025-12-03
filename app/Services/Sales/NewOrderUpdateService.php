@@ -4,6 +4,8 @@ namespace App\Services\Sales;
 
 use App\Jobs\SendResellerApiRequest;
 use App\Jobs\UpdateRokomariStock;
+use App\Services\Product\ProductService;
+use App\Services\StockHistoryService;
 use App\Models\{Common\StockHistory, Product, ProductOrder, ProductPrice, ComboProduct, Coupon, CustomerPayment};
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -249,110 +251,77 @@ class NewOrderUpdateService
         }
     }
 
-    private function adjustProductStock($orderId, $productId, $warehouseId, $costPrice, $oldCostPrice, $quantity, $operation, $productType)
-    {
-        $productInfo = Product::find($productId);
-
-        $product = ProductPrice::where('product_id', $productId)
-            ->where('warehouse_id', $warehouseId)
-            ->first();
-
-        $oldQty = $product->quantity ?? 0;
-
-        $productQuantityInfo =  ProductPrice::where('product_id', $productId)
-            ->where('warehouse_id', $warehouseId);
-
-        if ($operation === 'increment') {
-            $productQuantityInfo->increment('quantity', abs($quantity));
-        } elseif ($operation === 'decrement') {
-            $productQuantityInfo->decrement('quantity', abs($quantity));
-        } else {
-            throw new \InvalidArgumentException("Invalid stock operation: $operation");
-        }
-
-        $qty = $productQuantityInfo->first()->quantity;
-
-        $payload = [
-            "product_id" => $productId,
-            "sku" => $productInfo->sku ?? '',
-            "supplier" => 'AzanWholeSale',
-            "name" => $productInfo->name ?? '',
-            "price" => $product->price_2 ?? '',
-            "wholesale_price" => $product->wholesale_price ?? '',
-            "stock" => $qty,
-        ];
-
-        $newQty = $operation === 'increment'
-            ? $oldQty + $quantity
-            : $oldQty - $quantity;
-
-        if ($warehouseId == 1 && $qty <= 5) {
-            if ($qty == 0) {
-                SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
-                UpdateRokomariStock::dispatch('sales', $payload, 'Savers API')->onQueue('su_api');
-            } else {
-                SendResellerApiRequest::dispatch('update-stock', $payload, 'Savers API')->onQueue('su_api');
-                UpdateRokomariStock::dispatch('notify', $payload, 'Savers API')->onQueue('su_api');
-            }
-        }
-
-        $this->logStockHistory(
-            $orderId,
-            $productInfo->sku ?? null,
-            $productId,
-            $warehouseId,
-            $costPrice,
-            $oldCostPrice,
-            $oldQty,
-            $newQty,
-            abs($quantity),
-            $operation === 'increment' ? 'stock_return' : 'stock_sale',
-        );
-
-        if ($productType == 3) {
-            $comboProducts = ComboProduct::where('combo_product_id', $productId)->get();
-            foreach ($comboProducts as $combo) {
-                if ($operation === 'increment') {
-                    ProductPrice::where('product_id', $combo->product_id)
-                        ->where('warehouse_id', $warehouseId)
-                        ->increment('quantity', abs($quantity));
-                } else {
-                    ProductPrice::where('product_id', $combo->product_id)
-                        ->where('warehouse_id', $warehouseId)
-                        ->decrement('quantity', abs($quantity));
-                }
-            }
-        }
-    }
-
-    private function logStockHistory(
-        $referenceId,
-        $sku,
+    private function adjustProductStock(
+        $orderId,
         $productId,
         $warehouseId,
         $costPrice,
         $oldCostPrice,
-        $oldQty,
-        $newQty,
-        $changeQty,
-        $note = null
-    )
-    {
-        StockHistory::create([
-            'reference_id'      => $referenceId,
-            'reference_type'    => 'sale',
-            'action'            => 'update',
-            'sku'               => $sku,
-            'product_id'        => $productId,
-            'warehouse_id'      => $warehouseId,
-            'cost_price'        => $costPrice,
-            'old_cost_price'    => $oldCostPrice,
-            'user_id'           => Auth::user()->id,
-            'old_quantity'      => $oldQty,
-            'current_quantity'  => $newQty,
-            'change_quantity'   => $changeQty,
-            'note'              => $note ?? "Stock change for product #{$productId}",
-        ]);
+        $quantity,
+        $operation,
+        $productType
+    ) {
+        $productService = new ProductService();
+
+        if ($productType != 3) {
+            $this->processProductStock(
+                $productService,
+                $orderId,
+                $productId,
+                $warehouseId,
+                $quantity,
+                $operation,
+                $costPrice
+            );
+        }
+
+        // Handle combo products
+        $comboProducts = ComboProduct::where('combo_product_id', $productId)->get();
+
+        foreach ($comboProducts as $combo) {
+            $this->processProductStock(
+                $productService,
+                $orderId,
+                $combo->product_id,
+                $warehouseId,
+                $quantity,
+                $operation,
+                $costPrice
+            );
+        }
+    }
+
+    private function processProductStock(
+       $productService,
+       $orderId,
+       $productId,
+       $warehouseId,
+       $quantity,
+       $operation,
+       $costPrice
+    ) {
+        $data = $productService->updateStockAndGetInfo(
+            $productId,
+            $warehouseId,
+            $quantity,
+            $operation
+        );
+
+        // Common payload
+        $payload = $productService->buildPayload($data);
+
+        // Common API calls
+        $productService->pushApiUpdates($warehouseId, $data, $payload);
+
+        // Common stock history
+        $productService->logStockHistory(
+            $orderId,
+            $productId,
+            $warehouseId,
+            $quantity,
+            $data,
+            $costPrice
+        );
     }
 
     public function stockQuantityCheck($productId, $warehouseId, $quantity, $operation): bool

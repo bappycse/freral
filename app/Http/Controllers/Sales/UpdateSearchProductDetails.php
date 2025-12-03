@@ -38,11 +38,13 @@ class UpdateSearchProductDetails extends Controller
             ]);
         }
 
-        if ($product->wholesale_price <= 0) {
-            return response()->json([
-                'msg' => "Please add wholesale price!",
-                'wholesale_price' => $product->wholesale_price,
-            ]);
+        if($product->product_type != 3) {
+            if ($product->wholesale_price <= 0) {
+                return response()->json([
+                    'msg' => "Please add wholesale price!",
+                    'wholesale_price' => $product->wholesale_price,
+                ]);
+            }
         }
 
        $unitPrice = $product->productPrice->price_2;

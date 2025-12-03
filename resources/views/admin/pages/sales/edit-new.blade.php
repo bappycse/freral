@@ -835,8 +835,8 @@
                         }
 
                         if (response.product.wholesale_price == 0 && isReseller != null) {
-                            alert("Please Wholesale price add this product");
-                            return;
+                            //alert("Please Wholesale price add this product");
+                            //return;
                         }
 
                         const {
