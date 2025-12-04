@@ -52,7 +52,7 @@ class SalesEditNewController extends Controller
     protected function loadOrBuildInvoiceItems(string $key, ProductOrder $order): array
     {
         $redisItems = Redis::hgetall($key);
-        Redis::expire($key, 0);
+        Redis::expire($key, 3600);
         if (count($redisItems) > 0) {
             return array_map(function ($i) {
                 return json_decode($i, true);
