@@ -56,6 +56,7 @@ class UpdateProductService
             "last_cost_price"   => $product->last_cost_price ?? 0,
             "unit_price"        => $unitPrice,
             "sale_price"        => $salePrice,
+            "customer_price"    => $salePrice,
             "unit_discount"     => $unitDiscount,
             "available_quantity" => $product->productPrice->quantity,
             "quantity"          => 1,
@@ -123,9 +124,8 @@ class UpdateProductService
         ];
     }
 
-    public function updateSalePrice($orderId, $productId, $salePrice, $quantity, $oldQty)
+    public function updateSalePrice($orderId, $productId, $salePrice, $customerPrice, $quantity, $oldQty)
     {
-        //dd($orderId, $productId, $salePrice, $quantity, $oldQty);
         $order = ProductOrder::findOrFail($orderId);
         $warehouseId = $order->warehouse_id;
 
@@ -147,29 +147,21 @@ class UpdateProductService
         $availableQuantity = $product->productPrice->quantity;
         $requestQty = ($oldQty ?? false) ? $quantity - $oldQty : $quantity;
 
-        //dd($availableQuantity, $requestQty);
-
         if ($requestQty > $availableQuantity) {
             return response()->json([
                 'errors' => ['quantity' => ['Product stock is not available']]
             ], 422);
         }
 
-        //dd($availableQuantity, $requestQty);
-
-        // Sale price validation
-        /*if ($salePrice < $product->last_cost_price) {
-            return response()->json([
-                'errors' => ['sale_price' => ['Sale price is less than cost price']]
-            ], 422);
-        }*/
+        if ($order->reseller_id != 0) {
+            $item['customer_price'] = $customerPrice;
+            $item['customer_sub_total'] = $customerPrice * $item['quantity'];
+        }
 
         $item['sale_price'] = $salePrice;
         $item['quantity']   = $quantity;
         $item['sub_total']  = $salePrice * $quantity;
-
         Redis::hset($invoiceKey, $productId, json_encode($item));
-
         $items = Redis::hgetall($invoiceKey);
         $invoice = $this->sumInvoiceItems($orderId, $items);
 

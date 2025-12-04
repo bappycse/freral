@@ -40,10 +40,11 @@ class NewOrderUpdateService
                 $cProductItems = [];
                 $totalPriceValue = 0;
                 $totalQty = 0;
+                $customerTotalAmount = 0;
+                foreach ($cartProducts as $product) {
+                    $customerPrice = $oldOrder->reseller_id != 0 ? $product['customer_price'] : 0;
 
-                foreach ($cartProducts as $index => $product) {
-                    $customerPrice = $request->input("customer_price.$index") ?? $product['customer_price'] ?? $product['sale_price'];
-                    $customerTotalAmount = $customerPrice * $product['quantity'];
+                    $customerTotalAmount += $customerPrice ? $customerPrice * $product['quantity'] : 0;
 
                     $cProductItems[] = [
                         'product_id' => $product['product_id'],
@@ -102,6 +103,9 @@ class NewOrderUpdateService
                     'grand_total' => $subTotal - $orderDiscount,
                     'paid' => $request->paid,
                     'due' => $dueTotal,
+                    'customer_sub_total' => $customerTotalAmount,
+                    'customer_total_amount' => $customerTotalAmount,
+                    'customer_total_price' => $customerTotalAmount,
                     'reseller_package_type' => $request->reseller_package_type,
                     'reseller_package_price' => $request->reseller_package_price,
                     'order_status' => $request->order_status,

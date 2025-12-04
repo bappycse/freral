@@ -231,9 +231,12 @@
                                                                 @if ($order->reseller_id != null)
                                                                     <th class="text-center">
                                                                         <input type="number"
+                                                                               id="customer_price_{{ $item['product_id'] }}"
                                                                                name="customer_price[{{ $key }}]"
+                                                                               onKeyup="changeValue({{ $order->id }},{{ $item['product_id'] }}, 'customer_price')"
+                                                                               onchange="changeValue({{ $order->id }},{{ $item['product_id'] }}, 'customer_price')"
                                                                                value="{{$item['customer_price'] ?? 0}}"
-                                                                               class="form-control" style="width:120px;">
+                                                                               class="form-control" style="width:120px;" />
                                                                     </th>
                                                                 @endif
 
@@ -718,7 +721,7 @@
             const customerPriceColumn = isResellerId
                 ? `<th class="text-center">
                 <input type="number" class="form-control" name="customer_price[]"
-                id="customer_price_${product.id}" value="" width="120px">
+                id="customer_price_${product.product_id}" value="" width="120px">
               </th>` : "";
 
             return `
@@ -909,13 +912,19 @@
         function validateAndUpdate(orderId, productId, changedField) {
             let salePriceField = $("#net_price_" + productId);
             let quantityPriceField = $("#quantity_" + productId);
-            let existProductQty = 0;
-            let unitQuantity = parseInt(quantityPriceField.val());
+            let oldQty = 0;
+            let customerPrice = 0;
+            let quantity = parseInt(quantityPriceField.val());
             const existProductField = document.getElementById("exist_order_" + productId);
+            const existCustomerField = document.getElementById("customer_price_" + productId);
             if (existProductField) {
-                existProductQty = parseInt(existProductField.value) || unitQuantity;
+                oldQty = parseInt(existProductField.value) || quantity;
             }
-            console.log(existProductQty);
+
+            if (existCustomerField) {
+                customerPrice = parseInt(existCustomerField.value) || 0;
+            }
+
             let salePrice = parseInt(salePriceField.val());
             const costPrice = parseInt($("#cost_price_" + productId).val());
             const errorLog = [];
@@ -933,7 +942,7 @@
             }
 
             if (changedField === "quantity") {
-                if (Number.isNaN(unitQuantity) || unitQuantity === 0) {
+                if (Number.isNaN(quantity) || quantity === 0) {
                     quantityPriceField.css("border", "2px solid red");
                     errorLog.push("Quantity cannot be less than 1");
                 }
@@ -951,25 +960,19 @@
                 type: "GET",
                 url: updateSalePrice,
                 data: {
-                    orderId: orderId,
-                    productId: productId,
-                    salePrice: salePrice,
-                    quantity: unitQuantity,
-                    oldQty: existProductQty
+                    orderId,
+                    productId,
+                    salePrice,
+                    customerPrice,
+                    quantity,
+                    oldQty
                 },
                 dataType: 'json',
-
                 success: function (response) {
                     updateSalesTotalAmountQuantity(response.invoice_amount);
-
                     $("#subTotal_" + productId).html(response.invoice_amount.sub_total);
                     $("#quantity_" + productId).html(response.invoice_amount.quantity);
                     $("#due").val(response.invoice_amount.due);
-                    if(existProductField){
-                        //existProductField.value = response.invoice_amount.quantity;
-                    }
-
-                    //$("#update-sale").prop("disabled", false);
                 },
 
                 error: function (xhr) {
